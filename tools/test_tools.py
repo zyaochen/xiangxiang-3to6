@@ -84,6 +84,37 @@ class StorySketchTest(unittest.TestCase):
         svg = story_sketch.render_storybook_svg(spec, "test/02")
         self.assertEqual(story_sketch.lint_svg(svg), [])
 
+    def test_v4_backdrops_characters_and_props(self) -> None:
+        for backdrop, char_kind, prop in (
+            ("starlight_bed", "mom", "hearts"),
+            ("lantern_festival", "zodiac_mouse", "sparkles"),
+            ("ancient_sky", "pangu_giant", "music_notes"),
+            ("bamboo_garden", "nine_deer", "flowers"),
+            ("magic_kitchen", "jingwei_bird", "bubbles"),
+        ):
+            spec = {
+                "type": "story_scene",
+                "title": f"第二幕 · {backdrop}",
+                "subtitle": "V4 新手绘场景校验",
+                "backdrop": backdrop,
+                "props": [prop],
+                "characters": [
+                    {"kind": "xiangxiang", "label": "想想"},
+                    {"kind": char_kind, "label": "伙伴"},
+                ],
+                "bubbles": [
+                    {
+                        "speaker": "想想",
+                        "text": "晚安啦，明天继续一起探险！",
+                        "tone": "coral",
+                    }
+                ],
+                "story_prompt": "今晚最喜欢画面里的哪个魔法瞬间呀？",
+                "english_egg": "Sweet dreams, Xiangxiang!",
+            }
+            svg = story_sketch.render_storybook_svg(spec, f"v4/{backdrop}")
+            self.assertEqual(story_sketch.lint_svg(svg), [])
+
 
 if __name__ == "__main__":
     unittest.main()

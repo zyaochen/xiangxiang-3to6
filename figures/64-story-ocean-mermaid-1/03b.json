@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《搭一座颜色对称的彩虹珊瑚桥》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "moon_palace",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "照镜子，看两边，左红右红手拉手；左黄右黄排整齐，彩虹小桥稳又亮！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小美人鱼",
+      "text": "左手 Left、右手 Right 像照镜子一样对称",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想伸出自己的左手 Left 和右手 Right 掌心对掌心合在一起看一看，是…",
+  "english_egg": "Left and right, match them bright, good…"
+}

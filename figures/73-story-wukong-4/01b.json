@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《花果山早操课：大圣教大家拉伸热身》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "想想，你已经是花果山认证的『早操小队长』啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "伸伸腰、转转圈、吸口气、呼出来",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果明天去楼下公园玩滑梯之前，想想当小教练带爸爸妈妈做热身，想想最先要教爸爸妈妈做哪一…",
+  "english_egg": "Stretch up high, touch your toes!（举高高伸展，摸摸小脚趾！）"
+}

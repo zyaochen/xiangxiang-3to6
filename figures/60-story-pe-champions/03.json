@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "大禹和森林小队的治水接力",
+  "subtitle": "STAR-21 睡前故事：跟着大禹、花木兰和小熊布丁守住规则、稳住呼吸，跑完治水接力赛",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mulan",
+      "label": "花木兰"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "花木兰",
+      "text": "Steady breath, pass the baton! Teamwork wins!",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "We lost by half a step, high five, let's play again!",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "当小熊布丁跑完第二棒气喘吁吁但还是很努力时，想想想对他说一句什么加油的话？",
+  "english_egg": "Pass the baton! / Keep a steady pace! / Good game, high five!",
+  "props": [
+    "music_notes"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《雪国大厅里的三句话小演讲》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "我是谁、我最喜欢什么、谢谢大家",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "吸口气像闻花、呼口气吹蒲公英",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果现在被窝就是冰雪城堡的小舞台，妈妈和小玩偶都是鼓掌的观众，想想敢不敢也试着用“我是…",
+  "english_egg": "Take a deep breath, you are so brave, g…"
+}

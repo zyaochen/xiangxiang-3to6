@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "小美人鱼与龙宫发光图书馆",
+  "subtitle": "5.5–6 岁睡前故事：在东海珊瑚长廊里，带着发光的小问号一起翻书找秘密",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "ocean_palace",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "为什么深海的小灯笼鱼不怕黑？珊瑚书架里一定藏着秘密！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想与小哪吒",
+      "text": "别敲贝壳啦！我们一人接力读一页，把新问号夹进珍珠书签里！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果东海龙宫图书馆今天只允许你带走一个「还没查完的为什么」，你最想把什么问题写进珍珠书签里？",
+  "english_egg": "Why does the sea glow? Let's look it up together!（为什么大海会发光？我们一起查查看吧！）",
+  "props": [
+    "bubbles"
+  ]
+}

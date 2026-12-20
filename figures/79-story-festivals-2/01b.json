@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《端午节：香香的艾草香囊与莲花池龙舟赛》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "小哪吒，谢谢你把风火轮停下来跟大家一起按节拍划桨！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "小美人鱼，谢谢你把赛道排得那么漂亮！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今天咱们在莲花池里齐心协力划完了龙舟，还闻了香香的艾草香囊。想想，端午节的粽子有甜甜的…",
+  "english_egg": "Row, row, row our dragon boat!（划呀划，划起我们的小龙舟！）"
+}

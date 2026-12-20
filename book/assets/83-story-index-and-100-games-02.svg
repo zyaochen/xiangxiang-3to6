@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-label="全书伙伴彩虹大团圆：22 个睡前故事的星星森林">
+<defs>
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+<circle cx="4" cy="4" r="1.15" fill="#E7E1D3"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="1040" height="580" fill="#FCFBF7"/>
+<rect x="0" y="0" width="1040" height="580" fill="url(#dotGrid)"/>
+<rect x="12" y="12" width="1016" height="556" rx="18" fill="none" stroke="#DFD8C8" stroke-width="1.6" stroke-dasharray="7,5"/>
+<rect x="34" y="34" width="541.0" height="16" rx="7" fill="#FDE68A" opacity="0.65"/>
+<text x="40" y="48" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#2B2D42">全书伙伴彩虹大团圆：22 个睡前故事的星星森林</text>
+<text x="40" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#5C6378">冰雪小公主、小哪吒和齐天大圣牵着想想的手，在彩虹森林里等你随时翻开重温</text>
+<rect x="903.0" y="26.0" width="103.0" height="32.0" rx="14.0" fill="#FCEAE3" stroke="none"/>
+<path d="M917.3,25.5 Q917.3,25.5 936.1,25.9 Q954.8,26.3 973.6,25.9 L992.3,25.5" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M1006.3,39.5 Q1006.3,39.5 1006.2,40.5 Q1006.1,41.5 1006.2,42.5 L1006.3,43.5" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M992.3,57.5 Q992.3,57.5 973.6,57.9 Q954.8,58.2 936.1,57.9 L917.3,57.5" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M903.3,43.5 Q903.3,43.5 903.2,42.5 Q903.0,41.5 903.2,40.5 L903.3,39.5" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M917.3,25.2 Q917.3,25.2 936.1,24.7 Q954.8,24.1 973.6,24.7 L992.3,25.2" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M1006.3,39.2 Q1006.3,39.2 1005.8,40.2 Q1005.3,41.2 1005.8,42.2 L1006.3,43.2" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M992.3,57.2 Q992.3,57.2 973.6,56.5 Q954.8,55.8 936.1,56.5 L917.3,57.2" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M903.3,43.2 Q903.3,43.2 904.0,42.2 Q904.6,41.2 904.0,40.2 L903.3,39.2" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="954.5" y="47" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#7C2D12">全书彩虹团圆</text>
+<rect x="36.0" y="88.0" width="968.0" height="384.0" rx="16" fill="#FFFDF8" stroke="#DFD8C8" stroke-width="1.6"/>
+<rect x="38.0" y="90.0" width="964.0" height="314.0" rx="14" fill="#F0F9FF"/>
+<circle cx="520.0" cy="144.0" r="24" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8"/>
+<path d="M320.0,404.0 A200,145 0 0,1 720.0,404.0" fill="none" stroke="#F87171" stroke-width="5" opacity="0.5"/>
+<path d="M329.0,404.0 A191,136 0 0,1 711.0,404.0" fill="none" stroke="#FBBF24" stroke-width="5" opacity="0.5"/>
+<path d="M338.0,404.0 A182,127 0 0,1 702.0,404.0" fill="none" stroke="#34D399" stroke-width="5" opacity="0.5"/>
+<path d="M347.0,404.0 A173,118 0 0,1 693.0,404.0" fill="none" stroke="#60A5FA" stroke-width="5" opacity="0.5"/>
+<path d="M38.0,398.0 Q278.0,370.0 568.4,396.0 T1002.0,384.0 L1002.0,470.0 L38.0,470.0 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+<rect x="132.0" y="322.0" width="20" height="62" rx="6" fill="#D97706" stroke="#78350F" stroke-width="1.6"/><circle cx="142.0" cy="298.0" r="40" fill="#86EFAC" stroke="#15803D" stroke-width="1.8"/><circle cx="116.0" cy="312.0" r="26" fill="#BBF7D0" stroke="#15803D" stroke-width="1.5"/><circle cx="170.0" cy="312.0" r="26" fill="#BBF7D0" stroke="#15803D" stroke-width="1.5"/>
+<g transform="translate(120.0,90.0) rotate(-4.0)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FEF3C7" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
+<g transform="translate(920.0,90.0) rotate(3.5)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FCE7F3" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
+<g transform="translate(126.0,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<path d="M-20,-42 L20,-42 L30,-2 L-30,-2 Z" fill="#FDE2E4" stroke="#BE185D" stroke-width="2"/>
+<polygon points="0.0,-30.0 2.1,-24.9 7.6,-24.5 3.4,-20.9 4.7,-15.5 0.0,-18.4 -4.7,-15.5 -3.4,-20.9 -7.6,-24.5 -2.1,-24.9" fill="#FBBF24" stroke="#B45309" stroke-width="1.1"/>
+<circle cx="0" cy="-64" r="22" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
+<circle cx="-21" cy="-78" r="9" fill="#2B2D42"/>
+<circle cx="21" cy="-78" r="9" fill="#2B2D42"/>
+<circle cx="-21" cy="-78" r="3.4" fill="#F59E0B"/>
+<circle cx="21" cy="-78" r="3.4" fill="#F59E0B"/>
+<circle cx="-7" cy="-66" r="2.4" fill="#2B2D42"/>
+<circle cx="7" cy="-66" r="2.4" fill="#2B2D42"/>
+<circle cx="-12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
+<circle cx="12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
+<path d="M-5,-58 Q0,-52 5,-58" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="20" y1="-34" x2="46" y2="-62" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="48.0,-77.0 50.9,-70.0 58.5,-69.4 52.8,-64.5 54.5,-57.1 48.0,-61.0 41.5,-57.1 43.2,-64.5 37.5,-69.4 45.1,-70.0" fill="#FDE047" stroke="#B45309" stroke-width="1.4"/>
+<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
+</g>
+<g transform="translate(388.7,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<path d="M-18,-48 L18,-48 L34,-2 L-34,-2 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<path d="M-22,-42 Q-38,-22 -34,-4 M22,-42 Q38,-22 34,-4" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+<circle cx="0" cy="-70" r="21" fill="#FFF7ED" stroke="#2B2D42" stroke-width="2"/>
+<path d="M-20,-74 Q0,-96 20,-74" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>
+<polygon points="-11,-88 -13,-100 -4,-93 0,-103 4,-93 13,-100 11,-88" fill="#FBBF24" stroke="#B45309" stroke-width="1.4"/>
+<circle cx="-7" cy="-72" r="2.3" fill="#2B2D42"/>
+<circle cx="7" cy="-72" r="2.3" fill="#2B2D42"/>
+<path d="M-5,-64 Q0,-59 5,-64" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="32" cy="-46" r="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="3,2"/>
+<rect x="-40.2" y="12" width="80.5" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">冰雪小公主</text>
+</g>
+<g transform="translate(651.3,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<path d="M-38,-50 Q-16,-78 0,-54 Q18,-30 42,-58" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+<circle cx="-16" cy="-4" r="11" fill="#FEF3C7" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="16" cy="-4" r="11" fill="#FEF3C7" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+<path d="M-19,-46 L19,-46 L23,-14 L-23,-14 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<polygon points="-12,-42 12,-42 0,-22" fill="#EF4444" stroke="#991B1B" stroke-width="1.4"/>
+<circle cx="0" cy="-68" r="21" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
+<circle cx="-18" cy="-84" r="8.5" fill="#2B2D42"/>
+<circle cx="18" cy="-84" r="8.5" fill="#2B2D42"/>
+<path d="M-24,-84 L-12,-84 M12,-84 L24,-84" stroke="#EF4444" stroke-width="2.5"/>
+<circle cx="-7" cy="-70" r="2.4" fill="#2B2D42"/>
+<circle cx="7" cy="-70" r="2.4" fill="#2B2D42"/>
+<path d="M-6,-62 Q0,-56 6,-62" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">小哪吒</text>
+</g>
+<g transform="translate(914.0,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<ellipse cx="0" cy="-4" rx="34" ry="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+<circle cx="-18" cy="-8" r="9" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
+<circle cx="18" cy="-8" r="9" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="-18" y="-48" width="36" height="34" rx="9" fill="#FEF08A" stroke="#B45309" stroke-width="2"/>
+<rect x="-18" y="-26" width="36" height="12" rx="4" fill="#FDBA74" stroke="#9A3412" stroke-width="1.6"/>
+<circle cx="0" cy="-68" r="21" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+<circle cx="-21" cy="-68" r="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.6"/>
+<circle cx="21" cy="-68" r="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.6"/>
+<path d="M-19,-79 Q0,-86 19,-79" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="-7" cy="-70" r="2.4" fill="#2B2D42"/>
+<circle cx="7" cy="-70" r="2.4" fill="#2B2D42"/>
+<path d="M-6,-60 Q0,-54 6,-60" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="24" y1="-84" x2="36" y2="-10" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+<line x1="24" y1="-84" x2="26" y2="-72" stroke="#DC2626" stroke-width="5"/>
+<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">小悟空</text>
+</g>
+<rect x="67.5" y="114.0" width="320.0" height="64.0" rx="14.0" fill="#E4DEC9" opacity="0.72"/>
+<rect x="64.0" y="110.0" width="320.0" height="64.0" rx="14.0" fill="#FEF3C7" stroke="none"/>
+<path d="M77.2,109.8 Q77.2,109.8 90.5,109.9 Q103.8,110.1 117.0,109.5 Q130.3,108.9 143.6,109.6 Q156.8,110.3 170.1,109.9 Q183.4,109.4 196.7,109.5 Q209.9,109.5 223.2,110.1 Q236.5,110.7 249.8,110.3 Q263.0,109.8 276.3,109.4 Q289.6,108.9 302.8,109.7 Q316.1,110.4 329.4,110.4 Q342.7,110.4 355.9,110.1 L369.2,109.8" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M383.2,123.8 Q383.2,123.8 382.7,132.8 Q382.3,141.8 382.7,150.8 L383.2,159.8" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M369.2,173.8 Q369.2,173.8 355.9,174.2 Q342.7,174.5 329.4,174.1 Q316.1,173.7 302.8,173.4 Q289.6,173.0 276.3,173.4 Q263.0,173.7 249.8,173.7 Q236.5,173.8 223.2,174.2 Q209.9,174.7 196.7,174.2 Q183.4,173.8 170.1,173.7 Q156.8,173.6 143.6,174.0 Q130.3,174.4 117.0,174.5 Q103.8,174.5 90.5,174.1 L77.2,173.8" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M63.2,159.8 Q63.2,159.8 63.1,150.8 Q62.9,141.8 63.1,132.8 L63.2,123.8" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M77.7,110.4 Q77.7,110.4 91.0,110.8 Q104.3,111.3 117.5,110.2 Q130.8,109.2 144.1,109.6 Q157.3,110.0 170.6,110.3 Q183.9,110.6 197.2,109.9 Q210.4,109.2 223.7,109.9 Q237.0,110.7 250.3,110.6 Q263.5,110.6 276.8,110.6 Q290.1,110.6 303.3,110.4 Q316.6,110.2 329.9,110.4 Q343.2,110.5 356.4,110.4 L369.7,110.4" fill="none" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M383.7,124.4 Q383.7,124.4 383.0,133.4 Q382.4,142.4 383.0,151.4 L383.7,160.4" fill="none" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M369.7,174.4 Q369.7,174.4 356.4,174.6 Q343.2,174.9 329.9,174.7 Q316.6,174.5 303.3,174.3 Q290.1,174.0 276.8,173.8 Q263.5,173.6 250.3,173.8 Q237.0,174.1 223.7,173.7 Q210.4,173.2 197.2,173.5 Q183.9,173.7 170.6,173.5 Q157.3,173.2 144.1,174.5 Q130.8,175.8 117.5,175.6 Q104.3,175.5 91.0,174.9 L77.7,174.4" fill="none" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M63.7,160.4 Q63.7,160.4 63.6,151.4 Q63.6,142.4 63.6,133.4 L63.7,124.4" fill="none" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<text x="79.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#B45309">小悟空</text>
+<text x="79.0" y="152.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#78350F">七十二变都准备好了，今晚想先翻哪一个故事？</text>
+<rect x="659.5" y="114.0" width="320.0" height="64.0" rx="14.0" fill="#E4DEC9" opacity="0.72"/>
+<rect x="656.0" y="110.0" width="320.0" height="64.0" rx="14.0" fill="#FCE7F3" stroke="none"/>
+<path d="M669.2,109.4 Q669.2,109.4 682.5,109.4 Q695.8,109.4 709.1,108.9 Q722.3,108.4 735.6,109.3 Q748.9,110.3 762.1,110.2 Q775.4,110.1 788.7,109.5 Q802.0,108.9 815.2,108.8 Q828.5,108.6 841.8,108.6 Q855.1,108.6 868.3,108.8 Q881.6,109.1 894.9,108.9 Q908.1,108.7 921.4,109.2 Q934.7,109.8 948.0,109.6 L961.2,109.4" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M975.2,123.4 Q975.2,123.4 975.5,132.4 Q975.8,141.4 975.5,150.4 L975.2,159.4" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M961.2,173.4 Q961.2,173.4 948.0,173.2 Q934.7,173.0 921.4,173.2 Q908.1,173.5 894.9,173.9 Q881.6,174.4 868.3,174.3 Q855.1,174.2 841.8,174.0 Q828.5,173.7 815.2,173.2 Q802.0,172.7 788.7,172.9 Q775.4,173.0 762.1,173.5 Q748.9,173.9 735.6,174.1 Q722.3,174.3 709.1,173.4 Q695.8,172.6 682.5,173.0 L669.2,173.4" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M655.2,159.4 Q655.2,159.4 655.1,150.4 Q654.9,141.4 655.1,132.4 L655.2,123.4" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M670.7,109.5 Q670.7,109.5 684.0,110.0 Q697.2,110.5 710.5,110.2 Q723.8,109.8 737.0,109.6 Q750.3,109.4 763.6,109.4 Q776.9,109.3 790.1,109.1 Q803.4,108.9 816.7,109.8 Q830.0,110.7 843.2,109.5 Q856.5,108.3 869.8,108.4 Q883.0,108.5 896.3,109.0 Q909.6,109.5 922.9,109.0 Q936.1,108.5 949.4,109.0 L962.7,109.5" fill="none" stroke="#BE185D" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M976.7,123.5 Q976.7,123.5 976.6,132.5 Q976.5,141.5 976.6,150.5 L976.7,159.5" fill="none" stroke="#BE185D" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M962.7,173.5 Q962.7,173.5 949.4,174.1 Q936.1,174.6 922.9,173.5 Q909.6,172.4 896.3,173.7 Q883.0,175.0 869.8,173.6 Q856.5,172.2 843.2,172.9 Q830.0,173.6 816.7,174.1 Q803.4,174.5 790.1,173.7 Q776.9,173.0 763.6,172.9 Q750.3,172.8 737.0,173.2 Q723.8,173.6 710.5,173.1 Q697.2,172.6 684.0,173.1 L670.7,173.5" fill="none" stroke="#BE185D" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M656.7,159.5 Q656.7,159.5 657.2,150.5 Q657.7,141.5 657.2,132.5 L656.7,123.5" fill="none" stroke="#BE185D" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<text x="671.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#BE185D">想想</text>
+<text x="671.0" y="152.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#831843">爸爸妈妈陪着讲，每一个故事我都想再听十遍！</text>
+<rect x="36.0" y="488.0" width="572.8" height="66.0" rx="12.0" fill="#FEF3C7" stroke="none"/>
+<path d="M47.4,487.3 Q47.4,487.3 60.5,487.3 Q73.5,487.3 86.6,487.0 Q99.7,486.7 112.7,486.7 Q125.8,486.7 138.9,487.0 Q151.9,487.3 165.0,487.0 Q178.1,486.6 191.1,487.2 Q204.2,487.8 217.3,487.6 Q230.3,487.4 243.4,487.4 Q256.5,487.3 269.5,487.8 Q282.6,488.3 295.7,487.8 Q308.7,487.3 321.8,487.3 Q334.9,487.2 347.9,487.4 Q361.0,487.6 374.1,487.7 Q387.1,487.8 400.2,488.0 Q413.3,488.1 426.3,487.3 Q439.4,486.4 452.5,486.5 Q465.5,486.7 478.6,487.1 Q491.7,487.6 504.7,487.1 Q517.8,486.6 530.9,487.1 Q543.9,487.5 557.0,487.3 Q570.1,487.2 583.1,487.2 L596.2,487.3" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M608.2,499.3 Q608.2,499.3 607.7,509.8 Q607.2,520.3 607.7,530.8 L608.2,541.3" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M596.2,553.3 Q596.2,553.3 583.1,553.0 Q570.1,552.6 557.0,553.2 Q543.9,553.7 530.9,553.2 Q517.8,552.6 504.7,552.5 Q491.7,552.4 478.6,552.5 Q465.5,552.5 452.5,553.2 Q439.4,553.8 426.3,553.2 Q413.3,552.5 400.2,553.3 Q387.1,554.0 374.1,554.0 Q361.0,553.9 347.9,553.5 Q334.9,553.0 321.8,553.4 Q308.7,553.9 295.7,553.8 Q282.6,553.7 269.5,553.6 Q256.5,553.5 243.4,553.2 Q230.3,553.0 217.3,553.3 Q204.2,553.5 191.1,553.2 Q178.1,552.9 165.0,552.6 Q151.9,552.3 138.9,552.3 Q125.8,552.3 112.7,552.7 Q99.7,553.1 86.6,553.1 Q73.5,553.1 60.5,553.2 L47.4,553.3" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M35.4,541.3 Q35.4,541.3 35.1,530.8 Q34.9,520.3 35.1,509.8 L35.4,499.3" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M47.9,487.5 Q47.9,487.5 61.0,487.8 Q74.0,488.1 87.1,488.2 Q100.2,488.3 113.2,488.3 Q126.3,488.4 139.4,487.3 Q152.4,486.3 165.5,487.2 Q178.6,488.1 191.6,487.9 Q204.7,487.7 217.8,486.9 Q230.8,486.1 243.9,486.1 Q257.0,486.1 270.0,486.4 Q283.1,486.7 296.2,487.7 Q309.2,488.7 322.3,488.8 Q335.4,488.8 348.4,487.7 Q361.5,486.7 374.6,487.4 Q387.6,488.2 400.7,487.6 Q413.8,487.0 426.8,486.5 Q439.9,486.1 453.0,486.9 Q466.0,487.7 479.1,487.1 Q492.2,486.5 505.2,487.3 Q518.3,488.1 531.4,488.3 Q544.4,488.6 557.5,488.4 Q570.6,488.2 583.6,487.8 L596.7,487.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M608.7,499.5 Q608.7,499.5 608.1,510.0 Q607.5,520.5 608.1,531.0 L608.7,541.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M596.7,553.5 Q596.7,553.5 583.6,552.9 Q570.6,552.2 557.5,553.1 Q544.4,553.9 531.4,553.6 Q518.3,553.2 505.2,553.6 Q492.2,554.0 479.1,553.1 Q466.0,552.1 453.0,552.9 Q439.9,553.7 426.8,553.1 Q413.8,552.5 400.7,552.7 Q387.6,552.9 374.6,553.9 Q361.5,554.8 348.4,554.1 Q335.4,553.5 322.3,552.8 Q309.2,552.2 296.2,553.5 Q283.1,554.8 270.0,553.7 Q257.0,552.5 243.9,553.7 Q230.8,554.9 217.8,553.8 Q204.7,552.7 191.6,553.3 Q178.6,553.8 165.5,553.1 Q152.4,552.4 139.4,553.5 Q126.3,554.5 113.2,554.6 Q100.2,554.6 87.1,554.3 Q74.0,554.0 61.0,553.7 L47.9,553.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M35.9,541.5 Q35.9,541.5 36.2,531.0 Q36.5,520.5 36.2,510.0 L35.9,499.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="52.0" y="512.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#78350F">互动小提问（讲故事时停下来问想想）</text>
+<text x="52.0" y="532.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#451A03">翻看前面讲过的这么多故事，想想最喜欢哪位小伙伴？今晚想给它编一段新冒险吗？</text>
+<rect x="624.8" y="488.0" width="379.2" height="66.0" rx="12.0" fill="#DBEAFE" stroke="none"/>
+<path d="M637.4,488.3 Q637.4,488.3 651.0,488.3 Q664.7,488.3 678.3,488.0 Q692.0,487.6 705.7,487.6 Q719.3,487.6 733.0,487.9 Q746.7,488.3 760.3,488.0 Q774.0,487.8 787.6,488.3 Q801.3,488.7 815.0,488.4 Q828.6,488.1 842.3,487.8 Q855.9,487.5 869.6,488.0 Q883.3,488.6 896.9,488.2 Q910.6,487.9 924.3,488.3 Q937.9,488.8 951.6,489.1 Q965.2,489.3 978.9,488.8 L992.6,488.3" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M1004.6,500.3 Q1004.6,500.3 1004.1,510.8 Q1003.7,521.3 1004.1,531.8 L1004.6,542.3" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M992.6,554.3 Q992.6,554.3 978.9,554.7 Q965.2,555.1 951.6,554.4 Q937.9,553.6 924.3,554.3 Q910.6,554.9 896.9,554.3 Q883.3,553.6 869.6,554.3 Q855.9,555.0 842.3,554.2 Q828.6,553.4 815.0,554.1 Q801.3,554.7 787.6,554.7 Q774.0,554.7 760.3,554.1 Q746.7,553.4 733.0,554.2 Q719.3,555.0 705.7,554.3 Q692.0,553.7 678.3,554.2 Q664.7,554.8 651.0,554.5 L637.4,554.3" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M625.4,542.3 Q625.4,542.3 624.9,531.8 Q624.4,521.3 624.9,510.8 L625.4,500.3" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M637.1,488.2 Q637.1,488.2 650.7,488.8 Q664.4,489.3 678.0,489.1 Q691.7,488.9 705.4,488.9 Q719.0,489.0 732.7,488.4 Q746.3,487.8 760.0,487.3 Q773.7,486.7 787.3,487.0 Q801.0,487.3 814.7,487.6 Q828.3,487.9 842.0,487.9 Q855.6,487.8 869.3,488.2 Q883.0,488.6 896.6,487.8 Q910.3,487.1 923.9,487.1 Q937.6,487.1 951.3,487.6 Q964.9,488.1 978.6,488.2 L992.3,488.2" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M1004.3,500.2 Q1004.3,500.2 1004.8,510.7 Q1005.4,521.2 1004.8,531.7 L1004.3,542.2" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M992.3,554.2 Q992.3,554.2 978.6,553.7 Q964.9,553.3 951.3,554.4 Q937.6,555.5 923.9,554.4 Q910.3,553.2 896.6,553.2 Q883.0,553.3 869.3,554.0 Q855.6,554.7 842.0,554.4 Q828.3,554.0 814.7,553.6 Q801.0,553.2 787.3,554.0 Q773.7,554.9 760.0,554.0 Q746.3,553.1 732.7,554.3 Q719.0,555.4 705.4,555.2 Q691.7,554.9 678.0,554.7 Q664.4,554.5 650.7,554.4 L637.1,554.2" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M625.1,542.2 Q625.1,542.2 625.6,531.7 Q626.1,521.2 625.6,510.7 L625.1,500.2" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="640.8" y="512.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">双语故事小彩蛋</text>
+<text x="640.8" y="532.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#1E3A8A">Every story stays warm in your heart!（每个故事，都</text>
+<text x="640.8" y="549.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#1E3A8A">会在心里暖暖发光！）</text>
+</svg>

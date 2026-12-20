@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>想想的手绘亲子互动游乐场 · 3–6 岁成长手账</title>
-  <meta name="description" content="献给想想、妈妈和爸爸的零广告手绘亲子互动游乐场：魔法双语词卡、哪吒法宝数感屋、睡前故事骰子机、今日运动大转盘、成长星星墙。" />
+  <title>想想的手绘亲子互动游乐场 · 3–6 岁可演进成长伴侣</title>
+  <meta name="description" content="献给想想妈妈和想想的零广告离线 PWA 手绘亲子游乐场：月龄自适应成长雷达、82 个双幅手绘插画睡前故事馆、600 英语核心词卡、新加坡 CPA 数感屋、情绪安全岛。" />
+  <meta name="theme-color" content="#C85A32" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="想想游乐场" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="paper-shell">
     <header class="topbar">
       <div class="brand">
-        <a class="back-link" href="../">← 返回《想想的 3–6 岁成长手账》</a>
+        <a class="back-link" href="../">← 返回《想想的 3–6 岁成长手账》V4 全书</a>
         <h1>想想的手绘亲子游乐场</h1>
-        <p class="subtitle">手机 / iPad 点一点就能玩 · 零广告 · 数据仅存在本机浏览器</p>
+        <p class="subtitle">离线 PWA · 82 个双图绘本故事 · 600 词朗读 · 月龄自适应 · 数据仅存本机</p>
       </div>
       <div class="topbar-actions">
         <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效：开</button>
@@ -21,8 +25,9 @@
       </div>
     </header>
 
-    <nav class="tab-bar" role="tablist" aria-label="七大亲子互动玩法">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="library">📚 82 故事点播台</button>
+    <nav class="tab-bar" role="tablist" aria-label="八大亲子互动玩法">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月成长雷达</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 82 双图故事馆</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 双语词卡</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感屋</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="emotion">💚 情绪安全岛</button>
@@ -32,26 +37,41 @@
     </nav>
 
     <main class="stage">
-      <!-- 0. 82 故事今晚点播台 -->
-      <section id="tab-library" class="panel active" role="tabpanel">
+      <!-- 0. 月龄自适应成长雷达 -->
+      <section id="tab-radar" class="panel active" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>想想的 82 个睡前故事点播台（3 年不重样）</h2>
-            <p>妈妈躺床上 3 秒选出今晚的故事：按系列筛选，或点「随机抽一篇」，直接跳转正文和大图开始朗读！</p>
+            <h2>想想的本月成长雷达（随月龄自动生长 30–66 个月）</h2>
+            <p>只在妈妈本机设置出生年月（绝不上传），自动定位当前季度并联动本月 50 词、CPA 数感、心理健康与双图睡前故事。</p>
           </div>
-          <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚故事</button>
+          <div class="radar-birth-box">
+            <label for="birth-month-input">想想出生年月（仅存本机）：</label>
+            <input id="birth-month-input" type="month" value="2024-06" />
+          </div>
         </div>
-        <div id="tonight-pick" class="sketch-card tonight-pick" hidden></div>
+        <div id="radar-quarters" class="chip-row"></div>
+        <div id="radar-dashboard"></div>
+      </section>
+
+      <!-- 1. 82 双图睡前故事馆 -->
+      <section id="tab-library" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>想想的 82 个双幅手绘插画睡前故事馆（共 164 幅专属插画）</h2>
+            <p>每篇故事自带「第一幕开场 + 第二幕魔法时刻」两幅手绘插画！点任意卡片直接打开绘本阅读器，还可一键复制 AI 续写提示词。</p>
+          </div>
+          <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
+        </div>
         <div id="story-cats" class="chip-row"></div>
         <div id="story-list" class="story-grid"></div>
       </section>
 
-      <!-- 1. 600 核心双语词卡与听音闯关 -->
+      <!-- 2. 600 核心双语词卡与听音闯关 -->
       <section id="tab-words" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
             <h2>3–6 岁英语 600 核心词卡 &amp; 听音找词小闯关</h2>
-            <p>同步全书 STAR-67 ~ 69 全部 600 个分级高频词：点卡片听慢速发音与生活例句，或切到「听音找词」玩 3 分钟小游戏。</p>
+            <p>同步全书 STAR-18 ~ 20 全部 600 个分级高频词（W001–W600）：点卡片听慢速发音与例句，支持按季度精准筛选。</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
             <button id="btn-word-quiz-toggle" class="secondary-btn" type="button">👂 听音找词小闯关</button>
@@ -75,7 +95,7 @@
         <div id="word-grid" class="word-grid"></div>
       </section>
 
-      <!-- 2. 哪吒法宝数感屋 -->
+      <!-- 3. 新加坡 CPA 法宝数感屋 -->
       <section id="tab-math" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
@@ -101,14 +121,14 @@
         </div>
       </section>
 
-      <!-- 2.5 想想情绪安全岛（幼儿心理健康） -->
+      <!-- 4. 想想情绪安全岛 -->
       <section id="tab-emotion" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
             <h2>想想的情绪温度计与冷静安全岛</h2>
             <p>生气、害怕或委屈时先不讲道理：请想想点一点「现在心里像哪只小怪兽」，妈妈跟着屏幕一起吹泡泡降温。</p>
           </div>
-          <a class="secondary-btn" style="text-decoration:none;" href="../62-psy-emotion-regulation/">📖 读幼儿心理健康卷 →</a>
+          <a class="secondary-btn" style="text-decoration:none;" href="../07-psy-emotion-regulation/">📖 读幼儿心理健康卷 →</a>
         </div>
         <div id="emotion-grid" class="chip-row"></div>
         <div class="pe-layout">
@@ -121,20 +141,23 @@
         </div>
       </section>
 
-      <!-- 3. 睡前故事骰子机 -->
+      <!-- 5. 睡前故事骰子机 -->
       <section id="tab-story" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
             <h2>想想的睡前故事骰子机</h2>
-            <p>故事书读完了？摇一下 4 颗手绘魔法骰子，立刻拼出今晚专属的新睡前故事开头与互动提问！</p>
+            <p>摇一下 4 颗手绘魔法骰子，拼出今晚新故事开头与互动提问——还可一键复制给 AI 扩写成 1,200 字完整故事！</p>
           </div>
-          <button id="btn-roll-dice" class="primary-btn" type="button">🎲 摇出今晚新故事</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="btn-roll-dice" class="primary-btn" type="button">🎲 摇出今晚新故事</button>
+            <button id="btn-dice-ai" class="secondary-btn" type="button">✨ 复制给 AI 扩写全文</button>
+          </div>
         </div>
         <div class="dice-grid" id="dice-grid"></div>
         <article class="sketch-card story-output" id="story-output"></article>
       </section>
 
-      <!-- 4. 今日运动大转盘 -->
+      <!-- 6. 今日运动大转盘 -->
       <section id="tab-pe" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
@@ -161,14 +184,20 @@
         </div>
       </section>
 
-      <!-- 5. 想想成长星星墙 -->
+      <!-- 7. 想想成长星星墙 -->
       <section id="tab-stars" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>想想的成长星星墙 &amp; 童言手账</h2>
-            <p>点亮一颗小星星，不为了打分，只为了记住今天一起大笑过的 10 分钟。所有记录仅保存在当前浏览器。</p>
+            <h2>想想的成长星星墙 &amp; 私密童言手账</h2>
+            <p>记录仅存于本机浏览器（符合 data/profile_schema.json），可随时一键导出 JSON 私密备份或跨设备恢复。</p>
           </div>
-          <button id="btn-export-log" class="secondary-btn" type="button">💾 导出手账备份</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="btn-export-log" class="secondary-btn" type="button">💾 导出本机备份 JSON</button>
+            <label class="ghost-btn" style="padding:0.55rem 0.9rem;border:1.6px solid var(--border);display:inline-flex;align-items:center;">
+              📂 导入备份
+              <input id="input-import-log" type="file" accept="application/json" hidden />
+            </label>
+          </div>
         </div>
         <div class="star-jars" id="star-jars"></div>
         <div class="sketch-card quote-journal">
@@ -178,6 +207,7 @@
               <option value="英语">🗣️ 英语</option>
               <option value="数学">🔢 数学</option>
               <option value="阅读">📖 阅读</option>
+              <option value="科学">🔬 科学</option>
               <option value="体育">🏃 体育</option>
               <option value="日常">💛 可爱日常</option>
             </select>
@@ -189,13 +219,34 @@
       </section>
     </main>
 
+    <!-- Full-screen Dual-Illustrated Bedtime Picture-Book Reader Modal -->
+    <div id="story-reader-modal" class="reader-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div class="reader-sheet">
+        <div class="reader-bar">
+          <div>
+            <span id="reader-meta" class="reader-meta"></span>
+            <h2 id="reader-title"></h2>
+          </div>
+          <div class="reader-bar-actions">
+            <button id="btn-reader-ai" class="secondary-btn" type="button">✨ 复制 AI 续写提示词</button>
+            <button id="btn-reader-done" class="primary-btn" type="button">⭐ 今晚听完 +1 星</button>
+            <button id="btn-reader-close" class="pill-btn" type="button" aria-label="关闭绘本阅读器">✕ 关闭</button>
+          </div>
+        </div>
+        <div id="reader-body" class="reader-body"></div>
+      </div>
+    </div>
+
     <footer class="foot">
-      <span>献给想想、妈妈和爸爸 · </span>
+      <span>献给想想、妈妈和爸爸 · V4 可演进家庭成长系统 · </span>
       <a href="../">返回电子书全集</a>
       <span> · </span>
-      <a href="../24-story-index-and-100-games/">100 个 5 分钟亲子小游戏</a>
+      <a href="../83-story-index-and-100-games/">82 故事总索引与 100 游戏</a>
+      <span> · </span>
+      <a href="../84-ai-copilot-and-evolution-guide/">妈妈 AI 副驾手册</a>
     </footer>
   </div>
+  <script src="curriculum.js"></script>
   <script src="stories.js"></script>
   <script src="vocab.js"></script>
   <script src="app.js"></script>

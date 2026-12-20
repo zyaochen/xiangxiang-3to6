@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "彩蛋睡前故事：《周末早上不起床的云朵被子》",
+  "subtitle": "不用闹钟催的星期天早晨，三个人加一只布丁小熊钻进暖烘烘的云朵帐篷里发呆",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "布丁小熊"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "太阳公公再等五分钟呀，我们的云朵被子正在飘！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "好呀，今天不赶路，先在被窝里再抱三只小熊！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果明天周末不下雨也不赶时间，想想最想先在被窝里和爸爸妈妈玩什么小游戏？",
+  "english_egg": "Slow morning, warm hug, happy Sunday!（慢慢早晨，暖暖抱抱，快乐星期天！）",
+  "props": [
+    "flowers"
+  ]
+}

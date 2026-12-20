@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《爱喷火的小火龙与冰雪微风》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小火龙"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "呲呲呲、咕噜咕噜",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小火龙",
+      "text": "咱们像冰雪小公主一样吹个泡泡吧",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今天小火龙学会了两种情绪的名字，一个是「生气」，一个是「舍不得」。想想今天有没有哪一刻…",
+  "english_egg": "I feel angry. / Take a deep breath! / Blow a big bubble!"
+}

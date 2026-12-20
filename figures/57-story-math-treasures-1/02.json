@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "女娲姐姐的凑十五彩石",
+  "subtitle": "3.5–4.5 岁睡前故事：云山石盘恰好十个格，差几颗五彩石才能补好彩虹窗？",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nuwa",
+      "label": "女娲姐姐"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "女娲姐姐",
+      "text": "彩虹石盘已经摆好 7 颗红玛瑙啦，想想看看，还空着几个小云格？",
+      "tone": "teal"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "我抱来 3 颗蓝宝石！7 和 3 手拉手，叮咚，十格全亮啦！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "如果彩虹石盘上已经摆了 6 颗暖黄石，还差几颗蓝宝石就能把十个格子铺满？",
+  "english_egg": "Seven and three make ten!（七和三凑成十！）",
+  "props": [
+    "music_notes"
+  ]
+}

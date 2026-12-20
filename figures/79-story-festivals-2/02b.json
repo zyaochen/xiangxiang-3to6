@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《七夕节：小喜鹊搭起一座亮晶晶的银河桥》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "小喜鹊，喳喳飞，翅膀连成星星桥；银河亮，手拉手，思念轻轻抱一抱！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "来呀，想想，冰雪小公主，嫦娥姐姐，还有辛苦的小喜鹊们，尝尝我刚烤好…",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，牛郎哥哥和织女姐姐虽然隔着宽宽的银河，但心里一直想着对方。如果有一天爸爸妈妈出差…",
+  "english_egg": "A bridge of stars across the sky!（横跨夜空的亮晶晶星星桥！）"
+}

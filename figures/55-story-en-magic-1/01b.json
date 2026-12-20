@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《唱歌的彩虹桥》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "little_fox",
+      "label": "森林小伙伴"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "想想，原来不用背单词，只要跟着节奏玩，真的能走到彩虹对岸呀！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "那跳高高英文怎么说呀",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，明天早上起床穿衣服的时候，我们也要不要请出兔警官跳跳的彩虹咒语，边拍拍手边把小衣…",
+  "english_egg": "Clap your hands, stomp your feet, jump up high!（拍拍手，跺跺脚，跳高高！）"
+}

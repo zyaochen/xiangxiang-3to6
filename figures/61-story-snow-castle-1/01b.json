@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《第一片听得懂悄悄话的雪花》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "妈妈今天辛苦啦，我最喜欢妈妈身上香香的沐浴露味道，今晚我要抱着妈妈…",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "小雪花，竖耳朵……",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想现在要不要也把嘴巴变成小喇叭，贴在妈妈的耳朵边，用 Whisper 的声音说一…",
+  "english_egg": "Whisper softly, little snowflake, sweet…"
+}

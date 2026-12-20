@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "十二生肖渡河赛：小老鼠智过河排排坐",
+  "subtitle": "十二生肖连载·故事一：老黄牛稳稳游过清澈河水，十二位萌宠排成一首好记童谣",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_trio",
+      "label": "十二生肖萌宠"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "十二生肖萌宠",
+      "text": "鼠牛虎兔龙蛇来，马羊猴鸡狗猪排！小个子动动聪明脑筋也能拿第一！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "俺老孙在云端当裁判！老黄牛真热心，小老鼠也记得说谢谢哟！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "十二只小动物各有各的本领，想想记得爸爸、妈妈和自己分别属哪一只可爱的小生肖吗？",
+  "english_egg": "Twelve little friends cross the river!（十二位小伙伴一起渡过小河！）",
+  "props": [
+    "music_notes"
+  ]
+}

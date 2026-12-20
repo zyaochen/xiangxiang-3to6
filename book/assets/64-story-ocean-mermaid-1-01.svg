@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-label="《海浪寄来的发光贝壳信》">
+<defs>
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+<circle cx="4" cy="4" r="1.15" fill="#E7E1D3"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="1040" height="580" fill="#FCFBF7"/>
+<rect x="0" y="0" width="1040" height="580" fill="url(#dotGrid)"/>
+<rect x="12" y="12" width="1016" height="556" rx="18" fill="none" stroke="#DFD8C8" stroke-width="1.6" stroke-dasharray="7,5"/>
+<rect x="34" y="34" width="314.0" height="16" rx="7" fill="#FDE68A" opacity="0.65"/>
+<text x="40" y="48" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#2B2D42">《海浪寄来的发光贝壳信》</text>
+<text x="40" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#5C6378">潮水退去留下三只发光小贝壳，凑近耳朵就能听见深海朋友的思念</text>
+<rect x="875.0" y="26.0" width="131.0" height="32.0" rx="14.0" fill="#FCEAE3" stroke="none"/>
+<path d="M889.3,26.7 Q889.3,26.7 906.5,26.4 Q923.7,26.0 940.8,25.9 Q958.0,25.9 975.2,26.3 L992.3,26.7" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M1006.3,40.7 Q1006.3,40.7 1005.9,41.7 Q1005.5,42.7 1005.9,43.7 L1006.3,44.7" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M992.3,58.7 Q992.3,58.7 975.2,58.4 Q958.0,58.1 940.8,58.0 Q923.7,57.9 906.5,58.3 L889.3,58.7" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M875.3,44.7 Q875.3,44.7 875.4,43.7 Q875.4,42.7 875.4,41.7 L875.3,40.7" fill="none" stroke="#C85A32" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M889.0,25.5 Q889.0,25.5 906.2,24.9 Q923.3,24.3 940.5,24.7 Q957.7,25.0 974.8,25.2 L992.0,25.5" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M1006.0,39.5 Q1006.0,39.5 1006.3,40.5 Q1006.7,41.5 1006.3,42.5 L1006.0,43.5" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M992.0,57.5 Q992.0,57.5 974.8,56.7 Q957.7,56.0 940.5,57.1 Q923.3,58.3 906.2,57.9 L889.0,57.5" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M875.0,43.5 Q875.0,43.5 875.6,42.5 Q876.2,41.5 875.6,40.5 L875.0,39.5" fill="none" stroke="#C85A32" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="940.5" y="47" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#7C2D12">第一幕 · 故事开场</text>
+<rect x="36.0" y="88.0" width="968.0" height="384.0" rx="16" fill="#FFFDF8" stroke="#DFD8C8" stroke-width="1.6"/>
+<rect x="38.0" y="90.0" width="964.0" height="380.0" rx="14" fill="#E0F2FE"/>
+<polygon points="196.0,92.0 266.0,92.0 316.0,394.0 176.0,394.0" fill="#FFFFFF" opacity="0.35"/>
+<polygon points="496.0,92.0 566.0,92.0 616.0,394.0 476.0,394.0" fill="#FFFFFF" opacity="0.35"/>
+<polygon points="796.0,92.0 866.0,92.0 916.0,394.0 776.0,394.0" fill="#FFFFFF" opacity="0.35"/>
+<path d="M38.0,398.0 Q374.8,376.0 713.6,400.0 T1002.0,388.0 L1002.0,470.0 L38.0,470.0 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="106.0" cy="124.0" r="5" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="198.0" cy="153.0" r="8" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="290.0" cy="182.0" r="11" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="382.0" cy="211.0" r="5" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="474.0" cy="240.0" r="8" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="566.0" cy="139.0" r="11" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="658.0" cy="168.0" r="5" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="750.0" cy="197.0" r="8" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="842.0" cy="226.0" r="11" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<circle cx="934.0" cy="125.0" r="5" fill="#FFFFFF" fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>
+<g transform="translate(120.0,90.0) rotate(-4.0)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FEF3C7" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
+<g transform="translate(920.0,90.0) rotate(3.5)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FCE7F3" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
+<g transform="translate(126.0,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<path d="M-20,-42 L20,-42 L30,-2 L-30,-2 Z" fill="#FDE2E4" stroke="#BE185D" stroke-width="2"/>
+<polygon points="0.0,-30.0 2.1,-24.9 7.6,-24.5 3.4,-20.9 4.7,-15.5 0.0,-18.4 -4.7,-15.5 -3.4,-20.9 -7.6,-24.5 -2.1,-24.9" fill="#FBBF24" stroke="#B45309" stroke-width="1.1"/>
+<circle cx="0" cy="-64" r="22" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
+<circle cx="-21" cy="-78" r="9" fill="#2B2D42"/>
+<circle cx="21" cy="-78" r="9" fill="#2B2D42"/>
+<circle cx="-21" cy="-78" r="3.4" fill="#F59E0B"/>
+<circle cx="21" cy="-78" r="3.4" fill="#F59E0B"/>
+<circle cx="-7" cy="-66" r="2.4" fill="#2B2D42"/>
+<circle cx="7" cy="-66" r="2.4" fill="#2B2D42"/>
+<circle cx="-12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
+<circle cx="12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
+<path d="M-5,-58 Q0,-52 5,-58" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="20" y1="-34" x2="46" y2="-62" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="48.0,-77.0 50.9,-70.0 58.5,-69.4 52.8,-64.5 54.5,-57.1 48.0,-61.0 41.5,-57.1 43.2,-64.5 37.5,-69.4 45.1,-70.0" fill="#FDE047" stroke="#B45309" stroke-width="1.4"/>
+<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
+</g>
+<g transform="translate(914.0,420.0)">
+<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
+<path d="M-16,-44 L16,-44 L14,-14 Q26,-2 34,-12 Q24,4 0,0 Q-18,0 -16,-44 Z" fill="#99F6E4" stroke="#0F766E" stroke-width="2"/>
+<circle cx="0" cy="-66" r="21" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
+<path d="M-21,-70 Q-26,-40 -18,-30 M21,-70 Q26,-40 18,-30" fill="none" stroke="#C85A32" stroke-width="5" stroke-linecap="round"/>
+<circle cx="-7" cy="-68" r="2.3" fill="#2B2D42"/>
+<circle cx="7" cy="-68" r="2.3" fill="#2B2D42"/>
+<path d="M-5,-60 Q0,-55 5,-60" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round"/>
+<rect x="22" y="-44" width="22" height="18" rx="4" fill="#FEF08A" stroke="#B45309" stroke-width="1.6"/>
+<rect x="-34.0" y="12" width="68.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">小美人鱼</text>
+</g>
+<circle cx="448.0" cy="260.0" r="10" fill="#93C5FD" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>
+<circle cx="512.0" cy="244.0" r="13" fill="#FBCFE8" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>
+<circle cx="584.0" cy="254.0" r="9" fill="#86EFAC" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="67.5" y="114.0" width="320.0" height="84.0" rx="14.0" fill="#E4DEC9" opacity="0.72"/>
+<rect x="64.0" y="110.0" width="320.0" height="84.0" rx="14.0" fill="#CCFBF1" stroke="none"/>
+<path d="M77.9,110.2 Q77.9,110.2 91.2,110.4 Q104.5,110.6 117.8,109.9 Q131.0,109.3 144.3,109.4 Q157.6,109.5 170.8,109.4 Q184.1,109.3 197.4,109.3 Q210.7,109.4 223.9,109.8 Q237.2,110.2 250.5,110.7 Q263.8,111.2 277.0,110.7 Q290.3,110.1 303.6,110.5 Q316.8,110.9 330.1,110.6 Q343.4,110.2 356.7,110.2 L369.9,110.2" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M383.9,124.2 Q383.9,124.2 383.8,138.2 Q383.7,152.2 383.8,166.2 L383.9,180.2" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M369.9,194.2 Q369.9,194.2 356.7,194.5 Q343.4,194.8 330.1,195.0 Q316.8,195.3 303.6,195.3 Q290.3,195.2 277.0,194.9 Q263.8,194.7 250.5,194.3 Q237.2,194.0 223.9,194.6 Q210.7,195.1 197.4,195.0 Q184.1,194.8 170.8,194.2 Q157.6,193.6 144.3,194.2 Q131.0,194.8 117.8,194.3 Q104.5,193.9 91.2,194.0 L77.9,194.2" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M63.9,180.2 Q63.9,180.2 64.3,166.2 Q64.7,152.2 64.3,138.2 L63.9,124.2" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M78.0,110.6 Q78.0,110.6 91.3,110.2 Q104.5,109.8 117.8,110.7 Q131.1,111.5 144.4,111.2 Q157.6,110.9 170.9,110.4 Q184.2,109.9 197.5,110.5 Q210.7,111.1 224.0,111.4 Q237.3,111.8 250.5,111.7 Q263.8,111.6 277.1,110.8 Q290.4,110.1 303.6,109.7 Q316.9,109.3 330.2,109.7 Q343.5,110.1 356.7,110.3 L370.0,110.6" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M384.0,124.6 Q384.0,124.6 384.6,138.6 Q385.2,152.6 384.6,166.6 L384.0,180.6" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M370.0,194.6 Q370.0,194.6 356.7,195.3 Q343.5,196.0 330.2,195.1 Q316.9,194.3 303.6,194.3 Q290.4,194.3 277.1,195.0 Q263.8,195.6 250.5,195.0 Q237.3,194.3 224.0,194.7 Q210.7,195.0 197.5,194.8 Q184.2,194.6 170.9,195.1 Q157.6,195.6 144.4,194.7 Q131.1,193.8 117.8,194.0 Q104.5,194.2 91.3,194.4 L78.0,194.6" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M64.0,180.6 Q64.0,180.6 63.6,166.6 Q63.2,152.6 63.6,138.6 L64.0,124.6" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<text x="79.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0F766E">小美人鱼</text>
+<text x="79.0" y="152.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#134E4A">海浪把我的贝壳信冲上岸啦，快贴在耳朵边听一</text>
+<text x="79.0" y="172.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#134E4A">听！</text>
+<rect x="659.5" y="114.0" width="320.0" height="64.0" rx="14.0" fill="#E4DEC9" opacity="0.72"/>
+<rect x="656.0" y="110.0" width="320.0" height="64.0" rx="14.0" fill="#DBEAFE" stroke="none"/>
+<path d="M670.1,110.7 Q670.1,110.7 683.4,110.3 Q696.6,109.8 709.9,110.6 Q723.2,111.4 736.5,110.8 Q749.7,110.3 763.0,110.4 Q776.3,110.5 789.5,110.7 Q802.8,111.0 816.1,111.3 Q829.4,111.7 842.6,110.9 Q855.9,110.2 869.2,110.8 Q882.5,111.4 895.7,111.1 Q909.0,110.7 922.3,110.8 Q935.5,110.9 948.8,110.8 L962.1,110.7" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M976.1,124.7 Q976.1,124.7 976.4,133.7 Q976.6,142.7 976.4,151.7 L976.1,160.7" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M962.1,174.7 Q962.1,174.7 948.8,174.2 Q935.5,173.7 922.3,174.1 Q909.0,174.4 895.7,174.4 Q882.5,174.5 869.2,175.0 Q855.9,175.5 842.6,175.1 Q829.4,174.8 816.1,175.0 Q802.8,175.2 789.5,175.2 Q776.3,175.1 763.0,175.5 Q749.7,175.8 736.5,174.9 Q723.2,174.0 709.9,174.2 Q696.6,174.4 683.4,174.6 L670.1,174.7" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M656.1,160.7 Q656.1,160.7 656.4,151.7 Q656.7,142.7 656.4,133.7 L656.1,124.7" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+<path d="M669.6,110.0 Q669.6,110.0 682.9,110.2 Q696.2,110.3 709.4,110.2 Q722.7,110.1 736.0,110.2 Q749.2,110.3 762.5,110.4 Q775.8,110.4 789.1,110.3 Q802.3,110.1 815.6,109.9 Q828.9,109.8 842.2,110.4 Q855.4,111.0 868.7,110.6 Q882.0,110.2 895.2,110.4 Q908.5,110.6 921.8,109.6 Q935.1,108.6 948.3,109.3 L961.6,110.0" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M975.6,124.0 Q975.6,124.0 975.1,133.0 Q974.6,142.0 975.1,151.0 L975.6,160.0" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M961.6,174.0 Q961.6,174.0 948.3,174.4 Q935.1,174.8 921.8,174.2 Q908.5,173.7 895.2,173.7 Q882.0,173.6 868.7,174.3 Q855.4,175.1 842.2,174.0 Q828.9,172.9 815.6,174.0 Q802.3,175.1 789.1,174.7 Q775.8,174.3 762.5,173.6 Q749.2,172.9 736.0,173.1 Q722.7,173.3 709.4,174.3 Q696.2,175.3 682.9,174.6 L669.6,174.0" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<path d="M655.6,160.0 Q655.6,160.0 656.1,151.0 Q656.6,142.0 656.1,133.0 L655.6,124.0" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+<text x="671.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2563EB">想想</text>
+<text x="671.0" y="152.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#1E3A8A">哗啦啦，贝壳里藏着月亮的光和一句甜甜的想念！</text>
+<rect x="36.0" y="488.0" width="572.8" height="66.0" rx="12.0" fill="#FEF3C7" stroke="none"/>
+<path d="M47.4,487.6 Q47.4,487.6 60.5,487.4 Q73.6,487.2 86.6,487.4 Q99.7,487.5 112.8,487.4 Q125.8,487.3 138.9,487.6 Q152.0,488.0 165.0,487.4 Q178.1,486.9 191.2,487.2 Q204.2,487.4 217.3,487.2 Q230.4,487.0 243.4,486.9 Q256.5,486.8 269.6,486.8 Q282.6,486.9 295.7,487.3 Q308.8,487.7 321.8,488.0 Q334.9,488.2 348.0,487.9 Q361.0,487.5 374.1,487.4 Q387.2,487.3 400.2,487.2 Q413.3,487.0 426.4,487.8 Q439.4,488.5 452.5,488.4 Q465.6,488.3 478.6,488.0 Q491.7,487.7 504.8,488.1 Q517.8,488.4 530.9,488.5 Q544.0,488.6 557.0,488.3 Q570.1,488.1 583.2,487.8 L596.2,487.6" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M608.2,499.6 Q608.2,499.6 608.5,510.1 Q608.8,520.6 608.5,531.1 L608.2,541.6" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M596.2,553.6 Q596.2,553.6 583.2,553.5 Q570.1,553.4 557.0,553.4 Q544.0,553.4 530.9,553.5 Q517.8,553.7 504.8,553.5 Q491.7,553.3 478.6,553.6 Q465.6,553.8 452.5,554.2 Q439.4,554.5 426.4,554.2 Q413.3,553.9 400.2,553.5 Q387.2,553.1 374.1,553.8 Q361.0,554.6 348.0,553.8 Q334.9,553.1 321.8,553.7 Q308.8,554.3 295.7,553.6 Q282.6,552.9 269.6,553.8 Q256.5,554.6 243.4,554.1 Q230.4,553.6 217.3,554.0 Q204.2,554.3 191.2,554.3 Q178.1,554.3 165.0,553.8 Q152.0,553.3 138.9,553.2 Q125.8,553.1 112.8,553.6 Q99.7,554.1 86.6,554.0 Q73.6,553.9 60.5,553.7 L47.4,553.6" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M35.4,541.6 Q35.4,541.6 36.0,531.1 Q36.5,520.6 36.0,510.1 L35.4,499.6" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M48.5,487.5 Q48.5,487.5 61.6,487.5 Q74.6,487.5 87.7,488.1 Q100.8,488.7 113.8,488.8 Q126.9,488.9 140.0,487.9 Q153.0,486.8 166.1,487.6 Q179.2,488.5 192.2,487.6 Q205.3,486.6 218.4,487.8 Q231.4,488.9 244.5,488.5 Q257.6,488.1 270.6,487.8 Q283.7,487.5 296.8,487.3 Q309.8,487.1 322.9,487.9 Q336.0,488.8 349.0,488.1 Q362.1,487.4 375.2,488.1 Q388.2,488.9 401.3,488.4 Q414.4,488.0 427.4,488.5 Q440.5,488.9 453.6,488.3 Q466.6,487.7 479.7,487.4 Q492.8,487.1 505.8,487.3 Q518.9,487.6 532.0,488.2 Q545.0,488.8 558.1,488.5 Q571.2,488.2 584.2,487.9 L597.3,487.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M609.3,499.5 Q609.3,499.5 608.9,510.0 Q608.5,520.5 608.9,531.0 L609.3,541.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M597.3,553.5 Q597.3,553.5 584.2,553.4 Q571.2,553.3 558.1,553.7 Q545.0,554.1 532.0,554.0 Q518.9,554.0 505.8,553.4 Q492.8,552.8 479.7,553.8 Q466.6,554.8 453.6,554.8 Q440.5,554.8 427.4,553.5 Q414.4,552.3 401.3,552.4 Q388.2,552.6 375.2,553.3 Q362.1,554.0 349.0,554.3 Q336.0,554.6 322.9,554.8 Q309.8,555.0 296.8,553.7 Q283.7,552.4 270.6,553.2 Q257.6,554.1 244.5,554.3 Q231.4,554.5 218.4,553.9 Q205.3,553.2 192.2,553.1 Q179.2,553.0 166.1,553.8 Q153.0,554.6 140.0,554.5 Q126.9,554.4 113.8,553.9 Q100.8,553.3 87.7,553.0 Q74.6,552.7 61.6,553.1 L48.5,553.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M36.5,541.5 Q36.5,541.5 36.3,531.0 Q36.2,520.5 36.3,510.0 L36.5,499.5" fill="none" stroke="#B45309" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="52.0" y="512.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#78350F">互动小提问（讲故事时停下来问想想）</text>
+<text x="52.0" y="532.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#451A03">如果海浪今晚送给想想一只会录声音的发光贝壳，你想往里面存一句什么话？</text>
+<rect x="624.8" y="488.0" width="379.2" height="66.0" rx="12.0" fill="#DBEAFE" stroke="none"/>
+<path d="M636.8,488.8 Q636.8,488.8 650.4,488.3 Q664.1,487.8 677.7,488.4 Q691.4,489.1 705.1,488.8 Q718.7,488.5 732.4,488.3 Q746.1,488.2 759.7,488.9 Q773.4,489.6 787.0,489.5 Q800.7,489.3 814.4,489.1 Q828.0,488.9 841.7,488.5 Q855.3,488.0 869.0,488.3 Q882.7,488.5 896.3,488.2 Q910.0,487.9 923.7,488.5 Q937.3,489.2 951.0,488.8 Q964.6,488.3 978.3,488.6 L992.0,488.8" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M1004.0,500.8 Q1004.0,500.8 1003.7,511.3 Q1003.4,521.8 1003.7,532.3 L1004.0,542.8" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M992.0,554.8 Q992.0,554.8 978.3,554.5 Q964.6,554.2 951.0,555.1 Q937.3,555.9 923.7,555.2 Q910.0,554.6 896.3,554.8 Q882.7,554.9 869.0,555.0 Q855.3,555.1 841.7,554.5 Q828.0,553.8 814.4,554.0 Q800.7,554.2 787.0,554.1 Q773.4,554.1 759.7,554.8 Q746.1,555.5 732.4,554.8 Q718.7,554.2 705.1,554.1 Q691.4,553.9 677.7,554.2 Q664.1,554.5 650.4,554.6 L636.8,554.8" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M624.8,542.8 Q624.8,542.8 624.2,532.3 Q623.7,521.8 624.2,511.3 L624.8,500.8" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M636.9,487.3 Q636.9,487.3 650.5,487.0 Q664.2,486.7 677.8,487.4 Q691.5,488.1 705.2,488.3 Q718.8,488.6 732.5,488.4 Q746.1,488.1 759.8,488.0 Q773.5,487.9 787.1,486.9 Q800.8,486.0 814.5,486.9 Q828.1,487.8 841.8,487.2 Q855.4,486.5 869.1,486.9 Q882.8,487.3 896.4,488.0 Q910.1,488.6 923.7,487.3 Q937.4,485.9 951.1,486.3 Q964.7,486.6 978.4,486.9 L992.1,487.3" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M1004.1,499.3 Q1004.1,499.3 1004.0,509.8 Q1003.9,520.3 1004.0,530.8 L1004.1,541.3" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M992.1,553.3 Q992.1,553.3 978.4,553.3 Q964.7,553.3 951.1,552.8 Q937.4,552.2 923.7,552.6 Q910.1,553.0 896.4,553.2 Q882.8,553.3 869.1,553.6 Q855.4,553.9 841.8,554.0 Q828.1,554.2 814.5,553.9 Q800.8,553.7 787.1,553.4 Q773.5,553.2 759.8,553.1 Q746.1,553.0 732.5,553.3 Q718.8,553.6 705.2,553.3 Q691.5,553.0 677.8,553.1 Q664.2,553.2 650.5,553.3 L636.9,553.3" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<path d="M624.9,541.3 Q624.9,541.3 624.4,530.8 Q624.0,520.3 624.4,509.8 L624.9,499.3" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-linecap="round" opacity="0.52"/>
+<text x="640.8" y="512.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">双语故事小彩蛋</text>
+<text x="640.8" y="532.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#1E3A8A">Listen to the glowing sea shell!（听一听发光的小贝壳！）</text>
+</svg>

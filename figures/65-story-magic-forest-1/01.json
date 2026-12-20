@@ -1,0 +1,34 @@
+{
+  "type": "story_scene",
+  "title": "穿上就会轻轻踮脚的蒲公英舞鞋",
+  "subtitle": "星光森林连载① · 故事一：想想和冰雪小公主把急躁的脚步变成软绵绵的云朵舞步",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "别急别急，踩着露珠慢慢踮脚，蒲公英就不会被惊飞啦。",
+      "tone": "blue"
+    },
+    {
+      "speaker": "想想",
+      "text": "哇，脚尖轻轻一点地，我的舞鞋像踩在棉花糖上一样！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果想想今晚也穿上了毛茸茸的蒲公英舞鞋，你最想在哪个软软的地方转第一个圈呀？",
+  "english_egg": "Tiptoe softly, twirl around!（轻轻踮起脚尖，转一个小圈圈！）",
+  "props": [
+    "bubbles"
+  ]
+}

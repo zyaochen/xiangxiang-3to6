@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "盘古醒来的彩虹天空",
+  "subtitle": "STAR-13 睡前故事：在软绵绵的云朵大蛋里，想想、小熊布丁和爸妈一起撑开彩虹天",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "天往高处升一点，地往宽处铺一点，看，彩虹出来啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "What a bright rainbow! 小熊布丁，你看见什么颜色呀？",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果盘古伯伯把剩下的彩色云朵送给想想，想想最想在天上捏出一朵什么形状的云？",
+  "english_egg": "Turn the page! / Look at the clouds! / Read it again, please!",
+  "props": [
+    "music_notes"
+  ]
+}

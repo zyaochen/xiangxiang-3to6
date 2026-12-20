@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "水帘洞门口嘀嗒嘀嗒的密码规律",
+  "subtitle": "小悟空连载① · 故事 2：瀑布置换了新门锁，听懂水珠拍打石头的节奏规律就能推开大门",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "听！石门水珠在唱「嘀嗒、嘀嗒、咚」，红石蓝石黄石正按顺序排好队呢！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小悟空与想想",
+      "text": "找到规律密码啦！红、蓝、黄，下一个就是红石头，咔嗒一声开门啰！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果瀑布水珠的密码变成「拍手、拍手、拍腿、拍手、拍手……」，下一个动作该是什么呀？",
+  "english_egg": "Listen close, find the pattern!（仔细听，找到规律密码！）",
+  "props": [
+    "bubbles"
+  ]
+}

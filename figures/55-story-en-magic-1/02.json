@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "冰雪小公主的下午茶",
+  "subtitle": "STAR-04 睡前故事：在水晶餐桌边学会说“请、谢谢、有点烫”",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "Careful, it's warm! Blow, blow, sip!",
+      "tone": "blue"
+    },
+    {
+      "speaker": "想想",
+      "text": "Yummy! More snow cake, please!",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果冰雪小公主请想想喝暖呼呼的可可，你会先吹几口再喝？",
+  "english_egg": "Wash hands first! / More, please! / All done!",
+  "props": [
+    "bubbles"
+  ]
+}

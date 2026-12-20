@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: 想想的 3–6 岁成长手账
 site_url: https://zyaochen.github.io/xiangxiang-3to6/
-site_description: 献给想想妈妈和想想的 3–6 岁手绘成长全书：幼儿心理健康独立卷 · 英语 600 核心词库 · 新加坡 CPA 数学专项训练 · 36 个月免备课日历 · 82 个童话神话睡前故事 · 222 幅手绘插画与亲子互动游乐场。
+site_description: 献给想想妈妈和想想的 3–6 岁可演进手绘成长系统（V4）：8 大连号纯净分卷 · 84 篇全书 · 幼儿心理健康 · 英语 600 词 · 新加坡 CPA 数学 · 象形识字与 AI 科学实验 · 82 个双幅手绘插画睡前故事（316 图）· 离线 PWA 游乐场。
 repo_url: https://github.com/zyaochen/xiangxiang-3to6
 repo_name: zyaochen/xiangxiang-3to6
 edit_uri: blob/main/book/
@@ -66,17 +66,14 @@ markdown_extensions:
 extra:
   repo_prefix: "book"
   nav_stages:
-    起步与约定: 一、起步与约定（给想想妈妈）
-    三年成长日历: 二、3–6 岁三年逐季成长日历
-    幼儿心理健康: 三、幼儿心理健康与安全感
-    英语启蒙: 四、英语启蒙主线（听 · 说 · 拼 · 读）
-    英语词库实操: 五、英语 600 核心词库与实操大典
-    数学思维: 六、数学思维主线（数 · 形 · 律 · 用）
-    数学专项训练: 七、数学 CPA 专项训练与题本
-    阅读与表达: 八、阅读表达与绘本情景剧
-    体育与感统: 九、体育感统、视力与健康底座
-    睡前故事宝库: 十、想想的三年睡前故事宝库（60 篇连载）
-    家庭工具箱: 十一、家庭工具箱与 82 故事总索引
+    总控日历与起步: 一、总控日历与起步（STAR-01 ~ 05）
+    幼儿心理健康: 二、幼儿心理健康与安全感（STAR-06 ~ 12）
+    英语成长体系: 三、英语 600 词与启蒙体系（STAR-13 ~ 24）
+    新加坡CPA数学: 四、新加坡 CPA 数学体系（STAR-25 ~ 36）
+    阅读艺术与AI科学: 五、阅读、象形识字、艺术与 AI 科学（STAR-37 ~ 46）
+    体育感统与健康: 六、体育感统、视力与健康底座（STAR-47 ~ 53）
+    想想的故事馆: 七、想想的双图睡前故事馆（STAR-54 ~ 80 · 82 故事）
+    家庭工具箱与AI副驾: 八、家庭工具箱与 AI 副驾（STAR-81 ~ 84）
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen/xiangxiang-3to6

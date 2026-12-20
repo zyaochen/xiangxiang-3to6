@@ -539,3 +539,184 @@ body {
 }
 .word-ph { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, monospace; }
 .word-act { font-size: 0.8rem; color: var(--green); margin-top: 0.15rem; }
+
+/* V4 Age-Adaptive Radar */
+.radar-birth-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.radar-birth-box input {
+  font-family: inherit;
+  padding: 0.42rem 0.7rem;
+  border-radius: 12px;
+  border: 1.8px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
+.radar-hero {
+  background: var(--amber-soft);
+  border: 2px solid var(--amber);
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 3px 4px 0 var(--shadow);
+}
+.radar-hero h3 { margin: 0 0 0.3rem; font-size: 1.22rem; color: var(--amber); }
+.radar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+.radar-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  box-shadow: 3px 4px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.radar-card h4 { margin: 0; font-size: 1.02rem; }
+.radar-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.radar-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.35rem; }
+.radar-link-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.72rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.radar-link-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Illustrated Story Cards (thumbnail preview on EVERY story card!) */
+.story-card { cursor: pointer; text-align: left; }
+.story-thumb {
+  width: 100%;
+  aspect-ratio: 1040 / 580;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fcfbf7;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+/* Full-screen Dual-Illustrated Picture-Book Story Reader Modal */
+.reader-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(20, 25, 38, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.reader-modal[hidden] { display: none; }
+.reader-sheet {
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  background: var(--bg);
+  border: 2.4px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--surface);
+  border-bottom: 2px dashed var(--border);
+}
+.reader-meta { font-size: 0.78rem; font-weight: 700; color: var(--accent); display: block; }
+.reader-bar h2 { margin: 0.1rem 0 0; font-size: 1.2rem; }
+.reader-bar-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.reader-body {
+  padding: 1.2rem 1.4rem 2rem;
+  overflow-y: auto;
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+.reader-fig-wrap {
+  margin: 0.8rem 0 1.2rem;
+  text-align: center;
+}
+.reader-fig {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: #fcfbf7;
+  box-shadow: 4px 5px 0 var(--shadow);
+  display: block;
+}
+.reader-fig-cap {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+.reader-pause {
+  margin: 1rem 0;
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  border: 1.8px dashed var(--amber);
+  font-weight: 700;
+  color: var(--ink);
+}
+.reader-tip {
+  margin: 1.2rem 0 0.6rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  border: 1.8px solid var(--blue);
+  font-size: 0.92rem;
+}
+.reader-audio-box {
+  margin: 0.6rem 0 1rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  background: var(--green-soft);
+  border: 1.5px solid var(--green);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+.toast-msg {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}

@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "缺了一小块的天空：五彩石对称大拼图",
+  "subtitle": "STAR-54 故事三：天空裂开一个小星窗，女娲姐姐、冰雪小公主和想想用五彩石拼出左右对称的彩虹花",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nuwa",
+      "label": "女娲姐姐"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "像雪花照镜子一样，左边摆红宝石和黄太阳，右边也要配对才稳当！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "女娲姐姐",
+      "text": "咔哒！最后一块蓝彩石归位，彩虹天窗比以前还要亮晶晶啦！",
+      "tone": "teal"
+    }
+  ],
+  "story_prompt": "如果左边天空拼了「红石、黄石、绿石」，那右边照镜子应该先放哪一颗彩石呀？",
+  "english_egg": "Match left and right, patch the sky!（左右对称配一对，补好彩虹天！）",
+  "props": [
+    "music_notes"
+  ]
+}

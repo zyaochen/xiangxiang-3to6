@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "小哪吒借我一对风火轮",
+  "subtitle": "3–3.5 岁睡前故事：下雨天不出门，客厅小帐篷里也能叫醒身体的平衡小超人",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "踩稳风火轮不靠跑得快！先在靠垫小山丘上叫醒身体四个帮手吧！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想（单脚稳稳站）",
+      "text": "爸爸妈妈看！一、二、三，我踩着独木桥把橘子送到帐篷啦！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果小哪吒今晚把毛绒风火轮借给你，你最想先演大摇摇船、小乌龟推抱枕，还是单脚像火烈鸟一样站三秒？",
+  "english_egg": "Left foot, right foot, balance steady!（左脚，右脚，稳稳保持平衡！）",
+  "props": [
+    "music_notes"
+  ]
+}

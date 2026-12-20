@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《雪花舞鞋与森林小天鹅》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "爸爸妈妈，原来不用把腰掰疼，我也可以像森林小天鹅一样轻盈呢。",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "勾脚尖、拍小腿放松",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "舞会音乐突然暂停时，想想最想摆一个什么样的优雅小天鹅定格造型呢？",
+  "english_egg": "Stretch your arms! / Light on your toes! / Turn the rope and jump!"
+}

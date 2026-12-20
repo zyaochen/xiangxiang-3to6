@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "愚公老爷爷和大家一起搬走「积木大山」",
+  "subtitle": "STAR-56 故事三：小帐篷门口堆起高高的彩色积木山，爸妈、小哪吒和想想一筐一筐合唱着把山搬进收纳箱",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "别被积木大山吓到！我搬红积木，你搬蓝火车，大家齐心一会儿搬空！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "一筐又一筐，唱完两遍搬山谣，亮晶晶的小帐篷地板又回来啦！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "下次房间变成「积木大山」时，想想想先当红色小卡车还是蓝色小推土机呀？",
+  "english_egg": "Teamwork! Tidy up one basket at a time!（齐心协力，一次收一筐！）",
+  "props": [
+    "music_notes"
+  ]
+}

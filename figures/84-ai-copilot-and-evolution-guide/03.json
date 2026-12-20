@@ -1,0 +1,73 @@
+{
+  "type": "state_machine",
+  "title": "面向 2026–2030 的家庭成长闭环：越陪越懂想想，越用越轻松",
+  "subtitle": "每周 2 分钟本地微调，三年沉淀出一本独一无二的《想想 3–6 岁实体纪念绘本》",
+  "badge": "三年演进闭环",
+  "row_height": 170,
+  "states": [
+    {
+      "id": "radar",
+      "label": "1 · 本月成长雷达",
+      "sub": "PWA 游乐场按想想当前月龄自动推词卡、CPA 与双图故事",
+      "row": 0,
+      "col": 0,
+      "tone": "amber"
+    },
+    {
+      "id": "play",
+      "label": "2 · 每日 20 分钟陪玩",
+      "sub": "关灯看双图听故事、厨房玩实验、公园跑跳 2 小时",
+      "row": 0,
+      "col": 1,
+      "tone": "green"
+    },
+    {
+      "id": "log",
+      "label": "3 · 本机记录金句与进度",
+      "sub": "仅存家里浏览器 localStorage，定期导出 JSON 私密备份",
+      "row": 1,
+      "col": 1,
+      "tone": "blue"
+    },
+    {
+      "id": "evolve",
+      "label": "4 · AI 副驾微调与升级",
+      "sub": "微调下周菜单，未来一键挂载爸妈语音与高清绘本印成实体书",
+      "row": 1,
+      "col": 0,
+      "tone": "purple"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "radar",
+      "to": "play",
+      "label": "零备课开玩",
+      "tone": "green"
+    },
+    {
+      "from": "play",
+      "to": "log",
+      "label": "睡后 30 秒顺手记",
+      "tone": "blue"
+    },
+    {
+      "from": "log",
+      "to": "evolve",
+      "label": "周末 2 分钟微调",
+      "tone": "purple"
+    },
+    {
+      "from": "evolve",
+      "to": "radar",
+      "label": "下周更贴合想想",
+      "tone": "amber"
+    }
+  ],
+  "guards": [
+    "离线保底：不依赖任何云服务或付费订阅，GitHub Pages + PWA 离线永远打得开",
+    "数据归家：真实成长日志、语音样音和照片永不进公开仓，100% 掌握在爸妈手里",
+    "温度优先：技术只负责省掉备课麻烦，真实拥抱和晚安吻永远属于妈妈和爸爸"
+  ],
+  "guards_title": "三年持续演进的三条守则"
+}

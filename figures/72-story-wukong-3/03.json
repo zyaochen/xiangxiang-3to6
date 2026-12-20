@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "为什么排队玩滑梯大家都能更快轮到",
+  "subtitle": "小悟空连载③ · 故事 3：草坪彩虹滑梯前挤成毛线团，小悟空和小熊布丁试过排队后惊呼真快",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "刚才挤在一起谁也滑不下去，现在排成小火车，一、二、三，刷刷就轮到啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空与布丁",
+      "text": "守规矩不是慢吞吞，反而让每个小朋友都多滑了三趟，排队魔法太厉害！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "在公园排队等滑梯的时候，除了站成整齐的小火车，想想还可以一边等一边玩什么小游戏呢？",
+  "english_egg": "Wait in line, take turns, so much fun!（排好队轮流玩，开心加倍！）",
+  "props": [
+    "music_notes"
+  ]
+}

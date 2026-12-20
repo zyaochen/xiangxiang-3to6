@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《缺了一小块的天空：五彩石对称大拼图》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pangu_giant",
+      "label": "盘古爷爷"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "五彩石对称大拼图",
+      "tone": "coral"
+    },
+    {
+      "speaker": "盘古爷爷",
+      "text": "风儿是温柔的陪伴、自己是独一无二的宝贝、缺了一角也能亲手补出彩虹",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果平时想想最喜欢的绘本不小心卷了边，或者搭得高高的积木城堡塌了一角，想想愿意像女娲姐…",
+  "english_egg": "Match left and right, patch the sky!（左右对称配一对，补好彩虹天！）"
+}

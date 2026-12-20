@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《神笔马良给小村庄画出一座游乐园》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nine_deer",
+      "label": "九色鹿"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "和好朋友分享着玩",
+      "tone": "coral"
+    },
+    {
+      "speaker": "九色鹿",
+      "text": "花木兰的红披风、九色鹿的小拉钩、还有马良的星光神笔，今晚你想借哪一…",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "刚才小财主一个人抱着大金山反而觉得孤单，可和大家一起滑滑梯却笑得那么开心。想想你觉得…",
+  "english_egg": "Draw with love, watch it shine!（用爱画画，看它发光！）"
+}

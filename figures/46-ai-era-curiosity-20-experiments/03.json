@@ -1,0 +1,63 @@
+{
+  "type": "decision_tree",
+  "title": "3–6 岁家庭健康用 AI 五条红线：放大镜可以，电子保姆坚决说不",
+  "subtitle": "守住真实依恋、好奇心与儿童隐私安全，让 AI 成为妈妈省力的好帮手",
+  "badge": "健康用 AI 公约",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "这个家庭场景该不该请 AI 帮忙？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "是否由爸妈主导共屏，且不含娃真名/照片/声纹？",
+      "tone": "blue"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "妈妈后台备课 / 定制今晚故事草稿",
+      "detail": "10 秒生成贴合今天经历的故事或数学拆解，关灯仍由妈妈抱紧亲口念",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "共屏查十万个为什么（遵守先猜 30 秒法则）",
+      "detail": "先聊想想自己的猜想，再用 AI 查并提醒「AI 也可能出错，咱们动手验证」",
+      "tone": "teal"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "亮红灯禁止：AI 独处哄睡 / 上传真名照声纹",
+      "detail": "绝不用屏幕替代爸妈体温眼神；隐私零泄露；屏幕时长严守总上限",
+      "tone": "coral"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "过三道安全门"
+    },
+    {
+      "from": "q2",
+      "to": "r1",
+      "label": "后台辅助妈妈"
+    },
+    {
+      "from": "q2",
+      "to": "r2",
+      "label": "亲子共屏探索"
+    },
+    {
+      "from": "q2",
+      "to": "a1",
+      "label": "否（独处或涉隐私）"
+    }
+  ]
+}

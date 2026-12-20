@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "天上十个调皮小太阳，轮流值班晒被子",
+  "subtitle": "STAR-55 故事三：十个圆滚滚的小太阳挤在天空玩闹，后羿响哨一吹，和女娲、小悟空约定每天轮流值班",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "nuwa",
+      "label": "女娲姐姐"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "十个太阳一起晒太烫脚啦！请九个先去云朵吊床午睡，十减九剩一个！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "女娲姐姐",
+      "text": "排队轮流值班真舒服，今天老大晒被子，明天老二照亮小红花！",
+      "tone": "teal"
+    }
+  ],
+  "story_prompt": "天上有 10 个小太阳，已经有 6 个乖乖去云朵吊床休息了，还剩几个在玩呀？",
+  "english_egg": "Take turns! Ten minus nine makes one!（轮流值班！十减九等于一！）",
+  "props": [
+    "bubbles"
+  ]
+}

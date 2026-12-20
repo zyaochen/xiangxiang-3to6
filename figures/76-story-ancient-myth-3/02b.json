@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《仓颉爷爷看鸟脚印：原来汉字是一幅小画》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "maliang",
+      "label": "神笔马良"
+    },
+    {
+      "kind": "little_fox",
+      "label": "森林小伙伴"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "原来汉字不仅自己是一幅小画，还会牵起好朋友的手一起演故事呢！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "神笔马良",
+      "text": "圆框加一横是太阳日",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "在今晚认识的「日、月、山、水、木、火」六个小画字里，想想现在闭上眼睛，脑海里最先浮现出…",
+  "english_egg": "Sun, moon, mountain, every word is art!（日月山，每个字都是小画！）"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《练出火眼金睛！花果山找不同大挑战》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "慢下来反而看得清",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "咱们先扫天上，再扫树上，最后扫草地，看看能发现什么隐藏小彩蛋！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小悟空今天发现，原来真正的「火眼金睛」不是眼睛转得越快越好，而是静下心按顺序慢慢看。想…",
+  "english_egg": "Look up, look down, three differences found!（看看上看看下，找出三处不同！）"
+}

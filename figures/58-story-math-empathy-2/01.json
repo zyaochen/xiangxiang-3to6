@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "大圣的七十二变规律暗号",
+  "subtitle": "花果山彩虹云端厨房里的节奏机关与金勺测量奇遇",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "一朵云、两朵云、三朵云——哈哈，我的七十二变也有排队小规律！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "别光看杯子高矮呀，用同一把小金勺一勺一勺量，就知道谁装得多啦！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "如果前三个盘子里分别放了 1 颗、2 颗、3 颗仙桃，第四个盘子应该放几颗呀？",
+  "english_egg": "What comes next? Let's measure with one spoon!",
+  "props": [
+    "music_notes"
+  ]
+}

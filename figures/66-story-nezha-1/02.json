@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "混天绫变成会跳绳的红丝带",
+  "subtitle": "小哪吒连载① · 故事二：呼呼甩动的红丝带慢下来，带着想想和冰雪小公主跳出彩虹弧线",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "混天绫听口令，摇出又圆又慢的大彩虹，接住想想这一跳！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想与冰雪小公主",
+      "text": "咚咚跳过去，红丝带带着荷花香，大家一起合拍真开心！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "混天绫除了能当长跳绳，想想还想请它变成什么好玩的东西陪大家玩呀？",
+  "english_egg": "Jump over the red ribbon, one, two, three!（跳过红丝带，一二三！）",
+  "props": [
+    "music_notes"
+  ]
+}

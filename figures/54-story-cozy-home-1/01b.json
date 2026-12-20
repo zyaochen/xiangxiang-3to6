@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《星星月亮的魔法钥匙》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安，想想！明天我们再一起慢慢玩！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "叮咚叮咚，慢慢来",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "现在三把魔法钥匙都在想想的小被窝里亮着呢，想想今晚想先要爸爸的一个大抱抱，还是妈妈的一…",
+  "english_egg": "Little star, shine slow and bright!（小星星，慢慢亮晶晶！）"
+}

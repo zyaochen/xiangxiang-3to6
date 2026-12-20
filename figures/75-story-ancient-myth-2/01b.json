@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《小小的精卫鸟，每天衔一颗彩石筑起温柔…》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "jingwei_bird",
+      "label": "小精卫"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "好难呀、一天学不会",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小精卫",
+      "text": "咱们今天当一回小精卫，只放好今天这一颗小彩石好不好？",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果小精卫邀请想想给这座刚刚长出绿芽和小花的彩石小岛起一个名字，想想最想叫它什么小岛呀？",
+  "english_egg": "One tiny stone each day, never give up!（每天一颗小石子，永不放弃！）"
+}

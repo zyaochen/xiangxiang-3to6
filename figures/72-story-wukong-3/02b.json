@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《借来神奇芭蕉扇，把夏天的烦恼吹成泡泡》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "吸进薄荷风（一、二、三）——慢慢呼出泡泡（呼————）",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "来，借小悟空的迷你芭蕉扇，把这团小火苗吹成彩虹泡泡吧！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小火龙今天学会了一个超厉害的本领——心里着火烦躁的时候，先不急着哭闹喷火，而是深吸一口…",
+  "english_egg": "Breathe in cool air, blow worries away!（吸口凉凉的风，把烦恼吹飞！）"
+}

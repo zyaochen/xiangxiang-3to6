@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《乾坤圈套住五颗亮晶晶的莲子》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "5 颗分走 3 颗还剩 2 颗",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "3 颗莲子加 2 颗红枣等于 5 颗",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，今天小哪吒的乾坤圈套住了五颗亮晶晶的甜莲子，大家还分给了小蜜蜂和小鲤鱼。明天家里…",
+  "english_egg": "One, two, three, four, five sweet lotus seeds!（一二三四五颗甜莲子！）"
+}

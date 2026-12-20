@@ -1,0 +1,44 @@
+{
+  "type": "evolution_chain",
+  "title": "V4 可演进家庭成长系统：从静态书稿升级为数据驱动 Living OS",
+  "subtitle": "正文、结构化底座、AI 副驾与多模态槽位分层解耦，2026–2030 随 AI 进化零重写",
+  "badge": "V4 演进架构",
+  "steps": [
+    {
+      "era": "层 1 · 结构化真相（data/）",
+      "title": "12 季度能力树 + 词库/题库/故事 JSON",
+      "problem": "传统电子书把所有知识写死在纯文本里，AI 与交互工具难以读取和个性排课",
+      "breakthrough": "抽离 curriculum / vocab_600 / math_drills / stories 四大 JSON，全端同源生成",
+      "new_pain": "如何让不懂编程的妈妈每天 10 秒就能调动任意最新大模型？",
+      "tone": "blue"
+    },
+    {
+      "era": "层 2 · 零门槛副驾（ai/prompts/）",
+      "title": "5 套无厂商锁定的妈妈提示词工具包",
+      "problem": "绑定单一 APP 或封闭平台，两年后模型换代整套工具就过时",
+      "breakthrough": "故事定制 / CPA 拆解 / 妈妈复盘 / 周计划 / 多模态指南纯 Markdown 开源开放",
+      "new_pain": "未来语音克隆和生图变强时，怎么升级 82 个故事而不重写正文？",
+      "tone": "purple"
+    },
+    {
+      "era": "层 3 · 多模态演进槽位（assets）",
+      "title": "保底纯手绘离线，一键挂载爸妈语音与水彩绘本",
+      "problem": "直接依赖云端语音或在线生图会导致断网打不开、服务下线变死链",
+      "breakthrough": "手绘 SVG + 浏览器朗读永不断线；填入 audio_url / ai_illust_urls 自动无痛升级",
+      "new_pain": "严守本地隐私边界：真实生日、金句与声纹只留本机，永不进公开仓",
+      "tone": "green"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "全端同源 SSOT",
+      "text": "跑一次 python3 tools/sync_data.py，书稿、data/ JSON 与离线 PWA 游乐场同步刷新。",
+      "tone": "amber"
+    },
+    {
+      "title": "隐私数据归家",
+      "text": "想想真实档案仅存 localStorage，可随时一键导出 JSON 存进家里私有云盘。",
+      "tone": "coral"
+    }
+  ]
+}

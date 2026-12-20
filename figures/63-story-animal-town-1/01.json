@@ -1,0 +1,34 @@
+{
+  "type": "story_scene",
+  "title": "《兔警官跳跳的彩色失物招领处》",
+  "subtitle": "按颜色、形状和主人习惯分类线索，三件迷路的小宝贝全都回了家",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "animal_town",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "放大镜准备好了！红围巾、圆纽扣和绿水壶在等主人！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "想想",
+      "text": "我帮它们按颜色和形状分好队，一定很快找到家！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果想想的玩具盒里有三样迷路的小东西，你想先按颜色还是按大小帮它们排队？",
+  "english_egg": "Sort by color, find them a home!（按颜色分类，帮它们回家！）",
+  "props": [
+    "music_notes"
+  ]
+}

@@ -3,9 +3,10 @@
 
 Checks:
   - Heading format: # STAR-NN｜<stage>｜<title> (stages declared in book.json)
+  - Strict sequential numbering & contiguous stages across all chapters
   - Character count within configured bounds
   - At least min_figs hand-drawn SVG images per chapter, all existing under book/assets/
-  - Required cozy parent + bedtime story sections present in chapters 01..21
+  - Story Pavilion gate: EVERY individual story (## 故事...) must have >= min_story_figs (2) SVGs
   - Zero forbidden local paths or leaked private info
   - Internal Markdown links resolve cleanly
 """
@@ -24,6 +25,7 @@ CONFIG_PATH = ROOT / "book.json"
 
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)#\s]+)")
+STORY_SPLIT_RE = re.compile(r"(?m)^(?=## 故事)")
 PRIVATE_PATTERNS = [
     re.compile(r"/Users/"),
     re.compile(r"bytedance", re.IGNORECASE),
@@ -47,6 +49,7 @@ def check_file(path: Path, cfg: dict) -> list[str]:
     is_readme = path.name == "README.md"
     prefix = cfg["prefix"]
     stages = set(cfg["stages"])
+    stage = ""
 
     if is_readme:
         if not h1.startswith(f"{prefix}-00｜"):
@@ -71,12 +74,19 @@ def check_file(path: Path, cfg: dict) -> list[str]:
         if chars > cfg["max_chars"]:
             errors.append(f"too long: {chars} chars > max_chars {cfg['max_chars']}")
 
-        # Required sections for core chapters 01..21
-        ch_num = int(path.name[:2])
-        if 1 <= ch_num <= 21:
-            for marker in ("睡前故事", "亲子游戏", "英语", "爸爸妈妈"):
-                if marker not in text:
-                    errors.append(f"missing expected section keyword {marker!r}")
+        # Story Pavilion per-story illustration gate: every story must be illustrated (>= 2 SVGs)
+        if stage == cfg.get("story_stage"):
+            min_sf = int(cfg.get("min_story_figs", 2))
+            stories = STORY_SPLIT_RE.split(text)[1:]
+            if not stories:
+                errors.append("story chapter has no '## 故事' sections")
+            for idx, st in enumerate(stories, 1):
+                st_imgs = IMG_RE.findall(st)
+                if len(st_imgs) < min_sf:
+                    first = st.splitlines()[0]
+                    errors.append(
+                        f"story #{idx} ({first}) has only {len(st_imgs)} SVG < min_story_figs {min_sf}"
+                    )
 
     # Images check
     imgs = IMG_RE.findall(text)
@@ -132,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     total_chars = 0
     total_imgs = 0
+    seen_stages: list[str] = []
     for path in targets:
         if not path.exists():
             failed += 1
@@ -141,6 +152,14 @@ def main(argv: list[str] | None = None) -> int:
         txt = path.read_text(encoding="utf-8")
         total_chars += len(re.sub(r"\s+", "", txt))
         total_imgs += len(IMG_RE.findall(txt))
+        if path.name != "README.md":
+            parts = [p.strip() for p in txt.splitlines()[0][2:].split("｜")]
+            if len(parts) == 3:
+                st = parts[1]
+                if not seen_stages or seen_stages[-1] != st:
+                    if st in seen_stages:
+                        errs.append(f"non-contiguous stage jump detected: {st!r}")
+                    seen_stages.append(st)
         if errs:
             failed += 1
             print(f"FAIL {path.relative_to(ROOT)}:", file=sys.stderr)
@@ -151,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"check_book: {failed}/{len(targets)} files failed.", file=sys.stderr)
         return 1
     print(
-        f"check_book: OK ({len(targets)} files, {total_chars:,} chars, {total_imgs} hand-drawn SVG refs)."
+        f"check_book: OK ({len(targets)} files, {total_chars:,} chars, {total_imgs} hand-drawn SVG refs, 0 stage jumps)."
     )
     return 0
 

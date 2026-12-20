@@ -1,0 +1,34 @@
+{
+  "type": "story_scene",
+  "title": "《海浪寄来的发光贝壳信》",
+  "subtitle": "潮水退去留下三只发光小贝壳，凑近耳朵就能听见深海朋友的思念",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "ocean_palace",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "海浪把我的贝壳信冲上岸啦，快贴在耳朵边听一听！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想",
+      "text": "哗啦啦，贝壳里藏着月亮的光和一句甜甜的想念！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果海浪今晚送给想想一只会录声音的发光贝壳，你想往里面存一句什么话？",
+  "english_egg": "Listen to the glowing sea shell!（听一听发光的小贝壳！）",
+  "props": [
+    "bubbles"
+  ]
+}

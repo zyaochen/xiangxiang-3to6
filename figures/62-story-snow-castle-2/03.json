@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "《雪国大厅里的三句话小演讲》",
+  "subtitle": "肚子像揣了小兔子也没关系，深呼吸三次，讲出闪闪发光的三句话",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "我第一次上台腿也抖！记住三句话：我是谁、我喜欢、谢谢你！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "呼——吸——大家好，我是想想，我最爱亮晶晶的雪花！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "现在轮到想想站在被窝小舞台上啦，你想用哪三句话向小熊布丁介绍自己？",
+  "english_egg": "Take a deep breath, I am brave!（深呼吸，我很勇敢！）",
+  "props": [
+    "bubbles"
+  ]
+}

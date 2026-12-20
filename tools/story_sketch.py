@@ -573,6 +573,143 @@ def _draw_backdrop(
             f'rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>'
         )
 
+    elif kind == "starlight_bed":
+        # Warm twilight bedroom with starry window, moon glow & cozy cloud quilt
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#FFF7ED"/>'
+        )
+        # Centered starry bedroom window (sits cleanly between top-left & top-right speech bubbles!)
+        wx, wy = x + w * 0.5 - 64, y + 22
+        out.append(
+            f'<rect x="{_f1(wx)}" y="{_f1(wy)}" width="128" height="110" rx="12" fill="#1E293B" stroke="#B45309" stroke-width="2.2"/>'
+            f'<line x1="{_f1(wx + 64)}" y1="{_f1(wy)}" x2="{_f1(wx + 64)}" y2="{_f1(wy + 110)}" stroke="#B45309" stroke-width="1.8"/>'
+            f'<line x1="{_f1(wx)}" y1="{_f1(wy + 55)}" x2="{_f1(wx + 128)}" y2="{_f1(wy + 55)}" stroke="#B45309" stroke-width="1.8"/>'
+            f'<circle cx="{_f1(wx + 32)}" cy="{_f1(wy + 30)}" r="12" fill="#FDE68A"/>'
+            f'<polygon points="{_star_points(wx + 94, wy + 28, 7, 3)}" fill="#FEF08A"/>'
+            f'<polygon points="{_star_points(wx + 88, wy + 80, 5.5, 2.4)}" fill="#FEF08A"/>'
+        )
+        # Glowing warm bedside nightlamp on right
+        out.append(
+            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 38)}" r="26" fill="#FDE68A" opacity="0.45"/>'
+            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 38)}" r="14" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/>'
+            f'<rect x="{_f1(x + w - 98)}" y="{_f1(ground_y - 24)}" width="12" height="22" rx="3" fill="#B45309"/>'
+        )
+        # Soft patchwork quilt ground
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 18)} '
+            f'{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            f'fill="#FCE7F3" stroke="#BE185D" stroke-width="1.6" stroke-dasharray="6,4"/>'
+        )
+
+    elif kind == "lantern_festival":
+        # Festive twilight sky with glowing gold/crimson lanterns & crescent moon
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#312E81" opacity="0.86"/>'
+        )
+        # Warm glowing full moon in center open sky
+        out.append(
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 66)}" r="28" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>'
+        )
+        # Festive curved lantern garland
+        for i in range(5):
+            lx = x + 150 + i * (w - 300) / 4
+            ly = y + 116 + abs(i - 2) * 8
+            col = "#FCA5A5" if i % 2 == 0 else "#FDE68A"
+            st = "#DC2626" if i % 2 == 0 else "#D97706"
+            out.append(
+                f'<ellipse cx="{_f1(lx)}" cy="{_f1(ly)}" rx="15" ry="12" fill="{col}" stroke="{st}" stroke-width="1.6"/>'
+                f'<line x1="{_f1(lx)}" y1="{_f1(ly + 12)}" x2="{_f1(lx)}" y2="{_f1(ly + 24)}" stroke="#FBBF24" stroke-width="2"/>'
+            )
+        # Warm stone courtyard floor
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
+            f'rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>'
+        )
+
+    elif kind == "ancient_sky":
+        # Mythic pastel dawn sky with golden sunbeams & five-color clouds
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#FFFBEB"/>'
+        )
+        # Radiant dawn sun in open center
+        scx, scy = x + w * 0.5, y + 84
+        out.append(
+            f'<circle cx="{_f1(scx)}" cy="{_f1(scy)}" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>'
+        )
+        for ang_deg in range(0, 360, 45):
+            rad = math.radians(ang_deg)
+            out.append(
+                f'<line x1="{_f1(scx + 36 * math.cos(rad))}" y1="{_f1(scy + 36 * math.sin(rad))}" '
+                f'x2="{_f1(scx + 48 * math.cos(rad))}" y2="{_f1(scy + 48 * math.sin(rad))}" '
+                f'stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>'
+            )
+        # Five-color mythic stones / clouds floating mid-sky
+        for idx, col in enumerate(
+            ["#FCA5A5", "#FDE68A", "#86EFAC", "#93C5FD", "#DDD6FE"]
+        ):
+            fx = x + 130 + idx * (w - 260) / 4
+            fy = ground_y - 98 + (idx % 2) * 18
+            out.append(
+                f'<ellipse cx="{_f1(fx)}" cy="{_f1(fy)}" rx="24" ry="11" fill="{col}" opacity="0.72"/>'
+            )
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.35)},{_f1(ground_y - 22)} '
+            f"{_f1(x + w * 0.68)},{_f1(ground_y)} Q{_f1(x + w * 0.85)},{_f1(ground_y + 10)} "
+            f"{_f1(x + w - 2)},{_f1(ground_y - 6)} "
+            f'L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            f'fill="#DCFCE7" stroke="#0F766E" stroke-width="1.6"/>'
+        )
+
+    elif kind == "bamboo_garden":
+        # Serene bamboo grove & blossom garden
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#F0FDF4"/>'
+        )
+        # Bamboo stalks on left & right edges
+        for bx in (x + 56, x + 84, x + w - 84, x + w - 56):
+            out.append(
+                f'<line x1="{_f1(bx)}" y1="{_f1(y + 18)}" x2="{_f1(bx)}" y2="{_f1(ground_y + 8)}" '
+                f'stroke="#15803D" stroke-width="6" stroke-linecap="round" opacity="0.65"/>'
+                f'<line x1="{_f1(bx - 5)}" y1="{_f1(y + 92)}" x2="{_f1(bx + 5)}" y2="{_f1(y + 92)}" stroke="#14532D" stroke-width="2"/>'
+                f'<line x1="{_f1(bx - 5)}" y1="{_f1(y + 168)}" x2="{_f1(bx + 5)}" y2="{_f1(y + 168)}" stroke="#14532D" stroke-width="2"/>'
+            )
+        # Floating pink peach blossoms
+        for i in range(6):
+            px = x + 150 + i * (w - 300) / 5
+            py = y + 48 + (i % 3) * 28
+            out.append(
+                f'<circle cx="{_f1(px)}" cy="{_f1(py)}" r="5.5" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.1"/>'
+            )
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 20)} '
+            f'{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            f'fill="#BBF7D0" stroke="#15803D" stroke-width="1.6"/>'
+        )
+
+    elif kind == "magic_kitchen":
+        # Sunny warm kitchen / tea-party dining table backdrop
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#FFFBEB"/>'
+        )
+        # Checkered bunting banner in open middle sky
+        for i in range(7):
+            bx = x + w * 0.5 - 105 + i * 35
+            col = ["#FDE68A", "#FBCFE8", "#BAE6FD", "#BBF7D0"][i % 4]
+            out.append(
+                f'<polygon points="{_f1(bx)},{_f1(y + 22)} {_f1(bx + 26)},{_f1(y + 22)} {_f1(bx + 13)},{_f1(y + 44)}" '
+                f'fill="{col}" stroke="#B45309" stroke-width="1.2"/>'
+            )
+        # Warm wooden dining floor & tablecloth strip
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 4)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y + 2)}" '
+            f'rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>'
+        )
+
     else:  # rainbow_forest or park_meadow (warm sunny green meadow + magic tree)
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
@@ -817,6 +954,95 @@ def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[st
                 '<path d="M-4,-78 Q0,-86 4,-78 Q8,-86 12,-78 Q4,-68 4,-66 Q-4,-68 -4,-78 Z" fill="#F43F5E" opacity="0.8"/>',
             ]
         )
+    elif kind == "mom":
+        # Warm smiling Xiangxiang's Mom in rose cardigan holding a storybook
+        out.extend(
+            [
+                '<path d="M-22,-54 L22,-54 L30,-2 L-30,-2 Z" fill="#FCE7F3" stroke="#BE185D" stroke-width="2"/>',
+                '<circle cx="0" cy="-76" r="21" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>',
+                '<path d="M-22,-80 Q0,-104 22,-80 Q26,-56 18,-48 M-22,-80 Q-26,-56 -18,-48" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>',
+                '<circle cx="-7" cy="-78" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="7" cy="-78" r="2.3" fill="#2B2D42"/>',
+                '<path d="M-5,-69 Q0,-63 5,-69" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>',
+                # Storybook held in hand
+                '<rect x="18" y="-42" width="24" height="18" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>',
+                '<line x1="30" y1="-42" x2="30" y2="-24" stroke="#B45309" stroke-width="1.4"/>',
+            ]
+        )
+    elif kind == "nine_deer":
+        # Graceful rainbow nine-colored deer with antlers
+        out.extend(
+            [
+                '<ellipse cx="0" cy="-26" rx="28" ry="18" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>',
+                '<circle cx="-10" cy="-26" r="5" fill="#FCA5A5"/>',
+                '<circle cx="4" cy="-22" r="5" fill="#93C5FD"/>',
+                '<circle cx="14" cy="-30" r="4.5" fill="#86EFAC"/>',
+                '<line x1="-14" y1="-10" x2="-14" y2="2" stroke="#B45309" stroke-width="3"/>',
+                '<line x1="14" y1="-10" x2="14" y2="2" stroke="#B45309" stroke-width="3"/>',
+                '<circle cx="0" cy="-60" r="18" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>',
+                '<path d="M-8,-76 L-18,-96 M-14,-88 L-6,-94 M8,-76 L18,-96 M14,-88 L6,-94" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>',
+                '<circle cx="-6" cy="-62" r="2.2" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-62" r="2.2" fill="#2B2D42"/>',
+                '<path d="M-4,-54 Q0,-50 4,-54" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>',
+            ]
+        )
+    elif kind == "zodiac_mouse":
+        # Clever little zodiac mouse with round ears & red bow
+        out.extend(
+            [
+                '<ellipse cx="0" cy="-24" rx="22" ry="22" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>',
+                '<circle cx="0" cy="-56" r="18" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>',
+                '<circle cx="-18" cy="-70" r="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>',
+                '<circle cx="18" cy="-70" r="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>',
+                '<circle cx="-18" cy="-70" r="5" fill="#FBCFE8"/>',
+                '<circle cx="18" cy="-70" r="5" fill="#FBCFE8"/>',
+                '<circle cx="-6" cy="-58" r="2.2" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-58" r="2.2" fill="#2B2D42"/>',
+                '<circle cx="0" cy="-51" r="2.5" fill="#EC4899"/>',
+                '<polygon points="-10,-40 0,-36 -10,-32 10,-40 0,-36 10,-32" fill="#EF4444" stroke="#991B1B" stroke-width="1.2"/>',
+            ]
+        )
+    elif kind == "pangu_giant":
+        # Gentle smiling mythic builder with rainbow cloud sash
+        out.extend(
+            [
+                '<rect x="-24" y="-52" width="48" height="48" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>',
+                '<path d="M-24,-34 Q0,-22 24,-34" fill="none" stroke="#F59E0B" stroke-width="4"/>',
+                '<circle cx="0" cy="-74" r="22" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>',
+                '<path d="M-16,-92 Q0,-106 16,-92" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>',
+                '<circle cx="-7" cy="-76" r="2.4" fill="#2B2D42"/>',
+                '<circle cx="7" cy="-76" r="2.4" fill="#2B2D42"/>',
+                '<path d="M-6,-66 Q0,-60 6,-66" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>',
+            ]
+        )
+    elif kind == "jingwei_bird":
+        # Determined colorful little mythic bird carrying a bright pebble
+        out.extend(
+            [
+                '<ellipse cx="0" cy="-32" rx="26" ry="20" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>',
+                '<path d="M-26,-34 Q-44,-48 -36,-22 Q-28,-22 -24,-28 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6"/>',
+                '<path d="M26,-34 Q44,-48 36,-22 Q28,-22 24,-28 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6"/>',
+                '<circle cx="0" cy="-60" r="18" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>',
+                '<polygon points="0,-54 14,-50 0,-46" fill="#F59E0B" stroke="#B45309" stroke-width="1.4"/>',
+                '<circle cx="19" cy="-49" r="5" fill="#F472B6" stroke="#BE185D" stroke-width="1.3"/>',
+                '<circle cx="-6" cy="-62" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-62" r="2.3" fill="#2B2D42"/>',
+            ]
+        )
+    elif kind == "little_fox":
+        # Cute fairytale orange fox friend
+        out.extend(
+            [
+                '<ellipse cx="26" cy="-16" rx="18" ry="9" fill="#FDBA74" stroke="#C2410C" stroke-width="1.8"/>',
+                '<ellipse cx="0" cy="-26" rx="24" ry="24" fill="#FED7AA" stroke="#C2410C" stroke-width="2"/>',
+                '<circle cx="0" cy="-60" r="19" fill="#FED7AA" stroke="#C2410C" stroke-width="2"/>',
+                '<polygon points="-16,-74 -20,-94 -4,-78" fill="#FB923C" stroke="#C2410C" stroke-width="1.6"/>',
+                '<polygon points="16,-74 20,-94 4,-78" fill="#FB923C" stroke="#C2410C" stroke-width="1.6"/>',
+                '<circle cx="-6" cy="-62" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-62" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="0" cy="-54" r="2.6" fill="#2B2D42"/>',
+            ]
+        )
     else:  # bear_pudding or zodiac_trio
         out.extend(
             [
@@ -883,6 +1109,63 @@ def render_story_scene(spec: dict, seed: str) -> str:
                 ch.get("kind", "xiangxiang"), cx, char_y, ch.get("label", "")
             )
         )
+
+    # Optional storybook decorative prop in open mid-sky band (single clean motif, zero overlap)
+    props_list = spec.get("props", [])
+    if props_list:
+        prop = props_list[0]
+        px_mid = sx + sw * 0.5
+        py_mid = sy + 168
+        if prop == "hearts":
+            for dx, dy, sc in [(-64, 4, 1.0), (0, -10, 1.2), (64, 4, 0.95)]:
+                out.append(
+                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)}) scale({_f1(sc)})">'
+                    f'<path d="M0,4 C-10,-6 -12,-14 -5,-14 C-1,-14 0,-9 0,-9 C0,-9 1,-14 5,-14 C12,-14 10,-6 0,4 Z" '
+                    f'fill="#FDA4AF" stroke="#BE185D" stroke-width="1.3" opacity="0.88"/></g>'
+                )
+        elif prop == "sparkles":
+            for dx, dy, r in [(-76, 0, 8.5), (0, -12, 11), (76, 0, 8.5)]:
+                out.append(
+                    f'<polygon points="{_star_points(px_mid + dx, py_mid + dy, r, r * 0.42)}" '
+                    f'fill="#FDE047" stroke="#B45309" stroke-width="1.2" opacity="0.9"/>'
+                )
+        elif prop == "music_notes":
+            for dx, dy, col in [
+                (-72, 4, "#6D28D9"),
+                (0, -10, "#2563EB"),
+                (72, 4, "#BE185D"),
+            ]:
+                out.append(_mini_doodle("music", px_mid + dx, py_mid + dy, col))
+        elif prop == "bubbles":
+            for dx, dy, r, col in [
+                (-72, 4, 10, "#93C5FD"),
+                (-8, -12, 13, "#FBCFE8"),
+                (64, -2, 9, "#86EFAC"),
+            ]:
+                out.append(
+                    f'<circle cx="{_f1(px_mid + dx)}" cy="{_f1(py_mid + dy)}" r="{r}" '
+                    f'fill="{col}" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>'
+                )
+        elif prop == "flowers":
+            for dx, dy, col in [
+                (-78, 6, "#FBCFE8"),
+                (0, -6, "#FDE68A"),
+                (78, 6, "#DDD6FE"),
+            ]:
+                out.append(
+                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
+                    f'<circle cx="-6" cy="0" r="5" fill="{col}"/><circle cx="6" cy="0" r="5" fill="{col}"/>'
+                    f'<circle cx="0" cy="-6" r="5" fill="{col}"/><circle cx="0" cy="6" r="5" fill="{col}"/>'
+                    f'<circle cx="0" cy="0" r="3.5" fill="#F59E0B"/></g>'
+                )
+        elif prop == "lotus_lamps":
+            for dx, dy in [(-78, 8), (0, -4), (78, 8)]:
+                out.append(
+                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
+                    f'<ellipse cx="0" cy="4" rx="16" ry="6" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>'
+                    f'<path d="M-10,2 Q0,-14 10,2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.2"/>'
+                    f'<circle cx="0" cy="-4" r="3.5" fill="#FDE047"/></g>'
+                )
 
     # Place 1-2 speech bubbles cleanly in upper scene zone (non-overlapping)
     bubble_slots = [(sx + 28, sy + 22), (sx + sw - 348, sy + 22)]

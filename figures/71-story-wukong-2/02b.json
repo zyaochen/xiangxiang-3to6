@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《七十二变变小动物：猜猜我说的英文词》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "机灵小老鼠"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "七十二变吹口气，变成动物真神气；猜猜英文怎么说，一起演来笑嘻嘻！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "机灵小老鼠",
+      "text": "小悟空变身——Hop like a frog!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今天我们在彩虹草坪上玩了 Frog、Penguin、Giraffe、Mouse、But…",
+  "english_egg": "Guess who I am! Hop like a frog!（猜猜我是谁！像青蛙一样蹦！）"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "《小熊布丁的蓝莓分享派》",
+  "subtitle": "刚出炉的大派切成公平的八小块，舍得分享的小心愿反而越变越大",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "animal_town",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小熊布丁",
+      "text": "蓝莓派香喷喷！可是我一个人吃不完，分给谁好呢？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想",
+      "text": "一刀两半、再切八块，大家手拉手一起尝才最甜！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果妈妈烤了一个香香的蓝莓派，想想最想把第一块和最后一块分别留给谁吃？",
+  "english_egg": "Share a slice, double the sweet!（分享一块，快乐加倍！）",
+  "props": [
+    "bubbles"
+  ]
+}

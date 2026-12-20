@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "哪吒给雪国讲中国故事",
+  "subtitle": "5.5–6 岁睡前故事：在水晶城堡里，用三句英文点亮东方风火轮",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想（小小翻译官）",
+      "text": "This is Nezha! He rides two fire wheels and shares warm light!",
+      "tone": "amber"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "Wow, a lotus boy from China! Tell me more, little storyteller!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果冰雪小公主问起你最喜欢的中国故事，你想用哪三句英文介绍给雪国的朋友？",
+  "english_egg": "Once upon a time, a brave boy came!（很久以前，来了一位勇敢的男孩！）",
+  "props": [
+    "music_notes"
+  ]
+}

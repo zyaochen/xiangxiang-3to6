@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "《胡萝卜市集里的十颗星币》",
+  "subtitle": "十颗亮闪闪的星币怎么花才刚刚好？凑十小口诀帮大家买齐心愿",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "zodiac_trio",
+      "label": "十二生肖萌宠"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "十二生肖萌宠",
+      "text": "红灯笼亮起来啦！胡萝卜三颗星币，桂花糕四颗星币！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "三加四加三刚好是十颗，一分不多也不少！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果想想手里有十颗星星金币去逛市集，你想买哪两样加起来刚好十颗的小礼物？",
+  "english_egg": "Ten bright coins, count and choose!（十颗亮星币，数一数选一选！）",
+  "props": [
+    "music_notes"
+  ]
+}

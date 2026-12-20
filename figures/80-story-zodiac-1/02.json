@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "生肖时钟村：十二位值班员守着整点钟",
+  "subtitle": "十二生肖连载·故事二：清晨公鸡喔喔叫，傍晚小狗摇尾巴，跟着十二时辰认识时间",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_trio",
+      "label": "生肖值班小队"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "生肖值班小队",
+      "text": "叮当叮当报时啦！卯时小兔子起床吃胡萝卜，亥时小猪盖好被子睡大觉！",
+      "tone": "green"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "想想快看看手表，到了晚上睡觉的点儿，轮到哪位生肖值班员吹晚安哨啦？",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "在生肖时钟村里，想想最想在早上和大公鸡一起打鸣起床，还是晚上和小猪一起钻进暖被窝呢？",
+  "english_egg": "Tick-tock, tick-tock, bedtime o'clock!（滴答滴答，到暖暖睡觉时间啦！）",
+  "props": [
+    "bubbles"
+  ]
+}

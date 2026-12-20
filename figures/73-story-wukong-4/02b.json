@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《输了也击掌的白龙马森林跑步赛》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "下一次我们比跳格子，再下一次比吹蒲公英！不管谁拿第一，终点永远都有…",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "输了难过是很正常的",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果明天咱们全家在客厅或者公园玩游戏，爸爸赢了或者妈妈赢了，想想愿意笑眯眯地伸出小手…",
+  "english_egg": "Good game! High five, friend!（跑得真棒！击个掌吧，好朋友！）"
+}

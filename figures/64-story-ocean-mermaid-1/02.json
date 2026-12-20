@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "《唱破音也不害羞的小人鱼合唱团》",
+  "subtitle": "咕噜咕噜跑调也没关系，放开嗓子笑一笑，大家合在一起最好听",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "ocean_palace",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "刚才高音冒了个大泡泡！大家笑完反而唱得更响亮啦！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "噗噗咕噜！我的低音像海底小鼓，帮你们打拍子！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果想想唱歌或者跳舞不小心出错了，我们学小人鱼做个什么鬼脸然后接着唱？",
+  "english_egg": "Sing out loud, mistakes are okay!（大声唱出来，唱错也没关系！）",
+  "props": [
+    "bubbles"
+  ]
+}

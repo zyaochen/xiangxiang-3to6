@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《胡萝卜市集里的十颗星币》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "机灵小老鼠"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "这是送给最棒的市集小管家的额外奖励哦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "机灵小老鼠",
+      "text": "三加四等于七，还剩三颗星币",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果周末爸爸妈妈给想想十元零花钱去超市买两样喜欢的小东西，想想想先挑一样几元的，再配一…",
+  "english_egg": "Ten bright coins, count and sleep tight!"
+}

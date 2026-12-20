@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《天上十个调皮小太阳，轮流值班晒被子》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "jingwei_bird",
+      "label": "小精卫"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "排队轮流（Take turns）",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小精卫",
+      "text": "我们不当挤成一团的十个小太阳，咱们轮流值班！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "在滑梯口或者和好朋友玩同一个好玩玩具的时候，如果大家都像十个小太阳一样一起挤上去，会怎…",
+  "english_egg": "Take turns! Ten minus nine makes one!（轮流值班！十减九等于一！）"
+}

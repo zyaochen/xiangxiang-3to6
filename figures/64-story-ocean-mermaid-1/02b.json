@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《唱破音也不害羞的小人鱼合唱团》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "moon_palace",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "谢谢你想想，今天我学会了 Try again，明天我还要学唱一…",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小美人鱼",
+      "text": "一闪一闪亮晶——噗噜噜哇",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想今天有没有遇到一件一开始没做好、或者有点小失误的事情呀？没关系，明天我们学小美人鱼…",
+  "english_egg": "Mistakes are okay, try again tomorrow, …"
+}

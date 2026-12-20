@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《生肖时钟村：十二位小伙伴轮流守着一天…》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "机灵小老鼠"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "跳跳，那等我和小粉猪都呼呼睡着以后，半夜黑漆漆的时候，谁来替我们守…",
+      "tone": "coral"
+    },
+    {
+      "speaker": "机灵小老鼠",
+      "text": "嘀嗒嘀嗒小钟表，十二生肖轮班跑；早上起床精神好，晚上准时钻被窝！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "原来我们睡着以后，有小老鼠关掉吵闹声、老黄牛帮我们长高高、大老虎帮我们守着好梦！想想…",
+  "english_egg": "Tick-tock, tick-tock, bedtime o'clock!（滴答滴答，到暖暖睡觉时间啦！）"
+}

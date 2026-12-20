@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "睡前故事：《想想的魔法小帐篷》",
+  "subtitle": "两把椅子加一条薄毯子，就变出了小熊布丁和爸爸妈妈的秘密森林屋",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小熊布丁",
+      "text": "呼噜噜，这顶毯子帐篷里飘着饼干和故事的味道！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "敲敲门，请问森林小主人欢迎大客人进来听书吗？",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "如果明天我们在客厅搭一顶小帐篷，想想最想请哪两只小动物先住进去？",
+  "english_egg": "Knock, knock! Welcome to my cozy tent!（咚咚咚，欢迎来到我的暖暖小帐篷！）",
+  "props": [
+    "flowers"
+  ]
+}

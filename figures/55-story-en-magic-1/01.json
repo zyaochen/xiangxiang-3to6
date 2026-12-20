@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "睡前故事：《唱歌的彩虹桥》",
+  "subtitle": "拍拍手、跺跺脚、转个圈，七道彩虹音符在雨后森林里连成一座桥",
+  "badge": "第一幕 · 故事开场",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "Clap, clap, jump! 跟着节拍，红桥板亮啦！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "叮咚叮咚，不用背词，扭扭屁股就能过彩虹桥！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果想想的彩虹桥上有七种声音，你最想把哪一种动作放到紫色那格？",
+  "english_egg": "Clap your hands, stomp your feet, jump up high!（拍拍手，跺跺脚，跳高高！）",
+  "props": [
+    "bubbles"
+  ]
+}

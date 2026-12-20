@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《元宵节：提着小兔子灯笼猜三个趣味灯谜》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "嗯，脆脆甜甜的，带着烤红薯和麦芽的暖香味！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "小兔灯，亮晶晶，猜个灯谜动脑筋；红纸条，轻轻飘，圆圆汤圆甜心里！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想猜对了三个灯谜，点亮了整条街的大月亮灯！如果现在轮到想想来出一道灯谜考考爸爸和妈妈…",
+  "english_egg": "Little lantern, glow so bright!（小小灯笼，亮得真温暖！）"
+}
