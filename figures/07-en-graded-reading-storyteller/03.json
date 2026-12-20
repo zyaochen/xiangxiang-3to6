@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "周末不用买教具：三个 15 分钟英文故事演说游戏",
+  "subtitle": "三张纸卡、两只玩偶和一盏小台灯，客厅就是雪国故事会",
+  "badge": "周末亲子游戏卡",
+  "cards": [
+    {
+      "title": "三格神话故事条",
+      "age": "4.5–6 岁",
+      "tone": "coral",
+      "icon": "book",
+      "props": "A4 白纸折三格 + 彩笔",
+      "play": "画下「谁出场、做什么、怎么帮人」三幅小图，想想看图说出三句英文，爸妈只负责鼓掌追问。",
+      "relay": "妈妈陪画三格 · 爸爸当雪国观众"
+    },
+    {
+      "title": "客厅小话筒播报台",
+      "age": "3.5–6 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "旧纸筒 + 玩偶排排坐",
+      "play": "纸筒包锡纸当话筒，小熊和公主当听众。每讲完一句英文，观众亮出星星牌回应 Wow 或 Tell me more。",
+      "relay": "爸爸配玩偶声 · 妈妈递提示词卡"
+    },
+    {
+      "title": "双语书签寻宝读",
+      "age": "2.5–6 岁",
+      "tone": "green",
+      "icon": "star",
+      "props": "便利贴 + 2 本分级小书",
+      "play": "在分级书里藏 3 张星星便利贴，指读到贴纸处就演一遍动作（jump, spin, fly），把文字读活。",
+      "relay": "妈妈藏贴纸 · 爸爸陪演动作秀"
+    }
+  ],
+  "pocket_phrase": "Who is in the story? / What happens next? / I love how you told it!"
+}

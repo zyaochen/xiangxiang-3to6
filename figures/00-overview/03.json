@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "爸爸妈妈怎么一起用这本手账：三个最轻松的打开方式",
+  "subtitle": "不用从头背到底，挑今晚最顺手的一页翻开就好",
+  "badge": "爸妈使用指南",
+  "cards": [
+    {
+      "title": "① 睡前 10 分钟共读",
+      "age": "每晚随时",
+      "tone": "coral",
+      "icon": "book",
+      "props": "手机或 iPad 打开在线书页",
+      "play": "直接跳到当篇第三节，把插画点开全屏给想想看，照着旁白和互动小提问念故事。",
+      "relay": "爸爸配大嗓门角色 · 妈妈配温柔旁白"
+    },
+    {
+      "title": "② 周末 15 分钟陪玩",
+      "age": "周六周日",
+      "tone": "blue",
+      "icon": "star",
+      "props": "家里抱枕、纸杯或楼下草坪",
+      "play": "翻开任意一篇第四节或 STAR-24 百戏卡片，选一个零成本小游戏陪想想疯玩。",
+      "relay": "一人主带玩 · 一人歇口气换班接力"
+    },
+    {
+      "title": "③ 夫妻 5 分钟对齐",
+      "age": "每周日晚",
+      "tone": "green",
+      "icon": "clock",
+      "props": "一杯热茶 + 成长手账页",
+      "play": "爸妈一起读一节发展备忘，聊聊想想本周的可爱金句，互相夸一句辛苦啦。",
+      "relay": "不指责不焦虑 · 先同频再带娃"
+    }
+  ],
+  "pocket_phrase": "Story time! / Let's play together! / Good job, sweetie! / Good night, little star!"
+}

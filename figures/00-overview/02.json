@@ -1,0 +1,27 @@
+{
+  "type": "story_scene",
+  "title": "童话城堡与中国神话伙伴，一起陪想想从 3 岁长到 6 岁",
+  "subtitle": "每晚关灯前的 10 分钟，都是全家最暖的魔法时光",
+  "badge": "想想的故事宇宙",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    { "kind": "xiangxiang", "label": "想想" },
+    { "kind": "snow_princess", "label": "冰雪小公主" },
+    { "kind": "nezha", "label": "小哪吒" },
+    { "kind": "wukong", "label": "小悟空" }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "欢迎来到彩虹森林！今晚我们一起唱歌、数雪花！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小哪吒 & 小悟空",
+      "text": "踩风火轮、乘筋斗云，陪想想慢慢长大不着急！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "今晚想请哪一位好朋友先跳进被窝，陪想想一起去冒险呢？",
+  "english_egg": "Once upon a time, little Xiangxiang had a shiny star!（从前，想想有一颗亮晶晶的小星星！）"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "雪花舞鞋与森林小天鹅",
+  "subtitle": "STAR-20 睡前故事：在冰雪城堡和冰雪小公主、小美人鱼一起自然伸展、听拍学跳雪花绳",
+  "badge": "睡前故事手绘",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "Stretch like a gentle swan, light on your toes!",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小美人鱼",
+      "text": "Listen to the beat: turn the rope, tap, and jump!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "除了小猫伸懒腰和小天鹅展翅，想想还想编一个什么小动物动作加进冰雪舞会？",
+  "english_egg": "Stretch your arms! / Light on your toes! / Turn the rope and jump!"
+}

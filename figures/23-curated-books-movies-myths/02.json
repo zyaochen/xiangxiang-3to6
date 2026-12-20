@@ -1,0 +1,19 @@
+{
+  "type": "story_scene",
+  "title": "童话与神话一起点亮夜晚的灯",
+  "subtitle": "月宫银桂树下，嫦娥姐姐、冰雪小公主和小哪吒正等着给想想讲今晚的故事",
+  "badge": "童话与神话",
+  "backdrop": "moon_palace",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "change", "label": "嫦娥姐姐"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "nezha", "label": "小哪吒"}
+  ],
+  "bubbles": [
+    {"speaker": "嫦娥姐姐", "text": "古老的神话像月亮灯，照见勇气、温柔和家。", "tone": "amber"},
+    {"speaker": "冰雪小公主", "text": "好的故事不分远近，都会在想想心里悄悄发光！", "tone": "blue"}
+  ],
+  "story_prompt": "如果嫦娥姐姐邀请冰雪小公主和小哪吒来月宫喝桂花茶，想想最想先听谁讲冒险故事？",
+  "english_egg": "Stories from East and West shine under the same moon!（东西方故事，照亮同一轮月亮！）"
+}

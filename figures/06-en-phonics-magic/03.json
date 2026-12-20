@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "周末不买拼读课：三个让字母小精灵活起来的居家游戏",
+  "subtitle": "用扑克牌大小的卡纸、小玩具车和家里小物，玩出自然拼读超能力",
+  "badge": "周末亲子游戏卡",
+  "cards": [
+    {
+      "title": "小汽车声音滑梯",
+      "age": "4–6 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "3 张字母卡、一辆玩具小汽车",
+      "play": "把 c-a-t 排成跑道，小车慢开读三个单音，加速冲过去一口气滑出 cat！",
+      "relay": "爸爸画跑道配引擎声 · 妈妈当发车员"
+    },
+    {
+      "title": "客厅首音小侦探",
+      "age": "3.5–5.5 岁",
+      "tone": "blue",
+      "icon": "book",
+      "props": "不用买道具，客厅现成物品",
+      "play": "玩 I spy 首音版：喊出 /s/ 嘶嘶声，让想想跑去摸出 sock 或 spoon。",
+      "relay": "妈妈出首音谜题 · 爸爸陪想想满屋寻宝"
+    },
+    {
+      "title": "魔法锅换头煮新词",
+      "age": "4.5–6 岁",
+      "tone": "green",
+      "icon": "music",
+      "props": "一口塑料盆、4 张词头卡 + 一张 -at 卡",
+      "play": "往锅里轮流丢进 c/h/m/b，搅拌一下变出 cat/hat/mat/bat，笑着练词族。",
+      "relay": "爸爸演魔法大厨 · 妈妈举牌配合变戏法"
+    }
+  ],
+  "pocket_phrase": "What sound does it make? / Slide the sounds together! / Let's blend it!"
+}

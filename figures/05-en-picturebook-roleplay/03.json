@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "周末把绘本演活：三个让想想爱上说整句的家庭小剧场",
+  "subtitle": "一根彩纸筒、两只旧袜子、三张便利贴，把书页台词搬进客厅",
+  "badge": "周末亲子游戏卡",
+  "cards": [
+    {
+      "title": "纸筒望远镜找线索",
+      "age": "3–5 岁",
+      "tone": "blue",
+      "icon": "star",
+      "props": "卷纸纸芯、3 只躲起来的毛绒玩具",
+      "play": "用纸芯当望远镜巡逻客厅，发现玩偶就喊 Look over there! I see a bear!",
+      "relay": "爸爸负责藏玩偶 · 妈妈当报案小市民"
+    },
+    {
+      "title": "旧袜子手套配音秀",
+      "age": "3.5–6 岁",
+      "tone": "coral",
+      "icon": "book",
+      "props": "两只干净旧袜子、一本高频重复绘本",
+      "play": "套上袜子当绘本角色，爸妈读前半句故意卡壳，让想想的袜子小偶接台词。",
+      "relay": "妈妈演温柔旁白 · 爸爸配大嗓门反派"
+    },
+    {
+      "title": "动物小城点餐暗号",
+      "age": "3–6 岁",
+      "tone": "green",
+      "icon": "music",
+      "props": "便签纸画 4 种小食物、一只小篮子",
+      "play": "想想当小店长，爸妈轮流扮顾客用整句问路点餐，每次故意换搞笑食材逗笑。",
+      "relay": "爸爸扮迷糊顾客 · 妈妈当小助手递菜单"
+    }
+  ],
+  "pocket_phrase": "Excuse me! / Look over there! / Don't worry, I can help! / Let's go together!"
+}

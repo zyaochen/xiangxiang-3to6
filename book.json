@@ -1,0 +1,21 @@
+{
+  "title": "想想的 3–6 岁成长手账",
+  "github_user": "zyaochen",
+  "repo": "xiangxiang-3to6",
+  "author": "陈子瑶",
+  "description": "给爸爸妈妈和想想的 3–6 岁手绘成长指南与睡前童话神话集：英语、数学、阅读、体育 24 篇全记录 + 手绘插画 + 亲子互动游乐场。",
+  "prefix": "STAR",
+  "stages": [
+    "起步与约定",
+    "英语启蒙",
+    "数学思维",
+    "阅读与表达",
+    "体育与感统",
+    "家庭工具箱"
+  ],
+  "min_chars": 3200,
+  "max_chars": 20000,
+  "min_figs": 3,
+  "min_story_dialogues": 2,
+  "max_inline_bold": 30
+}

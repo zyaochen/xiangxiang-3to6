@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "睡前故事：《星星月亮的魔法钥匙》",
+  "subtitle": "雪花城堡里有三把慢慢亮起的钥匙：耐心、好奇和温暖的抱抱",
+  "badge": "睡前故事手绘",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "nezha", "label": "小哪吒"}
+  ],
+  "bubbles": [
+    {"speaker": "冰雪小公主", "text": "慢慢来，小雪花最喜欢听甜甜的晚安咒语！", "tone": "blue"},
+    {"speaker": "小哪吒", "text": "风火轮先停一停，我和想想一起等星星眨眼！", "tone": "coral"}
+  ],
+  "story_prompt": "如果想想今晚也能变出一颗小星星，你最想把它挂在家里哪面墙上？",
+  "english_egg": "Little star, shine slow and bright!（小星星，慢慢亮晶晶！）"
+}

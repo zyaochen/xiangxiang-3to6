@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {% if "navigation.path" in features %}
+      {% include "partials/path.html" %}
+    {% endif %}
+
+    <section class="pg-hero-wrap" aria-label="想想的手绘亲子互动游乐场入口">
+      <a class="pg-hero" href="{{ 'playground/' | url }}" aria-label="打开想想的手绘亲子互动游乐场">
+        <span class="pg-hero-tape" aria-hidden="true"></span>
+        <div class="pg-hero-grid">
+          <div class="pg-anim" aria-hidden="true">
+            <div class="pg-anim-bar">
+              <span class="pg-anim-live"><span class="pg-live-dot"></span>3–6 岁手绘互动馆</span>
+              <span class="pg-anim-meta">5 大玩法 · iPad / 手机直开</span>
+            </div>
+            <svg class="pg-svg" viewBox="0 0 320 218" width="320" height="218" focusable="false">
+              <rect x="6" y="6" width="308" height="206" rx="14" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.6" />
+              <!-- Soft sky wash -->
+              <path d="M18,22 Q160,8 302,22 L302,118 Q160,132 18,118 Z" fill="#EBF4FF" opacity="0.85" />
+              <!-- Soft meadow -->
+              <path d="M16,158 Q90,136 168,150 Q245,164 304,144 L304,202 L16,202 Z" fill="#DCFCE7" stroke="#3D7A5A" stroke-width="1.5" stroke-dasharray="4,2" />
+              <!-- Rainbow arc -->
+              <path d="M44,148 A116,96 0 0,1 276,148" fill="none" stroke="#F87171" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+              <path d="M52,148 A108,88 0 0,1 268,148" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+              <path d="M60,148 A100,80 0 0,1 260,148" fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+              <path d="M68,148 A92,72 0 0,1 252,148" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+              <!-- Hand-drawn Snow Castle (left) -->
+              <g transform="translate(36,76)">
+                <rect x="8" y="34" width="44" height="40" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6" />
+                <polygon points="4,34 30,10 56,34" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6" />
+                <rect x="22" y="50" width="16" height="24" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4" />
+                <line x1="30" y1="10" x2="30" y2="0" stroke="#2563EB" stroke-width="1.6" />
+                <polygon points="30,0 44,5 30,10" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+              </g>
+              <!-- Crescent moon boat + floating cloud (top right) -->
+              <g class="pg-float" transform="translate(226,40)">
+                <path d="M18,4 A20,20 0 1,0 42,30 A15,15 0 1,1 18,4 Z" fill="#FDE68A" stroke="#B45309" stroke-width="1.6" />
+                <circle cx="48" cy="10" r="3" fill="#F59E0B" />
+                <circle cx="58" cy="22" r="2.2" fill="#EC4899" />
+              </g>
+              <!-- Little Xiangxiang with star wand (center) -->
+              <g transform="translate(158,136)">
+                <ellipse cx="0" cy="34" rx="22" ry="6" fill="#C7E8CA" />
+                <!-- Dress -->
+                <path d="M-14,6 L14,6 L20,30 L-20,30 Z" fill="#FDE2E4" stroke="#BE185D" stroke-width="1.6" />
+                <!-- Head -->
+                <circle cx="0" cy="-10" r="15" fill="#FFF3E0" stroke="#2B2D42" stroke-width="1.6" />
+                <!-- Twin buns -->
+                <circle cx="-14" cy="-20" r="6" fill="#2B2D42" />
+                <circle cx="14" cy="-20" r="6" fill="#2B2D42" />
+                <circle cx="-14" cy="-20" r="2.2" fill="#F59E0B" />
+                <circle cx="14" cy="-20" r="2.2" fill="#F59E0B" />
+                <!-- Smile -->
+                <circle cx="-5" cy="-11" r="1.8" fill="#2B2D42" />
+                <circle cx="5" cy="-11" r="1.8" fill="#2B2D42" />
+                <path d="M-4,-5 Q0,-1 4,-5" fill="none" stroke="#BE185D" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Star wand -->
+                <line x1="14" y1="12" x2="32" y2="-8" stroke="#B45309" stroke-width="2" stroke-linecap="round" />
+                <polygon points="35,-16 37,-10 43,-10 38,-6 40,0 35,-4 30,0 32,-6 27,-10 33,-10" fill="#FBBF24" stroke="#B45309" stroke-width="1.2" />
+              </g>
+              <!-- Fire wheel & lotus badge (right) -->
+              <g transform="translate(250,148)">
+                <circle cx="0" cy="0" r="15" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3" />
+                <circle cx="0" cy="0" r="7" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4" />
+                <text x="0" y="30" text-anchor="middle" font-size="11" fill="#78350F" font-weight="600">风火轮</text>
+              </g>
+              <!-- Bottom tag strip -->
+              <g transform="translate(22,174)">
+                <rect x="0" y="0" width="60" height="22" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+                <text x="30" y="15" text-anchor="middle" font-size="11" fill="#1E3A8A" font-weight="600">英语词卡</text>
+                <rect x="68" y="0" width="60" height="22" rx="11" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2" />
+                <text x="98" y="15" text-anchor="middle" font-size="11" fill="#78350F" font-weight="600">法宝数感</text>
+                <rect x="136" y="0" width="64" height="22" rx="11" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.2" />
+                <text x="168" y="15" text-anchor="middle" font-size="11" fill="#4C1D95" font-weight="600">故事骰子</text>
+                <rect x="208" y="0" width="68" height="22" rx="11" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2" />
+                <text x="242" y="15" text-anchor="middle" font-size="11" fill="#14532D" font-weight="600">运动转盘</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pg-hero-copy">
+            <span class="pg-hero-eyebrow">献给想想、妈妈和爸爸的 3–6 岁成长游乐场</span>
+            <h2 class="pg-hero-title">一边读故事，一边在手绘游乐场里玩起来</h2>
+            <p class="pg-hero-desc">
+              专为 2.5–6 岁宝宝和爸妈打造的零广告手绘小工具：点一点听地道英语词卡、和哪吒玩十格阵数数、摇一摇睡前故事骰子机、转一转客厅公园运动大转盘，还能在星星墙记下想想每天的可爱金句。
+            </p>
+            <div class="pg-hero-actions">
+              <span class="pg-hero-btn">进入手绘亲子游乐场 →</span>
+              <span class="pg-hero-sub">24 篇全书 · 75 幅手绘插画 · 零焦虑陪伴</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <article class="md-content__inner md-typeset">
+      {% include "partials/content.html" %}
+    </article>
+  </div>
+{% endblock %}

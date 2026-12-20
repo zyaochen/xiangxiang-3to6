@@ -1,0 +1,89 @@
+"""Unit tests for storybook SVG engine and book checker."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+import story_sketch
+
+
+class StorySketchTest(unittest.TestCase):
+    def test_story_scene_renders_and_passes_lint(self) -> None:
+        spec = {
+            "type": "story_scene",
+            "title": "想想和冰雪小公主点亮第一颗星星灯",
+            "subtitle": "3 岁睡前故事：魔法城堡与哪吒的初遇",
+            "backdrop": "snow_castle",
+            "characters": [
+                {"kind": "xiangxiang", "label": "想想"},
+                {"kind": "snow_princess", "label": "冰雪小公主"},
+                {"kind": "nezha", "label": "小哪吒"},
+            ],
+            "bubbles": [
+                {
+                    "speaker": "冰雪小公主",
+                    "text": "Hello, Xiangxiang! 一起点亮雪花灯吧！",
+                    "tone": "blue",
+                },
+                {
+                    "speaker": "小哪吒",
+                    "text": "踩上风火轮，数一二三出发！",
+                    "tone": "coral",
+                },
+            ],
+            "story_prompt": "如果想想也有一根星星棒，你想把客厅变成什么魔法屋？",
+            "english_egg": "Star, star, shine so bright!（小星星，亮晶晶！）",
+        }
+        svg1 = story_sketch.render_storybook_svg(spec, "test/01")
+        svg2 = story_sketch.render_storybook_svg(spec, "test/01")
+        self.assertEqual(svg1, svg2)
+        self.assertEqual(story_sketch.lint_svg(svg1), [])
+
+    def test_activity_cards_render_and_passes_lint(self) -> None:
+        spec = {
+            "type": "activity_cards",
+            "title": "周末不用买玩具：三个 10 分钟客厅魔法游戏",
+            "subtitle": "用抱枕、绘本和纸杯就能玩起来",
+            "cards": [
+                {
+                    "title": "枕头山平衡桥",
+                    "age": "2.5–4 岁",
+                    "tone": "coral",
+                    "icon": "star",
+                    "props": "4 个客厅抱枕",
+                    "play": "把抱枕排成一条小河石桥，想想踩着石头过河去给小熊送故事书。",
+                    "relay": "爸爸护驾 · 妈妈当加油裁判",
+                },
+                {
+                    "title": "雪花颜色寻宝",
+                    "age": "3–5 岁",
+                    "tone": "blue",
+                    "icon": "book",
+                    "props": "彩色便签纸",
+                    "play": "妈妈喊颜色英文，想想跑去摸家里对应颜色的小东西并大声复述。",
+                    "relay": "妈妈出题 · 爸爸当小助手",
+                },
+                {
+                    "title": "睡前角色配音秀",
+                    "age": "3–6 岁",
+                    "tone": "green",
+                    "icon": "music",
+                    "props": "任意一本绘本",
+                    "play": "爸爸配大嗓门角色，妈妈配温柔旁白，想想负责喊出魔法咒语。",
+                    "relay": "全家轮流演，每晚 10 分钟",
+                },
+            ],
+            "pocket_phrase": "Your turn! / One, two, three, jump! / Let's read together!",
+        }
+        svg = story_sketch.render_storybook_svg(spec, "test/02")
+        self.assertEqual(story_sketch.lint_svg(svg), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

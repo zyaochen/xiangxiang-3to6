@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "爱喷火的小火龙与冰雪微风",
+  "subtitle": "STAR-14 睡前故事：在水晶雪城堡里，想想和冰雪小公主教小火龙把生气吹成彩虹泡泡",
+  "badge": "睡前故事手绘",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小火龙"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "Take a deep breath! 吸进清凉的雪花风，慢慢吹出来。",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小火龙",
+      "text": "呼——哇！我胸口的小火苗变成一串亮晶晶的泡泡啦！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "小火龙刚才为什么忍不住喷出小火星呀？想想生气的时候，身体哪里也会热乎乎的？",
+  "english_egg": "I feel angry. / Take a deep breath! / Blow a big bubble!"
+}

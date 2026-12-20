@@ -1,0 +1,69 @@
+{
+  "type": "log_tape",
+  "title": "十格阵让 7+3=10 和 6+4=10 一眼就能看见",
+  "subtitle": "把 10 拆成「上排 5 格 + 下排 5 格」，孩子靠眼睛扫一眼空位就能算出凑十好朋友",
+  "badge": "十格阵演示",
+  "panels": [
+    {
+      "label": "凑十示例一：红石 7 颗 + 蓝石 3 颗 = 满格 10（先填满上排 5 格，下排多 2 颗，一眼看见剩 3 空）",
+      "replicas": [
+        {
+          "label": "上排 5 格",
+          "role": "满 5 锚点",
+          "tone": "amber",
+          "entries": [
+            {"idx": 1, "cmd": "红石", "state": "committed"},
+            {"idx": 2, "cmd": "红石", "state": "committed"},
+            {"idx": 3, "cmd": "红石", "state": "committed"},
+            {"idx": 4, "cmd": "红石", "state": "committed"},
+            {"idx": 5, "cmd": "红石", "state": "committed"}
+          ]
+        },
+        {
+          "label": "下排 5 格",
+          "role": "2 红 + 3 蓝",
+          "tone": "blue",
+          "entries": [
+            {"idx": 6, "cmd": "红石", "state": "committed"},
+            {"idx": 7, "cmd": "红石", "state": "committed"},
+            {"idx": 8, "cmd": "蓝石", "state": "uncommitted"},
+            {"idx": 9, "cmd": "蓝石", "state": "uncommitted"},
+            {"idx": 10, "cmd": "蓝石", "state": "uncommitted"}
+          ]
+        }
+      ],
+      "callout": "不用从 1 掰手指：上排 5 + 下排 2 是 7，空着 3 格放蓝石，7 和 3 一秒凑成 10！"
+    },
+    {
+      "label": "凑十示例二：红石 6 颗 + 金石 4 颗 = 满格 10（上排满 5 格 + 下排 1 颗，右边 4 格立刻亮出来）",
+      "replicas": [
+        {
+          "label": "上排 5 格",
+          "role": "满 5 锚点",
+          "tone": "amber",
+          "entries": [
+            {"idx": 1, "cmd": "红石", "state": "committed"},
+            {"idx": 2, "cmd": "红石", "state": "committed"},
+            {"idx": 3, "cmd": "红石", "state": "committed"},
+            {"idx": 4, "cmd": "红石", "state": "committed"},
+            {"idx": 5, "cmd": "红石", "state": "committed"}
+          ]
+        },
+        {
+          "label": "下排 5 格",
+          "role": "1 红 + 4 金",
+          "tone": "purple",
+          "entries": [
+            {"idx": 6, "cmd": "红石", "state": "committed"},
+            {"idx": 7, "cmd": "金石", "state": "ghost"},
+            {"idx": 8, "cmd": "金石", "state": "ghost"},
+            {"idx": 9, "cmd": "金石", "state": "ghost"},
+            {"idx": 10, "cmd": "金石", "state": "ghost"}
+          ]
+        }
+      ],
+      "callout": "换成鸡蛋盒剪成 2×5 十格阵，摆豆子或小番茄，孩子先用手摸懂分合，以后才写数字算式。"
+    }
+  ],
+  "note": "遵循 CRA 阶梯：具象摆石子（Concrete）→ 形象看十格阵（Representational）→ 抽象写 7+3=10（Abstract）。"
+}

@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "周末不用买玩具：三个 10 分钟磨耳朵律动游戏",
+  "subtitle": "把英文儿歌从手机喇叭里拉出来，变成一家三口蹦蹦跳跳的全身派对",
+  "badge": "周末亲子游戏卡",
+  "cards": [
+    {
+      "title": "雨点大小鼓点舞",
+      "age": "2.5–5 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "两只塑料碗 + 木勺 + 儿歌",
+      "play": "唱 loud 就使劲敲锅盖，唱 quiet 就轻轻点手指，跟着快慢节奏换动作。",
+      "relay": "爸爸当鼓手 · 妈妈领着想想变大象和小猫"
+    },
+    {
+      "title": "动物指令木头人",
+      "age": "2.5–6 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "客厅一块空地 + 轻快歌谣",
+      "play": "放音乐自由跳，暂停时喊“Hop like a bunny!”或“Sleep like a bear!”，立刻定住摆造型。",
+      "relay": "妈妈控音乐喊口令 · 爸爸演最夸张的笨拙熊"
+    },
+    {
+      "title": "袜子小手偶合唱团",
+      "age": "2.5–4.5 岁",
+      "tone": "green",
+      "icon": "book",
+      "props": "两只干净长袜套在手上",
+      "play": "袜子小人唱一句，想想的小袜子接一个动作或一声“Peek-a-boo!”，害羞也敢玩。",
+      "relay": "爸爸配粗嗓门袜子 · 妈妈配细嗓门袜子"
+    }
+  ],
+  "pocket_phrase": "Clap, clap! / Freeze! / Loud and quiet! / One more time!"
+}

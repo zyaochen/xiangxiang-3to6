@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "周末不用买教具：三个把生活英语玩活的客厅游戏",
+  "subtitle": "用小毛巾、水果碗和玩偶，让 40 句日常英语变成笑声",
+  "badge": "周末亲子游戏卡",
+  "cards": [
+    {
+      "title": "玩具小熊的下午茶",
+      "age": "2.5–5 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "小水杯、空盘子、2 只毛绒玩偶",
+      "play": "想想当小主人端杯子，爸妈轮流替小熊喊热、要再来一点，练透餐桌礼貌句。",
+      "relay": "爸爸给小熊配搞笑声 · 妈妈递“空气蛋糕”"
+    },
+    {
+      "title": "泡泡浴巾慢动作",
+      "age": "3–5 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "一条干毛巾、一把干净牙刷",
+      "play": "在客厅地毯假装洗澡，听到 Wash/Dry/Brush 就做夸张慢动作，笑着记住动词。",
+      "relay": "妈妈发英文指令 · 爸爸示范超慢夸张动作"
+    },
+    {
+      "title": "穿衣魔法计时赛",
+      "age": "3–6 岁",
+      "tone": "green",
+      "icon": "clock",
+      "props": "一件开衫、一双袜子、小帽子",
+      "play": "听英文穿戴部位指令，爸爸故意把袜子套在手上逗笑，让想想用英文纠错。",
+      "relay": "爸爸故意穿错 · 妈妈陪想想当小裁判"
+    }
+  ],
+  "pocket_phrase": "Wash hands first! / Careful, it's hot! / Put your socks on! / Sweet dreams!"
+}

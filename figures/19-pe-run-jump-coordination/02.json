@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "大圣的筋斗云七彩障碍赛",
+  "subtitle": "STAR-19 睡前故事：在公园草坪和小悟空、兔警官跳跳一起跑跳抛接，集齐七彩云丝",
+  "badge": "睡前故事手绘",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "Eyes on the ball! Bend your knees and jump!",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "Green light, run! Red light, freeze safely!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果小悟空邀请想想设计第四关草坪障碍，想想最想摆上什么软软的小关卡？",
+  "english_egg": "Jump with both feet! / Eyes on the ball! / Catch it softly!"
+}

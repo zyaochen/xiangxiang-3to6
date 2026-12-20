@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "动物小城的英文暗号",
+  "subtitle": "STAR-05 睡前故事：跟着兔警官跳跳和小悟空，用整句台词帮小鸭找妈妈",
+  "badge": "睡前故事手绘",
+  "backdrop": "animal_town",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "Excuse me! Did you see a yellow duck?",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "Look over there! Don't worry, I can help!",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "如果小悟空把金箍棒变成放大镜，想想最先想问哪只小动物找线索？",
+  "english_egg": "Excuse me! / Look over there! / Don't worry, I can help!"
+}

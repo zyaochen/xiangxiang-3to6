@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "想想大哭、发脾气或害羞躲起来？爸妈「先接住再命名」三步引导图",
+  "subtitle": "Dan Siegel「命名即安抚（Name it to Tame it）」：情绪被叫出名字，风暴就退了一半",
+  "badge": "情绪引导",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "想想情绪小怪兽突然冒头，此刻是什么状态？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "满脸通红、跺脚大喊（喷火生气）？",
+      "tone": "coral"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "眼泪吧嗒掉、委屈抽泣（难过受挫）？",
+      "tone": "blue"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "抱紧大腿、低头不说话（害羞害怕）？",
+      "tone": "purple"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "蹲下护住安全 + 帮她叫出「生气」",
+      "detail": "先说「积木倒了你好生气呀」，一起做吹泡泡深呼吸，等小火苗退了再想办法",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "张开怀抱贴一贴 + 帮她叫出「难过」",
+      "detail": "先说「好朋友回家了你有点舍不得」，允许眼泪流完，再约好下次一起玩",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "允许先当小观察员 + 叫出「有点紧张」",
+      "detail": "说「新环境让你有点紧张，拉着妈妈手先看两分钟」，绝不硬推着去打招呼",
+      "tone": "green"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "避坑：立刻讲大道理 / 说「不许哭、真羞」",
+      "detail": "楼下脑正着火时听不进道理，否定感受只会让孩子把委屈憋成更大的风暴",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "愤怒喷火", "tone": "coral"},
+    {"from": "q1", "to": "q3", "label": "委屈大哭", "tone": "blue"},
+    {"from": "q1", "to": "q4", "label": "害羞退缩", "tone": "purple"},
+    {"from": "q2", "to": "r1", "label": "接住→命名→降温", "tone": "green"},
+    {"from": "q3", "to": "r2", "label": "拥抱→命名→陪伴", "tone": "green"},
+    {"from": "q4", "to": "r3", "label": "撑腰→命名→缓步", "tone": "green"},
+    {"from": "q2", "to": "a1", "label": "火上浇油", "tone": "red"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "冰雪城堡的六角水晶花",
+  "subtitle": "七巧板冰片、冰湖镜面对称与藏宝小地图的冬日奇遇",
+  "badge": "STAR-10 睡前故事",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "两块小三角拼在一起，就能变出大正方形，还能照镜子开出六角雪花！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "看我的地图：先往前走三块雪砖，再向右转弯，亮晶晶的晶心就在那儿！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果把一张方纸对折两次再剪一刀，打开后两边长得一样吗？",
+  "english_egg": "Fold it in half! Turn it around — it matches!"
+}

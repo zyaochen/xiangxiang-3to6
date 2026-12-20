@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>想想的手绘亲子互动游乐场 · 3–6 岁成长手账</title>
+  <meta name="description" content="献给想想、妈妈和爸爸的零广告手绘亲子互动游乐场：魔法双语词卡、哪吒法宝数感屋、睡前故事骰子机、今日运动大转盘、成长星星墙。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="paper-shell">
+    <header class="topbar">
+      <div class="brand">
+        <a class="back-link" href="../">← 返回《想想的 3–6 岁成长手账》</a>
+        <h1>想想的手绘亲子游乐场</h1>
+        <p class="subtitle">手机 / iPad 点一点就能玩 · 零广告 · 数据仅存在本机浏览器</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效：开</button>
+        <button id="btn-theme" class="pill-btn" type="button">🌙 睡前护眼</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="五大亲子互动玩法">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="words">🪄 魔法双语词卡</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 哪吒法宝数感屋</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 睡前故事骰子机</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 今日运动大转盘</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="stars">⭐ 想想成长星星墙</button>
+    </nav>
+
+    <main class="stage">
+      <!-- 1. 魔法双语词卡 -->
+      <section id="tab-words" class="panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>魔法双语词卡（点击听英语发音）</h2>
+            <p>不要求背诵，点开听两遍、做个动作笑一笑，英语就会悄悄住进耳朵里。</p>
+          </div>
+          <label class="slow-toggle">
+            <input type="checkbox" id="chk-slow-speech" checked />
+            <span>3 岁宝宝慢速朗读</span>
+          </label>
+        </div>
+        <div id="word-cats" class="chip-row"></div>
+        <div id="word-grid" class="word-grid"></div>
+      </section>
+
+      <!-- 2. 哪吒法宝数感屋 -->
+      <section id="tab-math" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>哪吒法宝数感屋（看见数字的脾气）</h2>
+            <p>按想想的年龄切换玩法：3–4 岁手口点数，4–5 岁十格阵凑十，5–6 岁十二生肖认时钟。</p>
+          </div>
+          <div class="score-badge">今日已收集法宝：<strong id="math-streak">0</strong></div>
+        </div>
+        <div class="chip-row" id="math-modes">
+          <button class="chip active" data-mode="count">3–4 岁 · 莲花池点数</button>
+          <button class="chip" data-mode="tenframe">4–5 岁 · 女娲五彩石凑十</button>
+          <button class="chip" data-mode="clock">5–6 岁 · 生肖认时钟</button>
+        </div>
+        <div class="sketch-card math-board">
+          <p id="math-question" class="math-question"></p>
+          <div id="math-visual" class="math-visual"></div>
+          <div id="math-options" class="math-options"></div>
+          <div id="math-feedback" class="feedback-line" aria-live="polite"></div>
+          <button id="btn-math-next" class="primary-btn" type="button">✨ 下一道法宝题</button>
+        </div>
+      </section>
+
+      <!-- 3. 睡前故事骰子机 -->
+      <section id="tab-story" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>想想的睡前故事骰子机</h2>
+            <p>故事书读完了？摇一下 4 颗手绘魔法骰子，立刻拼出今晚专属的新睡前故事开头与互动提问！</p>
+          </div>
+          <button id="btn-roll-dice" class="primary-btn" type="button">🎲 摇出今晚新故事</button>
+        </div>
+        <div class="dice-grid" id="dice-grid"></div>
+        <article class="sketch-card story-output" id="story-output"></article>
+      </section>
+
+      <!-- 4. 今日运动大转盘 -->
+      <section id="tab-pe" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>今日运动大转盘（客厅 / 公园 / 雨天随时动）</h2>
+            <p>选好今天的场地，转出一个有趣又安全的小动作，爸爸妈妈跟着一起做，30 秒就能笑翻天。</p>
+          </div>
+        </div>
+        <div class="chip-row" id="pe-modes">
+          <button class="chip active" data-env="living">🏠 客厅地板版</button>
+          <button class="chip" data-env="park">🌳 公园草坪版</button>
+          <button class="chip" data-env="rain">🌧️ 雨天舒缓版</button>
+        </div>
+        <div class="pe-layout">
+          <div class="sketch-card pe-card" id="pe-card"></div>
+          <div class="sketch-card pe-timer-box">
+            <div class="timer-ring" id="timer-display">30s</div>
+            <p class="timer-hint">和想想一起倒数，做完击掌欢呼！</p>
+            <div class="timer-actions">
+              <button id="btn-pe-spin" class="primary-btn" type="button">🎡 换一个运动</button>
+              <button id="btn-timer-start" class="secondary-btn" type="button">▶ 开始 30 秒</button>
+              <button id="btn-timer-reset" class="ghost-btn" type="button">↺ 重置</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 想想成长星星墙 -->
+      <section id="tab-stars" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>想想的成长星星墙 &amp; 童言手账</h2>
+            <p>点亮一颗小星星，不为了打分，只为了记住今天一起大笑过的 10 分钟。所有记录仅保存在当前浏览器。</p>
+          </div>
+          <button id="btn-export-log" class="secondary-btn" type="button">💾 导出手账备份</button>
+        </div>
+        <div class="star-jars" id="star-jars"></div>
+        <div class="sketch-card quote-journal">
+          <h3>✏️ 记下今天想想的一句可爱童言</h3>
+          <form id="quote-form" class="quote-form">
+            <select id="quote-tag" aria-label="成长分类">
+              <option value="英语">🗣️ 英语</option>
+              <option value="数学">🔢 数学</option>
+              <option value="阅读">📖 阅读</option>
+              <option value="体育">🏃 体育</option>
+              <option value="日常">💛 可爱日常</option>
+            </select>
+            <input id="quote-input" type="text" maxlength="140" placeholder="例如：想想指着月亮说，嫦娥姐姐是不是在吃奶黄包？" required />
+            <button class="primary-btn" type="submit">贴进手账</button>
+          </form>
+          <ul id="quote-list" class="quote-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>献给想想、妈妈和爸爸 · </span>
+      <a href="../">返回电子书全集</a>
+      <span> · </span>
+      <a href="../24-story-index-and-100-games/">100 个 5 分钟亲子小游戏</a>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

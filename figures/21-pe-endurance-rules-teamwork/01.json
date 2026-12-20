@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "输了大哭、临时改规则、怕输不敢上场？爸妈温和养出“输得起”",
+  "subtitle": "5.5–6 岁规则游戏里的每一次小挫折，都是给孩子锻造体育精神与心理韧性的珍贵演练",
+  "badge": "体育精神",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "家庭接力或比赛里，想想遇到输赢挑战时怎么了？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "落后或输掉比赛，委屈大哭扔接力棒？",
+      "tone": "blue"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "眼看要输，突然喊“不算，我要改规则”？",
+      "tone": "green"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "怕跑不赢，缩在身后说“我不上场了”？",
+      "tone": "purple"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "先抱住情绪，再回放一个具体亮点",
+      "detail": "先说“想赢没赢真难受，爸爸抱抱”，情绪稳住后再夸她刚才交接棒多稳当",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "笑眯眯守住底线，把新规则留到下局",
+      "detail": "温柔坚定：“这局按约定收尾，下一局开小会，咱们把想想的新想法写进规则！”",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "改玩合作闯关或“打败昨天的自己”",
+      "detail": "全家组队对抗沙漏计时，先帮孩子赢下“勇敢站上起跑线”的第一枚勋章",
+      "tone": "green"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "避坑：永远故意放水，或嘲笑“输不起”",
+      "detail": "场场放水让孩子进集体后一输就崩，冷嘲热讽则会让孩子干脆躲开一切运动挑战",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "输后崩溃", "tone": "blue"},
+    {"from": "q1", "to": "q3", "label": "临场赖皮", "tone": "green"},
+    {"from": "q1", "to": "q4", "label": "退缩怕输", "tone": "purple"},
+    {"from": "q2", "to": "r1", "label": "共情复盘", "tone": "green"},
+    {"from": "q3", "to": "r2", "label": "温和守界", "tone": "green"},
+    {"from": "q4", "to": "r3", "label": "降压合作", "tone": "green"},
+    {"from": "q2", "to": "a1", "label": "千万别做", "tone": "red"}
+  ]
+}

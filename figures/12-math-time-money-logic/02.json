@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "十二生肖的时间大转盘",
+  "subtitle": "红灯笼年货集市里的时间表盘、凑十蛋托与逻辑小侦探",
+  "badge": "STAR-12 睡前故事",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_trio",
+      "label": "十二生肖萌宠"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "十二生肖萌宠",
+      "text": "长针指 12、短针指 8 是 8 点整！可谁藏起了 12 点的金铃铛？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "想想小掌柜别急，10 元预算先凑十算账，再用排除法找线索！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果小摊有 8 颗糖葫芦，又端来 5 颗，先凑满 10 颗装一盒，外面还剩几颗呀？",
+  "english_egg": "Ten yuan budget! Half past eight! Let's solve the clue!"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "story_scene",
+  "title": "全书伙伴彩虹大团圆：22 个睡前故事的星星森林",
+  "subtitle": "冰雪小公主、小哪吒和齐天大圣牵着想想的手，在彩虹森林里等你随时翻开重温",
+  "badge": "全书彩虹团圆",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "wukong", "label": "小悟空"}
+  ],
+  "bubbles": [
+    {"speaker": "小悟空", "text": "七十二变都准备好了，今晚想先翻哪一个故事？", "tone": "amber"},
+    {"speaker": "想想", "text": "爸爸妈妈陪着讲，每一个故事我都想再听十遍！", "tone": "rose"}
+  ],
+  "story_prompt": "翻看前面讲过的这么多故事，想想最喜欢哪位小伙伴？今晚想给它编一段新冒险吗？",
+  "english_egg": "Every story stays warm in your heart!（每个故事，都会在心里暖暖发光！）"
+}

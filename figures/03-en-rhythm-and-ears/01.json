@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "磨耳朵遇到走神、不开口、要翻译？爸妈三步温柔接招",
+  "subtitle": "3 岁英语启蒙看的是笑脸和身体律动，不是跟读次数，更不是随堂小测验",
+  "badge": "引导决策",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "播放英文儿歌时，想想的反应是什么？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "自顾自玩积木，像没在听？",
+      "tone": "blue"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "只笑只跳，嘴巴不肯跟唱？",
+      "tone": "green"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "一直问“妈妈这句什么意思”？",
+      "tone": "purple"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "太正常了！当背景轻音乐放",
+      "detail": "音量调轻、不打断积木，耳朵在潜意识里也在抓重音和节奏",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "爸妈自己夸张跳起来演起来",
+      "detail": "保护 3–6 个月沉默期，先让身体听懂，嘴巴自然会在某天蹦出来",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "用动作、表情或实物直接演给她看",
+      "detail": "唱 jump 就一起蹦，唱 sleepy 就打哈欠，实在不懂再用一句中文轻带过",
+      "tone": "green"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "避坑：关掉玩具、逼着跟读和考单词",
+      "detail": "“这个苹果英文怎么说？”会把快乐节奏变成压力测试，立刻熄灭兴趣",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "低头玩耍", "tone": "blue"},
+    {"from": "q1", "to": "q3", "label": "沉默不唱", "tone": "green"},
+    {"from": "q1", "to": "q4", "label": "追问意思", "tone": "purple"},
+    {"from": "q2", "to": "r1", "label": "顺势保留", "tone": "green"},
+    {"from": "q3", "to": "r2", "label": "先演不催", "tone": "green"},
+    {"from": "q4", "to": "r3", "label": "动作解码", "tone": "green"},
+    {"from": "q3", "to": "a1", "label": "千万别做", "tone": "red"}
+  ]
+}

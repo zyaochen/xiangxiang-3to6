@@ -1,0 +1,55 @@
+{
+  "type": "decision_tree",
+  "title": "背到 50 就是懂数学吗？三步看清「唱数」与「真数感」",
+  "subtitle": "3–3.5 岁数感诊断：点一个数一个、最后一个数代表总数，才是真懂「3 是什么」",
+  "badge": "数感诊断",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "桌上有 4 颗草莓，请想想边指边数并问「一共几颗」？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "手口一致点完 1-2-3-4 后，能直接答「4 颗」吗？",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "嘴巴快、手指乱点（纯唱数）",
+      "detail": "像背儿歌一样顺口背到 50，但漏点或重复点同一颗。切忌加练大数背诵。",
+      "tone": "red"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "慢动作「移一个数一个」",
+      "detail": "把草莓从左碗挪到右碗，每放一颗才念一个数，先稳稳守住 1–3 和 1–5。",
+      "tone": "green"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "又从头再数一遍（未建基数）",
+      "detail": "以为「4」只是最后一颗的名字，还没明白「4」包住了前面全部 4 颗。",
+      "tone": "red"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "画圈收尾 + 散排测试守恒",
+      "detail": "数完用手画大圈说「一共 4 颗」，再拉开间距问还剩几颗，玩出数量守恒。",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "a1", "label": "手口不同步", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "一一对应稳", "tone": "green"},
+    {"from": "a1", "to": "r1", "label": "温柔退回", "tone": "green"},
+    {"from": "q2", "to": "a2", "label": "重新从 1 数", "tone": "red"},
+    {"from": "q2", "to": "r2", "label": "直接答 4 颗", "tone": "green"}
+  ]
+}

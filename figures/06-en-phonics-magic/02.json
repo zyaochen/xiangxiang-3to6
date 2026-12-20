@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "神笔马良的魔法字母树",
+  "subtitle": "STAR-06 睡前故事：在彩虹森林里用字母真声音点亮 c-a-t 和 s-u-n",
+  "badge": "睡前故事手绘",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "maliang",
+      "label": "马良"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "马良",
+      "text": "神笔画出 c-a-t，听听三个小精灵怎么连着唱！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "s-u-n, sun! 魔法字母树亮起来啦！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果马良借给想想这支魔法神笔，你最想拼出哪个小动物变到树下？",
+  "english_egg": "c-a-t -> cat! / s-u-n -> sun! / h-a-t -> hat!"
+}

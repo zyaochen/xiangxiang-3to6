@@ -1,0 +1,56 @@
+{
+  "type": "matrix_diff",
+  "title": "四个高频生活场景，爸妈这样接力说英语",
+  "subtitle": "3.5–4 岁日常双语接力卡：不用背单词，把固定动作变成固定句",
+  "badge": "场景速查",
+  "name_col_title": "生活场景",
+  "name_col_width": 135,
+  "columns": [
+    "妈妈温柔起头句",
+    "爸爸趣味接力句",
+    "想想动作与短回应"
+  ],
+  "rows": [
+    {
+      "name": "起床与穿衣",
+      "subtitle": "07:30 晨间唤醒",
+      "tone": "amber",
+      "cells": [
+        "Good morning, sweetie! Time to stretch like a cat.",
+        "Left sleeve or right sleeve? Put your arm in!",
+        "伸懒腰指袖子：Left! / Socks on!"
+      ]
+    },
+    {
+      "name": "餐桌与吃饭",
+      "subtitle": "12:00 / 18:00",
+      "tone": "coral",
+      "cells": [
+        "Wash hands first. Dinner is ready, come sit down.",
+        "Careful, it's hot! Blow, blow, take a small bite.",
+        "吹吹饭菜竖大拇指：Yummy! / More soup, please."
+      ]
+    },
+    {
+      "name": "洗澡与刷牙",
+      "subtitle": "20:00 泡泡时光",
+      "tone": "blue",
+      "cells": [
+        "Let's test the water. Warm and nice! Wash your face.",
+        "Bubble monster is coming! Brush up, brush down!",
+        "拍泡泡张大嘴：Warm! / All clean!"
+      ]
+    },
+    {
+      "name": "睡前与道晚安",
+      "subtitle": "21:00 暖灯收尾",
+      "tone": "purple",
+      "cells": [
+        "Tuck you in. Which story do you want tonight?",
+        "Lights off, stars on. Sweet dreams, little star.",
+        "抱紧玩偶挥挥手：This one! / Night-night!"
+      ]
+    }
+  ],
+  "note": "每天固定场景重复同一句，孩子先用动作回应，两三周后自然会蹦出关键词和短句。"
+}

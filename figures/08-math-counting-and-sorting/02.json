@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "哪吒莲花池里的三件法宝",
+  "subtitle": "3–3.5 岁睡前故事：点一个、放一个，帮迷糊的小哪吒找齐乾坤圈、混天绫和风火轮",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "荷叶上滚来滚去好多宝贝，我数到十也没凑齐三件法宝呀！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "别急，一片荷叶放一件：一、二、三，画个圈，正好三件！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "如果莲花池里的三件法宝拉远了距离，变成一长排，它们还是三件吗？",
+  "english_egg": "One for you, one for me, count to three!（你一个，我一个，一起数到三！）"
+}

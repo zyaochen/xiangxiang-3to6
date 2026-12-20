@@ -1,0 +1,73 @@
+{
+  "type": "state_machine",
+  "title": "同一本书读十遍怎么越读越聪明？PEER 对话式阅读四步循环",
+  "subtitle": "Grover Whitehurst 经典共读模型：把「爸妈单口念字」变成「一起接球聊天」",
+  "badge": "PEER 循环",
+  "row_height": 170,
+  "states": [
+    {
+      "id": "p",
+      "label": "P · Prompt 轻轻提问",
+      "sub": "指着画面留白或发问：小熊手里拿的是什么呀？",
+      "row": 0,
+      "col": 0,
+      "tone": "blue"
+    },
+    {
+      "id": "e1",
+      "label": "E · Evaluate 温暖肯定",
+      "sub": "先接住想想的回答：对呀，那是一朵软绵绵的白云！",
+      "row": 0,
+      "col": 1,
+      "tone": "amber"
+    },
+    {
+      "id": "e2",
+      "label": "E · Expand 顺手扩一句",
+      "sub": "在原话上多加一两个词：是一朵像棉花糖一样的大白云！",
+      "row": 1,
+      "col": 1,
+      "tone": "coral"
+    },
+    {
+      "id": "r",
+      "label": "R · Repeat 笑着邀复述",
+      "sub": "给个小舞台让她说一遍：想想也摸摸棉花糖大白云吧！",
+      "row": 1,
+      "col": 0,
+      "tone": "green"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "p",
+      "to": "e1",
+      "label": "想想指图或蹦出一个词",
+      "tone": "amber"
+    },
+    {
+      "from": "e1",
+      "to": "e2",
+      "label": "多添一个形容词或动作",
+      "tone": "coral"
+    },
+    {
+      "from": "e2",
+      "to": "r",
+      "label": "停顿两秒等她顺口接话",
+      "tone": "green"
+    },
+    {
+      "from": "r",
+      "to": "p",
+      "label": "翻到下一页，开启新一轮",
+      "tone": "blue"
+    }
+  ],
+  "guards": [
+    "每两三页聊一次就够了：别每页都追问，留足安安静静听故事的呼吸感",
+    "CROWD 五把提问钥匙：填空 / 回忆 / 开放看图 / 谁在哪做什么 / 联系今天生活",
+    "想读第十遍就陪她读第十遍：大脑正在把熟悉画面酿成自己的句子和底气"
+  ],
+  "guards_title": "爸妈共读护栏"
+}

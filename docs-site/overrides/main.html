@@ -1,0 +1,25 @@
+{# Route homepage (STAR-00) through home.html to render the Storybook Playground Hero above H1. #}
+{% set base_file = "home.html" if page and page.is_homepage else "base.html" %}
+{% extends base_file %}
+
+{% block announce %}
+  <div class="pg-announce">
+    <span class="pg-announce-dot" aria-hidden="true"></span>
+    <span class="pg-announce-tag">手绘亲子游乐场</span>
+    <span class="pg-announce-text">魔法双语词卡 · 哪吒法宝数感屋 · 睡前故事骰子机 · 今日运动大转盘 · 想想星星墙</span>
+    <a class="pg-announce-cta" href="{{ 'playground/' | url }}">
+      <span>打开一起玩</span>
+      <span class="pg-announce-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/site.css' | url }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/javascripts/site.js' | url }}"></script>
+{% endblock %}
