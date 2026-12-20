@@ -41,4 +41,22 @@
   });
 
   if (typeof document$ !== "undefined") document$.subscribe(close);
+
+  // Subtle top reading-progress ribbon for long chapters & bedtime stories
+  var bar = document.createElement("div");
+  bar.className = "site-read-progress";
+  document.body.appendChild(bar);
+
+  function updateProgress() {
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop || 0;
+    var total = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var pct = Math.min(100, Math.max(0, (scrollTop / total) * 100));
+    bar.style.width = pct.toFixed(1) + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  if (typeof document$ !== "undefined") document$.subscribe(updateProgress);
+  updateProgress();
 })();

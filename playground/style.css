@@ -650,13 +650,31 @@ body {
   border-bottom: 2px dashed var(--border);
 }
 .reader-meta { font-size: 0.78rem; font-weight: 700; color: var(--accent); display: block; }
-.reader-bar h2 { margin: 0.1rem 0 0; font-size: 1.2rem; }
+.reader-bar h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.28rem;
+  font-family: "Songti SC", "Kaiti SC", "STKaiti", "LXGW WenKai", Georgia, serif;
+}
 .reader-bar-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
 .reader-body {
-  padding: 1.2rem 1.4rem 2rem;
+  padding: 1.45rem 1.85rem 2.4rem;
   overflow-y: auto;
-  font-size: 1.04rem;
-  line-height: 1.85;
+  font-size: var(--reader-font-size, 1.08rem);
+  line-height: 2.02;
+  letter-spacing: 0.02em;
+  max-width: 72ch;
+  margin: 0 auto;
+  width: 100%;
+}
+.reader-body > p {
+  margin: 0 0 1.15em;
+  text-indent: 2em;
+}
+.reader-body > p:last-child {
+  text-indent: 0;
+}
+@media (max-width: 640px) {
+  .reader-body { padding: 1.1rem 1.05rem 2rem; }
 }
 .reader-fig-wrap {
   margin: 0.8rem 0 1.2rem;

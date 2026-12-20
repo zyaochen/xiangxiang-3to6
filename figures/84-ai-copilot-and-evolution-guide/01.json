@@ -1,8 +1,8 @@
 {
   "type": "evolution_chain",
-  "title": "V4 可演进家庭成长系统：从静态书稿升级为数据驱动 Living OS",
-  "subtitle": "正文、结构化底座、AI 副驾与多模态槽位分层解耦，2026–2030 随 AI 进化零重写",
-  "badge": "V4 演进架构",
+  "title": "会跟着想想一起长大的家庭手绘书房：结构化书库 + 妈妈副驾",
+  "subtitle": "正文、结构化词库故事库、妈妈提示词与声音插画位置清晰分开，未来几年升级零重写",
+  "badge": "长久陪伴设计",
   "steps": [
     {
       "era": "层 1 · 结构化真相（data/）",
@@ -31,8 +31,8 @@
   ],
   "sticky_notes": [
     {
-      "title": "全端同源 SSOT",
-      "text": "跑一次 python3 tools/sync_data.py，书稿、data/ JSON 与离线 PWA 游乐场同步刷新。",
+      "title": "一处整理，全书同步",
+      "text": "跑一次 python3 tools/sync_data.py，书稿、词库故事库与离线亲子游乐场自动同步刷新。",
       "tone": "amber"
     },
     {

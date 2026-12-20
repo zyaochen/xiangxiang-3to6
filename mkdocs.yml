@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: 想想的 3–6 岁成长手账
 site_url: https://zyaochen.github.io/xiangxiang-3to6/
-site_description: 献给想想妈妈和想想的 3–6 岁可演进手绘成长系统（V4）：8 大连号纯净分卷 · 84 篇全书 · 幼儿心理健康 · 英语 600 词 · 新加坡 CPA 数学 · 象形识字与 AI 科学实验 · 82 个双幅手绘插画睡前故事（316 图）· 离线 PWA 游乐场。
+site_description: 献给想想妈妈和想想的 3–6 岁手绘成长手账：八卷三年全书 · 幼儿心理健康 · 英语 600 词 · 新加坡 CPA 数学 · 象形识字与家庭科学实验 · 82 个双幅手绘插画睡前故事与离线亲子游乐场。
 repo_url: https://github.com/zyaochen/xiangxiang-3to6
 repo_name: zyaochen/xiangxiang-3to6
 edit_uri: blob/main/book/

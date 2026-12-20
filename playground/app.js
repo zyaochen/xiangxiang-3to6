@@ -205,6 +205,32 @@
   var btnReaderClose = document.getElementById("btn-reader-close");
   var btnReaderDone = document.getElementById("btn-reader-done");
   var btnReaderAi = document.getElementById("btn-reader-ai");
+  var btnFontDec = document.getElementById("btn-reader-font-dec");
+  var btnFontInc = document.getElementById("btn-reader-font-inc");
+  var readerFontRem = 1.08;
+  try {
+    var savedFs = parseFloat(localStorage.getItem("xiangxiang_reader_fs") || "1.08");
+    if (!isNaN(savedFs) && savedFs >= 0.9 && savedFs <= 1.45) readerFontRem = savedFs;
+  } catch (_) {
+    /* ignore */
+  }
+  function applyReaderFont() {
+    if (readerBody) readerBody.style.setProperty("--reader-font-size", readerFontRem.toFixed(2) + "rem");
+    try { localStorage.setItem("xiangxiang_reader_fs", readerFontRem.toFixed(2)); } catch (_) { /* ignore */ }
+  }
+  applyReaderFont();
+  if (btnFontDec) {
+    btnFontDec.addEventListener("click", function () {
+      readerFontRem = Math.max(0.92, readerFontRem - 0.08);
+      applyReaderFont();
+    });
+  }
+  if (btnFontInc) {
+    btnFontInc.addEventListener("click", function () {
+      readerFontRem = Math.min(1.42, readerFontRem + 0.08);
+      applyReaderFont();
+    });
+  }
   var activeStory = null;
 
   function renderStoryBlock(entry) {
