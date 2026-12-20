@@ -690,7 +690,7 @@
     btn.type = "button";
     btn.className = "story-card";
     var played = profile.played_story_ids.indexOf(s.id) !== -1;
-    var biBadge = s.bilingual_mode === "full" ? " · 🌍逐段双语" : " · 🎭双语剧场";
+    var biBadge = " · 🌍逐段双语";
     btn.innerHTML =
       '<img class="story-thumb" loading="lazy" src="' + escapeHtml(resolveIllust(s, 0)) +
       '" alt="插画预览：' + escapeHtml(s.title) + '" />' +

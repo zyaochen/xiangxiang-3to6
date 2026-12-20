@@ -1168,6 +1168,21 @@ def extract_stories() -> list[dict]:
                 part2 = part1[mid:]
                 part1 = part1[:mid]
 
+            story_id = f"S{sid:03d}"
+            # Merge paragraph-by-paragraph English translations from data/bilingual_en/<stem>.json
+            if paired_en_count == 0:
+                bi_path = DATA_DIR / "bilingual_en" / f"{stem}.json"
+                if bi_path.exists():
+                    bi_map = json.loads(bi_path.read_text(encoding="utf-8"))
+                    en_list = bi_map.get(story_id, [])
+                    text_entries = [
+                        e for e in (part1 + part2) if e.get("type") == "text"
+                    ]
+                    if len(en_list) == len(text_entries) and en_list:
+                        for entry, en_txt in zip(text_entries, en_list):
+                            entry["en"] = en_txt.strip()
+                        paired_en_count = len(en_list)
+
             is_full_bilingual = paired_en_count >= 4
             bilingual_lines = (
                 []
@@ -1179,7 +1194,7 @@ def extract_stories() -> list[dict]:
             )
             stories.append(
                 {
-                    "id": f"S{sid:03d}",
+                    "id": story_id,
                     "chapter_code": f"STAR-{ch_num:02d}",
                     "chapter_slug": stem,
                     "title": title,
@@ -1212,6 +1227,17 @@ def render_outputs() -> dict[Path, str]:
     for st in stories:
         assert len(st["illustrations"]) >= 2, (
             f"Story {st['id']} {st['title']} has <2 illustrations!"
+        )
+        assert st["bilingual_mode"] == "full", (
+            f"Story {st['id']} {st['title']} is missing full paragraph-by-paragraph English!"
+        )
+        missing_en = [
+            e
+            for e in (st["part1"] + st["part2"])
+            if e.get("type") == "text" and not e.get("en")
+        ]
+        assert not missing_en, (
+            f"Story {st['id']} {st['title']} has {len(missing_en)} prose paragraphs missing English!"
         )
 
     cur_json = (

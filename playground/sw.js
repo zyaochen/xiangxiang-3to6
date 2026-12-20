@@ -1,5 +1,5 @@
-// Offline-first Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
-const CACHE_NAME = "xiangxiang-pg-v6";
+// Network-first with offline cache fallback Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
+const CACHE_NAME = "xiangxiang-pg-v7";
 const SHELL_URLS = [
   "./",
   "./index.html",
@@ -33,19 +33,16 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static playground shell & hand-drawn story SVGs, network fallback with cache update.
+  // Network-first so updates land immediately on reload, falling back to cache offline.
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
