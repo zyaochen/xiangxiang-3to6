@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "雪堡花园里的小天鹅与花木兰陪练营",
+  "subtitle": "冰雪小公主教轻盈挺拔的小天鹅站姿，花木兰带想想在草地上稳稳骑出两轮车第一圈",
+  "badge": "优雅与力量场景",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "mulan", "label": "花木兰"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "头顶像顶着一顶隐形水晶王冠，肩膀轻轻放下，背就自然直啦！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "花木兰",
+      "text": "眼睛看向前面的大树，脚踏用力踩下去，你已经自己滑起来啦！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "如果今天冰雪小公主和花木兰一起来陪想想练习，你想先练小天鹅提踵，还是先去挑战跳绳小关卡？",
+  "english_egg": "Eyes ahead, shoulders down! You've got this!（眼睛看前方，肩膀放松！你可以的！）"
+}

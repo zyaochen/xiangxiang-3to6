@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "神笔马良画出一座彩虹游乐园",
+  "subtitle": "中国神话连载④·故事三：毛笔蘸满星光墨水，画给全村孩子的滑梯和冰晶旋转木马",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "animal_town",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "maliang", "label": "马良哥哥"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "马良哥哥",
+      "text": "唰唰两笔！给小村庄画一架彩虹滑梯，再画一盏不怕黑的大暖灯！",
+      "tone": "purple"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "我撒一把亮晶晶的雪花糖霜，让旋转木马转起来像下小星星雨！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "要是神笔马良把魔法毛笔借给想想画三笔，你最想给家里或者小区画出一个什么好玩的东西呢？",
+  "english_egg": "Draw with love, watch it shine!（用爱画画，看它发光！）"
+}

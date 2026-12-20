@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "乾坤圈套住五颗亮晶晶的莲子",
+  "subtitle": "小哪吒连载① · 故事三：荷塘边的套圈数数游戏，一颗一颗数清楚，再把甜莲子分给好朋友",
+  "badge": "小哪吒 · 03",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "乾坤圈叮当一落，正好套住五颗胖莲子，一个都没数乱！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想与小熊布丁",
+      "text": "一二三四五，大家分着吃，还留一颗送给池塘里的小鲤鱼！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "五颗甜滋滋的莲子摆在荷叶盘里，想想打算怎么分给爸爸、妈妈、布丁熊和小哪吒呀？",
+  "english_egg": "One, two, three, four, five sweet lotus seeds!（一二三四五颗甜莲子！）"
+}

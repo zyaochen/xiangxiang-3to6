@@ -21,8 +21,9 @@
       </div>
     </header>
 
-    <nav class="tab-bar" role="tablist" aria-label="五大亲子互动玩法">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="words">🪄 魔法双语词卡</button>
+    <nav class="tab-bar" role="tablist" aria-label="六大亲子互动玩法">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="library">📚 82 故事点播台</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 魔法双语词卡</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 哪吒法宝数感屋</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 睡前故事骰子机</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 今日运动大转盘</button>
@@ -30,8 +31,22 @@
     </nav>
 
     <main class="stage">
+      <!-- 0. 82 故事今晚点播台 -->
+      <section id="tab-library" class="panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>想想的 82 个睡前故事点播台（3 年不重样）</h2>
+            <p>妈妈躺床上 3 秒选出今晚的故事：按系列筛选，或点「随机抽一篇」，直接跳转正文和大图开始朗读！</p>
+          </div>
+          <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚故事</button>
+        </div>
+        <div id="tonight-pick" class="sketch-card tonight-pick" hidden></div>
+        <div id="story-cats" class="chip-row"></div>
+        <div id="story-list" class="story-grid"></div>
+      </section>
+
       <!-- 1. 魔法双语词卡 -->
-      <section id="tab-words" class="panel active" role="tabpanel">
+      <section id="tab-words" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
             <h2>魔法双语词卡（点击听英语发音）</h2>
@@ -58,6 +73,7 @@
         <div class="chip-row" id="math-modes">
           <button class="chip active" data-mode="count">3–4 岁 · 莲花池点数</button>
           <button class="chip" data-mode="tenframe">4–5 岁 · 女娲五彩石凑十</button>
+          <button class="chip" data-mode="pattern">4.5–5.5 岁 · 大圣规律暗号</button>
           <button class="chip" data-mode="clock">5–6 岁 · 生肖认时钟</button>
         </div>
         <div class="sketch-card math-board">
@@ -144,6 +160,7 @@
       <a href="../24-story-index-and-100-games/">100 个 5 分钟亲子小游戏</a>
     </footer>
   </div>
+  <script src="stories.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

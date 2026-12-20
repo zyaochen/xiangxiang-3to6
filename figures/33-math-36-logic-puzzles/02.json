@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "云端花果山：大圣与兔警官的密码推理局",
+  "subtitle": "小悟空藏起规律暗号，想想拿着兔警官跳跳的放大镜一步步解开逻辑谜案",
+  "badge": "手绘推理插画",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "wukong", "label": "小悟空"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "桃子、香蕉、香蕉、桃子、香蕉……下一颗该变什么水果才对呢？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "别急！用放大镜把重复的小火车一节一节圈出来，答案自己就跳出来啦！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果想想来当出题官，你想用家里的哪两种玩具摆一条规律密码考考妈妈？",
+  "english_egg": "Look for the pattern! What comes next in the train?"
+}

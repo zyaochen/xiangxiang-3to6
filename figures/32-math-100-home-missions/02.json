@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "莲花池边的厨房数学大冒险",
+  "subtitle": "想想拉着小哪吒和女娲姐姐一起摆水果、分五彩石，生活里到处藏着数字魔法",
+  "badge": "手绘场景插画",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "nuwa", "label": "女娲姐姐"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "哇，厨房里有 8 颗蓝莓和 5 颗草莓，不用掰脚趾也能算出来吗？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "女娲姐姐教我用鸡蛋盒先凑满 10 颗，外面剩 3 颗，一眼就是 13！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "今晚在餐桌上，想想最想当哪种小管家：摆碗筷、分水果，还是给妈妈称轻重？",
+  "english_egg": "How many more to make ten? Let's count together!"
+}

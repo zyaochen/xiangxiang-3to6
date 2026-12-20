@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "在沙滩上画字母和汉字的小英雄",
+  "subtitle": "小哪吒连载③ · 故事一：火尖枪与神笔联手在暖暖沙地上画字，一个个方块字和字母都跳起舞",
+  "badge": "小哪吒 · 07",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "maliang", "label": "神笔马良"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "看我的火尖枪画个大太阳日字，再画一个像山峰的字母 M！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "神笔马良与想想",
+      "text": "一笔一画慢慢描，沙滩上的汉字和字母全变成会笑的小船啦！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果想想手里也有一支小小的树枝画笔，你最想在软软的沙滩上写下哪一个字呀？",
+  "english_egg": "Draw a sun, draw a star, letters dance on the sand!（画太阳画星星，字母在沙滩跳舞！）"
+}

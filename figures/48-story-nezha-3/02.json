@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "能坐十只小青蛙的荷叶渡船",
+  "subtitle": "小哪吒连载③ · 故事二：六只加四只、七只加三只，凑成十只小青蛙就能稳稳启航去唱歌",
+  "badge": "小哪吒 · 08",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "mermaid", "label": "小美人鱼"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "大荷叶船刚好坐十位小客人，左边七只小青蛙，右边还要请几只？",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想与小哪吒",
+      "text": "七和三是好朋友，正好凑成十！呱呱大合唱开船咯！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "如果荷叶渡船左边已经坐了六只小青蛙，想想算一算，右边还要跳上来几只才刚好十只呀？",
+  "english_egg": "Seven and three make ten, all aboard the lotus boat!（七加三等于十，荷叶船出发！）"
+}

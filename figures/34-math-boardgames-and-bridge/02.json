@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "十二生肖集市的周末家庭桌游夜",
+  "subtitle": "在灯笼暖光下和爸爸妈妈、生肖萌宠一起玩扑克凑十和拉密数字牌，赢了击掌输了也微笑",
+  "badge": "手绘桌游插画",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "zodiac_trio", "label": "十二生肖萌宠"},
+    {"kind": "mom_dad", "label": "爸爸妈妈"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哇，这一轮我出 6 配桌上的 4，刚好凑成 10！刚才输掉的那局我没哭哦！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "太棒啦！会凑十很厉害，输了能深呼吸再开一局的想想更厉害！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "周末桌游夜，想想想先挑战哪一款：德国心脏病拍铃铛、乌诺纸牌，还是扑克凑 10 钓鱼？",
+  "english_egg": "Your turn! Good game, let's play one more round!"
+}

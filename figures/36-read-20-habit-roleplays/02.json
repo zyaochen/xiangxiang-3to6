@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "动物小城的坏习惯变魔法小剧场",
+  "subtitle": "小火龙和兔警官跳跳在街口开演 3 分钟迷你剧，刷牙、收玩具和说对不起一下子变得好好玩",
+  "badge": "手绘剧场插画",
+  "backdrop": "animal_town",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "little_dragon", "label": "小火龙"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小火龙",
+      "text": "糟啦，牙齿城堡里躲了三只糖果小怪兽，我不会刷左上角怎么办呀？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "小火龙别怕，看我示范！张大嘴巴啊——我来帮兔警官一起抓怪兽！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "今晚睡前哪一只玩偶要出来请想想当小老师，教它一个超级厉害的好习惯魔法？",
+  "english_egg": "Magic time! Let's show the puppet how to do it!"
+}

@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "一叠便签纸玩转自然拼读：客厅里的 3 个爆笑拼词游戏",
+  "subtitle": "不买昂贵教具、不刷枯燥练习册，用家里随手可得的纸片把 CVC 和视觉词玩成派对",
+  "badge": "便签拼读卡",
+  "cards": [
+    {
+      "title": "魔法便签翻翻书",
+      "age": "4.5–6 岁",
+      "tone": "coral",
+      "icon": "book",
+      "props": "一叠彩色便签纸 + 粗马克笔",
+      "play": "右边固定写 -at，左边叠 6 张便利贴分别写 c/h/m/b/r/s，翻一页滑读一个词，瞬间读懂六连拍。",
+      "relay": "妈妈写词族底板 · 想想翻页当魔术师"
+    },
+    {
+      "title": "客厅视觉词苍蝇拍",
+      "age": "4.5–6 岁",
+      "tone": "blue",
+      "icon": "ball",
+      "props": "8 张视觉词便签 + 一把干净塑料拍或纸卷",
+      "play": "把 the/is/can/see 贴在地板上，妈妈喊一个词，想想冲过去啪一下拍中就赢得一颗星星贴纸。",
+      "relay": "妈妈喊词控节奏 · 爸爸假装慢半拍陪跑"
+    },
+    {
+      "title": "三步垫子声音滑梯",
+      "age": "4–5.5 岁",
+      "tone": "green",
+      "icon": "star",
+      "props": "三块毛巾或三张 A4 纸排成一列",
+      "play": "纸上写 b-u-g，想想跳一格喊一个音，跳完冲刺滑步连成整词 bug，用大肌肉记住拼合感。",
+      "relay": "爸爸负责当终点击掌怪 · 妈妈换字母卡"
+    }
+  ],
+  "pocket_phrase": "Blend it together! / Flip the card! / High five, word wizard!"
+}

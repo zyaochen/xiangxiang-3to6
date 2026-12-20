@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "5 岁冰雪勇气堡：《花木兰、冰雪小公主和背上小书包的想想》",
+  "subtitle": "换上合脚的小跑鞋、系好小小书包带，带着勇气和好奇心走向新的城堡大门",
+  "badge": "5 岁手绘场景",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mulan", "label": "花木兰"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {"speaker": "想想", "text": "原来我能自己看懂钟表指针、理好铅笔盒，上小学一点也不可怕！", "tone": "amber"},
+    {"speaker": "花木兰", "text": "勇敢不是不紧张，而是心里有点抖，还是昂起头迈出第一步！", "tone": "rose"}
+  ],
+  "story_prompt": "如果明天要去探险一座“小学新城堡”，想想最想往小书包里装哪三样小装备？",
+  "english_egg": "I am ready, I am brave, and I can ask for help!（我准备好了，我很勇敢，也会开口求助！）"
+}

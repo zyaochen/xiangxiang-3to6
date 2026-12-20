@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "3 岁暖暖帐篷夜：《布丁小熊的“我要自己来”》",
+  "subtitle": "睡前钻进客厅小帐篷，把白天的“不要”和分离想念，悄悄抱成软绵绵的晚安",
+  "badge": "3 岁手绘场景",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈爸爸"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {"speaker": "想想", "text": "妈妈你看，我给布丁扣好小扣子啦，明天还要自己穿鞋！", "tone": "amber"},
+    {"speaker": "妈妈爸爸", "text": "哇，小手真稳呀！慢慢来，妈妈就在旁边看着你。", "tone": "rose"}
+  ],
+  "story_prompt": "今天想想自己做成的一件小小事情是什么？睡前给小熊布丁也讲一讲吧！",
+  "english_egg": "I can do it myself! Take your time, sweetie!（我自己能行！慢慢来，宝贝！）"
+}

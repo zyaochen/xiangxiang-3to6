@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "水帘洞后面藏着一座安静的树洞图书馆",
+  "subtitle": "小悟空连载③ · 故事 1：爱闹腾的小悟空走进萤火虫树洞，学会把大嗓门调成悄悄话音量",
+  "badge": "小悟空连载③",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "wukong", "label": "小悟空"},
+    {"kind": "mermaid", "label": "小美人鱼"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "嘘——把说话旋钮拧到一格蚂蚁音量，书页里的小星星就会飞出来唱歌。",
+      "tone": "teal"
+    },
+    {
+      "speaker": "小悟空与想想",
+      "text": "原来安静不是憋得慌，轻轻翻页、放回原处，树洞图书馆比翻跟头还奇妙！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "走进图书馆的时候，想想的小脚丫和小嘴巴要调成哪一种可爱的「安静魔法模式」呀？",
+  "english_egg": "Quiet voice, gentle hands, turn the page!（轻轻说话，温柔翻页！）"
+}

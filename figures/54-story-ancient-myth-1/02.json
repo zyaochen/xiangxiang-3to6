@@ -1,0 +1,31 @@
+{
+  "type": "story_scene",
+  "title": "女娲姐姐在河边捏出会咯咯笑的小泥人",
+  "subtitle": "STAR-54 故事二：荷花池畔的金色软泥真好玩，女娲姐姐牵着想想的小手，揉出圆圆笑脸和爱跳舞的小泥人",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nuwa",
+      "label": "女娲姐姐"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "女娲姐姐",
+      "text": "揉一揉、捏一捏，再轻轻吹一口暖气——听，小泥人在咯咯笑呢！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想",
+      "text": "我要给每个小泥人都捏上不一样的小辫子，大家都独一无二！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果想想坐在荷花河边捏小泥人，最想给它捏什么样的小帽子和拿手本领？",
+  "english_egg": "Roll the clay, make a smiling friend!（揉揉软泥，捏个爱笑的小伙伴！）"
+}

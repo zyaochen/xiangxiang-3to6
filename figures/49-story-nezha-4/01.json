@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "小哪吒去雪国做客：暖融融的莲花汤圆",
+  "subtitle": "小哪吒连载④ · 故事 1：当风火轮的小火苗遇上冰雪小城堡，一锅甜甜的莲花汤圆暖了冬天",
+  "badge": "小哪吒连载④",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "我把风火轮调成最小档暖暖火，给雪国端来热腾腾的莲花汤圆啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "哇，踩在雪地毯上也不化掉，咬一口香甜暖乎乎，太神奇啦！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果想想今晚带着一篮小点心去冰雪小公主家做客，你会先敲敲门说什么礼貌悄悄话呀？",
+  "english_egg": "Warm and sweet, let's share a treat!（暖暖又甜甜，一起分享小点心！）"
+}

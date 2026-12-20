@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "大禹哥哥教我们：堵不如疏，挖条小渠引水走",
+  "subtitle": "STAR-55 故事二：草坪小溪涨满淘气的水宝宝，花木兰、小哪吒和想想跟着大禹哥哥挖出弯弯引水渠",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mulan",
+      "label": "花木兰"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "花木兰",
+      "text": "硬堵会把水宝宝气鼓鼓地逼溢出来，我们给它修一条滑滑梯小河道吧！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "哗啦啦！水宝宝唱着歌流进稻田和大海啦，连生气也可以慢慢疏通呢！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "心里攒了一肚子气鼓鼓的小情绪时，想想喜欢用哪种「小河道」帮它流走呀？",
+  "english_egg": "Don't block it, guide the water gently!（别硬堵，温柔引水向前走！）"
+}

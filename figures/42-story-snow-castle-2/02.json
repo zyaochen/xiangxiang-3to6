@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "《躲在雪松后面不敢打招呼的小鹿》",
+  "subtitle": "不用一下子很大声，先招招小手、点点头，就能交到第一位新朋友",
+  "badge": "冰雪城堡② · 故事二",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {"speaker": "兔警官跳跳", "text": "雪松后面露出一对晃呀晃的小鹿角，它也想一起玩！", "tone": "green"},
+    {"speaker": "想想", "text": "没关系，慢慢走出来，我们一起先挥挥小手说嗨！", "tone": "amber"}
+  ],
+  "story_prompt": "要是想想见到很喜欢又有点害羞的新朋友，除了大声说你好，还能先做什么动作？",
+  "english_egg": "Wave your hand, say hello slowly!（挥挥小手，慢慢说你好！）"
+}

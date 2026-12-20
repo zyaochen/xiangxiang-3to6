@@ -1,0 +1,31 @@
+{
+  "type": "story_scene",
+  "title": "花果山早操课：大圣教大家拉伸热身",
+  "subtitle": "STAR-53 故事一：阳光草坪上，小悟空带着想想和小猴子们伸伸懒腰、转转手腕、像大树一样踮脚呼吸",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "运动前先叫醒沉睡的小关节！举高高，像金箍棒一样往天上伸直！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想",
+      "text": "呼——我变成一棵长高高的小桃树啦，连脚趾头都在晒太阳呢！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "如果小悟空请想想领做早操的第四节，想想最想模仿哪种小动物来伸懒腰？",
+  "english_egg": "Stretch up high, touch your toes!（举高高伸展，摸摸小脚趾！）"
+}

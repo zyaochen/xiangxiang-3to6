@@ -1,0 +1,69 @@
+{
+  "type": "decision_tree",
+  "title": "想想妈妈快要发火时：30 秒温柔降温决策树",
+  "subtitle": "脾气涌到嗓子眼不是妈妈不够好，只是电量耗尽了——按这三步先救自己，再接住孩子",
+  "badge": "妈妈降温树",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "火气冲上头顶，先花 3 秒看现场安全吗？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "现场安全，但我自己快忍不住要吼了？",
+      "tone": "blue"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "有危险动作（冲马路/打人/摔硬物）？",
+      "tone": "coral"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "不小心已经吼出口，现在满心自责？",
+      "tone": "purple"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "按下“妈妈暂停键”：闭嘴呼气 6 秒 + 喝口水",
+      "detail": "直说“妈妈现在很生气，去客厅喝口水再回来抱你”，给孩子示范怎么管理大情绪",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "先稳稳抱住拦停动作，只用 5 个字短句",
+      "detail": "“手停下，不能打人。”不讲大道理、不翻旧账，等双方心跳降下来再谈",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "事后 3 句温柔修复，比从不发火更珍贵",
+      "detail": "“刚才妈妈声音太大吓到你了对不起，妈妈还是很爱你，我们一起想办法。”",
+      "tone": "green"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "避坑：气头上贴标签、威胁不要她或冷战",
+      "detail": "“再哭不要你了”“你怎么总这样”会伤到安全感，事后妈妈反而更内疚",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "安全但好气", "tone": "blue"},
+    {"from": "q1", "to": "q3", "label": "先护安全", "tone": "coral"},
+    {"from": "q1", "to": "q4", "label": "已吼完", "tone": "purple"},
+    {"from": "q2", "to": "r1", "label": "先救妈妈", "tone": "green"},
+    {"from": "q3", "to": "r2", "label": "短句定界", "tone": "green"},
+    {"from": "q4", "to": "r3", "label": "拥抱修复", "tone": "green"},
+    {"from": "q2", "to": "a1", "label": "坚决绕开", "tone": "red"}
+  ]
+}

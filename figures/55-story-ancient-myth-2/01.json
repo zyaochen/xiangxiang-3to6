@@ -1,0 +1,31 @@
+{
+  "type": "story_scene",
+  "title": "小小的精卫鸟，每天衔一颗彩石筑起温柔小岛",
+  "subtitle": "STAR-55 故事一：蔚蓝大海边，彩色羽毛的小精卫每天叼来一颗小石头，和小美人鱼、想想筑起海鸟歇脚岛",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "ocean_palace",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mermaid",
+      "label": "小美人鱼"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "哇，昨天还只有三颗贝壳石，今天小精卫已经把温柔小岛堆出水面啦！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想",
+      "text": "一天一颗小彩石，不着急也不放弃，海浪都在替我们轻轻唱歌呢！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "想想心里有没有一件「每天练一点点，慢慢就会变超棒」的小小梦想呀？",
+  "english_egg": "One tiny stone each day, never give up!（每天一颗小石子，永不放弃！）"
+}

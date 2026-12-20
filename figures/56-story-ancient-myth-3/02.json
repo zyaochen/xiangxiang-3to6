@@ -1,0 +1,31 @@
+{
+  "type": "story_scene",
+  "title": "仓颉爷爷看鸟脚印：原来汉字是一幅小画",
+  "subtitle": "STAR-56 故事二：彩虹林地的小溪边，马良挥起神笔陪想想把太阳、弯月、青山和火焰变成会发光的象形字",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "maliang",
+      "label": "神笔马良"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "神笔马良",
+      "text": "你看三座小山峰合起来就是「山」，弯弯的月牙画两笔就是「月」字！",
+      "tone": "purple"
+    },
+    {
+      "speaker": "想想",
+      "text": "哇，原来每一个中国字里都藏着一幅会呼吸的小小图画呀！",
+      "tone": "rose"
+    }
+  ],
+  "story_prompt": "「日、月、山、水、木、火」六个小画字里，想想觉得哪一个长得最像真的东西？",
+  "english_egg": "Sun, moon, mountain, every word is art!（日月山，每个字都是小画！）"
+}

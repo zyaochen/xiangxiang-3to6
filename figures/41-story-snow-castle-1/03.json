@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "《飘在半空中的云朵下午茶》",
+  "subtitle": "坐上软绵绵的棉花糖云桌，把谢谢、请和爱分给爸爸妈妈一人一口",
+  "badge": "冰雪城堡① · 故事三",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "mom_dad", "label": "爸爸妈妈"}
+  ],
+  "bubbles": [
+    {"speaker": "冰雪小公主", "text": "每说一句甜甜的谢谢，云朵茶桌就会再飘高一点点！", "tone": "blue"},
+    {"speaker": "爸爸妈妈", "text": "哇，想想泡的星星草莓茶是世界上最暖的味道！", "tone": "coral"}
+  ],
+  "story_prompt": "在飘来飘去的云朵茶会上，想想想先给爸爸妈妈端上一杯什么味道的魔法茶？",
+  "english_egg": "One cup for Mom, one cup for Dad!（一杯给妈妈，一杯给爸爸！）"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "轰隆隆！原来打雷是云朵在敲大鼓",
+  "subtitle": "小哪吒连载② · 故事三：雨夜里听见大鼓声别害怕，是云朵乐队在给口渴的小树浇水伴奏",
+  "badge": "小哪吒 · 06",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "听，咚咚轰隆隆！那是胖云朵在敲彩虹大鼓，给小花送雨水呢！",
+      "tone": "purple"
+    },
+    {
+      "speaker": "妈妈和想想",
+      "text": "躲进暖暖的小被窝听云朵音乐会，原来雷声一点也不可怕啦！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "下次外面下雨打雷的时候，想想愿不愿意跟着云朵大鼓的节拍，轻轻拍拍被子伴奏呀？",
+  "english_egg": "Boom goes the cloud drum, rain feeds the flowers!（云朵大鼓咚咚响，雨滴喂饱小花朵！）"
+}

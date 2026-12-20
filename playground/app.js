@@ -276,6 +276,31 @@
         if (tset.indexOf(tcand) === -1) tset.push(tcand);
       }
       choices = shuffle(tset).map(function (v) { return { label: String(v) + " 颗", val: v }; });
+    } else if (mathMode === "pattern") {
+      var sets = [
+        ["❄️", "⭐", "🪷", "🍑"],
+        ["🐰", "🐻", "🐵", "🐉"],
+        ["🍎", "🍓", "🍌", "🍇"]
+      ];
+      var iconsP = sets[randInt(0, sets.length - 1)];
+      var kinds = [
+        [iconsP[0], iconsP[1], iconsP[0], iconsP[1], iconsP[0], iconsP[1]],
+        [iconsP[0], iconsP[0], iconsP[1], iconsP[0], iconsP[0], iconsP[1]],
+        [iconsP[0], iconsP[1], iconsP[2], iconsP[0], iconsP[1], iconsP[2]]
+      ];
+      var seq = kinds[randInt(0, kinds.length - 1)];
+      mathAnswer = seq[5];
+      mathQEl.textContent = "大圣的七十二变规律暗号！看一看前五个，最后一个问号应该放谁呀？";
+      var row = document.createElement("div");
+      row.className = "pattern-row";
+      for (var k = 0; k < 6; k++) {
+        var box = document.createElement("div");
+        box.className = "pattern-cell" + (k === 5 ? " blank" : "");
+        box.textContent = k === 5 ? "?" : seq[k];
+        row.appendChild(box);
+      }
+      mathVisEl.appendChild(row);
+      choices = shuffle(iconsP).map(function (v) { return { label: v, val: v }; });
     } else {
       var hr = randInt(1, 12);
       var half = randInt(0, 1) === 1;
@@ -579,4 +604,60 @@
   });
 
   renderStars();
+
+  // ---------- 0. 82-Story Tonight Jukebox ----------
+  var allStories = Array.isArray(window.XIANGXIANG_STORIES) ? window.XIANGXIANG_STORIES : [];
+  var curStoryCat = "全部 82 篇";
+  var storyCatsEl = document.getElementById("story-cats");
+  var storyListEl = document.getElementById("story-list");
+  var tonightBox = document.getElementById("tonight-pick");
+
+  function getStoryCats() {
+    var seen = ["全部 82 篇"];
+    allStories.forEach(function (s) {
+      if (seen.indexOf(s.series) === -1) seen.push(s.series);
+    });
+    return seen;
+  }
+
+  function renderStoryLibrary() {
+    if (!storyCatsEl || !storyListEl) return;
+    storyCatsEl.innerHTML = "";
+    getStoryCats().forEach(function (cat) {
+      var b = document.createElement("button");
+      b.className = "chip" + (cat === curStoryCat ? " active" : "");
+      b.textContent = cat;
+      b.addEventListener("click", function () {
+        curStoryCat = cat;
+        renderStoryLibrary();
+      });
+      storyCatsEl.appendChild(b);
+    });
+    var filtered = curStoryCat === "全部 82 篇"
+      ? allStories
+      : allStories.filter(function (s) { return s.series === curStoryCat; });
+    storyListEl.innerHTML = filtered.map(function (s) {
+      return '<a class="story-card" href="' + s.url + '">' +
+        '<span class="story-tag">' + s.series + " · " + s.code + "</span>" +
+        '<div class="story-title">' + s.title + "</div>" +
+        '<div class="story-meta">点击直达正文与专属手绘插画 →</div>' +
+        "</a>";
+    }).join("");
+  }
+
+  var btnPickTonight = document.getElementById("btn-pick-tonight");
+  if (btnPickTonight && tonightBox && allStories.length) {
+    btnPickTonight.addEventListener("click", function () {
+      var s = allStories[randInt(0, allStories.length - 1)];
+      tonightBox.hidden = false;
+      tonightBox.innerHTML =
+        "<h3>🌙 今晚给想想讲这一篇吧：" + s.title + "</h3>" +
+        '<p style="margin:0 0 0.7rem;font-size:0.9rem;">所属系列：<strong>' + s.series +
+        "</strong>（" + s.code + "）· 约 6 分钟睡前故事 + 专属手绘插画 + 互动提问</p>" +
+        '<a class="primary-btn" style="display:inline-block;text-decoration:none;" href="' +
+        s.url + '">📖 立刻打开开始念故事 →</a>';
+      playChime(784, 0.22);
+    });
+  }
+  renderStoryLibrary();
 })();

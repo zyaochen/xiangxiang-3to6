@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "妈妈口袋里的三颗隐形星光抱抱",
+  "subtitle": "星光森林连载① · 故事三：清晨挥手告别、午睡翻身和放学门口，三颗暖星光一直陪着想想",
+  "badge": "星光森林 · 03",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈",
+      "text": "一颗放进小口袋，一颗藏在手心里，想妈妈时就按一按。",
+      "tone": "rose"
+    },
+    {
+      "speaker": "想想与小熊布丁",
+      "text": "摸摸口袋暖呼呼的，等太阳公公下班，妈妈就会来接我啦！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "明天出门前，想想最想把妈妈的哪一颗隐形星光抱抱装进衣兜里带去玩呀？",
+  "english_egg": "A pocket hug stays warm all day!（口袋里的抱抱，暖一整天！）"
+}

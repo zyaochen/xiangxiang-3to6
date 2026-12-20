@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "元宵花灯夜：兔子灯笼猜三个趣味灯谜",
+  "subtitle": "中国节日连载①·故事二：圆滚滚的芝麻汤圆飘着甜香，提着灯笼一起动脑筋",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"},
+    {"kind": "change", "label": "嫦娥姐姐"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "白白胖胖浮水里，咬开流出一口香芝麻——想想猜猜这是谁呀？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "嫦娥姐姐",
+      "text": "答对啦！奖励一盏小兔子花灯，陪你把元宵夜照得暖烘烘！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "元宵节的花灯街上有小兔子灯、锦鲤灯和荷花灯，想想今晚想提哪一盏走在爸爸妈妈中间呢？",
+  "english_egg": "Little lantern, glow so bright!（小小灯笼，亮得真温暖！）"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "软软的筋斗云变成晚安小被子",
+  "subtitle": "STAR-53 故事三：月亮挂上星光夜空，小悟空把白蓬蓬的筋斗云抖成暖烘烘的小被子，盖在想想身上",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "moon_palace",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "变！筋斗云今晚不翻跟头啦，变成带着晒太阳香味的软绵绵云朵被！",
+      "tone": "purple"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "晚安，勇敢跑跳了一整天的想想，和星星月亮一起做个甜甜的梦吧。",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果筋斗云变成想想的小被子，想想希望它闻起来像棉花糖、草莓还是暖牛奶？",
+  "english_egg": "Soft cloud blanket, sweet dreams!（软软云朵被，做个甜甜的梦！）"
+}

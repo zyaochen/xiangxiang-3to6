@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "写给妈妈的月宫树洞：《嫦娥姐姐的云朵抱枕与暖茶》",
+  "subtitle": "白天忙了一整天、委屈也攒了一小筐，今晚换月亮和家人把想想妈妈轻轻抱进怀里",
+  "badge": "妈妈情绪树洞",
+  "backdrop": "moon_palace",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈爸爸"},
+    {"kind": "change", "label": "嫦娥姐姐"}
+  ],
+  "bubbles": [
+    {"speaker": "嫦娥姐姐", "text": "妈妈今天已经做得够好啦，先把桂花热茶端起来喘口气吧！", "tone": "purple"},
+    {"speaker": "想想", "text": "妈妈累了我就当小棉袄，爸爸负责洗碗，我负责给妈妈亲亲！", "tone": "amber"}
+  ],
+  "story_prompt": "今晚睡前换想想来当“照顾妈妈的小天使”，给辛苦一天的妈妈捶捶背或讲句甜甜的话吧！",
+  "english_egg": "Mommy, take a break! You did a great job today!（妈妈歇一会儿吧！你今天已经超棒啦！）"
+}

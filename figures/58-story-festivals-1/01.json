@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "除夕红灯集市与爱吃甜糖的小年兽",
+  "subtitle": "中国节日连载①·故事一：红灯笼暖融融，原来小年兽只是孤单想讨一颗桂花糖",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "zodiac_market",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "little_dragon", "label": "小年兽团团"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小年兽团团",
+      "text": "呜呜，我不是来吓人的，山洞太冷了，我闻到街上麦芽糖好香呀……",
+      "tone": "green"
+    },
+    {
+      "speaker": "想想与爸妈",
+      "text": "别怕红灯笼！给你一颗甜滋滋的大白兔糖，留下来一起贴福字吧！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "如果除夕夜有一只圆滚滚的小年兽敲响咱们家门，想想你想请它吃哪一道香喷喷的年夜饭呀？",
+  "english_egg": "Happy New Year! Sweet candy for you!（新年快乐！送你甜甜的糖！）"
+}

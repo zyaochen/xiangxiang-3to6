@@ -1,0 +1,25 @@
+{
+  "type": "story_scene",
+  "title": "跑太快的风火轮学会轻轻刹车",
+  "subtitle": "小哪吒连载① · 故事一：草地上的小蜗牛差点被吹翻，想想教小哪吒练会三拍温柔刹车",
+  "badge": "小哪吒 · 01",
+  "backdrop": "park_meadow",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "哎呀差点撞到小花！一二三收火苗，风火轮也会轻轻停住啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "跑得快很厉害，能稳稳停在小蜗牛面前，才是真正的小英雄！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "如果想想的脚底下也有一对风火轮，看到路口的小猫咪时，你想用什么手势喊刹车呀？",
+  "english_egg": "Zoom fast, stop soft, safe and sound!（跑得快，停得轻，稳稳又安全！）"
+}

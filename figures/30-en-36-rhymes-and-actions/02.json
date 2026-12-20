@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "彩虹森林音乐会：兔警官跳跳和小熊布丁的童谣手势舞",
+  "subtitle": "小手一开一合、膝盖点一点、原地转个圈，36 首经典英文童谣变成全家大笑的客厅派对",
+  "badge": "童谣手绘",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {"speaker": "兔警官跳跳", "text": "Head, shoulders, knees and toes! 快跟上节拍！", "tone": "blue"},
+    {"speaker": "小熊布丁", "text": "唱完 Five Little Ducks，咱们一起数数小鸭子回家！", "tone": "amber"}
+  ],
+  "story_prompt": "这个月的新童谣里，哪一个搞笑动作让想想笑得直打滚？今晚再演一遍吧！",
+  "english_egg": "Row, row, row your boat, gently down the stream!（划呀划小船，轻轻顺水漂！）"
+}

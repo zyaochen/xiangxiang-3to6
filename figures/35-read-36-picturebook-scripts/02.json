@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "小帐篷里的绘本提问魔法夜",
+  "subtitle": "暖黄串灯下，想想抱着小熊布丁和爸爸妈妈翻开绘本，用两个好玩的问题打开整座故事宇宙",
+  "badge": "手绘共读插画",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "bear_pudding", "label": "小熊布丁"},
+    {"kind": "mom_dad", "label": "妈妈爸爸"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈爸爸",
+      "text": "哇，你看毛毛虫星期六吃了这么多好吃的，猜猜它明天肚子会怎么样？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想",
+      "text": "它会肚子痛得打滚！然后啃一片绿绿的叶子，变身成大蝴蝶飞走！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今晚钻进小帐篷，想想最想先翻开哪一本绘本，让小熊布丁坐在你左边一起听？",
+  "english_egg": "What do you think happens next? Let's turn the page!"
+}

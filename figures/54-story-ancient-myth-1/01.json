@@ -1,0 +1,31 @@
+{
+  "type": "story_scene",
+  "title": "大巨人盘古伸懒腰，变出高山、小河和微风",
+  "subtitle": "STAR-54 故事一：云朵大鸡蛋慢慢舒展开，盘古伯伯温柔地伸了个大懒腰，化作青翠山峦、清亮小河与晚风",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哇！盘古伯伯深吸一口气轻轻吹出来，变成软绵绵的彩虹微风啦！",
+      "tone": "teal"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "我听见小河哗啦啦在唱摇篮曲，好像盘古伯伯在轻轻拍我们睡觉呢！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "高山、小河、太阳、月亮和微风里，想想觉得盘古伯伯留下的哪一份礼物最温柔？",
+  "english_egg": "Big stretch! Hello mountains and breeze!（伸大懒腰！你好高山和微风！）"
+}

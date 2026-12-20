@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "合上英文绘本还能玩 3 分钟：三个零道具共读演戏卡",
+  "subtitle": "不默写、不翻译，用客厅里的被子、纸箱和玩偶把书里的高频句演进生活",
+  "badge": "英文共读游戏卡",
+  "cards": [
+    {
+      "title": "纸箱快递动物园",
+      "age": "3–4.5 岁",
+      "tone": "coral",
+      "icon": "book",
+      "props": "快递空纸箱 + 3 只毛绒玩偶",
+      "play": "演《Dear Zoo》：妈妈把玩偶藏进箱子，想想边掀盖边喊「Too big / Too scary / Just right!」。",
+      "relay": "妈妈当快递员 · 爸爸演躲在箱里的动物"
+    },
+    {
+      "title": "小猪小象对话剧场",
+      "age": "4–5.5 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "两种颜色便利贴或头箍",
+      "play": "演《Elephant & Piggie》：大字气泡一人一句夸张读，把 Wait / Share / Let's go 演成全家笑场秀。",
+      "relay": "想想演小猪 · 妈妈爸爸轮流演稳重小象"
+    },
+    {
+      "title": "五页小小播音员",
+      "age": "5–6 岁",
+      "tone": "green",
+      "icon": "star",
+      "props": "1 本甜区分级书 + 录音小贴纸",
+      "play": "妈妈读旁白、想想包办角色对白，读完选最得意的一页录给爸爸下班听，贴一颗故事星。",
+      "relay": "妈妈指读搭桥 · 爸爸当头号粉丝点评夸奖"
+    }
+  ],
+  "pocket_phrase": "What do you see? / Whose turn is it? / Let's act it out together!"
+}

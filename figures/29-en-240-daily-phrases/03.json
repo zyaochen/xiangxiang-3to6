@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "妈妈说生活英语不卡壳三招：忘词也不慌，笑着照样说",
+  "subtitle": "启蒙拼的不是完美母语腔，而是妈妈放松的笑脸和每天出现十次的真实生活场景",
+  "badge": "妈妈减负卡",
+  "cards": [
+    {
+      "title": "冰箱便签 5 句法",
+      "age": "3–6 岁通用",
+      "tone": "amber",
+      "icon": "book",
+      "props": "一张便签纸 + 磁铁贴在冰箱或浴室门",
+      "play": "每月只挑 1 个场景，先圈出 5 句最顺口的贴在眼前，扫一眼就能脱口而出，熟了再换下 5 句。",
+      "relay": "妈妈负责白天固定句 · 爸爸晚上接着复现"
+    },
+    {
+      "title": "三明治温柔重铸",
+      "age": "3–6 岁通用",
+      "tone": "coral",
+      "icon": "star",
+      "props": "零道具，只要一颗不纠错的松弛心",
+      "play": "想想说“Me want apple”或用中文答，别打断纠错，笑着回一句“Oh, you want an apple! Here you go!”。",
+      "relay": "先接住心意 · 再给正确示范 · 绝不逼跟读"
+    },
+    {
+      "title": "卡壳就用动作演",
+      "age": "3–6 岁通用",
+      "tone": "blue",
+      "icon": "clock",
+      "props": "双手比划 + 夸张表情 + 拟声词",
+      "play": "一时想不起整句，只蹦关键词配动作（“Hot! Blow, blow!”），事后再翻本篇速查表补一句就好。",
+      "relay": "爸爸妈妈互相递台阶 · 一起笑着查单词"
+    }
+  ],
+  "pocket_phrase": "Let's check together! / One more try! / You did it!"
+}

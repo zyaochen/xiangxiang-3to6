@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "草地阳光野餐与布丁熊的彩虹餐盘",
+  "subtitle": "在草地上跑完两大圈、晒满自然光，爸爸妈妈和想想一起摆出五颜六色的健康小加餐",
+  "badge": "户外与饮食场景",
+  "backdrop": "park_meadow",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈和爸爸",
+      "text": "今天在树荫草地攒够两小时阳光啦，来看看咱们彩虹餐盒里有几种颜色！",
+      "tone": "green"
+    },
+    {
+      "speaker": "想想",
+      "text": "我先请小熊布丁吃一口小番茄，再吃绿色的西兰花小树！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "今天的彩虹餐盘里，想想想挑哪三种颜色的蔬菜和水果组成自己的能量小拼盘呢？",
+  "english_egg": "Eat the rainbow, play in the sun, sleep tight tonight!（吃出彩虹，晒足太阳，今晚睡香香！）"
+}

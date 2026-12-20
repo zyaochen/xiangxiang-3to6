@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "公园草地上的风火轮与筋斗云体能赛",
+  "subtitle": "小哪吒带想想练平衡跨步，小悟空领着玩草地障碍跑，阳光下把能量满满充进身体里",
+  "badge": "四季户外场景",
+  "backdrop": "park_meadow",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "wukong", "label": "小悟空"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "双臂展开像风火轮，顺着树叶直线稳稳走十步不摇晃！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "跳完这排草地小石头，咱们去大树下喝口温水歇一歇！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "今天的天气最适合去公园草地玩哪一个闯关游戏？是学小哪吒走直线，还是学小悟空跳石头阵？",
+  "english_egg": "Jump high, land soft! Bend your knees!（跳高高，轻轻落！膝盖弯一弯！）"
+}

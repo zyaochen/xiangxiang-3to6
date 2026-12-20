@@ -1,0 +1,79 @@
+{
+  "type": "log_tape",
+  "title": "凑十法 8 + 5 = 13 怎么不用死背？两张十格阵一眼看穿",
+  "subtitle": "把 5 拆成「补满 8 需要的 2」和「剩下的 3」，先装满第一盒 10 颗，再看第二盒 3 颗",
+  "badge": "凑十法具象图",
+  "panels": [
+    {
+      "label": "第一步：原本第一盒有 8 颗红莓（空 2 格），旁边小碟里有 5 颗蓝莓",
+      "replicas": [
+        {
+          "label": "第一盒十格阵",
+          "role": "8 红 + 2 空",
+          "tone": "coral",
+          "entries": [
+            {"idx": 1, "cmd": "红莓", "state": "committed"},
+            {"idx": 2, "cmd": "红莓", "state": "committed"},
+            {"idx": 3, "cmd": "红莓", "state": "committed"},
+            {"idx": 4, "cmd": "红莓", "state": "committed"},
+            {"idx": 5, "cmd": "红莓", "state": "committed"},
+            {"idx": 6, "cmd": "红莓", "state": "committed"},
+            {"idx": 7, "cmd": "红莓", "state": "committed"},
+            {"idx": 8, "cmd": "红莓", "state": "committed"},
+            {"idx": 9, "cmd": "空位", "state": "ghost"},
+            {"idx": 10, "cmd": "空位", "state": "ghost"}
+          ]
+        },
+        {
+          "label": "旁边小碟子",
+          "role": "待搬 5 蓝",
+          "tone": "blue",
+          "entries": [
+            {"idx": 1, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 2, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 3, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 4, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 5, "cmd": "蓝莓", "state": "uncommitted"}
+          ]
+        }
+      ],
+      "callout": "先问想想：「第一盒还差几颗就满 10 啦？」孩子扫一眼空位立刻答「差 2 颗！」"
+    },
+    {
+      "label": "第二步：从 5 颗蓝莓里搬 2 颗填满第一盒成 10，第二盒放剩下的 3 颗 → 10 + 3 = 13",
+      "replicas": [
+        {
+          "label": "第一盒满 10",
+          "role": "8 红 + 2 蓝 = 10",
+          "tone": "green",
+          "entries": [
+            {"idx": 1, "cmd": "红莓", "state": "committed"},
+            {"idx": 2, "cmd": "红莓", "state": "committed"},
+            {"idx": 3, "cmd": "红莓", "state": "committed"},
+            {"idx": 4, "cmd": "红莓", "state": "committed"},
+            {"idx": 5, "cmd": "红莓", "state": "committed"},
+            {"idx": 6, "cmd": "红莓", "state": "committed"},
+            {"idx": 7, "cmd": "红莓", "state": "committed"},
+            {"idx": 8, "cmd": "红莓", "state": "committed"},
+            {"idx": 9, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 10, "cmd": "蓝莓", "state": "uncommitted"}
+          ]
+        },
+        {
+          "label": "第二盒剩 3",
+          "role": "余下 3 蓝 = 3",
+          "tone": "purple",
+          "entries": [
+            {"idx": 11, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 12, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 13, "cmd": "蓝莓", "state": "uncommitted"},
+            {"idx": 14, "cmd": "空位", "state": "ghost"},
+            {"idx": 15, "cmd": "空位", "state": "ghost"}
+          ]
+        }
+      ],
+      "callout": "5 被动手拆成 2 和 3，第一盒凑成一整十，外面露着 3，10 加 3 等于 13 完全不用掰手指！"
+    }
+  ],
+  "note": "「破十法」如 13-5 同理反过来操作：先拿走第二盒零头 3，再从满 10 盒拿走 2，剩 8 一目了然。"
+}

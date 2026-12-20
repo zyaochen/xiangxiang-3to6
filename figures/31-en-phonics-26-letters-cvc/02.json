@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "彩虹森林的魔法字母树：马良画下小精灵，冰雪小公主变出 CVC 滑梯",
+  "subtitle": "s-a-t 滑在一起变成 sat，c-a-t 跳出来变成一只戴蝴蝶结的小花猫",
+  "badge": "拼读手绘",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "maliang", "label": "马良"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {"speaker": "马良", "text": "画一只 /s/ 小蛇和 /æ/ 红苹果，它们滑在一起就变魔术！", "tone": "amber"},
+    {"speaker": "冰雪小公主", "text": "c-a-t, cat! A fat cat sat on a red mat!", "tone": "blue"}
+  ],
+  "story_prompt": "今天想请马良的神笔画哪一个 CVC 词族小动物？我们一起用便签纸拼出来吧！",
+  "english_egg": "Sound it out and slide! c-a-t makes cat!（发出来滑一滑，变出小猫咪！）"
+}

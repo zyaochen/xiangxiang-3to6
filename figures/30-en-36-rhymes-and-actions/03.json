@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "一首童谣玩满一整月：妈妈零备课的三种磨耳朵花样",
+  "subtitle": "不必天天换新歌，把同一首童谣用慢速、手偶和生活暗号翻出花，语感吸收快三倍",
+  "badge": "磨耳朵玩法卡",
+  "cards": [
+    {
+      "title": "蜗牛与猎豹变速唱",
+      "age": "3–6 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "无需道具，靠爸爸妈妈人声控速",
+      "play": "先像树懒一样超慢唱一遍看清手势，再像小火箭加速唱一遍，笑场越厉害记得越牢。",
+      "relay": "妈妈领唱蜗牛版 · 爸爸带跳火箭版"
+    },
+    {
+      "title": "留白接龙小话筒",
+      "age": "3.5–6 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "一根饭勺或纸筒假装舞台麦克风",
+      "play": "唱到每句最后一个押韵词突然消音递话筒，让想想补出 star / toes / duck，零压力开口。",
+      "relay": "妈妈递话筒留白 · 爸爸在台下鼓掌欢呼"
+    },
+    {
+      "title": "歌词变身生活口令",
+      "age": "3–6 岁",
+      "tone": "green",
+      "icon": "clock",
+      "props": "洗澡、出门、睡前三个固定生活瞬间",
+      "play": "下雨天哼 Rain Rain Go Away，划浴缸唱 Row Your Boat，把儿歌里的句子直接拿来当日常对话。",
+      "relay": "白天妈妈顺手带出 · 睡前全家回顾哼一遍"
+    }
+  ],
+  "pocket_phrase": "Slowly like a snail! / Faster now! / Your turn to sing!"
+}

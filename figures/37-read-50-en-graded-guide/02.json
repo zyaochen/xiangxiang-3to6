@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "海底水晶书屋的英文故事派对",
+  "subtitle": "小美人鱼带来翻翻贝壳书，冰雪小公主举起星光灯，陪想想一起演活书里的句子",
+  "badge": "英文共读场景",
+  "backdrop": "ocean_palace",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mermaid", "label": "小美人鱼"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小美人鱼",
+      "text": "Open the shell! What do you see inside the blue book?",
+      "tone": "teal"
+    },
+    {
+      "speaker": "想想",
+      "text": "I see a red crab and a big whale! Look, it can jump!",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果小美人鱼和冰雪小公主今晚来家里借书，想想最想从书架上抽哪一本英文绘本演给她们看？",
+  "english_egg": "Turn the page! What comes next?（翻一页吧！接下来会是谁出场呀？）"
+}

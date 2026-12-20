@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "4 岁奇想森林：《冰雪小公主、小悟空和会提问的树》",
+  "subtitle": "在 4 岁的彩虹森林里，每一个“为什么”都能点亮一片会发光的新树叶",
+  "badge": "4 岁手绘场景",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "wukong", "label": "小悟空"}
+  ],
+  "bubbles": [
+    {"speaker": "想想", "text": "为什么树叶秋天会变黄？小悟空你用火眼金睛看一看呀！", "tone": "amber"},
+    {"speaker": "冰雪小公主", "text": "让我们先猜三个答案，再去风里找一片金黄树叶问问它！", "tone": "blue"}
+  ],
+  "story_prompt": "今天想想脑子里冒出了哪一个最奇妙的“为什么”？先自己猜猜看再和妈妈一起查吧！",
+  "english_egg": "Why is the leaf yellow? Let's guess and find out together!（叶子为什么变黄啦？一起猜猜再找答案吧！）"
+}

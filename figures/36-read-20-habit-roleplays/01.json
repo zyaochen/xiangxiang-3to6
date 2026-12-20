@@ -1,0 +1,56 @@
+{
+  "type": "decision_tree",
+  "title": "催了十遍还不动？从「吼叫讲道理」切换到「3 分钟玩偶魔法剧场」",
+  "subtitle": "3–6 岁前额叶尚未成熟，道理进不了情绪风暴，但玩偶开口演 1 分钟就能笑着接招",
+  "badge": "坏习惯转化",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "想想拒绝刷牙、磨蹭不收玩具或闹脾气，妈妈怎么开场？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "随手拎起小熊布丁或伸出手指变魔法伙伴，谁来做主角？",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "连环催促讲大道理 / 提高音量吼叫",
+      "detail": "孩子瞬间启动防御或对抗，双方越催越急，最后演变成眼泪和愧疚。",
+      "tone": "red"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "玩偶演「比想想还迷糊的笨小孩」",
+      "detail": "小哪吒故意找不到牙刷或乱扔积木，请想想当小老师亲自示范救场。",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "给任务套上 3 分钟魔法剧情与倒计时",
+      "detail": "把收玩具变成送小汽车回魔法车库、刷牙变成抓糖果怪兽，笑着通关。",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "立刻具体表扬行动 + 击掌盖星章",
+      "detail": "收尾夸具体行为（「刚才自己把绿菜嚼咔嚓响啦」），让好习惯变成自豪感。",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "a1", "label": "硬碰硬催促", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "切入剧场频道", "tone": "green"},
+    {"from": "q2", "to": "r1", "label": "反向请教", "tone": "blue"},
+    {"from": "q2", "to": "r2", "label": "魔法剧情", "tone": "amber"},
+    {"from": "r1", "to": "r3", "label": "笑着配合", "tone": "green"},
+    {"from": "r2", "to": "r3", "label": "轻松通关", "tone": "green"}
+  ]
+}

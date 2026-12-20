@@ -1,0 +1,25 @@
+{
+  "type": "story_scene",
+  "title": "练出火眼金睛！花果山找不同大挑战",
+  "subtitle": "小悟空连载② · 故事 1：从上往下、从左往右慢慢看，想想和小悟空发现藏在画里的三个秘密",
+  "badge": "小悟空连载②",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "wukong", "label": "小悟空"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "呀！两张花果山藏宝图看着一模一样，俺的火眼金睛怎么越急越花呀！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想",
+      "text": "慢慢扫描不心急：先看天上云朵，再看大桃树，最后数石桥栏杆！",
+      "tone": "green"
+    }
+  ],
+  "story_prompt": "看两幅长得好像的图画时，想想会先从哪一个角落开始像小探照灯一样慢慢找不同呢？",
+  "english_egg": "Look up, look down, three differences found!（看看上看看下，找出三处不同！）"
+}

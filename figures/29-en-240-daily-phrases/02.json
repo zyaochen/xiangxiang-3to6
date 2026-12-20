@@ -1,0 +1,18 @@
+{
+  "type": "story_scene",
+  "title": "雪城堡里的晨间问候：生活英语藏在每一杯暖暖热可可里",
+  "subtitle": "不用翻教材，冰雪小公主和小熊布丁陪想想把穿衣、洗手、道晚安说成甜甜的魔法口令",
+  "badge": "场景手绘",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "bear_pudding", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {"speaker": "冰雪小公主", "text": "Good morning! Zip up your warm coat!", "tone": "blue"},
+    {"speaker": "小熊布丁", "text": "Careful, it's hot! 吹一吹热可可再喝哟！", "tone": "amber"}
+  ],
+  "story_prompt": "今晚睡前和想想约定一句明天早上专用的英文起床暗号吧！",
+  "english_egg": "Rise and shine! One big hug, then socks on!（太阳晒屁股啦！抱一下再穿袜子！）"
+}

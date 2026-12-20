@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "冬至雪夜与腊八香：热腾腾的团圆饺子锅",
+  "subtitle": "十二生肖连载·故事三：窗外雪花轻轻飘，屋里包出一排胖元宝饺子配八宝甜粥",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈和爸爸",
+      "text": "冬至吃饺子，耳朵暖烘烘！来，想想帮忙捏个胖乎乎的小月牙饺子吧！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "外面的雪花静静落，屋里的腊八粥和热饺子冒着白气，真是最暖的冬天！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "想想亲手捏的小饺子像小月亮还是小元宝呀？你想把里面包进香香的虾仁馅，还是甜甜的红豆馅呢？",
+  "english_egg": "Warm dumplings on a snowy night!（下雪的夜晚，吃热腾腾的饺子！）"
+}

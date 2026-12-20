@@ -1,0 +1,17 @@
+{
+  "type": "story_scene",
+  "title": "《丢了最后一个音符的冰晶音乐盒》",
+  "subtitle": "顺着叮叮咚咚的脚印找回害羞的小音符，原来它躲在温柔的笑声里",
+  "badge": "冰雪城堡② · 故事一",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"}
+  ],
+  "bubbles": [
+    {"speaker": "冰雪小公主", "text": "音乐盒唱到第七声就停啦，最后一个小音符藏在哪？", "tone": "blue"},
+    {"speaker": "想想", "text": "叮咚！我听见它在冰柱后面轻轻哼歌，快出来吧！", "tone": "purple"}
+  ],
+  "story_prompt": "想想闭上眼睛听一听，现在家里最温柔的声音是什么呀？像不像一个小音符？",
+  "english_egg": "Listen close, find the last sweet note!（仔细听，找到最后一个甜音符！）"
+}

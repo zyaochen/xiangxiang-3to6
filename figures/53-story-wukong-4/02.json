@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "输了也击掌的白龙马森林跑步赛",
+  "subtitle": "STAR-53 故事二：森林草坪吹起加油哨，和兔警官跳跳、小白龙马跑完一圈，终点不是第一名而是响亮击掌",
+  "badge": "手绘睡前故事插画",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "滴——！白龙马跑得飞快，可想想摔个小屁墩又爬起来，才是勇敢冠军！",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "来，啪叽击个掌！明天我们再跑一次，风儿都在给我们鼓掌呢！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "跑步比赛没有拿到第一名时，想想想对自己和小白龙马说一句什么暖心话？",
+  "english_egg": "Good game! High five, friend!（跑得真棒！击个掌吧，好朋友！）"
+}
