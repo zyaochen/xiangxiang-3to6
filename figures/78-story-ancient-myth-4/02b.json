@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "《森林里会发光的九色鹿 · 暖心尾声",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nine_deer",
+      "label": "九色鹿"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "对不起，我刚才差点动摇了，幸好想想提醒了我！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "九色鹿",
+      "text": "再滑两次滑梯就回家",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小浣熊差点被大糖果诱惑，幸好想想和跳跳轻轻拉住了它。",
+  "english_egg": "Pinky promise, keep it true!（拉钩约定，一定算数！）",
+  "layout": "stage"
+}

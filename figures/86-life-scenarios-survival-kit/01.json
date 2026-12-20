@@ -1,0 +1,19 @@
+{
+  "type": "story_scene",
+  "title": "亲亲手心魔法：想想背起小书包勇敢走向幼儿园",
+  "subtitle": "提前 30 天游戏预演 + 固定再见仪式，把未知焦虑变成安心期待",
+  "badge": "生活通关",
+  "backdrop": "meadow",
+  "props": ["hearts"],
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom", "label": "想想妈妈"},
+    {"kind": "pudding_bear", "label": "小熊布丁"}
+  ],
+  "bubbles": [
+    {"speaker": "想想妈妈", "text": "妈妈亲一下左手心！下午吃完小点心我第一个来接你！", "tone": "coral"},
+    {"speaker": "想想", "text": "我把妈妈的亲亲放进小口袋，想妈妈就打开看一看！", "tone": "blue"}
+  ],
+  "story_prompt": "明天背上小书包出门时，想想想用「亲亲手心」还是「碰碰小额头」当告别暗号？",
+  "english_egg": "Mommy always comes back!（妈妈永远会准时回来接你！）"
+}

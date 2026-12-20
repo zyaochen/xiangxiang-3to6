@@ -402,3 +402,76 @@ body {
   background: #fcfbf7;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
+
+/* Mobile-friendly responsive tables for dense vocabulary / Hanzi / phrase decks */
+.md-typeset__table {
+  width: 100%;
+  max-width: 100%;
+}
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+  vertical-align: top;
+}
+@media screen and (max-width: 720px) {
+  .md-typeset table:not([class]) {
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    padding: 0.42rem 0.5rem;
+    word-break: break-word;
+  }
+}
+
+/* Book-grade A4 Print Stylesheet (clean PDF / home printer output) */
+@media print {
+  .md-header,
+  .md-banner,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .site-read-progress,
+  .pg-hero-wrap,
+  .headerlink {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1f2430 !important;
+  }
+  .md-main__inner,
+  .md-content,
+  .md-content__inner {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  .md-typeset {
+    font-size: 10.5pt !important;
+    line-height: 1.72 !important;
+    color: #1f2430 !important;
+  }
+  .md-typeset h1,
+  .md-typeset h2,
+  .md-typeset h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    background: none !important;
+  }
+  .md-typeset p > img:only-child,
+  .md-typeset blockquote,
+  .md-typeset table:not([class]) tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .md-typeset p > img:only-child {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+    max-width: 100% !important;
+  }
+}

@@ -73,10 +73,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "47-pe-sensory-and-balance",
+            "slug": "48-pe-sensory-and-balance",
             "focus": "客厅枕头山前庭与本体觉平衡",
         },
-        "story_chapters": ["54-story-cozy-home-1", "61-story-snow-castle-1"],
+        "story_chapters": ["55-story-cozy-home-1", "62-story-snow-castle-1"],
         "science_exp": "S01 橘子救生衣（浮与沉）",
         "milestones": [
             "建立睡前固定阅读与拥抱仪式",
@@ -122,10 +122,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "53-pe-eyes-sleep-nutrition",
+            "slug": "54-pe-eyes-sleep-nutrition",
             "focus": "每天 2 小时自然光户外 + 11 小时好眠",
         },
-        "story_chapters": ["55-story-en-magic-1", "66-story-nezha-1"],
+        "story_chapters": ["56-story-en-magic-1", "67-story-nezha-1"],
         "science_exp": "S04 会走路的彩虹水",
         "milestones": [
             "能在冷静安全岛吹泡泡降温",
@@ -176,10 +176,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "48-pe-run-jump-coordination",
+            "slug": "49-pe-run-jump-coordination",
             "focus": "双脚连续跳与滑步车起步",
         },
-        "story_chapters": ["57-story-math-treasures-1", "63-story-animal-town-1"],
+        "story_chapters": ["58-story-math-treasures-1", "64-story-animal-town-1"],
         "science_exp": "S05 小苏打彩虹火山",
         "milestones": [
             "用固定告别仪式平稳应对入园分离",
@@ -225,10 +225,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "51-pe-36m-seasonal-plan",
+            "slug": "52-pe-36m-seasonal-plan",
             "focus": "公园抛接软球与四季户外探索",
         },
-        "story_chapters": ["64-story-ocean-mermaid-1", "70-story-wukong-1"],
+        "story_chapters": ["65-story-ocean-mermaid-1", "71-story-wukong-1"],
         "science_exp": "S06 逃跑的胡椒粉细菌",
         "milestones": [
             "完成第一年 200 个生活英文高频词浸泡",
@@ -274,10 +274,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "52-pe-girl-grace-and-5-skills",
+            "slug": "53-pe-girl-grace-and-5-skills",
             "focus": "单手拍球启蒙与核心平衡",
         },
-        "story_chapters": ["62-story-snow-castle-2", "67-story-nezha-2"],
+        "story_chapters": ["63-story-snow-castle-2", "68-story-nezha-2"],
         "science_exp": "S08 一根棉线钓起冰块",
         "milestones": [
             "被抢玩具时会大声说「我在玩，等我玩完给你」",
@@ -323,10 +323,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "49-pe-rhythm-flexibility-dance",
+            "slug": "50-pe-rhythm-flexibility-dance",
             "focus": "安全韵律拉伸（严守禁强制下腰红线）",
         },
-        "story_chapters": ["65-story-magic-forest-1", "71-story-wukong-2"],
+        "story_chapters": ["66-story-magic-forest-1", "72-story-wukong-2"],
         "science_exp": "S09 磁铁寻宝大迷宫",
         "milestones": [
             "能用「谁-难题-办法-结局」编一个 1 分钟小故事",
@@ -372,10 +372,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "49-pe-rhythm-flexibility-dance",
+            "slug": "50-pe-rhythm-flexibility-dance",
             "focus": "无绳空跳节拍与两轮车平衡",
         },
-        "story_chapters": ["58-story-math-empathy-2", "74-story-ancient-myth-1"],
+        "story_chapters": ["59-story-math-empathy-2", "75-story-ancient-myth-1"],
         "science_exp": "S12 一张纸桥扛小车",
         "milestones": [
             "听音辨别 26 个字母小精灵发音",
@@ -421,10 +421,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "53-pe-eyes-sleep-nutrition",
+            "slug": "54-pe-eyes-sleep-nutrition",
             "focus": "视力远视储备保护与均衡餐盘",
         },
-        "story_chapters": ["68-story-nezha-3", "75-story-ancient-myth-2"],
+        "story_chapters": ["69-story-nezha-3", "76-story-ancient-myth-2"],
         "science_exp": "S13 厨房窗台绿豆芽日记",
         "milestones": [
             "能拼读 cat/hat/sun 等简单 CVC 词族",
@@ -470,10 +470,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "50-pe-endurance-rules-teamwork",
+            "slug": "51-pe-endurance-rules-teamwork",
             "focus": "连跳 10–20 个跳绳与输得起练习",
         },
-        "story_chapters": ["59-story-myth-courage", "76-story-ancient-myth-3"],
+        "story_chapters": ["60-story-myth-courage", "77-story-ancient-myth-3"],
         "science_exp": "S15 热胀冷缩吹气球",
         "milestones": [
             "用双十格阵口算 8+5、14-6 清晰讲出算理",
@@ -519,10 +519,10 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "52-pe-girl-grace-and-5-skills",
+            "slug": "53-pe-girl-grace-and-5-skills",
             "focus": "游泳水性与单杠悬垂核心力量",
         },
-        "story_chapters": ["69-story-nezha-4", "77-story-ancient-myth-4"],
+        "story_chapters": ["70-story-nezha-4", "78-story-ancient-myth-4"],
         "science_exp": "S17 柠檬汁隐形魔法信",
         "milestones": [
             "认读首批 50 个 Dolch 视觉词并读初阶分级书",
@@ -568,13 +568,13 @@ CURRICULUM: list[dict] = [
             },
         ],
         "pe": {
-            "slug": "50-pe-endurance-rules-teamwork",
+            "slug": "51-pe-endurance-rules-teamwork",
             "focus": "家庭接力赛与团队协作规则",
         },
         "story_chapters": [
-            "60-story-pe-champions",
-            "78-story-festivals-1",
-            "79-story-festivals-2",
+            "61-story-pe-champions",
+            "79-story-festivals-1",
+            "80-story-festivals-2",
         ],
         "science_exp": "S19 会弹跳的透明软鸡蛋",
         "milestones": [
@@ -620,19 +620,19 @@ CURRICULUM: list[dict] = [
                 "title": "科学实验收官与好奇心保护",
             },
             {
-                "code": "STAR-84",
-                "slug": "84-ai-copilot-and-evolution-guide",
+                "code": "STAR-85",
+                "slug": "85-ai-copilot-and-evolution-guide",
                 "title": "印制《想想 3–6 岁纪念绘本》",
             },
         ],
         "pe": {
-            "slug": "52-pe-girl-grace-and-5-skills",
+            "slug": "53-pe-girl-grace-and-5-skills",
             "focus": "五大运动技能从容收官与体态护航",
         },
         "story_chapters": [
-            "56-story-en-read-2",
-            "73-story-wukong-4",
-            "80-story-zodiac-1",
+            "57-story-en-read-2",
+            "74-story-wukong-4",
+            "81-story-zodiac-1",
         ],
         "science_exp": "S20 阳光泡泡里的隐形彩虹",
         "milestones": [
@@ -721,24 +721,176 @@ def extract_math_drills() -> list[dict]:
     return drills
 
 
+def extract_hanzi() -> list[dict]:
+    """Extract all 200 pictograph Hanzi (C001–C200) from STAR-44."""
+    hanzi: list[dict] = []
+    md_path = BOOK_DIR / "44-read-200-pictograph-characters.md"
+    text = md_path.read_text(encoding="utf-8")
+    current_group = "自然与四季"
+    for line in text.splitlines():
+        if line.startswith("### "):
+            m_g = re.search(r"·\s*([^（(]+)", line)
+            if m_g:
+                current_group = m_g.group(1).strip()
+            continue
+        if not line.startswith("| C"):
+            continue
+        cols = [c.strip() for c in line.strip("|").split("|")]
+        if len(cols) < 5 or not re.match(r"^C\d{3}$", cols[0]):
+            continue
+        hanzi.append(
+            {
+                "id": cols[0],
+                "char": cols[1],
+                "group": current_group,
+                "pictograph": cols[2],
+                "words": cols[3],
+                "play": cols[4],
+            }
+        )
+    return hanzi
+
+
 def _series_for_chapter(ch_num: int, h1: str) -> str:
-    if 54 <= ch_num <= 60:
+    if 55 <= ch_num <= 61:
         return "成长主线经典"
-    if ch_num in (61, 62):
+    if ch_num in (62, 63):
         return "冰雪城堡"
-    if ch_num == 63:
-        return "动物小城"
     if ch_num == 64:
-        return "海底星空"
+        return "动物小城"
     if ch_num == 65:
+        return "海底星空"
+    if ch_num == 66:
         return "星光森林"
-    if 66 <= ch_num <= 69:
+    if 67 <= ch_num <= 70:
         return "小哪吒东海"
-    if 70 <= ch_num <= 73:
+    if 71 <= ch_num <= 74:
         return "花果山小悟空"
-    if 74 <= ch_num <= 77:
+    if 75 <= ch_num <= 78:
         return "中国上古神话"
     return "中国节日与生肖"
+
+
+def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[str]:
+    blob = f"{title} {seed} {series} {body[:500]}"
+    moods: list[str] = []
+    if any(
+        k in blob
+        for k in (
+            "睡",
+            "晚安",
+            "被子",
+            "抱抱",
+            "摇篮",
+            "安抚",
+            "星星灯",
+            "安静",
+            "小帐篷",
+            "月光",
+        )
+    ):
+        moods.append("🌙 睡前安抚")
+    if any(
+        k in blob
+        for k in (
+            "生气",
+            "害怕",
+            "勇敢",
+            "害羞",
+            "情绪",
+            "哭",
+            "冷静",
+            "说不",
+            "坚持",
+            "道歉",
+            "共情",
+            "自信",
+            "破音",
+            "慢热",
+        )
+    ):
+        moods.append("💛 情绪与勇气")
+    if any(
+        k in blob
+        for k in (
+            "数",
+            "十格",
+            "加减",
+            "图形",
+            "对称",
+            "规律",
+            "时间",
+            "钟表",
+            "天平",
+            "七巧板",
+            "三角形",
+            "分合",
+            "凑十",
+        )
+    ):
+        moods.append("🔢 数感思维")
+    if any(
+        k in blob
+        for k in (
+            "英语",
+            "单词",
+            "拼读",
+            "字母",
+            "冰雪小公主",
+            "美人鱼",
+            "动物小城",
+            "兔警官",
+            "星光森林",
+        )
+    ):
+        moods.append("🌈 英语与童话")
+    if any(
+        k in blob
+        for k in (
+            "哪吒",
+            "悟空",
+            "盘古",
+            "女娲",
+            "神农",
+            "仓颉",
+            "愚公",
+            "精卫",
+            "大禹",
+            "后羿",
+            "花木兰",
+            "生肖",
+            "春节",
+            "中秋",
+            "端午",
+            "神话",
+            "马良",
+            "嫦娥",
+            "九色鹿",
+        )
+    ):
+        moods.append("🏮 中国神话")
+    if any(
+        k in blob
+        for k in (
+            "刷牙",
+            "收玩具",
+            "挑食",
+            "蔬菜",
+            "排队",
+            "运动",
+            "跳绳",
+            "接力",
+            "平衡",
+            "感统",
+            "跑步",
+            "礼貌",
+            "分享",
+        )
+    ):
+        moods.append("🤸 习惯与运动")
+    if not moods:
+        moods.append("🌙 睡前安抚")
+    return moods
 
 
 def extract_stories() -> list[dict]:
@@ -746,7 +898,7 @@ def extract_stories() -> list[dict]:
     sid = 0
     for md_path in sorted(BOOK_DIR.glob("[0-9][0-9]-*.md")):
         ch_num = int(md_path.name[:2])
-        if not (54 <= ch_num <= 80):
+        if not (55 <= ch_num <= 81):
             continue
         stem = md_path.stem
         text = md_path.read_text(encoding="utf-8")
@@ -804,6 +956,7 @@ def extract_stories() -> list[dict]:
                 part2 = part1[mid:]
                 part1 = part1[:mid]
 
+            moods = _infer_story_moods(title, seed, series, st)
             stories.append(
                 {
                     "id": f"S{sid:03d}",
@@ -811,6 +964,7 @@ def extract_stories() -> list[dict]:
                     "chapter_slug": stem,
                     "title": title,
                     "series": series,
+                    "moods": moods,
                     "age": age,
                     "seed": seed,
                     "illustrations": imgs,
@@ -828,9 +982,11 @@ def render_outputs() -> dict[Path, str]:
     vocab = extract_vocab()
     drills = extract_math_drills()
     stories = extract_stories()
+    hanzi = extract_hanzi()
 
     assert len(vocab) == 600, f"Expected 600 vocab words, got {len(vocab)}"
     assert len(stories) == 82, f"Expected 82 stories, got {len(stories)}"
+    assert len(hanzi) == 200, f"Expected 200 pictograph Hanzi, got {len(hanzi)}"
     for st in stories:
         assert len(st["illustrations"]) >= 2, (
             f"Story {st['id']} {st['title']} has <2 illustrations!"
@@ -866,6 +1022,14 @@ def render_outputs() -> dict[Path, str]:
         )
         + "\n"
     )
+    han_json = (
+        json.dumps(
+            {"version": "4.0", "count": len(hanzi), "hanzi": hanzi},
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n"
+    )
 
     cur_js = (
         "// Auto-generated from data/curriculum.json via tools/sync_data.py — do not hand-edit.\n"
@@ -879,15 +1043,21 @@ def render_outputs() -> dict[Path, str]:
         "// Auto-generated from data/stories.json via tools/sync_data.py — do not hand-edit.\n"
         f"window.STORIES_82 = {json.dumps(stories, ensure_ascii=False)};\n"
     )
+    han_js = (
+        "// Auto-generated from data/hanzi_200.json via tools/sync_data.py — do not hand-edit.\n"
+        f"window.HANZI_200 = {json.dumps(hanzi, ensure_ascii=False)};\n"
+    )
 
     return {
         DATA_DIR / "curriculum.json": cur_json,
         DATA_DIR / "vocab_600.json": voc_json,
         DATA_DIR / "math_drills.json": mat_json,
         DATA_DIR / "stories.json": sto_json,
+        DATA_DIR / "hanzi_200.json": han_json,
         PG_DIR / "curriculum.js": cur_js,
         PG_DIR / "vocab.js": voc_js,
         PG_DIR / "stories.js": sto_js,
+        PG_DIR / "hanzi.js": han_js,
     }
 
 

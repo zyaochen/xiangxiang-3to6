@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《城堡不怕黑的暖黄小夜灯》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "暖黄灯，亮晶晶，黑黑墙角藏精灵；照一照，摇一摇，原来都是好朋友！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "原来夜晚的黑黑不是用来吓唬小朋友的！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "现在我们看看自己房间里关灯后的角落，书架、小椅子或者窗帘的影子，都像在安静睡觉的好朋友吗？",
+  "english_egg": "Warm little light, keep me safe tonight!",
+  "layout": "stage"
+}

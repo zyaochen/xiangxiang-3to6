@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《动物小城的英文暗号》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "flowers",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "想想和伙伴一起解开了《动物小城的英文暗号》的小魔法！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "晚安啦，明天我们还要一起去探险哦！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今天想想和小悟空、兔警官跳跳一起帮小黄鸭找到了妈妈，真了不起！",
+  "english_egg": "Excuse me! / Look over there! / Don't worry, I can help!",
+  "layout": "stage"
+}

@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《大圣的筋斗云七彩障碍赛》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "膝盖弯弯像弹簧，眼睛盯住球飞来；头盔戴稳轻轻滑，七彩云朵飞起来！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "躺在草坪抖抖小腿",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想和小悟空、兔警官闯完三关集齐了七彩云丝。",
+  "english_egg": "Jump with both feet! / Eyes on the ball! / Catch it softly!",
+  "layout": "comic_two_panel"
+}

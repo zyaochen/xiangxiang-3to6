@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《哪吒给雪国讲中国故事》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "Nezha! Lotus! Warm light!",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "Yes! See you next time!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "下次冰雪小公主再来听故事时，想想最想带哪一位中国故事里的好朋友去雪国做客呢？",
+  "english_egg": "Once upon a time, a brave boy came!（很久以前，来了一位勇敢的男孩！）",
+  "layout": "comic_two_panel"
+}

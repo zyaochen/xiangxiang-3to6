@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《能坐十只小青蛙的荷叶渡船》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "moon_palace",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "大荷叶，像小船，刚好坐满十位客，你加我来凑成十，呱呱合唱开船咯！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "10 的分合（凑十法）",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，今天我们和小哪吒、小美人鱼一起记住了好几对「凑成十的好朋友」。",
+  "english_egg": "Seven and three make ten, all aboard the lotus boat!（七加三等于十，荷叶船出发！）",
+  "layout": "stage"
+}

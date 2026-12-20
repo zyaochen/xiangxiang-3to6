@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "《大巨人盘古伸懒腰，变出高山 · 暖心尾声",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pangu_giant",
+      "label": "盘古爷爷"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "化作微风、小河、太阳和月亮",
+      "tone": "coral"
+    },
+    {
+      "speaker": "盘古爷爷",
+      "text": "温柔的风就在身边",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果有一阵凉丝丝、香喷喷的小微风吹到想想脸蛋上，想想想跟这阵「盘古伯伯变出来的微风」说一句什么早安话呢？",
+  "english_egg": "Big stretch! Hello mountains and breeze!（伸大懒腰！你好高山和微风！）",
+  "layout": "comic_two_panel"
+}

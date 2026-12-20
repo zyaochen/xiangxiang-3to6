@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《在沙滩上画字母和汉字的小英雄》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "火尖枪，画细沙，太阳是日山像峰，弯弯月亮轻轻描，字母汉字笑哈哈！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "像什么画、藏着什么故事",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小哪吒今天在沙滩上把汉字和字母当成小画来描，一点也不怕写字啦！",
+  "english_egg": "Draw a sun, draw a star, letters dance on the sand!（画太阳画星星，字母在沙滩跳舞！）",
+  "layout": "comic_two_panel"
+}

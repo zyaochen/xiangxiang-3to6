@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "《女孩也能跑得像风一样快 · 暖心尾声",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mulan",
+      "label": "花木兰姐姐"
+    },
+    {
+      "kind": "little_fox",
+      "label": "森林小伙伴"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "咱们一起走一小段，深吸气，再一起慢慢跑上山顶好不好？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "花木兰姐姐",
+      "text": "叮铃铃——叮铃铃——",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，今天你既跑过了小溪石板，又带着小花豹和小狐狸一起把铃铛挂上了山顶。",
+  "english_egg": "Run like the wind, brave and free!（像风一样跑，勇敢又自在！）",
+  "layout": "comic_two_panel"
+}

@@ -196,4 +196,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《冰雪小公主的下午茶》（STAR-75 · 故事二 · 双幅手绘插画）](55-story-en-magic-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《冰雪小公主的下午茶》（STAR-76 · 故事二 · 双幅手绘插画）](56-story-en-magic-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

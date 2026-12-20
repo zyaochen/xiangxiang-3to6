@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《跳不高没关系！筋斗云的软绵绵跳远垫》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "摔倒也不怕、重试很好玩",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "雏菊、三叶草、向日葵",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想没有一步就跳到最远的向日葵线，可她为什么还是笑得那么开心呀？",
+  "english_egg": "Bend your knees, jump with ease!（弯弯膝盖，轻松起跳！）",
+  "layout": "comic_two_panel"
+}

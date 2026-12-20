@@ -349,7 +349,7 @@
 - 妈妈翻书时直接问想想的 2 句英文：
   1. 「Oh my! Pinkalicious ate so many pink cupcakes that she turned bright pink! How did she turn back?」
   2. 「What green vegetables would you put on her plate to help her feel balanced again?」
-- 怎么把书演成小游戏：正好和 [STAR-53](53-pe-eyes-sleep-nutrition.md) 的彩虹餐盘联动！玩「帮 Pinkalicious 调配解药餐」，在餐桌上摆出绿色黄瓜、橙色胡萝卜、黄色玉米，让想想当小医生开英文处方「Eat two green cucumbers and three yellow corn kernels!」，连挑食问题都顺手治了一半。
+- 怎么把书演成小游戏：正好和 [STAR-54](54-pe-eyes-sleep-nutrition.md) 的彩虹餐盘联动！玩「帮 Pinkalicious 调配解药餐」，在餐桌上摆出绿色黄瓜、橙色胡萝卜、黄色玉米，让想想当小医生开英文处方「Eat two green cucumbers and three yellow corn kernels!」，连挑食问题都顺手治了一半。
 
 ### 45. National Geographic Kids Pre-reader（美国国家地理少儿科普预备级）
 - 核心高频词/句型：精选《Swing, Sloth!》《Swim, Fish!》《Safari》《Weather》《Butterflies》等，主打高清自然实拍大图 + 词汇树（Word Tree），高频词 habitat, camouflage, wings, fins, claws, weather, storm, sprout, nectar；句型「Look at the ... / It lives in ... / It uses its ... to ...」。
@@ -399,7 +399,7 @@
 
 ![合上英文绘本还能玩 3 分钟：三个零道具共读演戏卡](assets/24-en-50-graded-picturebooks-03.svg)
 
-很多妈妈读完书会有个小小顾虑：「我口语发音不标准，会不会把想想带偏呀？」完全不用怕。真正负责提供原汁原味标准语音的，是原版音频、故事机、点读笔和正版动画（详见 [STAR-13](13-en-rhythm-and-ears.md) 与 [STAR-82](82-curated-books-movies-myths.md)）；而妈妈最不可替代的超能力，是用眼神、体温、笑声和拥抱告诉想想——「英文书里有妈妈的陪伴，有全世界最好玩的故事」。
+很多妈妈读完书会有个小小顾虑：「我口语发音不标准，会不会把想想带偏呀？」完全不用怕。真正负责提供原汁原味标准语音的，是原版音频、故事机、点读笔和正版动画（详见 [STAR-13](13-en-rhythm-and-ears.md) 与 [STAR-83](83-curated-books-movies-myths.md)）；而妈妈最不可替代的超能力，是用眼神、体温、笑声和拥抱告诉想想——「英文书里有妈妈的陪伴，有全世界最好玩的故事」。
 
 如果某一天遇到这三种小卡点，直接翻开这张急救表就能化解：
 

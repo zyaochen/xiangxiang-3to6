@@ -115,6 +115,36 @@ class StorySketchTest(unittest.TestCase):
             svg = story_sketch.render_storybook_svg(spec, f"v4/{backdrop}")
             self.assertEqual(story_sketch.lint_svg(svg), [])
 
+    def test_cozy_closeup_and_comic_two_panel_layouts(self) -> None:
+        for layout in ("cozy_closeup", "comic_two_panel"):
+            spec = {
+                "type": "story_scene",
+                "layout": layout,
+                "title": f"第二幕 · {layout}",
+                "subtitle": "双构图绘本插画校验",
+                "backdrop": "starlight_bed",
+                "characters": [
+                    {"kind": "xiangxiang", "label": "想想"},
+                    {"kind": "mom", "label": "想想妈妈"},
+                ],
+                "bubbles": [
+                    {
+                        "speaker": "想想",
+                        "text": "妈妈，我们明天继续读！",
+                        "tone": "coral",
+                    },
+                    {
+                        "speaker": "想想妈妈",
+                        "text": "好呀，晚安好梦！",
+                        "tone": "purple",
+                    },
+                ],
+                "story_prompt": "今晚最喜欢画面里的哪个小瞬间呀？",
+                "english_egg": "Good night, little star!",
+            }
+            svg = story_sketch.render_storybook_svg(spec, f"layout/{layout}")
+            self.assertEqual(story_sketch.lint_svg(svg), [])
+
 
 if __name__ == "__main__":
     unittest.main()

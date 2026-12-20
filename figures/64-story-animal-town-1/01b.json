@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《兔警官跳跳的彩色失物招领处》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "想想拿起放大镜仔细找线索",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "咦，放大镜发现一只可爱的小睡猫",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "挑三件迷路的小玩具，用 Sort 的魔法帮它们按颜色或者形状排好队回家呀？",
+  "english_egg": "Sort the toys, send them home, good nig!",
+  "layout": "comic_two_panel"
+}

@@ -1094,116 +1094,343 @@ def render_story_scene(spec: dict, seed: str) -> str:
     # Scene viewport
     sx, sy = 36.0, 88.0
     sw, sh = width - 72.0, 384.0
-    out.extend(_draw_backdrop(backdrop, sx, sy, sw, sh, rng))
-    out.append(_tape(sx + 84, sy + 2, -4.0, "#FEF3C7"))
-    out.append(_tape(sx + sw - 84, sy + 2, 3.5, "#FCE7F3"))
+    layout = spec.get("layout", "stage")
 
-    # Place 2-4 characters evenly along ground line
-    char_y = sy + sh - 52
-    n_chars = max(1, len(characters))
-    span = sw - 180
-    for i, ch in enumerate(characters):
-        cx = sx + 90 + (span * 0.5 if n_chars == 1 else span * i / (n_chars - 1))
-        out.extend(
-            _draw_character(
-                ch.get("kind", "xiangxiang"), cx, char_y, ch.get("label", "")
+    if layout == "cozy_closeup":
+        # Warm storybook spotlight medallion on the left + stacked handwritten dialogue cards on the right
+        out.append(
+            f'<rect x="{_f1(sx)}" y="{_f1(sy)}" width="{_f1(sw)}" height="{_f1(sh)}" rx="16" '
+            f'fill="#FFFDF8" stroke="{PAPER_BORDER}" stroke-width="1.6"/>'
+        )
+        out.append(_tape(sx + 84, sy + 2, -4.0, "#FEF3C7"))
+        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "#FCE7F3"))
+
+        # Soft circular storybook vignette on left
+        mcx, mcy, mr = sx + 240.0, sy + 192.0, 162.0
+        wash = {
+            "starlight_bed": "#FEF3C7",
+            "lantern_festival": "#E0E7FF",
+            "moon_palace": "#EDE9FE",
+            "ocean_palace": "#E0F2FE",
+            "bamboo_garden": "#DCFCE7",
+            "ancient_sky": "#FFF7ED",
+        }.get(backdrop, "#FCE7F3")
+        out.append(
+            f'<circle cx="{_f1(mcx)}" cy="{_f1(mcy)}" r="{_f1(mr + 10)}" fill="{wash}" opacity="0.45"/>'
+            f'<circle cx="{_f1(mcx)}" cy="{_f1(mcy)}" r="{_f1(mr)}" fill="#FFFDF9" '
+            f'stroke="#D4B475" stroke-width="2.2" stroke-dasharray="7,4"/>'
+            f'<path d="M{_f1(mcx - 134)},{_f1(mcy + 66)} Q{_f1(mcx)},{_f1(mcy + 40)} '
+            f'{_f1(mcx + 134)},{_f1(mcy + 66)} A{_f1(mr)},{_f1(mr)} 0 0,1 {_f1(mcx - 134)},{_f1(mcy + 66)} Z" '
+            f'fill="{wash}" opacity="0.72"/>'
+        )
+        # Cute corner stars around the medallion
+        for dx, dy, sr in [(-148, -112, 8.5), (144, -104, 7.5), (0, -142, 9.5)]:
+            out.append(
+                f'<polygon points="{_star_points(mcx + dx, mcy + dy, sr, sr * 0.44)}" '
+                f'fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>'
             )
+        # Draw 2 close-up characters standing warm & close inside the medallion
+        pair = characters[:2] if len(characters) >= 2 else characters
+        if len(pair) == 1:
+            out.extend(
+                _draw_character(
+                    pair[0].get("kind", "xiangxiang"),
+                    mcx,
+                    mcy + 94,
+                    pair[0].get("label", ""),
+                )
+            )
+        elif len(pair) >= 2:
+            out.extend(
+                _draw_character(
+                    pair[0].get("kind", "xiangxiang"),
+                    mcx - 68,
+                    mcy + 96,
+                    pair[0].get("label", ""),
+                )
+            )
+            out.extend(
+                _draw_character(
+                    pair[1].get("kind", "mom"),
+                    mcx + 68,
+                    mcy + 96,
+                    pair[1].get("label", ""),
+                )
+            )
+
+        # Stacked dialogue note cards on right side (zero overlap!)
+        rx_col = sx + 452.0
+        rw_col = sw - 480.0
+        cur_card_y = sy + 36.0
+        for i, bub in enumerate(bubbles[:2]):
+            tone = _tone(bub.get("tone"), "coral" if i == 0 else "purple")
+            speaker = bub.get("speaker", "")
+            lines = _wrap(bub.get("text", ""), rw_col - 34, 14.5, max_lines=3)
+            bh = max(92.0, 34.0 + len(lines) * 23.0 + (22.0 if speaker else 0.0))
+            out.extend(
+                _sketch_rect(
+                    rx_col,
+                    cur_card_y,
+                    rw_col,
+                    bh,
+                    fill=tone["fill"],
+                    stroke=tone["stroke"],
+                    rng=_rng(seed, f"closeup_bub_{i}"),
+                    rx=16,
+                    sw=1.8,
+                    shadow=True,
+                )
+            )
+            ty = cur_card_y + 28
+            if speaker:
+                out.append(
+                    f'<text x="{_f1(rx_col + 18)}" y="{_f1(ty)}" font-family="{FONT_HAND}" '
+                    f'font-size="14" font-weight="700" fill="{tone["stroke"]}">{escape(speaker)} 说：</text>'
+                )
+                ty += 24
+            for ln in lines:
+                out.append(
+                    f'<text x="{_f1(rx_col + 18)}" y="{_f1(ty)}" font-family="{FONT_UI}" '
+                    f'font-size="14.5" fill="{tone["text"]}">{escape(ln)}</text>'
+                )
+                ty += 23
+            cur_card_y += bh + 28.0
+
+    elif layout == "comic_two_panel":
+        # Two side-by-side sketchbook comic panels with a cute hand-drawn transition arrow
+        gap = 56.0
+        pw = (sw - gap) * 0.5
+        p1x, p2x = sx, sx + pw + gap
+        panel_tags = ["① 魔法转折", "② 暖心晚安"]
+        panel_bgs = ["#EFF6FF", "#FFF7ED"]
+        panel_grounds = ["#DCFCE7", "#FCE7F3"]
+        panel_strokes = ["#2563EB", "#BE185D"]
+
+        for p_idx, px in enumerate((p1x, p2x)):
+            out.extend(
+                _sketch_rect(
+                    px,
+                    sy,
+                    pw,
+                    sh,
+                    fill=panel_bgs[p_idx],
+                    stroke=PAPER_BORDER,
+                    rng=_rng(seed, f"panel_{p_idx}"),
+                    rx=16,
+                    sw=1.8,
+                    shadow=False,
+                )
+            )
+            # Soft ground hill inside panel
+            gy = sy + sh - 74
+            out.append(
+                f'<path d="M{_f1(px + 3)},{_f1(gy)} Q{_f1(px + pw * 0.5)},{_f1(gy - 18)} '
+                f"{_f1(px + pw - 3)},{_f1(gy)} L{_f1(px + pw - 3)},{_f1(sy + sh - 3)} "
+                f'L{_f1(px + 3)},{_f1(sy + sh - 3)} Z" fill="{panel_grounds[p_idx]}" '
+                f'stroke="{panel_strokes[p_idx]}" stroke-width="1.3" opacity="0.85"/>'
+            )
+            # Mini panel header pill
+            out.append(
+                f'<rect x="{_f1(px + 14)}" y="{_f1(sy + 12)}" width="96" height="24" rx="12" '
+                f'fill="#FFFFFF" stroke="{panel_strokes[p_idx]}" stroke-width="1.3"/>'
+                f'<text x="{_f1(px + 62)}" y="{_f1(sy + 28.5)}" text-anchor="middle" '
+                f'font-family="{FONT_HAND}" font-size="12" font-weight="700" fill="{panel_strokes[p_idx]}">'
+                f"{panel_tags[p_idx]}</text>"
+            )
+            # Speech bubble inside each panel
+            if p_idx < len(bubbles):
+                bub = bubbles[p_idx]
+                tone = _tone(bub.get("tone"), "blue" if p_idx == 0 else "coral")
+                bw_in = pw - 32
+                lines = _wrap(bub.get("text", ""), bw_in - 26, 13.5, max_lines=3)
+                bh_in = max(
+                    62.0,
+                    26.0 + len(lines) * 20.0 + (18.0 if bub.get("speaker") else 0.0),
+                )
+                out.extend(
+                    _sketch_rect(
+                        px + 16,
+                        sy + 46,
+                        bw_in,
+                        bh_in,
+                        fill=tone["fill"],
+                        stroke=tone["stroke"],
+                        rng=_rng(seed, f"cbub_{p_idx}"),
+                        rx=12,
+                        sw=1.5,
+                        shadow=True,
+                    )
+                )
+                ty = sy + 68
+                if bub.get("speaker"):
+                    out.append(
+                        f'<text x="{_f1(px + 30)}" y="{_f1(ty)}" font-family="{FONT_HAND}" '
+                        f'font-size="13" font-weight="700" fill="{tone["stroke"]}">{escape(bub["speaker"])}</text>'
+                    )
+                    ty += 20
+                for ln in lines:
+                    out.append(
+                        f'<text x="{_f1(px + 30)}" y="{_f1(ty)}" font-family="{FONT_UI}" '
+                        f'font-size="13.5" fill="{tone["text"]}">{escape(ln)}</text>'
+                    )
+                    ty += 20
+            # Characters in panel
+            if p_idx == 0:
+                p_chars = characters[:2]
+            else:
+                p_chars = (
+                    [characters[0], characters[-1]]
+                    if len(characters) >= 2
+                    else characters[:1]
+                )
+            cy_in = sy + sh - 46
+            if len(p_chars) == 1:
+                out.extend(
+                    _draw_character(
+                        p_chars[0].get("kind", "xiangxiang"),
+                        px + pw * 0.5,
+                        cy_in,
+                        p_chars[0].get("label", ""),
+                    )
+                )
+            elif len(p_chars) >= 2:
+                out.extend(
+                    _draw_character(
+                        p_chars[0].get("kind", "xiangxiang"),
+                        px + pw * 0.3,
+                        cy_in,
+                        p_chars[0].get("label", ""),
+                    )
+                )
+                out.extend(
+                    _draw_character(
+                        p_chars[1].get("kind", "mom"),
+                        px + pw * 0.72,
+                        cy_in,
+                        p_chars[1].get("label", ""),
+                    )
+                )
+
+        # Cute transition arrow between left and right panels
+        ax = p1x + pw + 10
+        ay = sy + sh * 0.54
+        out.append(
+            f'<line x1="{_f1(ax)}" y1="{_f1(ay)}" x2="{_f1(ax + 30)}" y2="{_f1(ay)}" '
+            f'stroke="#C85A32" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<polygon points="{_f1(ax + 26)},{_f1(ay - 8)} {_f1(ax + 40)},{_f1(ay)} {_f1(ax + 26)},{_f1(ay + 8)}" fill="#C85A32"/>'
         )
 
-    # Optional storybook decorative prop in open mid-sky band (single clean motif, zero overlap)
-    props_list = spec.get("props", [])
-    if props_list:
-        prop = props_list[0]
-        px_mid = sx + sw * 0.5
-        py_mid = sy + 168
-        if prop == "hearts":
-            for dx, dy, sc in [(-64, 4, 1.0), (0, -10, 1.2), (64, 4, 0.95)]:
-                out.append(
-                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)}) scale({_f1(sc)})">'
-                    f'<path d="M0,4 C-10,-6 -12,-14 -5,-14 C-1,-14 0,-9 0,-9 C0,-9 1,-14 5,-14 C12,-14 10,-6 0,4 Z" '
-                    f'fill="#FDA4AF" stroke="#BE185D" stroke-width="1.3" opacity="0.88"/></g>'
-                )
-        elif prop == "sparkles":
-            for dx, dy, r in [(-76, 0, 8.5), (0, -12, 11), (76, 0, 8.5)]:
-                out.append(
-                    f'<polygon points="{_star_points(px_mid + dx, py_mid + dy, r, r * 0.42)}" '
-                    f'fill="#FDE047" stroke="#B45309" stroke-width="1.2" opacity="0.9"/>'
-                )
-        elif prop == "music_notes":
-            for dx, dy, col in [
-                (-72, 4, "#6D28D9"),
-                (0, -10, "#2563EB"),
-                (72, 4, "#BE185D"),
-            ]:
-                out.append(_mini_doodle("music", px_mid + dx, py_mid + dy, col))
-        elif prop == "bubbles":
-            for dx, dy, r, col in [
-                (-72, 4, 10, "#93C5FD"),
-                (-8, -12, 13, "#FBCFE8"),
-                (64, -2, 9, "#86EFAC"),
-            ]:
-                out.append(
-                    f'<circle cx="{_f1(px_mid + dx)}" cy="{_f1(py_mid + dy)}" r="{r}" '
-                    f'fill="{col}" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>'
-                )
-        elif prop == "flowers":
-            for dx, dy, col in [
-                (-78, 6, "#FBCFE8"),
-                (0, -6, "#FDE68A"),
-                (78, 6, "#DDD6FE"),
-            ]:
-                out.append(
-                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
-                    f'<circle cx="-6" cy="0" r="5" fill="{col}"/><circle cx="6" cy="0" r="5" fill="{col}"/>'
-                    f'<circle cx="0" cy="-6" r="5" fill="{col}"/><circle cx="0" cy="6" r="5" fill="{col}"/>'
-                    f'<circle cx="0" cy="0" r="3.5" fill="#F59E0B"/></g>'
-                )
-        elif prop == "lotus_lamps":
-            for dx, dy in [(-78, 8), (0, -4), (78, 8)]:
-                out.append(
-                    f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
-                    f'<ellipse cx="0" cy="4" rx="16" ry="6" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>'
-                    f'<path d="M-10,2 Q0,-14 10,2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.2"/>'
-                    f'<circle cx="0" cy="-4" r="3.5" fill="#FDE047"/></g>'
-                )
+    else:
+        out.extend(_draw_backdrop(backdrop, sx, sy, sw, sh, rng))
+        out.append(_tape(sx + 84, sy + 2, -4.0, "#FEF3C7"))
+        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "#FCE7F3"))
 
-    # Place 1-2 speech bubbles cleanly in upper scene zone (non-overlapping)
-    bubble_slots = [(sx + 28, sy + 22), (sx + sw - 348, sy + 22)]
-    for i, bub in enumerate(bubbles[:2]):
-        bx, by = bubble_slots[i]
-        bw = 320.0
-        tone = _tone(bub.get("tone"), "amber" if i == 0 else "blue")
-        text = bub.get("text", "")
-        speaker = bub.get("speaker", "")
-        lines = _wrap(text, bw - 30, 13.5, max_lines=3)
-        bh = max(62.0, 26.0 + len(lines) * 20.0 + (18.0 if speaker else 0.0))
-        out.extend(
-            _sketch_rect(
-                bx,
-                by,
-                bw,
-                bh,
-                fill=tone["fill"],
-                stroke=tone["stroke"],
-                rng=_rng(seed, f"bub_{i}"),
-                rx=14,
-                sw=1.7,
-                shadow=True,
+        # Place 2-4 characters evenly along ground line
+        char_y = sy + sh - 52
+        n_chars = max(1, len(characters))
+        span = sw - 180
+        for i, ch in enumerate(characters):
+            cx = sx + 90 + (span * 0.5 if n_chars == 1 else span * i / (n_chars - 1))
+            out.extend(
+                _draw_character(
+                    ch.get("kind", "xiangxiang"), cx, char_y, ch.get("label", "")
+                )
             )
-        )
-        cur_y = by + 22
-        if speaker:
-            out.append(
-                f'<text x="{_f1(bx + 15)}" y="{_f1(cur_y)}" font-family="{FONT_HAND}" '
-                f'font-size="13" font-weight="700" fill="{tone["stroke"]}">{escape(speaker)}</text>'
+
+        # Optional storybook decorative prop in open mid-sky band (single clean motif, zero overlap)
+        props_list = spec.get("props", [])
+        if props_list:
+            prop = props_list[0]
+            px_mid = sx + sw * 0.5
+            py_mid = sy + 168
+            if prop == "hearts":
+                for dx, dy, sc in [(-64, 4, 1.0), (0, -10, 1.2), (64, 4, 0.95)]:
+                    out.append(
+                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)}) scale({_f1(sc)})">'
+                        f'<path d="M0,4 C-10,-6 -12,-14 -5,-14 C-1,-14 0,-9 0,-9 C0,-9 1,-14 5,-14 C12,-14 10,-6 0,4 Z" '
+                        f'fill="#FDA4AF" stroke="#BE185D" stroke-width="1.3" opacity="0.88"/></g>'
+                    )
+            elif prop == "sparkles":
+                for dx, dy, r in [(-76, 0, 8.5), (0, -12, 11), (76, 0, 8.5)]:
+                    out.append(
+                        f'<polygon points="{_star_points(px_mid + dx, py_mid + dy, r, r * 0.42)}" '
+                        f'fill="#FDE047" stroke="#B45309" stroke-width="1.2" opacity="0.9"/>'
+                    )
+            elif prop == "music_notes":
+                for dx, dy, col in [
+                    (-72, 4, "#6D28D9"),
+                    (0, -10, "#2563EB"),
+                    (72, 4, "#BE185D"),
+                ]:
+                    out.append(_mini_doodle("music", px_mid + dx, py_mid + dy, col))
+            elif prop == "bubbles":
+                for dx, dy, r, col in [
+                    (-72, 4, 10, "#93C5FD"),
+                    (-8, -12, 13, "#FBCFE8"),
+                    (64, -2, 9, "#86EFAC"),
+                ]:
+                    out.append(
+                        f'<circle cx="{_f1(px_mid + dx)}" cy="{_f1(py_mid + dy)}" r="{r}" '
+                        f'fill="{col}" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>'
+                    )
+            elif prop == "flowers":
+                for dx, dy, col in [
+                    (-78, 6, "#FBCFE8"),
+                    (0, -6, "#FDE68A"),
+                    (78, 6, "#DDD6FE"),
+                ]:
+                    out.append(
+                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
+                        f'<circle cx="-6" cy="0" r="5" fill="{col}"/><circle cx="6" cy="0" r="5" fill="{col}"/>'
+                        f'<circle cx="0" cy="-6" r="5" fill="{col}"/><circle cx="0" cy="6" r="5" fill="{col}"/>'
+                        f'<circle cx="0" cy="0" r="3.5" fill="#F59E0B"/></g>'
+                    )
+            elif prop == "lotus_lamps":
+                for dx, dy in [(-78, 8), (0, -4), (78, 8)]:
+                    out.append(
+                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
+                        f'<ellipse cx="0" cy="4" rx="16" ry="6" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>'
+                        f'<path d="M-10,2 Q0,-14 10,2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.2"/>'
+                        f'<circle cx="0" cy="-4" r="3.5" fill="#FDE047"/></g>'
+                    )
+
+        # Place 1-2 speech bubbles cleanly in upper scene zone (non-overlapping)
+        bubble_slots = [(sx + 28, sy + 22), (sx + sw - 348, sy + 22)]
+        for i, bub in enumerate(bubbles[:2]):
+            bx, by = bubble_slots[i]
+            bw = 320.0
+            tone = _tone(bub.get("tone"), "amber" if i == 0 else "blue")
+            text = bub.get("text", "")
+            speaker = bub.get("speaker", "")
+            lines = _wrap(text, bw - 30, 13.5, max_lines=3)
+            bh = max(62.0, 26.0 + len(lines) * 20.0 + (18.0 if speaker else 0.0))
+            out.extend(
+                _sketch_rect(
+                    bx,
+                    by,
+                    bw,
+                    bh,
+                    fill=tone["fill"],
+                    stroke=tone["stroke"],
+                    rng=_rng(seed, f"bub_{i}"),
+                    rx=14,
+                    sw=1.7,
+                    shadow=True,
+                )
             )
-            cur_y += 20
-        for ln in lines:
-            out.append(
-                f'<text x="{_f1(bx + 15)}" y="{_f1(cur_y)}" font-family="{FONT_UI}" '
-                f'font-size="13.5" fill="{tone["text"]}">{escape(ln)}</text>'
-            )
-            cur_y += 20
+            cur_y = by + 22
+            if speaker:
+                out.append(
+                    f'<text x="{_f1(bx + 15)}" y="{_f1(cur_y)}" font-family="{FONT_HAND}" '
+                    f'font-size="13" font-weight="700" fill="{tone["stroke"]}">{escape(speaker)}</text>'
+                )
+                cur_y += 20
+            for ln in lines:
+                out.append(
+                    f'<text x="{_f1(bx + 15)}" y="{_f1(cur_y)}" font-family="{FONT_UI}" '
+                    f'font-size="13.5" fill="{tone["text"]}">{escape(ln)}</text>'
+                )
+                cur_y += 20
 
     # Bottom interactive strip (story prompt + bilingual egg)
     foot_y = sy + sh + 16

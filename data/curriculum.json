@@ -50,12 +50,12 @@
         }
       ],
       "pe": {
-        "slug": "47-pe-sensory-and-balance",
+        "slug": "48-pe-sensory-and-balance",
         "focus": "客厅枕头山前庭与本体觉平衡"
       },
       "story_chapters": [
-        "54-story-cozy-home-1",
-        "61-story-snow-castle-1"
+        "55-story-cozy-home-1",
+        "62-story-snow-castle-1"
       ],
       "science_exp": "S01 橘子救生衣（浮与沉）",
       "milestones": [
@@ -108,12 +108,12 @@
         }
       ],
       "pe": {
-        "slug": "53-pe-eyes-sleep-nutrition",
+        "slug": "54-pe-eyes-sleep-nutrition",
         "focus": "每天 2 小时自然光户外 + 11 小时好眠"
       },
       "story_chapters": [
-        "55-story-en-magic-1",
-        "66-story-nezha-1"
+        "56-story-en-magic-1",
+        "67-story-nezha-1"
       ],
       "science_exp": "S04 会走路的彩虹水",
       "milestones": [
@@ -171,12 +171,12 @@
         }
       ],
       "pe": {
-        "slug": "48-pe-run-jump-coordination",
+        "slug": "49-pe-run-jump-coordination",
         "focus": "双脚连续跳与滑步车起步"
       },
       "story_chapters": [
-        "57-story-math-treasures-1",
-        "63-story-animal-town-1"
+        "58-story-math-treasures-1",
+        "64-story-animal-town-1"
       ],
       "science_exp": "S05 小苏打彩虹火山",
       "milestones": [
@@ -229,12 +229,12 @@
         }
       ],
       "pe": {
-        "slug": "51-pe-36m-seasonal-plan",
+        "slug": "52-pe-36m-seasonal-plan",
         "focus": "公园抛接软球与四季户外探索"
       },
       "story_chapters": [
-        "64-story-ocean-mermaid-1",
-        "70-story-wukong-1"
+        "65-story-ocean-mermaid-1",
+        "71-story-wukong-1"
       ],
       "science_exp": "S06 逃跑的胡椒粉细菌",
       "milestones": [
@@ -287,12 +287,12 @@
         }
       ],
       "pe": {
-        "slug": "52-pe-girl-grace-and-5-skills",
+        "slug": "53-pe-girl-grace-and-5-skills",
         "focus": "单手拍球启蒙与核心平衡"
       },
       "story_chapters": [
-        "62-story-snow-castle-2",
-        "67-story-nezha-2"
+        "63-story-snow-castle-2",
+        "68-story-nezha-2"
       ],
       "science_exp": "S08 一根棉线钓起冰块",
       "milestones": [
@@ -345,12 +345,12 @@
         }
       ],
       "pe": {
-        "slug": "49-pe-rhythm-flexibility-dance",
+        "slug": "50-pe-rhythm-flexibility-dance",
         "focus": "安全韵律拉伸（严守禁强制下腰红线）"
       },
       "story_chapters": [
-        "65-story-magic-forest-1",
-        "71-story-wukong-2"
+        "66-story-magic-forest-1",
+        "72-story-wukong-2"
       ],
       "science_exp": "S09 磁铁寻宝大迷宫",
       "milestones": [
@@ -403,12 +403,12 @@
         }
       ],
       "pe": {
-        "slug": "49-pe-rhythm-flexibility-dance",
+        "slug": "50-pe-rhythm-flexibility-dance",
         "focus": "无绳空跳节拍与两轮车平衡"
       },
       "story_chapters": [
-        "58-story-math-empathy-2",
-        "74-story-ancient-myth-1"
+        "59-story-math-empathy-2",
+        "75-story-ancient-myth-1"
       ],
       "science_exp": "S12 一张纸桥扛小车",
       "milestones": [
@@ -461,12 +461,12 @@
         }
       ],
       "pe": {
-        "slug": "53-pe-eyes-sleep-nutrition",
+        "slug": "54-pe-eyes-sleep-nutrition",
         "focus": "视力远视储备保护与均衡餐盘"
       },
       "story_chapters": [
-        "68-story-nezha-3",
-        "75-story-ancient-myth-2"
+        "69-story-nezha-3",
+        "76-story-ancient-myth-2"
       ],
       "science_exp": "S13 厨房窗台绿豆芽日记",
       "milestones": [
@@ -519,12 +519,12 @@
         }
       ],
       "pe": {
-        "slug": "50-pe-endurance-rules-teamwork",
+        "slug": "51-pe-endurance-rules-teamwork",
         "focus": "连跳 10–20 个跳绳与输得起练习"
       },
       "story_chapters": [
-        "59-story-myth-courage",
-        "76-story-ancient-myth-3"
+        "60-story-myth-courage",
+        "77-story-ancient-myth-3"
       ],
       "science_exp": "S15 热胀冷缩吹气球",
       "milestones": [
@@ -577,12 +577,12 @@
         }
       ],
       "pe": {
-        "slug": "52-pe-girl-grace-and-5-skills",
+        "slug": "53-pe-girl-grace-and-5-skills",
         "focus": "游泳水性与单杠悬垂核心力量"
       },
       "story_chapters": [
-        "69-story-nezha-4",
-        "77-story-ancient-myth-4"
+        "70-story-nezha-4",
+        "78-story-ancient-myth-4"
       ],
       "science_exp": "S17 柠檬汁隐形魔法信",
       "milestones": [
@@ -635,13 +635,13 @@
         }
       ],
       "pe": {
-        "slug": "50-pe-endurance-rules-teamwork",
+        "slug": "51-pe-endurance-rules-teamwork",
         "focus": "家庭接力赛与团队协作规则"
       },
       "story_chapters": [
-        "60-story-pe-champions",
-        "78-story-festivals-1",
-        "79-story-festivals-2"
+        "61-story-pe-champions",
+        "79-story-festivals-1",
+        "80-story-festivals-2"
       ],
       "science_exp": "S19 会弹跳的透明软鸡蛋",
       "milestones": [
@@ -693,19 +693,19 @@
           "title": "科学实验收官与好奇心保护"
         },
         {
-          "code": "STAR-84",
-          "slug": "84-ai-copilot-and-evolution-guide",
+          "code": "STAR-85",
+          "slug": "85-ai-copilot-and-evolution-guide",
           "title": "印制《想想 3–6 岁纪念绘本》"
         }
       ],
       "pe": {
-        "slug": "52-pe-girl-grace-and-5-skills",
+        "slug": "53-pe-girl-grace-and-5-skills",
         "focus": "五大运动技能从容收官与体态护航"
       },
       "story_chapters": [
-        "56-story-en-read-2",
-        "73-story-wukong-4",
-        "80-story-zodiac-1"
+        "57-story-en-read-2",
+        "74-story-wukong-4",
+        "81-story-zodiac-1"
       ],
       "science_exp": "S20 阳光泡泡里的隐形彩虹",
       "milestones": [

@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《不打架啦！小哪吒和东海小龙握手言和》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "moon_palace",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "气鼓鼓，停一停，先说心事听一听，伸出小手握一握，误会化作浪花笑！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "先共情委屈（城堡塌了好心疼）→ 澄清意图（不是故意的）→ 行动补！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小哪吒和东海小龙今天没有打架，而是说清楚了误会，一起修好了更漂亮的珍珠城堡！",
+  "english_egg": "Sorry, my friend! Let's shake hands and play!（对不起好朋友，我们握手一起玩！）",
+  "layout": "comic_two_panel"
+}

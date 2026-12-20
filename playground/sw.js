@@ -1,5 +1,5 @@
-// Offline-first Service Worker for Xiangxiang's 3-6 Family Storybook Playground (PWA).
-const CACHE_NAME = "xiangxiang-pg-v4";
+// Offline-first Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
+const CACHE_NAME = "xiangxiang-pg-v5";
 const SHELL_URLS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const SHELL_URLS = [
   "./curriculum.js",
   "./stories.js",
   "./vocab.js",
+  "./hanzi.js",
   "./app.js",
   "./manifest.json",
 ];

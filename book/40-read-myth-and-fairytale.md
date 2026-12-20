@@ -111,4 +111,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《月亮船上的中秋星光派对》（STAR-79 · 故事二 · 双幅手绘插画）](59-story-myth-courage.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《月亮船上的中秋星光派对》（STAR-80 · 故事二 · 双幅手绘插画）](60-story-myth-courage.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

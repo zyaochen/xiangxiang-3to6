@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "《大禹哥哥教我们 · 暖心尾声",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "气鼓鼓的淘气水宝宝",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "咦，想想心里的水宝宝是不是涨潮啦？",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想想用哪一条「小水渠」帮它流出来呀？",
+  "english_egg": "Don't block it, guide the water gently!（别硬堵，温柔引水向前走！）",
+  "layout": "stage"
+}

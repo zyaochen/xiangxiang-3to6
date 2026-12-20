@@ -1,0 +1,19 @@
+{
+  "type": "story_scene",
+  "title": "想想和爸爸妈妈在竹林花间吟诵古诗放风筝",
+  "subtitle": "把 36 首经典古诗与二十四节气变成春夏秋冬的户外小游戏",
+  "badge": "诗意自然",
+  "backdrop": "bamboo_garden",
+  "props": ["flowers"],
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom", "label": "想想妈妈"},
+    {"kind": "rabbit", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {"speaker": "想想妈妈", "text": "草长莺飞二月天，我们一起趁着春风放纸鸢吧！", "tone": "green"},
+    {"speaker": "想想", "text": "白毛浮绿水，红掌拨清波，小鹅游过来啦！", "tone": "coral"}
+  ],
+  "story_prompt": "今晚窗外是晴天、下雨还是有圆月亮？想想最想念哪一首小诗呀？",
+  "english_egg": "Spring breeze, fly the kite high!（春风吹，把风筝放高高！）"
+}

@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《周末早上不起床的云朵被子》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "flowers",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "今天爸爸妈妈不用上班，也不用催想想穿袜子，我想把三颗最甜的快乐豆！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "爸爸妈妈",
+      "text": "赖床五分钟云朵帐篷",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "你在暖烘烘的云朵被子里，最想先赖床多抱五分钟，还是想让爸爸妈妈和你玩挠痒痒小飞船呀？",
+  "english_egg": "Slow morning, warm hug, happy Sunday!（慢慢早晨，暖暖抱抱，快乐星期天！）",
+  "layout": "stage"
+}

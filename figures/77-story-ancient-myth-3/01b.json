@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《神农爷爷的彩虹蔬菜花园》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "神农小小侦察兵三步法（看一看、闻一闻、尝米粒大一小口）",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "哇，神农小试吃官集齐了今天的绿色星星！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "红番茄、橙萝卜、黄玉米、绿西兰花、紫茄子！",
+  "english_egg": "One brave bite of rainbow veggies!（勇敢尝一口彩虹蔬菜！）",
+  "layout": "comic_two_panel"
+}

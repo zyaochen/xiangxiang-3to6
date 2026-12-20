@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《春节：原来小年兽只是想来讨一颗甜糖吃》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小年兽团团"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "原来『过年』的意思，不是赶走怪兽，而是和最喜欢的人紧紧靠在一起！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小年兽团团",
+      "text": "明天去公园堆雪人",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "你想提前在门后的小篮子里给它留一颗什么口味的糖果，再对它说哪一句新年祝福呢？",
+  "english_egg": "Happy New Year! Sweet candy for you!（新年快乐！送你甜甜的糖！）",
+  "layout": "comic_two_panel"
+}

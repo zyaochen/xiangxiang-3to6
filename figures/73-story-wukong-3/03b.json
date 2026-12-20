@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《为什么排队玩滑梯大家都能更快轮到》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "刷——轮到你啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "咱们站在彩虹小火车车厢里，玩一轮找颜色游戏！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "除了稳稳站在自己的小车厢里，你想和妈妈一起玩「找颜色」游戏，还是数一数前面还有几个小朋友呀？",
+  "english_egg": "Wait in line, take turns, so much fun!（排好队轮流玩，开心加倍！）",
+  "layout": "cozy_closeup"
+}

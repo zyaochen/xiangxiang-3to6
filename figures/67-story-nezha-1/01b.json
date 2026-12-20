@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《跑太快的风火轮学会轻轻刹车》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "一收火苗、二踩稳、三停在蜗牛笑脸前",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "小哪吒，风火轮一二三收火苗！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小哪吒今天把风火轮练得又稳又温柔啦。",
+  "english_egg": "Zoom fast, stop soft, safe and sound!（跑得快，停得轻，稳稳又安全！）",
+  "layout": "comic_two_panel"
+}

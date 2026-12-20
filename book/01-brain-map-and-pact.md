@@ -105,4 +105,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《星星月亮的魔法钥匙》（STAR-74 · 故事一 · 双幅手绘插画）](54-story-cozy-home-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《星星月亮的魔法钥匙》（STAR-75 · 故事一 · 双幅手绘插画）](55-story-cozy-home-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

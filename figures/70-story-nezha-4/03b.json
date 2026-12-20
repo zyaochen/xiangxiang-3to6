@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《真正的英雄，也会轻轻抱起受伤的小蜗牛》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "ancient_sky",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "大力气，轻轻收，变成羽毛和小舟；护大山，护小虫，温柔英雄最光荣！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "谢谢你们呀，温柔的小英雄！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想听完这个故事，觉得真正的「小英雄」心里装着哪两样宝贝呀？",
+  "english_egg": "Gentle hands, brave heart!（温柔的小手，勇敢的心！）",
+  "layout": "cozy_closeup"
+}

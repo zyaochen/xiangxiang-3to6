@@ -188,6 +188,24 @@
   var curriculum = Array.isArray(window.CURRICULUM_DATA) ? window.CURRICULUM_DATA : [];
   var allStories = Array.isArray(window.STORIES_82) ? window.STORIES_82 : [];
   var allVocab = Array.isArray(window.VOCAB_600) ? window.VOCAB_600 : [];
+  var allHanzi = Array.isArray(window.HANZI_200) ? window.HANZI_200 : [];
+
+  function speakChinese(text, rate) {
+    if (!("speechSynthesis" in window)) {
+      showToast("当前浏览器暂不支持语音朗读");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || ""));
+      u.lang = "zh-CN";
+      u.rate = rate || 0.86;
+      u.pitch = 1.04;
+      window.speechSynthesis.speak(u);
+    } catch (_) {
+      /* ignore */
+    }
+  }
 
   function resolveIllust(story, idx) {
     if (story.assets && Array.isArray(story.assets.ai_illust_urls) && story.assets.ai_illust_urls[idx]) {
@@ -205,8 +223,66 @@
   var btnReaderClose = document.getElementById("btn-reader-close");
   var btnReaderDone = document.getElementById("btn-reader-done");
   var btnReaderAi = document.getElementById("btn-reader-ai");
+  var btnReaderTts = document.getElementById("btn-reader-tts");
   var btnFontDec = document.getElementById("btn-reader-font-dec");
   var btnFontInc = document.getElementById("btn-reader-font-inc");
+  var ttsPlaying = false;
+  var ttsQueue = [];
+
+  function stopStoryTts() {
+    ttsPlaying = false;
+    ttsQueue = [];
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
+    }
+    if (btnReaderTts) btnReaderTts.textContent = "🔊 温柔朗读";
+  }
+
+  function speakNextStoryChunk() {
+    if (!ttsPlaying || !ttsQueue.length) {
+      stopStoryTts();
+      return;
+    }
+    var chunk = ttsQueue.shift();
+    try {
+      var u = new SpeechSynthesisUtterance(chunk);
+      u.lang = "zh-CN";
+      u.rate = 0.84;
+      u.pitch = 1.05;
+      u.onend = function () {
+        if (ttsPlaying) speakNextStoryChunk();
+      };
+      u.onerror = function () {
+        stopStoryTts();
+      };
+      window.speechSynthesis.speak(u);
+    } catch (_) {
+      stopStoryTts();
+    }
+  }
+
+  if (btnReaderTts) {
+    btnReaderTts.addEventListener("click", function () {
+      if (!activeStory) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器暂不支持中文朗读，请妈妈亲自温柔演读哦");
+        return;
+      }
+      if (ttsPlaying) {
+        stopStoryTts();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      ttsQueue = ["今晚的故事叫，" + activeStory.title + "。"];
+      (activeStory.part1 || []).concat(activeStory.part2 || []).forEach(function (entry) {
+        var clean = String(entry.text || "").replace(/\*+/g, "").trim();
+        if (clean) ttsQueue.push(clean);
+      });
+      ttsPlaying = true;
+      btnReaderTts.textContent = "⏹️ 停止朗读";
+      speakNextStoryChunk();
+    });
+  }
   var readerFontRem = 1.08;
   try {
     var savedFs = parseFloat(localStorage.getItem("xiangxiang_reader_fs") || "1.08");
@@ -242,6 +318,7 @@
 
   function openStoryReader(story) {
     if (!story || !readerModal) return;
+    stopStoryTts();
     activeStory = story;
     readerMeta.textContent =
       story.id + " · " + story.series + "（" + story.chapter_code + "）· 适龄 " + story.age + " · 双幅手绘插画";
@@ -309,6 +386,7 @@
   }
 
   function closeStoryReader() {
+    stopStoryTts();
     if (!readerModal) return;
     readerModal.hidden = true;
     document.body.style.overflow = "";
@@ -433,7 +511,7 @@
       '<button id="btn-radar-pe" class="radar-link-btn" type="button">🎡 转一个今天的小运动 →</button>' +
       '<a class="radar-link-btn" href="../' + q.pe.slug + '/">📖 体育章</a></div></div>' +
       '<div class="radar-card"><h4>🤖 妈妈 AI 演进副驾</h4><p>白天遇到新鲜事？10 秒定制今晚专属故事或拆解卡壳数学题。</p><div class="radar-links">' +
-      '<a class="radar-link-btn" href="../84-ai-copilot-and-evolution-guide/">✨ 妈妈 AI 副驾手册 →</a></div></div>' +
+      '<a class="radar-link-btn" href="../85-ai-copilot-and-evolution-guide/">✨ 妈妈 AI 副驾手册 →</a></div></div>' +
       "</div>" +
       '<h3 style="margin:0.4rem 0 0.7rem;">🌙 本季主打双图睡前绘本（点卡片直接看双幅手绘插画）</h3>' +
       '<div id="radar-story-list" class="story-grid"></div>';
@@ -475,20 +553,32 @@
 
   // ---------- 1. 82 Dual-Illustrated Story Library ----------
   var curStoryCat = "全部 82 篇";
+  var curStoryMood = "全部心情";
   var storyCatsEl = document.getElementById("story-cats");
+  var storyMoodsEl = document.getElementById("story-moods");
   var storyListEl = document.getElementById("story-list");
+  var STORY_MOODS = [
+    "全部心情",
+    "🌙 睡前安抚",
+    "💛 情绪与勇气",
+    "🌈 英语与童话",
+    "🏮 中国神话",
+    "🔢 数感思维",
+    "🤸 习惯与运动",
+  ];
 
   function createStoryCard(s) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "story-card";
     var played = profile.played_story_ids.indexOf(s.id) !== -1;
+    var moodTag = Array.isArray(s.moods) && s.moods.length ? " · " + s.moods[0] : "";
     btn.innerHTML =
       '<img class="story-thumb" loading="lazy" src="' + escapeHtml(resolveIllust(s, 0)) +
       '" alt="插画预览：' + escapeHtml(s.title) + '" />' +
       '<span class="story-tag">' + escapeHtml(s.series) + " · " + escapeHtml(s.id) + (played ? " · ⭐已听" : "") + "</span>" +
       '<div class="story-title">《' + escapeHtml(s.title) + "》</div>" +
-      '<div class="story-meta">2 幅手绘插画 · 适龄 ' + escapeHtml(s.age) + " · 点开看图朗读 →</div>";
+      '<div class="story-meta">2 幅手绘插画 · ' + escapeHtml(s.age) + escapeHtml(moodTag) + "</div>";
     btn.addEventListener("click", function () {
       openStoryReader(s);
     });
@@ -516,10 +606,33 @@
       });
       storyCatsEl.appendChild(b);
     });
-    var filtered = curStoryCat === "全部 82 篇"
-      ? allStories
-      : allStories.filter(function (s) { return s.series === curStoryCat; });
+    if (storyMoodsEl) {
+      storyMoodsEl.innerHTML = '<span class="mood-label">今晚想听哪种心情：</span>';
+      STORY_MOODS.forEach(function (m) {
+        var mb = document.createElement("button");
+        mb.type = "button";
+        mb.className = "mood-chip" + (m === curStoryMood ? " active" : "");
+        mb.textContent = m;
+        mb.addEventListener("click", function () {
+          curStoryMood = m;
+          renderStoryLibrary();
+        });
+        storyMoodsEl.appendChild(mb);
+      });
+    }
+    var filtered = allStories.filter(function (s) {
+      var catOk = curStoryCat === "全部 82 篇" || s.series === curStoryCat;
+      var moodOk =
+        curStoryMood === "全部心情" ||
+        (Array.isArray(s.moods) && s.moods.indexOf(curStoryMood) !== -1);
+      return catOk && moodOk;
+    });
     storyListEl.innerHTML = "";
+    if (!filtered.length) {
+      storyListEl.innerHTML =
+        '<div class="sketch-card" style="grid-column:1/-1;text-align:center;">这一组合下暂时没有故事，点「全部 82 篇」或「全部心情」看看别的绘本吧 ✨</div>';
+      return;
+    }
     filtered.forEach(function (s) {
       storyListEl.appendChild(createStoryCard(s));
     });
@@ -1286,13 +1399,237 @@
     });
   }
 
+  // ---------- 2B. 200 Pictograph Hanzi Cards & Radical Magic Game ----------
+  var hanziGroups = [];
+  allHanzi.forEach(function (h) {
+    if (hanziGroups.indexOf(h.group) === -1) hanziGroups.push(h.group);
+  });
+  var curHanziGroup = hanziGroups[0] || "";
+  var radicalMode = false;
+  var radicalSolved = false;
+  var hanziGroupsEl = document.getElementById("hanzi-groups");
+  var hanziGridEl = document.getElementById("hanzi-grid");
+  var radBoxEl = document.getElementById("radical-game-box");
+  var btnRadToggle = document.getElementById("btn-radical-toggle");
+
+  var RADICAL_PUZZLES = [
+    { left: "日", right: "月", ans: "明", hint: "太阳和月亮肩并肩，照得天地亮晶晶！", opts: ["明", "林", "好", "休"] },
+    { left: "女", right: "子", ans: "好", hint: "妈妈怀里抱着小宝宝，就是最温暖的「好」！", opts: ["好", "妈", "姐", "安"] },
+    { left: "木", right: "木", ans: "林", hint: "两棵大树排排站，变成绿油油的小树林！", opts: ["林", "森", "本", "花"] },
+    { left: "亻", right: "木", ans: "休", hint: "走累的人靠在大树旁乘凉歇一歇！", opts: ["休", "体", "明", "从"] },
+    { left: "氵", right: "青", ans: "清", hint: "加上三点水，河水变得清澈见底！", opts: ["清", "晴", "情", "请"] },
+    { left: "日", right: "青", ans: "晴", hint: "太阳公公出来笑，今天是个大晴天！", opts: ["晴", "清", "情", "星"] },
+    { left: "忄", right: "青", ans: "情", hint: "竖心旁藏着小心脏，代表今天的好心情！", opts: ["情", "清", "晴", "想"] },
+    { left: "小", right: "土", ans: "尘", hint: "很小很小的泥土粒飘在阳光里，就是灰尘！", opts: ["尘", "尖", "坐", "地"] },
+    { left: "口", right: "鸟", ans: "鸣", hint: "小鸟张开嘴巴叽叽喳喳唱歌叫「鸣」！", opts: ["鸣", "唱", "鸡", "鸭"] },
+    { left: "雨", right: "田", ans: "雷", hint: "下雨天轰隆隆响在田野上空的雷声！", opts: ["雷", "雪", "云", "电"] },
+    { left: "小", right: "大", ans: "尖", hint: "上面小小、下面大大，像削好的尖尖铅笔！", opts: ["尖", "尘", "光", "美"] },
+    { left: "手", right: "目", ans: "看", hint: "像小悟空把手搭在眼睛上面向远处张望！", opts: ["看", "听", "哭", "笑"] },
+  ];
+  var curRadIdx = 0;
+
+  function newRadicalPuzzle() {
+    if (!radBoxEl) return;
+    radicalSolved = false;
+    curRadIdx = (curRadIdx + 1) % RADICAL_PUZZLES.length;
+    var p = RADICAL_PUZZLES[curRadIdx];
+    document.getElementById("rad-prompt").textContent = "汉字变魔法！把下面两个好朋友拼在一起，会变成哪个汉字？";
+    document.getElementById("rad-feedback").textContent = "";
+    document.getElementById("rad-visual").innerHTML =
+      '<div class="radical-formula">' +
+      '<span class="radical-tile">' + escapeHtml(p.left) + "</span>" +
+      "<span>+</span>" +
+      '<span class="radical-tile">' + escapeHtml(p.right) + "</span>" +
+      "<span>=</span>" +
+      '<span class="radical-tile mystery" id="rad-mystery">？</span>' +
+      "</div>";
+    var optBox = document.getElementById("rad-options");
+    optBox.innerHTML = "";
+    shuffle(p.opts).forEach(function (ch) {
+      var b = document.createElement("button");
+      b.className = "math-opt";
+      b.style.fontFamily = '"Kaiti SC","STKaiti",serif';
+      b.style.fontSize = "1.65rem";
+      b.textContent = ch;
+      b.addEventListener("click", function () {
+        if (radicalSolved) return;
+        if (ch === p.ans) {
+          radicalSolved = true;
+          b.classList.add("correct");
+          var mEl = document.getElementById("rad-mystery");
+          if (mEl) {
+            mEl.textContent = p.ans;
+            mEl.classList.remove("mystery");
+          }
+          document.getElementById("rad-feedback").textContent = "🎉 变出来啦！就是「" + p.ans + "」——" + p.hint;
+          profile.stars.read = (profile.stars.read || 0) + 1;
+          saveProfile();
+          renderStars();
+          playChime(880, 0.25);
+          speakChinese(p.ans + "，" + p.hint, 0.88);
+        } else {
+          b.classList.add("wrong");
+          document.getElementById("rad-feedback").textContent = "💡 再看看左边和右边的部件，试试另一个字！";
+          playChime(330, 0.16);
+        }
+      });
+      optBox.appendChild(b);
+    });
+  }
+
+  function renderHanzi() {
+    if (!hanziGroupsEl || !hanziGridEl) return;
+    hanziGroupsEl.innerHTML = "";
+    hanziGroups.forEach(function (g) {
+      var b = document.createElement("button");
+      b.className = "chip" + (g === curHanziGroup ? " active" : "");
+      b.textContent = g;
+      b.addEventListener("click", function () {
+        curHanziGroup = g;
+        renderHanzi();
+      });
+      hanziGroupsEl.appendChild(b);
+    });
+    if (radBoxEl) radBoxEl.hidden = !radicalMode;
+    hanziGridEl.innerHTML = "";
+    allHanzi
+      .filter(function (h) { return h.group === curHanziGroup; })
+      .forEach(function (h) {
+        var card = document.createElement("article");
+        card.className = "hanzi-card";
+        card.innerHTML =
+          '<div class="hanzi-top">' +
+          '<span class="hanzi-glyph">' + escapeHtml(h.char) + "</span>" +
+          '<span class="speak-tag">' + escapeHtml(h.id) + " · 🔊 听一听</span>" +
+          "</div>" +
+          '<div class="hanzi-picto">🎨 ' + escapeHtml(h.pictograph) + "</div>" +
+          '<div class="hanzi-words">📖 绘本词：' + escapeHtml(h.words) + "</div>" +
+          '<div class="hanzi-play">✨ 妈妈顺手一玩：' + escapeHtml(h.play) + "</div>";
+        card.addEventListener("click", function () {
+          speakChinese(h.char + "。" + h.words.replace(/·/g, "，") + "。" + h.pictograph, 0.85);
+          playChime(587, 0.12);
+        });
+        hanziGridEl.appendChild(card);
+      });
+  }
+
+  if (btnRadToggle) {
+    btnRadToggle.addEventListener("click", function () {
+      radicalMode = !radicalMode;
+      btnRadToggle.textContent = radicalMode ? "🀄 返回看 200 象形字卡" : "🧩 偏旁魔法拼字游戏";
+      if (radBoxEl) radBoxEl.hidden = !radicalMode;
+      if (radicalMode) newRadicalPuzzle();
+    });
+  }
+  var btnRadNext = document.getElementById("btn-rad-next");
+  if (btnRadNext) btnRadNext.addEventListener("click", newRadicalPuzzle);
+
+  // ---------- A4 Screen-Free Weekly Family Printable Kit ----------
+  var printModal = document.getElementById("print-kit-modal");
+  var printBody = document.getElementById("print-kit-body");
+  var btnPrintKit = document.getElementById("btn-print-kit");
+  var btnPrintClose = document.getElementById("btn-print-close");
+  var btnPrintNow = document.getElementById("btn-print-now");
+  var btnPrintRefresh = document.getElementById("btn-print-refresh");
+
+  function renderPrintKit() {
+    if (!printBody) return;
+    var q = curriculum[curQuarterIdx] || curriculum[0] || { id: "Q01", label: "3 岁起步" };
+    var qWords = allVocab.filter(function (w) { return w.quarter === q.id; });
+    var pickedWords = shuffle(qWords.length >= 6 ? qWords : allVocab).slice(0, 6);
+    var pickedHanzi = shuffle(allHanzi).slice(0, 6);
+
+    var cardsHtml = pickedWords
+      .map(function (w) {
+        return (
+          '<div class="print-cut-card">' +
+          '<div class="print-cut-big">' + escapeHtml(w.word) + "</div>" +
+          '<div class="print-cut-sub">' + escapeHtml(w.meaning) + " · " + escapeHtml(w.phonetic || "") + "</div>" +
+          "</div>"
+        );
+      })
+      .concat(
+        pickedHanzi.map(function (h) {
+          return (
+            '<div class="print-cut-card">' +
+            '<div class="print-cut-big" style="font-family:Kaiti SC,STKaiti,serif;font-size:1.9rem;">' + escapeHtml(h.char) + "</div>" +
+            '<div class="print-cut-sub">' + escapeHtml(h.words) + "</div>" +
+            "</div>"
+          );
+        })
+      )
+      .join("");
+
+    var tenCells = new Array(10).fill('<div class="print-ten-cell"></div>').join("");
+
+    printBody.innerHTML =
+      '<div class="print-block">' +
+      "<h3>🗓️ 冰箱贴：想想的本周 20 分钟零焦虑陪伴表（" + escapeHtml(q.label) + "）</h3>" +
+      '<table class="print-sched-table">' +
+      "<thead><tr><th>星期</th><th>白天 5 分钟顺手玩</th><th>睡前 15 分钟绘本/故事</th><th>完成画星星</th></tr></thead>" +
+      "<tbody>" +
+      "<tr><td>周一</td><td>玩 2 张英语词卡（点物说词）</td><td>选 1 篇双图睡前故事 + 抱抱</td><td>☆</td></tr>" +
+      "<tr><td>周二</td><td>用下方十格阵摆 5 颗红豆分合</td><td>跟唱 1 首童谣或古诗演戏</td><td>☆</td></tr>" +
+      "<tr><td>周三</td><td>挑 2 张象形字卡贴冰箱寻宝</td><td>选 1 篇中国神话双图故事</td><td>☆</td></tr>" +
+      "<tr><td>周四</td><td>客厅/公园 10 分钟感统跑跳</td><td>吹泡泡深呼吸 + 聊今天开心事</td><td>☆</td></tr>" +
+      "<tr><td>周五</td><td>厨房小实验或超市数水果</td><td>摇故事骰子全家轮流编故事</td><td>☆</td></tr>" +
+      "<tr><td>周末</td><td>2 小时大户外 + 节气小仪式</td><td>挑想想最爱的一篇再听一遍</td><td>☆☆</td></tr>" +
+      "</tbody></table></div>" +
+      '<div class="print-block">' +
+      "<h3>🔢 剪下来摆红豆/纽扣：新加坡 CPA 空白双十格阵（20 以内凑十专用）</h3>" +
+      '<div class="print-ten-wrap">' +
+      '<div class="print-ten-grid">' + tenCells + "</div>" +
+      '<div class="print-ten-grid">' + tenCells + "</div>" +
+      "</div></div>" +
+      '<div class="print-block">' +
+      "<h3>✂️ 沿虚线剪开：本周 12 张「6 英语词 + 6 象形字」离手小纸卡</h3>" +
+      '<div class="print-cut-grid">' + cardsHtml + "</div>" +
+      "</div>" +
+      '<div class="print-block">' +
+      "<h3>⭐ 想想本周勇敢涂色星星墙（每完成一件小事，让想想亲手涂亮一颗星！）</h3>" +
+      '<div class="print-star-row">☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆</div>' +
+      "</div>";
+  }
+
+  function openPrintKit() {
+    if (!printModal) return;
+    renderPrintKit();
+    printModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closePrintKit() {
+    if (!printModal) return;
+    printModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+  if (btnPrintKit) btnPrintKit.addEventListener("click", openPrintKit);
+  if (btnPrintClose) btnPrintClose.addEventListener("click", closePrintKit);
+  if (btnPrintRefresh) btnPrintRefresh.addEventListener("click", renderPrintKit);
+  if (btnPrintNow) {
+    btnPrintNow.addEventListener("click", function () {
+      window.print();
+    });
+  }
+  if (printModal) {
+    printModal.addEventListener("click", function (e) {
+      if (e.target === printModal) closePrintKit();
+    });
+  }
+
   // Initial render across all tabs
   renderRadar();
   renderStoryLibrary();
   renderWords();
+  renderHanzi();
   newMathProblem();
   renderEmotion();
   rollStoryDice();
   renderPeCard();
   renderStars();
+
+  // Support direct hash links from book chapters (e.g., playground/#words, playground/#hanzi)
+  var initialHash = (window.location.hash || "").replace(/^#/, "");
+  if (initialHash && document.getElementById("tab-" + initialHash)) {
+    switchTab(initialHash);
+  }
 })();

@@ -4,15 +4,20 @@
   "stories": [
     {
       "id": "S001",
-      "chapter_code": "STAR-54",
-      "chapter_slug": "54-story-cozy-home-1",
+      "chapter_code": "STAR-55",
+      "chapter_slug": "55-story-cozy-home-1",
       "title": "星星月亮的魔法钥匙",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/54-story-cozy-home-1-01.svg",
-        "assets/54-story-cozy-home-1-01b.svg"
+        "assets/55-story-cozy-home-1-01.svg",
+        "assets/55-story-cozy-home-1-01b.svg"
       ],
       "part1": [
         {
@@ -163,15 +168,18 @@
     },
     {
       "id": "S002",
-      "chapter_code": "STAR-54",
-      "chapter_slug": "54-story-cozy-home-1",
+      "chapter_code": "STAR-55",
+      "chapter_slug": "55-story-cozy-home-1",
       "title": "想想的魔法小帐篷",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/54-story-cozy-home-1-02.svg",
-        "assets/54-story-cozy-home-1-02b.svg"
+        "assets/55-story-cozy-home-1-02.svg",
+        "assets/55-story-cozy-home-1-02b.svg"
       ],
       "part1": [
         {
@@ -302,15 +310,18 @@
     },
     {
       "id": "S003",
-      "chapter_code": "STAR-54",
-      "chapter_slug": "54-story-cozy-home-1",
+      "chapter_code": "STAR-55",
+      "chapter_slug": "55-story-cozy-home-1",
       "title": "周末早上不起床的云朵被子",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/54-story-cozy-home-1-03.svg",
-        "assets/54-story-cozy-home-1-03b.svg"
+        "assets/55-story-cozy-home-1-03.svg",
+        "assets/55-story-cozy-home-1-03b.svg"
       ],
       "part1": [
         {
@@ -409,15 +420,19 @@
     },
     {
       "id": "S004",
-      "chapter_code": "STAR-55",
-      "chapter_slug": "55-story-en-magic-1",
+      "chapter_code": "STAR-56",
+      "chapter_slug": "56-story-en-magic-1",
       "title": "唱歌的彩虹桥",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/55-story-en-magic-1-01.svg",
-        "assets/55-story-en-magic-1-01b.svg"
+        "assets/56-story-en-magic-1-01.svg",
+        "assets/56-story-en-magic-1-01b.svg"
       ],
       "part1": [
         {
@@ -560,15 +575,18 @@
     },
     {
       "id": "S005",
-      "chapter_code": "STAR-55",
-      "chapter_slug": "55-story-en-magic-1",
+      "chapter_code": "STAR-56",
+      "chapter_slug": "56-story-en-magic-1",
       "title": "冰雪小公主的下午茶",
       "series": "成长主线经典",
+      "moods": [
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/55-story-en-magic-1-02.svg",
-        "assets/55-story-en-magic-1-02b.svg"
+        "assets/56-story-en-magic-1-02.svg",
+        "assets/56-story-en-magic-1-02b.svg"
       ],
       "part1": [
         {
@@ -655,7 +673,11 @@
         },
         {
           "type": "text",
-          "text": "喝完暖呼呼的可可，冰雪小公主拍拍手说：\"吃饱了小点心，我们来听听茶壶小乐队唱歌吧！\"只见水晶桌中央的小茶壶竟然轻轻晃起圆肚子，壶嘴里飘出叮叮咚咚的八音盒音乐，茶杯和小勺子也跟着节奏哒哒哒地轻碰起来。想想拉着妈妈的手，绕着水晶桌子转了一个又一个圈，爸爸故意把餐巾叠成一顶小小的厨师帽戴在头顶，一边摇晃肩膀一边唱着 *\"Yummy, yummy, pat your tummy!\"*。窗台上的小知更鸟听见歌声，也扑棱着圆鼓鼓的小翅膀，用爪子在积雪上踩出一串梅花印，好像在替他们伴舞一样。想想拍着小手笑得前仰后合，脸上红扑扑的，就像刚从冬天的暖炉边跑出来的小苹果。"
+          "text": "喝完暖呼呼的可可，冰雪小公主拍拍手说：\"吃饱了小点心，我们来听听茶壶小乐队唱歌吧！\"只见水晶桌中央的小茶壶竟然轻轻晃起圆肚子，壶嘴里飘出叮叮咚咚的八音盒音乐，茶杯和小勺子也跟着节奏哒哒哒地轻碰起来。"
+        },
+        {
+          "type": "text",
+          "text": "想想拉着妈妈的手，绕着水晶桌子转了一个又一个圈，爸爸故意把餐巾叠成一顶小小的厨师帽戴在头顶，一边摇晃肩膀一边唱着 *\"Yummy, yummy, pat your tummy!\"*。窗台上的小知更鸟听见歌声，也扑棱着圆鼓鼓的小翅膀，用爪子在积雪上踩出一串梅花印，好像在替他们伴舞一样。想想拍着小手笑得前仰后合，脸上红扑扑的，就像刚从冬天的暖炉边跑出来的小苹果。"
         },
         {
           "type": "text",
@@ -703,15 +725,19 @@
     },
     {
       "id": "S006",
-      "chapter_code": "STAR-55",
-      "chapter_slug": "55-story-en-magic-1",
+      "chapter_code": "STAR-56",
+      "chapter_slug": "56-story-en-magic-1",
       "title": "动物小城的英文暗号",
       "series": "成长主线经典",
+      "moods": [
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/55-story-en-magic-1-03.svg",
-        "assets/55-story-en-magic-1-03b.svg"
+        "assets/56-story-en-magic-1-03.svg",
+        "assets/56-story-en-magic-1-03b.svg"
       ],
       "part1": [
         {
@@ -756,7 +782,15 @@
         },
         {
           "type": "text",
-          "text": "刚跑过街角的小花坛，一阵叮铃铃的铃铛声迎面飘了过来。原来是背着绿色邮包的刺猬邮差先生，他正推着装满信件的木头小推车，一边擦汗一边核对门牌号。想想立刻跑上前，学着兔警官跳跳刚才那副彬彬有礼的模样，轻轻招招手喊了一声：\"Excuse me! Did you see a big white duck?\" 刺猬邮差停下小推车，推了推鼻梁上的圆眼镜，笑眯眯地点点头说：\"看见啦看见啦！大白鸭刚才急匆匆从我车边走过，菜篮里还掉了一片嫩绿的小青菜叶呢，顺着那条飘着桂花香的小路一直往前走，准能追上她！\"小悟空一听，抓起耳朵后面的金箍棒往地上一点，乐呵呵地竖起大拇指夸道：\"哎哟，想想小侦探这句问路暗号说得比俺老孙还顺溜呢！*Let's go together!*\"小黄鸭也精神抖擞地摇着圆尾巴，一摇一摆紧跟在大家身后。"
+          "text": "刚跑过街角的小花坛，一阵叮铃铃的铃铛声迎面飘了过来。原来是背着绿色邮包的刺猬邮差先生，他正推着装满信件的木头小推车，一边擦汗一边核对门牌号。"
+        },
+        {
+          "type": "text",
+          "text": "想想立刻跑上前，学着兔警官跳跳刚才那副彬彬有礼的模样，轻轻招招手喊了一声：\"Excuse me! Did you see a big white duck?\" 刺猬邮差停下小推车，推了推鼻梁上的圆眼镜，笑眯眯地点点头说：\"看见啦看见啦！大白鸭刚才急匆匆从我车边走过，菜篮里还掉了一片嫩绿的小青菜叶呢，顺着那条飘着桂花香的小路一直往前走，准能追上她！"
+        },
+        {
+          "type": "text",
+          "text": "\"小悟空一听，抓起耳朵后面的金箍棒往地上一点，乐呵呵地竖起大拇指夸道：\"哎哟，想想小侦探这句问路暗号说得比俺老孙还顺溜呢！*Let's go together!*\"小黄鸭也精神抖擞地摇着圆尾巴，一摇一摆紧跟在大家身后。"
         },
         {
           "type": "pause",
@@ -838,15 +872,20 @@
     },
     {
       "id": "S007",
-      "chapter_code": "STAR-56",
-      "chapter_slug": "56-story-en-read-2",
+      "chapter_code": "STAR-57",
+      "chapter_slug": "57-story-en-read-2",
       "title": "神笔马良的魔法字母树",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/56-story-en-read-2-01.svg",
-        "assets/56-story-en-read-2-01b.svg"
+        "assets/57-story-en-read-2-01.svg",
+        "assets/57-story-en-read-2-01b.svg"
       ],
       "part1": [
         {
@@ -933,7 +972,15 @@
         },
         {
           "type": "text",
-          "text": "魔法小巴士刚按了两声清脆的小喇叭，草丛里忽然探出一只圆圆的黑鼻头，汪汪叫了两声，好像也在等着坐车去兜风呢。马良一看，笑着把神笔往空中轻轻一勾，树干旁立刻浮现出最后三个躲在叶子后面的字母小精灵：`d`、`o`、`g`。冰雪小公主弯下腰，贴在想想耳边悄悄提示：\"这三个小精灵可顽皮啦：`d` 像小鼓哒哒响，发轻短的 `/d/`；`o` 像看见大蛋糕时张圆的小嘴巴，发 `/ɒ/`；`g` 像水流进小水管时咕咕的 `/g/`！\"想想深吸一口气，伸出小食指顺着三个字母从左到右用力一滑：\"来啦——`/d/`、`/ɒ/`、`/g/` —— *Dog!*\"话音刚落，一只摇着蓬松大尾巴、耳朵软趴趴的黄色小卷毛狗欢快地从草丛里蹦了出来，围着想想和橘色小猫咪转了好几个欢快的圈，最后还跳上小巴士的台阶，把毛茸茸的爪子搭在车窗边冲大家汪汪打招呼！"
+          "text": "魔法小巴士刚按了两声清脆的小喇叭，草丛里忽然探出一只圆圆的黑鼻头，汪汪叫了两声，好像也在等着坐车去兜风呢。马良一看，笑着把神笔往空中轻轻一勾，树干旁立刻浮现出最后三个躲在叶子后面的字母小精灵：`d`、`o`、`g`。"
+        },
+        {
+          "type": "text",
+          "text": "冰雪小公主弯下腰，贴在想想耳边悄悄提示：\"这三个小精灵可顽皮啦：`d` 像小鼓哒哒响，发轻短的 `/d/`；`o` 像看见大蛋糕时张圆的小嘴巴，发 `/ɒ/`；`g` 像水流进小水管时咕咕的 `/g/`！"
+        },
+        {
+          "type": "text",
+          "text": "\"想想深吸一口气，伸出小食指顺着三个字母从左到右用力一滑：\"来啦——`/d/`、`/ɒ/`、`/g/` —— *Dog!*\"话音刚落，一只摇着蓬松大尾巴、耳朵软趴趴的黄色小卷毛狗欢快地从草丛里蹦了出来，围着想想和橘色小猫咪转了好几个欢快的圈，最后还跳上小巴士的台阶，把毛茸茸的爪子搭在车窗边冲大家汪汪打招呼！"
         },
         {
           "type": "text",
@@ -969,15 +1016,20 @@
     },
     {
       "id": "S008",
-      "chapter_code": "STAR-56",
-      "chapter_slug": "56-story-en-read-2",
+      "chapter_code": "STAR-57",
+      "chapter_slug": "57-story-en-read-2",
       "title": "哪吒给雪国讲中国故事",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/56-story-en-read-2-02.svg",
-        "assets/56-story-en-read-2-02b.svg"
+        "assets/57-story-en-read-2-02.svg",
+        "assets/57-story-en-read-2-02b.svg"
       ],
       "part1": [
         {
@@ -1140,15 +1192,20 @@
     },
     {
       "id": "S009",
-      "chapter_code": "STAR-56",
-      "chapter_slug": "56-story-en-read-2",
+      "chapter_code": "STAR-57",
+      "chapter_slug": "57-story-en-read-2",
       "title": "盘古醒来的彩虹天空",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/56-story-en-read-2-03.svg",
-        "assets/56-story-en-read-2-03b.svg"
+        "assets/57-story-en-read-2-03.svg",
+        "assets/57-story-en-read-2-03b.svg"
       ],
       "part1": [
         {
@@ -1299,15 +1356,20 @@
     },
     {
       "id": "S010",
-      "chapter_code": "STAR-57",
-      "chapter_slug": "57-story-math-treasures-1",
+      "chapter_code": "STAR-58",
+      "chapter_slug": "58-story-math-treasures-1",
       "title": "哪吒莲花池里的三件法宝",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/57-story-math-treasures-1-01.svg",
-        "assets/57-story-math-treasures-1-01b.svg"
+        "assets/58-story-math-treasures-1-01.svg",
+        "assets/58-story-math-treasures-1-01b.svg"
       ],
       "part1": [
         {
@@ -1450,15 +1512,20 @@
     },
     {
       "id": "S011",
-      "chapter_code": "STAR-57",
-      "chapter_slug": "57-story-math-treasures-1",
+      "chapter_code": "STAR-58",
+      "chapter_slug": "58-story-math-treasures-1",
       "title": "女娲姐姐的凑十五彩石",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/57-story-math-treasures-1-02.svg",
-        "assets/57-story-math-treasures-1-02b.svg"
+        "assets/58-story-math-treasures-1-02.svg",
+        "assets/58-story-math-treasures-1-02b.svg"
       ],
       "part1": [
         {
@@ -1589,15 +1656,20 @@
     },
     {
       "id": "S012",
-      "chapter_code": "STAR-57",
-      "chapter_slug": "57-story-math-treasures-1",
+      "chapter_code": "STAR-58",
+      "chapter_slug": "58-story-math-treasures-1",
       "title": "冰雪城堡的六角水晶花",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/57-story-math-treasures-1-03.svg",
-        "assets/57-story-math-treasures-1-03b.svg"
+        "assets/58-story-math-treasures-1-03.svg",
+        "assets/58-story-math-treasures-1-03b.svg"
       ],
       "part1": [
         {
@@ -1744,15 +1816,20 @@
     },
     {
       "id": "S013",
-      "chapter_code": "STAR-58",
-      "chapter_slug": "58-story-math-empathy-2",
+      "chapter_code": "STAR-59",
+      "chapter_slug": "59-story-math-empathy-2",
       "title": "大圣的七十二变规律暗号",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/58-story-math-empathy-2-01.svg",
-        "assets/58-story-math-empathy-2-01b.svg"
+        "assets/59-story-math-empathy-2-01.svg",
+        "assets/59-story-math-empathy-2-01b.svg"
       ],
       "part1": [
         {
@@ -1895,15 +1972,19 @@
     },
     {
       "id": "S014",
-      "chapter_code": "STAR-58",
-      "chapter_slug": "58-story-math-empathy-2",
+      "chapter_code": "STAR-59",
+      "chapter_slug": "59-story-math-empathy-2",
       "title": "十二生肖的时间大转盘",
       "series": "成长主线经典",
+      "moods": [
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/58-story-math-empathy-2-02.svg",
-        "assets/58-story-math-empathy-2-02b.svg"
+        "assets/59-story-math-empathy-2-02.svg",
+        "assets/59-story-math-empathy-2-02b.svg"
       ],
       "part1": [
         {
@@ -2038,15 +2119,19 @@
     },
     {
       "id": "S015",
-      "chapter_code": "STAR-58",
-      "chapter_slug": "58-story-math-empathy-2",
+      "chapter_code": "STAR-59",
+      "chapter_slug": "59-story-math-empathy-2",
       "title": "爱喷火的小火龙与冰雪微风",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/58-story-math-empathy-2-03.svg",
-        "assets/58-story-math-empathy-2-03b.svg"
+        "assets/59-story-math-empathy-2-03.svg",
+        "assets/59-story-math-empathy-2-03b.svg"
       ],
       "part1": [
         {
@@ -2209,15 +2294,20 @@
     },
     {
       "id": "S016",
-      "chapter_code": "STAR-59",
-      "chapter_slug": "59-story-myth-courage",
+      "chapter_code": "STAR-60",
+      "chapter_slug": "60-story-myth-courage",
       "title": "花木兰的勇敢披风与秘密地图",
       "series": "成长主线经典",
+      "moods": [
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/59-story-myth-courage-01.svg",
-        "assets/59-story-myth-courage-01b.svg"
+        "assets/60-story-myth-courage-01.svg",
+        "assets/60-story-myth-courage-01b.svg"
       ],
       "part1": [
         {
@@ -2364,15 +2454,19 @@
     },
     {
       "id": "S017",
-      "chapter_code": "STAR-59",
-      "chapter_slug": "59-story-myth-courage",
+      "chapter_code": "STAR-60",
+      "chapter_slug": "60-story-myth-courage",
       "title": "月亮船上的中秋星光派对",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/59-story-myth-courage-02.svg",
-        "assets/59-story-myth-courage-02b.svg"
+        "assets/60-story-myth-courage-02.svg",
+        "assets/60-story-myth-courage-02b.svg"
       ],
       "part1": [
         {
@@ -2515,15 +2609,20 @@
     },
     {
       "id": "S018",
-      "chapter_code": "STAR-59",
-      "chapter_slug": "59-story-myth-courage",
+      "chapter_code": "STAR-60",
+      "chapter_slug": "60-story-myth-courage",
       "title": "小美人鱼与龙宫发光图书馆",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/59-story-myth-courage-03.svg",
-        "assets/59-story-myth-courage-03b.svg"
+        "assets/60-story-myth-courage-03.svg",
+        "assets/60-story-myth-courage-03b.svg"
       ],
       "part1": [
         {
@@ -2670,15 +2769,20 @@
     },
     {
       "id": "S019",
-      "chapter_code": "STAR-59",
-      "chapter_slug": "59-story-myth-courage",
+      "chapter_code": "STAR-60",
+      "chapter_slug": "60-story-myth-courage",
       "title": "小哪吒借我一对风火轮",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/59-story-myth-courage-04.svg",
-        "assets/59-story-myth-courage-04b.svg"
+        "assets/60-story-myth-courage-04.svg",
+        "assets/60-story-myth-courage-04b.svg"
       ],
       "part1": [
         {
@@ -2837,15 +2941,21 @@
     },
     {
       "id": "S020",
-      "chapter_code": "STAR-60",
-      "chapter_slug": "60-story-pe-champions",
+      "chapter_code": "STAR-61",
+      "chapter_slug": "61-story-pe-champions",
       "title": "大圣的筋斗云七彩障碍赛",
       "series": "成长主线经典",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/60-story-pe-champions-01.svg",
-        "assets/60-story-pe-champions-01b.svg"
+        "assets/61-story-pe-champions-01.svg",
+        "assets/61-story-pe-champions-01b.svg"
       ],
       "part1": [
         {
@@ -2976,15 +3086,19 @@
     },
     {
       "id": "S021",
-      "chapter_code": "STAR-60",
-      "chapter_slug": "60-story-pe-champions",
+      "chapter_code": "STAR-61",
+      "chapter_slug": "61-story-pe-champions",
       "title": "雪花舞鞋与森林小天鹅",
       "series": "成长主线经典",
+      "moods": [
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/60-story-pe-champions-02.svg",
-        "assets/60-story-pe-champions-02b.svg"
+        "assets/61-story-pe-champions-02.svg",
+        "assets/61-story-pe-champions-02b.svg"
       ],
       "part1": [
         {
@@ -3025,7 +3139,11 @@
         },
         {
           "type": "text",
-          "text": "妈妈带着想想、冰雪小公主和小美人鱼在防滑瑜伽垫上排成整齐的一排，先学「小猫伸懒腰」：双手和双膝轻轻撑地，吸气时抬头微笑让小背脊温柔塌成一条小弯船，呼气时把后背轻轻拱成一座圆圆的彩虹桥；再盘腿坐下来脚心对着脚心，双手轻轻扶住脚踝，让两只膝盖一上一下像「雪地蓝蝴蝶」一样轻柔扇动翅膀，绝对不靠外力往下硬按；最后趴在垫子上，双手撑在胸口两侧，慢慢轻轻抬起小脑袋望一望穹顶的星星，学一回「快乐小海豹」。爸爸在旁边跟着学海豹抬头，还故意「嗷呜、嗷呜」叫了两声，逗得满厅咯咯笑得停不下来。"
+          "text": "妈妈带着想想、冰雪小公主和小美人鱼在防滑瑜伽垫上排成整齐的一排，先学「小猫伸懒腰」：双手和双膝轻轻撑地，吸气时抬头微笑让小背脊温柔塌成一条小弯船，呼气时把后背轻轻拱成一座圆圆的彩虹桥；再盘腿坐下来脚心对着脚心，双手轻轻扶住脚踝，让两只膝盖一上一下像「雪地蓝蝴蝶」一样轻柔扇动翅膀，绝对不靠外力往下硬按；最后趴在垫子上，双手撑在胸口两侧，慢慢轻轻抬起小脑袋望一望穹顶的星星，学一回「快乐小海豹」。"
+        },
+        {
+          "type": "text",
+          "text": "爸爸在旁边跟着学海豹抬头，还故意「嗷呜、嗷呜」叫了两声，逗得满厅咯咯笑得停不下来。"
         },
         {
           "type": "text",
@@ -3103,15 +3221,19 @@
     },
     {
       "id": "S022",
-      "chapter_code": "STAR-60",
-      "chapter_slug": "60-story-pe-champions",
+      "chapter_code": "STAR-61",
+      "chapter_slug": "61-story-pe-champions",
       "title": "大禹和森林小队的治水接力",
       "series": "成长主线经典",
+      "moods": [
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/60-story-pe-champions-03.svg",
-        "assets/60-story-pe-champions-03b.svg"
+        "assets/61-story-pe-champions-03.svg",
+        "assets/61-story-pe-champions-03b.svg"
       ],
       "part1": [
         {
@@ -3222,15 +3344,19 @@
     },
     {
       "id": "S023",
-      "chapter_code": "STAR-61",
-      "chapter_slug": "61-story-snow-castle-1",
+      "chapter_code": "STAR-62",
+      "chapter_slug": "62-story-snow-castle-1",
       "title": "第一片听得懂悄悄话的雪花",
       "series": "冰雪城堡",
+      "moods": [
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
       "age": "3–5 岁",
       "seed": "情绪表达、轻声细语与英语词 Whisper",
       "illustrations": [
-        "assets/61-story-snow-castle-1-01.svg",
-        "assets/61-story-snow-castle-1-01b.svg"
+        "assets/62-story-snow-castle-1-01.svg",
+        "assets/62-story-snow-castle-1-01b.svg"
       ],
       "part1": [
         {
@@ -3321,7 +3447,11 @@
         },
         {
           "type": "text",
-          "text": "就在小刺猬背着小果篮乐颠颠地跑远时，雪树底下又啪嗒啪嗒摇来一只穿着蓝格子背带裤的小企鹅。小企鹅圆滚滚的肚皮一颤一颤的，手里攥着一片画着太阳的小树叶，脸蛋红扑扑的。它小声告诉想想，今天在雪地滑冰的时候，它不小心摔了个四脚朝天，心里有点委屈又不好意思哭出来。想想立刻把掌心里的长耳朵雪花举到小企鹅嘴边，眨眨眼睛说：“小企鹅，委屈也可以说悄悄话哦，说了就不酸鼻子啦！”小企鹅凑上去轻声嘀咕了一句“屁股摔得有点痛，我想找妈妈抱抱”，呼的一吹气，叮咚，水晶树上立刻多出一颗冒着淡淡牛奶香的奶油白雪花糖！小企鹅开心地把糖揣进围兜，摇摇摆摆地回家找妈妈啦。"
+          "text": "就在小刺猬背着小果篮乐颠颠地跑远时，雪树底下又啪嗒啪嗒摇来一只穿着蓝格子背带裤的小企鹅。小企鹅圆滚滚的肚皮一颤一颤的，手里攥着一片画着太阳的小树叶，脸蛋红扑扑的。它小声告诉想想，今天在雪地滑冰的时候，它不小心摔了个四脚朝天，心里有点委屈又不好意思哭出来。想想立刻把掌心里的长耳朵雪花举到小企鹅嘴边，眨眨眼睛说：“小企鹅，委屈也可以说悄悄话哦，说了就不酸鼻子啦！”"
+        },
+        {
+          "type": "text",
+          "text": "小企鹅凑上去轻声嘀咕了一句“屁股摔得有点痛，我想找妈妈抱抱”，呼的一吹气，叮咚，水晶树上立刻多出一颗冒着淡淡牛奶香的奶油白雪花糖！小企鹅开心地把糖揣进围兜，摇摇摆摆地回家找妈妈啦。"
         },
         {
           "type": "text",
@@ -3369,15 +3499,19 @@
     },
     {
       "id": "S024",
-      "chapter_code": "STAR-61",
-      "chapter_slug": "61-story-snow-castle-1",
+      "chapter_code": "STAR-62",
+      "chapter_slug": "62-story-snow-castle-1",
       "title": "城堡不怕黑的暖黄小夜灯",
       "series": "冰雪城堡",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "克服怕黑、认识影子与英语词 Safe",
       "illustrations": [
-        "assets/61-story-snow-castle-1-02.svg",
-        "assets/61-story-snow-castle-1-02b.svg"
+        "assets/62-story-snow-castle-1-02.svg",
+        "assets/62-story-snow-castle-1-02b.svg"
       ],
       "part1": [
         {
@@ -3504,15 +3638,19 @@
     },
     {
       "id": "S025",
-      "chapter_code": "STAR-61",
-      "chapter_slug": "61-story-snow-castle-1",
+      "chapter_code": "STAR-62",
+      "chapter_slug": "62-story-snow-castle-1",
       "title": "飘在半空中的云朵下午茶",
       "series": "冰雪城堡",
+      "moods": [
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–5 岁",
       "seed": "家庭陪伴、礼貌感谢与英语词 Thank you / Please",
       "illustrations": [
-        "assets/61-story-snow-castle-1-03.svg",
-        "assets/61-story-snow-castle-1-03b.svg"
+        "assets/62-story-snow-castle-1-03.svg",
+        "assets/62-story-snow-castle-1-03b.svg"
       ],
       "part1": [
         {
@@ -3639,15 +3777,19 @@
     },
     {
       "id": "S026",
-      "chapter_code": "STAR-62",
-      "chapter_slug": "62-story-snow-castle-2",
+      "chapter_code": "STAR-63",
+      "chapter_slug": "63-story-snow-castle-2",
       "title": "丢了最后一个音符的冰晶音乐盒",
       "series": "冰雪城堡",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–5 岁",
       "seed": "专注倾听、耐心观察与英语词 Listen",
       "illustrations": [
-        "assets/62-story-snow-castle-2-01.svg",
-        "assets/62-story-snow-castle-2-01b.svg"
+        "assets/63-story-snow-castle-2-01.svg",
+        "assets/63-story-snow-castle-2-01b.svg"
       ],
       "part1": [
         {
@@ -3688,7 +3830,11 @@
         },
         {
           "type": "text",
-          "text": "走廊里一下子安静得连雪花落在窗棂上的声音都能听见。沙沙——那是晚风拂过松枝的声音；滴答、滴答——那是屋檐下融化的小冰凌滴在石阶上的声音。再往左边听，壁炉里的松木正发出噼啪、噼啪的暖响，窗台上两只胖嘟嘟的白雪雀正把小脑袋缩进羽毛里，发出像小泡泡破掉一样的“啾噜、啾噜”小鼾声。想想屏住呼吸，发现只要自己不急着吵闹，整座城堡就像一本翻开的立体声音画册，每一种小小的声响都藏着温柔的节奏。突然，从挂着蓝色纱帘的冰柱后面，传来一声极轻极细、像小铃铛害羞发抖一样的“叮——”！"
+          "text": "走廊里一下子安静得连雪花落在窗棂上的声音都能听见。沙沙——那是晚风拂过松枝的声音；滴答、滴答——那是屋檐下融化的小冰凌滴在石阶上的声音。再往左边听，壁炉里的松木正发出噼啪、噼啪的暖响，窗台上两只胖嘟嘟的白雪雀正把小脑袋缩进羽毛里，发出像小泡泡破掉一样的“啾噜、啾噜”小鼾声。"
+        },
+        {
+          "type": "text",
+          "text": "想想屏住呼吸，发现只要自己不急着吵闹，整座城堡就像一本翻开的立体声音画册，每一种小小的声响都藏着温柔的节奏。突然，从挂着蓝色纱帘的冰柱后面，传来一声极轻极细、像小铃铛害羞发抖一样的“叮——”！"
         },
         {
           "type": "text",
@@ -3778,15 +3924,21 @@
     },
     {
       "id": "S027",
-      "chapter_code": "STAR-62",
-      "chapter_slug": "62-story-snow-castle-2",
+      "chapter_code": "STAR-63",
+      "chapter_slug": "63-story-snow-castle-2",
       "title": "躲在雪松后面不敢打招呼的小鹿",
       "series": "冰雪城堡",
+      "moods": [
+        "💛 情绪与勇气",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–5 岁",
       "seed": "化解社恐慢热、友善破冰与英语词 Hello",
       "illustrations": [
-        "assets/62-story-snow-castle-2-02.svg",
-        "assets/62-story-snow-castle-2-02b.svg"
+        "assets/63-story-snow-castle-2-02.svg",
+        "assets/63-story-snow-castle-2-02b.svg"
       ],
       "part1": [
         {
@@ -3873,7 +4025,11 @@
         },
         {
           "type": "text",
-          "text": "想想把松果又滚过去，小梅花鹿这回跑了两小步接住，用脑袋轻轻一顶，把松果顶给了兔警官跳跳；跳跳一跃接住，又用长耳朵一拨，滚给了冰雪小公主！四个人围成一个圆圆的圈，松果在草地上骨碌碌滚得飞快，没过三分钟，害羞的小梅花鹿就跑得四只小蹄子哒哒响，眼睛弯成了两道快乐的小月牙。有一次松果不小心滚进了一丛开满野雏菊的草窝里，小梅花鹿比谁跑得都快，啪嗒啪嗒钻进去，用灵巧的小蹄子一挑，把松果稳稳顶了出来，头顶上还沾了一朵歪歪扭扭的小白花，像戴了一顶春天的小帽子！想想和兔警官跳跳全都鼓起掌来，大声夸它是最厉害的松果守门员，小梅花鹿害羞地晃了晃尾巴，嘴角却忍不住翘得老高老高。"
+          "text": "想想把松果又滚过去，小梅花鹿这回跑了两小步接住，用脑袋轻轻一顶，把松果顶给了兔警官跳跳；跳跳一跃接住，又用长耳朵一拨，滚给了冰雪小公主！四个人围成一个圆圆的圈，松果在草地上骨碌碌滚得飞快，没过三分钟，害羞的小梅花鹿就跑得四只小蹄子哒哒响，眼睛弯成了两道快乐的小月牙。"
+        },
+        {
+          "type": "text",
+          "text": "有一次松果不小心滚进了一丛开满野雏菊的草窝里，小梅花鹿比谁跑得都快，啪嗒啪嗒钻进去，用灵巧的小蹄子一挑，把松果稳稳顶了出来，头顶上还沾了一朵歪歪扭扭的小白花，像戴了一顶春天的小帽子！想想和兔警官跳跳全都鼓起掌来，大声夸它是最厉害的松果守门员，小梅花鹿害羞地晃了晃尾巴，嘴角却忍不住翘得老高老高。"
         },
         {
           "type": "text",
@@ -3909,15 +4065,20 @@
     },
     {
       "id": "S028",
-      "chapter_code": "STAR-62",
-      "chapter_slug": "62-story-snow-castle-2",
+      "chapter_code": "STAR-63",
+      "chapter_slug": "63-story-snow-castle-2",
       "title": "雪国大厅里的三句话小演讲",
       "series": "冰雪城堡",
+      "moods": [
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "4–6 岁",
       "seed": "克服怯场、清晰表达与英语词 Brave",
       "illustrations": [
-        "assets/62-story-snow-castle-2-03.svg",
-        "assets/62-story-snow-castle-2-03b.svg"
+        "assets/63-story-snow-castle-2-03.svg",
+        "assets/63-story-snow-castle-2-03b.svg"
       ],
       "part1": [
         {
@@ -3980,7 +4141,11 @@
         },
         {
           "type": "text",
-          "text": "想想攥着手里那颗自己最爱的发光玻璃星，挺直小小的脊背，迈着稳稳的步子走上了红地毯小舞台。聚光灯暖暖地照在她的头顶，像一顶金色的皇冠。台下第一排，小企鹅正眨巴着圆眼睛冲她微笑，小松鼠还偷偷举起一颗大松果给她加油，连坐在最后一排的白雪雀都伸长了毛茸茸的小脖子。想想往下看了一眼，发现原来从舞台上看下去，台下那一张张亮晶晶的小脸一点儿也不可怕，反而像一片开满了向日葵的温暖花田，大家都在安安静静地等着听她的故事呢！心里最后一点点小紧张，呼的一声跟着暖气飘到了天花板上面。"
+          "text": "想想攥着手里那颗自己最爱的发光玻璃星，挺直小小的脊背，迈着稳稳的步子走上了红地毯小舞台。聚光灯暖暖地照在她的头顶，像一顶金色的皇冠。台下第一排，小企鹅正眨巴着圆眼睛冲她微笑，小松鼠还偷偷举起一颗大松果给她加油，连坐在最后一排的白雪雀都伸长了毛茸茸的小脖子。"
+        },
+        {
+          "type": "text",
+          "text": "想想往下看了一眼，发现原来从舞台上看下去，台下那一张张亮晶晶的小脸一点儿也不可怕，反而像一片开满了向日葵的温暖花田，大家都在安安静静地等着听她的故事呢！心里最后一点点小紧张，呼的一声跟着暖气飘到了天花板上面。"
         },
         {
           "type": "text",
@@ -4044,15 +4209,19 @@
     },
     {
       "id": "S029",
-      "chapter_code": "STAR-63",
-      "chapter_slug": "63-story-animal-town-1",
+      "chapter_code": "STAR-64",
+      "chapter_slug": "64-story-animal-town-1",
       "title": "兔警官跳跳的彩色失物招领处",
       "series": "动物小城",
+      "moods": [
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–5 岁",
       "seed": "分类思维、观察线索与英语词 Sort",
       "illustrations": [
-        "assets/63-story-animal-town-1-01.svg",
-        "assets/63-story-animal-town-1-01b.svg"
+        "assets/64-story-animal-town-1-01.svg",
+        "assets/64-story-animal-town-1-01b.svg"
       ],
       "part1": [
         {
@@ -4175,15 +4344,20 @@
     },
     {
       "id": "S030",
-      "chapter_code": "STAR-63",
-      "chapter_slug": "63-story-animal-town-1",
+      "chapter_code": "STAR-64",
+      "chapter_slug": "64-story-animal-town-1",
       "title": "小熊布丁的蓝莓分享派",
       "series": "动物小城",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–5 岁",
       "seed": "乐于分享、等分数学启蒙与英语词 Share",
       "illustrations": [
-        "assets/63-story-animal-town-1-02.svg",
-        "assets/63-story-animal-town-1-02b.svg"
+        "assets/64-story-animal-town-1-02.svg",
+        "assets/64-story-animal-town-1-02b.svg"
       ],
       "part1": [
         {
@@ -4270,7 +4444,11 @@
         },
         {
           "type": "text",
-          "text": "小熊布丁吃着自己手里那块蓝莓派，又嚼着香脆的榛子仁，转着手里的小风车，突然发现一件神奇的事——虽然他分出去了七块蓝莓派，自己只吃了一块，可桌上却多出了榛子、牛奶、风车、音乐，还有七张笑眯眯的脸蛋！鹅黄小鸭子刚咬了一口，嘴角就沾上一圈紫红色的蓝莓果酱，活像长了一撮俏皮的小胡子，逗得大家拍着桌子咯咯直乐；小刺猬则细心地把每一粒掉在桌布上的派皮碎屑捡起来，摆成了一颗小小的爱心送给小熊布丁。橡木厨房门前满是叮叮当当的碰杯声和笑声，连路过的暖风都忍不住慢下脚步多闻了两口。"
+          "text": "小熊布丁吃着自己手里那块蓝莓派，又嚼着香脆的榛子仁，转着手里的小风车，突然发现一件神奇的事——虽然他分出去了七块蓝莓派，自己只吃了一块，可桌上却多出了榛子、牛奶、风车、音乐，还有七张笑眯眯的脸蛋！"
+        },
+        {
+          "type": "text",
+          "text": "鹅黄小鸭子刚咬了一口，嘴角就沾上一圈紫红色的蓝莓果酱，活像长了一撮俏皮的小胡子，逗得大家拍着桌子咯咯直乐；小刺猬则细心地把每一粒掉在桌布上的派皮碎屑捡起来，摆成了一颗小小的爱心送给小熊布丁。橡木厨房门前满是叮叮当当的碰杯声和笑声，连路过的暖风都忍不住慢下脚步多闻了两口。"
         },
         {
           "type": "text",
@@ -4306,15 +4484,20 @@
     },
     {
       "id": "S031",
-      "chapter_code": "STAR-63",
-      "chapter_slug": "63-story-animal-town-1",
+      "chapter_code": "STAR-64",
+      "chapter_slug": "64-story-animal-town-1",
       "title": "胡萝卜市集里的十颗星币",
       "series": "动物小城",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "4–6 岁",
       "seed": "凑十数感、规划预算与英语词 Ten",
       "illustrations": [
-        "assets/63-story-animal-town-1-03.svg",
-        "assets/63-story-animal-town-1-03b.svg"
+        "assets/64-story-animal-town-1-03.svg",
+        "assets/64-story-animal-town-1-03b.svg"
       ],
       "part1": [
         {
@@ -4377,7 +4560,11 @@
         },
         {
           "type": "text",
-          "text": "想想的眼睛滴溜溜地转了起来。她先看了看粉嘟嘟的大棉花糖，心里确实有点馋，咕嘟咽了口小口水。可她摸了摸钱包里叮当作响的三颗星币，知道棉花糖要五颗，钱不够的时候不哭不闹，而是看看现有的三颗星币能组合出什么更棒的方案！她蹲在小摊前，一边比划着三根小手指，一边像个认真管账的小掌柜一样小声念叨：“要是买一张手绘贺卡，刚好花掉三颗，剩下零颗；要是买一只星星小风铃，花掉两颗，还能多出一颗买一根红绳呢！两件礼物可以送给两个最重要的人，好像比一件更划算呀！”"
+          "text": "想想的眼睛滴溜溜地转了起来。她先看了看粉嘟嘟的大棉花糖，心里确实有点馋，咕嘟咽了口小口水。可她摸了摸钱包里叮当作响的三颗星币，知道棉花糖要五颗，钱不够的时候不哭不闹，而是看看现有的三颗星币能组合出什么更棒的方案！"
+        },
+        {
+          "type": "text",
+          "text": "她蹲在小摊前，一边比划着三根小手指，一边像个认真管账的小掌柜一样小声念叨：“要是买一张手绘贺卡，刚好花掉三颗，剩下零颗；要是买一只星星小风铃，花掉两颗，还能多出一颗买一根红绳呢！两件礼物可以送给两个最重要的人，好像比一件更划算呀！”"
         },
         {
           "type": "text",
@@ -4433,15 +4620,20 @@
     },
     {
       "id": "S032",
-      "chapter_code": "STAR-64",
-      "chapter_slug": "64-story-ocean-mermaid-1",
+      "chapter_code": "STAR-65",
+      "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "海浪寄来的发光贝壳信",
       "series": "海底星空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话"
+      ],
       "age": "3–5 岁",
       "seed": "安抚想念与分离、倾听联结与英语词 Miss you",
       "illustrations": [
-        "assets/64-story-ocean-mermaid-1-01.svg",
-        "assets/64-story-ocean-mermaid-1-01b.svg"
+        "assets/65-story-ocean-mermaid-1-01.svg",
+        "assets/65-story-ocean-mermaid-1-01b.svg"
       ],
       "part1": [
         {
@@ -4556,15 +4748,19 @@
     },
     {
       "id": "S033",
-      "chapter_code": "STAR-64",
-      "chapter_slug": "64-story-ocean-mermaid-1",
+      "chapter_code": "STAR-65",
+      "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "唱破音也不害羞的小人鱼合唱团",
       "series": "海底星空",
+      "moods": [
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "允许犯错、成长心态与英语词 Try again",
       "illustrations": [
-        "assets/64-story-ocean-mermaid-1-02.svg",
-        "assets/64-story-ocean-mermaid-1-02b.svg"
+        "assets/65-story-ocean-mermaid-1-02.svg",
+        "assets/65-story-ocean-mermaid-1-02b.svg"
       ],
       "part1": [
         {
@@ -4627,7 +4823,11 @@
       "part2": [
         {
           "type": "text",
-          "text": "排练重新开始啦！小熊布丁自告奋勇站在最左边，用他圆浑厚实的低音当起了海底小鼓：“咚哒、咚哒、咕噜咚！”想想站在中间，负责最清脆欢快的拍手节奏：“啪啪、啪啪！”连刚才在角落里看热闹的小海龟爷爷也慢吞吞游过来，用两只圆圆的前鳍敲着自己的龟壳发出“笃笃、笃笃”的木鱼声帮大家打拍子！小丑鱼一家排成一条橘白相间的彩色波浪，跟着节拍一会儿向左摆尾、一会儿向右转圈，把整个珊瑚剧场变成了一场热闹又轻松的家庭大派对。小美人鱼姐姐和波波牵着手站在最亮的水母灯笼下面，一起抬起下巴，准备迎接最难的那个高音。"
+          "text": "排练重新开始啦！小熊布丁自告奋勇站在最左边，用他圆浑厚实的低音当起了海底小鼓：“咚哒、咚哒、咕噜咚！”想想站在中间，负责最清脆欢快的拍手节奏：“啪啪、啪啪！”连刚才在角落里看热闹的小海龟爷爷也慢吞吞游过来，用两只圆圆的前鳍敲着自己的龟壳发出“笃笃、笃笃”的木鱼声帮大家打拍子！"
+        },
+        {
+          "type": "text",
+          "text": "小丑鱼一家排成一条橘白相间的彩色波浪，跟着节拍一会儿向左摆尾、一会儿向右转圈，把整个珊瑚剧场变成了一场热闹又轻松的家庭大派对。小美人鱼姐姐和波波牵着手站在最亮的水母灯笼下面，一起抬起下巴，准备迎接最难的那个高音。"
         },
         {
           "type": "text",
@@ -4675,15 +4875,20 @@
     },
     {
       "id": "S034",
-      "chapter_code": "STAR-64",
-      "chapter_slug": "64-story-ocean-mermaid-1",
+      "chapter_code": "STAR-65",
+      "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "搭一座颜色对称的彩虹珊瑚桥",
       "series": "海底星空",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "4–6 岁",
       "seed": "镜面对称启蒙、团队协作与英语词 Left / Right",
       "illustrations": [
-        "assets/64-story-ocean-mermaid-1-03.svg",
-        "assets/64-story-ocean-mermaid-1-03b.svg"
+        "assets/65-story-ocean-mermaid-1-03.svg",
+        "assets/65-story-ocean-mermaid-1-03b.svg"
       ],
       "part1": [
         {
@@ -4790,7 +4995,11 @@
         },
         {
           "type": "text",
-          "text": "寄居蟹爷爷拄着小珊瑚拐杖，小海星妹妹迈着五条小短腿，还有背着小书包的小海马们，全都排着整齐的队伍，高高兴兴地踩着稳稳当当的彩虹珊瑚桥走过了小河。小海星妹妹每踩过一块发光珊瑚，脚底下就会叮咚响起一声清脆的琴音——踩过紫珊瑚是低音哆，踩过蓝珊瑚是来，踩过黄珊瑚是咪，踩过红珊瑚是发，等她走到雪白大珍珠石正中央的时候，整座桥竟然像一条横跨珍珠河的七彩大钢琴一样亮得耀眼！大家一抬头，刚好看见海面上方划过一串长长的银色流星雨，整片海底星空美得让人舍不得眨眼。"
+          "text": "寄居蟹爷爷拄着小珊瑚拐杖，小海星妹妹迈着五条小短腿，还有背着小书包的小海马们，全都排着整齐的队伍，高高兴兴地踩着稳稳当当的彩虹珊瑚桥走过了小河。小海星妹妹每踩过一块发光珊瑚，脚底下就会叮咚响起一声清脆的琴音——踩过紫珊瑚是低音哆，踩过蓝珊瑚是来，踩过黄珊瑚是咪，踩过红珊瑚是发，等她走到雪白大珍珠石正中央的时候，整座桥竟然像一条横跨珍珠河的七彩大钢琴一样亮得耀眼！"
+        },
+        {
+          "type": "text",
+          "text": "大家一抬头，刚好看见海面上方划过一串长长的银色流星雨，整片海底星空美得让人舍不得眨眼。"
         },
         {
           "type": "text",
@@ -4818,15 +5027,19 @@
     },
     {
       "id": "S035",
-      "chapter_code": "STAR-65",
-      "chapter_slug": "65-story-magic-forest-1",
+      "chapter_code": "STAR-66",
+      "chapter_slug": "66-story-magic-forest-1",
       "title": "穿上就会轻轻踮脚的蒲公英舞鞋",
       "series": "星光森林",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/65-story-magic-forest-1-01.svg",
-        "assets/65-story-magic-forest-1-01b.svg"
+        "assets/66-story-magic-forest-1-01.svg",
+        "assets/66-story-magic-forest-1-01b.svg"
       ],
       "part1": [
         {
@@ -4977,15 +5190,20 @@
     },
     {
       "id": "S036",
-      "chapter_code": "STAR-65",
-      "chapter_slug": "65-story-magic-forest-1",
+      "chapter_code": "STAR-66",
+      "chapter_slug": "66-story-magic-forest-1",
       "title": "把火苗变成彩虹泡泡的小火龙",
       "series": "星光森林",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/65-story-magic-forest-1-02.svg",
-        "assets/65-story-magic-forest-1-02b.svg"
+        "assets/66-story-magic-forest-1-02.svg",
+        "assets/66-story-magic-forest-1-02b.svg"
       ],
       "part1": [
         {
@@ -5176,15 +5394,19 @@
     },
     {
       "id": "S037",
-      "chapter_code": "STAR-65",
-      "chapter_slug": "65-story-magic-forest-1",
+      "chapter_code": "STAR-66",
+      "chapter_slug": "66-story-magic-forest-1",
       "title": "妈妈口袋里的三颗隐形星光抱抱",
       "series": "星光森林",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/65-story-magic-forest-1-03.svg",
-        "assets/65-story-magic-forest-1-03b.svg"
+        "assets/66-story-magic-forest-1-03.svg",
+        "assets/66-story-magic-forest-1-03b.svg"
       ],
       "part1": [
         {
@@ -5343,15 +5565,19 @@
     },
     {
       "id": "S038",
-      "chapter_code": "STAR-66",
-      "chapter_slug": "66-story-nezha-1",
+      "chapter_code": "STAR-67",
+      "chapter_slug": "67-story-nezha-1",
       "title": "跑太快的风火轮学会轻轻刹车",
       "series": "小哪吒东海",
+      "moods": [
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/66-story-nezha-1-01.svg",
-        "assets/66-story-nezha-1-01b.svg"
+        "assets/67-story-nezha-1-01.svg",
+        "assets/67-story-nezha-1-01b.svg"
       ],
       "part1": [
         {
@@ -5494,15 +5720,21 @@
     },
     {
       "id": "S039",
-      "chapter_code": "STAR-66",
-      "chapter_slug": "66-story-nezha-1",
+      "chapter_code": "STAR-67",
+      "chapter_slug": "67-story-nezha-1",
       "title": "混天绫变成会跳绳的红丝带",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/66-story-nezha-1-02.svg",
-        "assets/66-story-nezha-1-02b.svg"
+        "assets/67-story-nezha-1-02.svg",
+        "assets/67-story-nezha-1-02b.svg"
       ],
       "part1": [
         {
@@ -5657,15 +5889,20 @@
     },
     {
       "id": "S040",
-      "chapter_code": "STAR-66",
-      "chapter_slug": "66-story-nezha-1",
+      "chapter_code": "STAR-67",
+      "chapter_slug": "67-story-nezha-1",
       "title": "乾坤圈套住五颗亮晶晶的莲子",
       "series": "小哪吒东海",
+      "moods": [
+        "🔢 数感思维",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/66-story-nezha-1-03.svg",
-        "assets/66-story-nezha-1-03b.svg"
+        "assets/67-story-nezha-1-03.svg",
+        "assets/67-story-nezha-1-03b.svg"
       ],
       "part1": [
         {
@@ -5828,15 +6065,18 @@
     },
     {
       "id": "S041",
-      "chapter_code": "STAR-67",
-      "chapter_slug": "67-story-nezha-2",
+      "chapter_code": "STAR-68",
+      "chapter_slug": "68-story-nezha-2",
       "title": "不打架啦！小哪吒和东海小龙握手言和",
       "series": "小哪吒东海",
+      "moods": [
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-2-01.svg",
-        "assets/67-story-nezha-2-01b.svg"
+        "assets/68-story-nezha-2-01.svg",
+        "assets/68-story-nezha-2-01b.svg"
       ],
       "part1": [
         {
@@ -5987,15 +6227,21 @@
     },
     {
       "id": "S042",
-      "chapter_code": "STAR-67",
-      "chapter_slug": "67-story-nezha-2",
+      "chapter_code": "STAR-68",
+      "chapter_slug": "68-story-nezha-2",
       "title": "荷叶上的莲花池趣味运动会",
       "series": "小哪吒东海",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-2-02.svg",
-        "assets/67-story-nezha-2-02b.svg"
+        "assets/68-story-nezha-2-02.svg",
+        "assets/68-story-nezha-2-02b.svg"
       ],
       "part1": [
         {
@@ -6130,15 +6376,20 @@
     },
     {
       "id": "S043",
-      "chapter_code": "STAR-67",
-      "chapter_slug": "67-story-nezha-2",
+      "chapter_code": "STAR-68",
+      "chapter_slug": "68-story-nezha-2",
       "title": "轰隆隆！原来打雷是云朵在敲大鼓",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-2-03.svg",
-        "assets/67-story-nezha-2-03b.svg"
+        "assets/68-story-nezha-2-03.svg",
+        "assets/68-story-nezha-2-03b.svg"
       ],
       "part1": [
         {
@@ -6285,15 +6536,19 @@
     },
     {
       "id": "S044",
-      "chapter_code": "STAR-68",
-      "chapter_slug": "68-story-nezha-3",
+      "chapter_code": "STAR-69",
+      "chapter_slug": "69-story-nezha-3",
       "title": "在沙滩上画字母和汉字的小英雄",
       "series": "小哪吒东海",
+      "moods": [
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-3-01.svg",
-        "assets/68-story-nezha-3-01b.svg"
+        "assets/69-story-nezha-3-01.svg",
+        "assets/69-story-nezha-3-01b.svg"
       ],
       "part1": [
         {
@@ -6424,15 +6679,21 @@
     },
     {
       "id": "S045",
-      "chapter_code": "STAR-68",
-      "chapter_slug": "68-story-nezha-3",
+      "chapter_code": "STAR-69",
+      "chapter_slug": "69-story-nezha-3",
       "title": "能坐十只小青蛙的荷叶渡船",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-3-02.svg",
-        "assets/68-story-nezha-3-02b.svg"
+        "assets/69-story-nezha-3-02.svg",
+        "assets/69-story-nezha-3-02b.svg"
       ],
       "part1": [
         {
@@ -6571,15 +6832,19 @@
     },
     {
       "id": "S046",
-      "chapter_code": "STAR-68",
-      "chapter_slug": "68-story-nezha-3",
+      "chapter_code": "STAR-69",
+      "chapter_slug": "69-story-nezha-3",
       "title": "小哪吒给妈妈包了一盘歪歪扭扭的月牙饺子",
       "series": "小哪吒东海",
+      "moods": [
+        "💛 情绪与勇气",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-3-03.svg",
-        "assets/68-story-nezha-3-03b.svg"
+        "assets/69-story-nezha-3-03.svg",
+        "assets/69-story-nezha-3-03b.svg"
       ],
       "part1": [
         {
@@ -6706,15 +6971,20 @@
     },
     {
       "id": "S047",
-      "chapter_code": "STAR-69",
-      "chapter_slug": "69-story-nezha-4",
+      "chapter_code": "STAR-70",
+      "chapter_slug": "70-story-nezha-4",
       "title": "小哪吒去雪国做客，暖融融的莲花汤圆",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-4-01.svg",
-        "assets/69-story-nezha-4-01b.svg"
+        "assets/70-story-nezha-4-01.svg",
+        "assets/70-story-nezha-4-01b.svg"
       ],
       "part1": [
         {
@@ -6865,15 +7135,19 @@
     },
     {
       "id": "S048",
-      "chapter_code": "STAR-69",
-      "chapter_slug": "69-story-nezha-4",
+      "chapter_code": "STAR-70",
+      "chapter_slug": "70-story-nezha-4",
       "title": "不小心撞倒积木塔，说声「对不起」有多酷",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-4-02.svg",
-        "assets/69-story-nezha-4-02b.svg"
+        "assets/70-story-nezha-4-02.svg",
+        "assets/70-story-nezha-4-02b.svg"
       ],
       "part1": [
         {
@@ -7040,15 +7314,19 @@
     },
     {
       "id": "S049",
-      "chapter_code": "STAR-69",
-      "chapter_slug": "69-story-nezha-4",
+      "chapter_code": "STAR-70",
+      "chapter_slug": "70-story-nezha-4",
       "title": "真正的英雄，也会轻轻抱起受伤的小蜗牛",
       "series": "小哪吒东海",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-4-03.svg",
-        "assets/69-story-nezha-4-03b.svg"
+        "assets/70-story-nezha-4-03.svg",
+        "assets/70-story-nezha-4-03b.svg"
       ],
       "part1": [
         {
@@ -7195,15 +7473,19 @@
     },
     {
       "id": "S050",
-      "chapter_code": "STAR-70",
-      "chapter_slug": "70-story-wukong-1",
+      "chapter_code": "STAR-71",
+      "chapter_slug": "71-story-wukong-1",
       "title": "跳不高没关系！筋斗云的软绵绵跳远垫",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/70-story-wukong-1-01.svg",
-        "assets/70-story-wukong-1-01b.svg"
+        "assets/71-story-wukong-1-01.svg",
+        "assets/71-story-wukong-1-01b.svg"
       ],
       "part1": [
         {
@@ -7370,15 +7652,20 @@
     },
     {
       "id": "S051",
-      "chapter_code": "STAR-70",
-      "chapter_slug": "70-story-wukong-1",
+      "chapter_code": "STAR-71",
+      "chapter_slug": "71-story-wukong-1",
       "title": "水帘洞门口嘀嗒嘀嗒的密码规律",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/70-story-wukong-1-02.svg",
-        "assets/70-story-wukong-1-02b.svg"
+        "assets/71-story-wukong-1-02.svg",
+        "assets/71-story-wukong-1-02b.svg"
       ],
       "part1": [
         {
@@ -7565,15 +7852,20 @@
     },
     {
       "id": "S052",
-      "chapter_code": "STAR-70",
-      "chapter_slug": "70-story-wukong-1",
+      "chapter_code": "STAR-71",
+      "chapter_slug": "71-story-wukong-1",
       "title": "八颗大蟠桃，怎么分给四只小猴才公平",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/70-story-wukong-1-03.svg",
-        "assets/70-story-wukong-1-03b.svg"
+        "assets/71-story-wukong-1-03.svg",
+        "assets/71-story-wukong-1-03b.svg"
       ],
       "part1": [
         {
@@ -7760,15 +8052,19 @@
     },
     {
       "id": "S053",
-      "chapter_code": "STAR-71",
-      "chapter_slug": "71-story-wukong-2",
+      "chapter_code": "STAR-72",
+      "chapter_slug": "72-story-wukong-2",
       "title": "练出火眼金睛！花果山找不同大挑战",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-2-01.svg",
-        "assets/71-story-wukong-2-01b.svg"
+        "assets/72-story-wukong-2-01.svg",
+        "assets/72-story-wukong-2-01b.svg"
       ],
       "part1": [
         {
@@ -7931,15 +8227,20 @@
     },
     {
       "id": "S054",
-      "chapter_code": "STAR-71",
-      "chapter_slug": "71-story-wukong-2",
+      "chapter_code": "STAR-72",
+      "chapter_slug": "72-story-wukong-2",
       "title": "七十二变变小动物：猜猜我说的英文词",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-2-02.svg",
-        "assets/71-story-wukong-2-02b.svg"
+        "assets/72-story-wukong-2-02.svg",
+        "assets/72-story-wukong-2-02b.svg"
       ],
       "part1": [
         {
@@ -8110,15 +8411,20 @@
     },
     {
       "id": "S055",
-      "chapter_code": "STAR-71",
-      "chapter_slug": "71-story-wukong-2",
+      "chapter_code": "STAR-72",
+      "chapter_slug": "72-story-wukong-2",
       "title": "真假小猴谁在说真话？诚实是最亮的宝石",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-2-03.svg",
-        "assets/71-story-wukong-2-03b.svg"
+        "assets/72-story-wukong-2-03.svg",
+        "assets/72-story-wukong-2-03b.svg"
       ],
       "part1": [
         {
@@ -8261,15 +8567,21 @@
     },
     {
       "id": "S056",
-      "chapter_code": "STAR-72",
-      "chapter_slug": "72-story-wukong-3",
+      "chapter_code": "STAR-73",
+      "chapter_slug": "73-story-wukong-3",
       "title": "水帘洞后面藏着一座安静的树洞图书馆",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-3-01.svg",
-        "assets/72-story-wukong-3-01b.svg"
+        "assets/73-story-wukong-3-01.svg",
+        "assets/73-story-wukong-3-01b.svg"
       ],
       "part1": [
         {
@@ -8416,15 +8728,19 @@
     },
     {
       "id": "S057",
-      "chapter_code": "STAR-72",
-      "chapter_slug": "72-story-wukong-3",
+      "chapter_code": "STAR-73",
+      "chapter_slug": "73-story-wukong-3",
       "title": "借来神奇芭蕉扇，把夏天的烦恼吹成泡泡",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-3-02.svg",
-        "assets/72-story-wukong-3-02b.svg"
+        "assets/73-story-wukong-3-02.svg",
+        "assets/73-story-wukong-3-02b.svg"
       ],
       "part1": [
         {
@@ -8567,15 +8883,20 @@
     },
     {
       "id": "S058",
-      "chapter_code": "STAR-72",
-      "chapter_slug": "72-story-wukong-3",
+      "chapter_code": "STAR-73",
+      "chapter_slug": "73-story-wukong-3",
       "title": "为什么排队玩滑梯大家都能更快轮到",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-3-03.svg",
-        "assets/72-story-wukong-3-03b.svg"
+        "assets/73-story-wukong-3-03.svg",
+        "assets/73-story-wukong-3-03b.svg"
       ],
       "part1": [
         {
@@ -8726,15 +9047,20 @@
     },
     {
       "id": "S059",
-      "chapter_code": "STAR-73",
-      "chapter_slug": "73-story-wukong-4",
+      "chapter_code": "STAR-74",
+      "chapter_slug": "74-story-wukong-4",
       "title": "花果山早操课：大圣教大家拉伸热身",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-4-01.svg",
-        "assets/73-story-wukong-4-01b.svg"
+        "assets/74-story-wukong-4-01.svg",
+        "assets/74-story-wukong-4-01b.svg"
       ],
       "part1": [
         {
@@ -8869,15 +9195,21 @@
     },
     {
       "id": "S060",
-      "chapter_code": "STAR-73",
-      "chapter_slug": "73-story-wukong-4",
+      "chapter_code": "STAR-74",
+      "chapter_slug": "74-story-wukong-4",
       "title": "输了也击掌的白龙马森林跑步赛",
       "series": "花果山小悟空",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-4-02.svg",
-        "assets/73-story-wukong-4-02b.svg"
+        "assets/74-story-wukong-4-02.svg",
+        "assets/74-story-wukong-4-02b.svg"
       ],
       "part1": [
         {
@@ -9040,15 +9372,20 @@
     },
     {
       "id": "S061",
-      "chapter_code": "STAR-73",
-      "chapter_slug": "73-story-wukong-4",
+      "chapter_code": "STAR-74",
+      "chapter_slug": "74-story-wukong-4",
       "title": "软软的筋斗云变成晚安小被子",
       "series": "花果山小悟空",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-4-03.svg",
-        "assets/73-story-wukong-4-03b.svg"
+        "assets/74-story-wukong-4-03.svg",
+        "assets/74-story-wukong-4-03b.svg"
       ],
       "part1": [
         {
@@ -9195,15 +9532,19 @@
     },
     {
       "id": "S062",
-      "chapter_code": "STAR-74",
-      "chapter_slug": "74-story-ancient-myth-1",
+      "chapter_code": "STAR-75",
+      "chapter_slug": "75-story-ancient-myth-1",
       "title": "大巨人盘古伸懒腰，变出高山、小河和微风",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/74-story-ancient-myth-1-01.svg",
-        "assets/74-story-ancient-myth-1-01b.svg"
+        "assets/75-story-ancient-myth-1-01.svg",
+        "assets/75-story-ancient-myth-1-01b.svg"
       ],
       "part1": [
         {
@@ -9342,15 +9683,18 @@
     },
     {
       "id": "S063",
-      "chapter_code": "STAR-74",
-      "chapter_slug": "74-story-ancient-myth-1",
+      "chapter_code": "STAR-75",
+      "chapter_slug": "75-story-ancient-myth-1",
       "title": "女娲姐姐在河边捏出会咯咯笑的小泥人",
       "series": "中国上古神话",
+      "moods": [
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/74-story-ancient-myth-1-02.svg",
-        "assets/74-story-ancient-myth-1-02b.svg"
+        "assets/75-story-ancient-myth-1-02.svg",
+        "assets/75-story-ancient-myth-1-02b.svg"
       ],
       "part1": [
         {
@@ -9489,15 +9833,20 @@
     },
     {
       "id": "S064",
-      "chapter_code": "STAR-74",
-      "chapter_slug": "74-story-ancient-myth-1",
+      "chapter_code": "STAR-75",
+      "chapter_slug": "75-story-ancient-myth-1",
       "title": "缺了一小块的天空：五彩石对称大拼图",
       "series": "中国上古神话",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/74-story-ancient-myth-1-03.svg",
-        "assets/74-story-ancient-myth-1-03b.svg"
+        "assets/75-story-ancient-myth-1-03.svg",
+        "assets/75-story-ancient-myth-1-03b.svg"
       ],
       "part1": [
         {
@@ -9656,15 +10005,21 @@
     },
     {
       "id": "S065",
-      "chapter_code": "STAR-75",
-      "chapter_slug": "75-story-ancient-myth-2",
+      "chapter_code": "STAR-76",
+      "chapter_slug": "76-story-ancient-myth-2",
       "title": "小小的精卫鸟，每天衔一颗彩石筑起温柔小岛",
       "series": "中国上古神话",
+      "moods": [
+        "💛 情绪与勇气",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-2-01.svg",
-        "assets/75-story-ancient-myth-2-01b.svg"
+        "assets/76-story-ancient-myth-2-01.svg",
+        "assets/76-story-ancient-myth-2-01b.svg"
       ],
       "part1": [
         {
@@ -9795,15 +10150,19 @@
     },
     {
       "id": "S066",
-      "chapter_code": "STAR-75",
-      "chapter_slug": "75-story-ancient-myth-2",
+      "chapter_code": "STAR-76",
+      "chapter_slug": "76-story-ancient-myth-2",
       "title": "大禹哥哥教我们：堵不如疏，挖条小渠引水走",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-2-02.svg",
-        "assets/75-story-ancient-myth-2-02b.svg"
+        "assets/76-story-ancient-myth-2-02.svg",
+        "assets/76-story-ancient-myth-2-02b.svg"
       ],
       "part1": [
         {
@@ -9934,15 +10293,20 @@
     },
     {
       "id": "S067",
-      "chapter_code": "STAR-75",
-      "chapter_slug": "75-story-ancient-myth-2",
+      "chapter_code": "STAR-76",
+      "chapter_slug": "76-story-ancient-myth-2",
       "title": "天上十个调皮小太阳，轮流值班晒被子",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-2-03.svg",
-        "assets/75-story-ancient-myth-2-03b.svg"
+        "assets/76-story-ancient-myth-2-03.svg",
+        "assets/76-story-ancient-myth-2-03b.svg"
       ],
       "part1": [
         {
@@ -10101,15 +10465,20 @@
     },
     {
       "id": "S068",
-      "chapter_code": "STAR-76",
-      "chapter_slug": "76-story-ancient-myth-3",
+      "chapter_code": "STAR-77",
+      "chapter_slug": "77-story-ancient-myth-3",
       "title": "神农爷爷的彩虹蔬菜花园",
       "series": "中国上古神话",
+      "moods": [
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-3-01.svg",
-        "assets/76-story-ancient-myth-3-01b.svg"
+        "assets/77-story-ancient-myth-3-01.svg",
+        "assets/77-story-ancient-myth-3-01b.svg"
       ],
       "part1": [
         {
@@ -10196,7 +10565,11 @@
         },
         {
           "type": "text",
-          "text": "想想也跟着咬下一口嫩嫩的绿色小树尖，又在花园后头认识了笑得露出一排金牙的「黄色甜玉米超人」（给小肚皮咕噜噜送快乐能量），和穿着紫色丝绸礼服的「紫茄子超人」（让小脑袋变得更机灵聪明）。兔警官跳跳还从菜畦角落里翻出了一小丛圆滚滚的白萝卜宝宝，敲一敲「咚咚响」，像在给彩虹花园打节奏呢！小熊布丁好奇地凑过去闻了闻紫茄子的清香，又轻轻摸了摸甜玉米粒粒饱满的小衣裳，忍不住拍着圆肚皮说：「原来彩虹蔬菜花园里住的不是可怕的小怪兽，而是一群穿着彩色披风、专门来帮我长高高的小英雄呀！以后妈妈把青菜夹进我碗里的时候，我要先向绿色超人敬个礼，再请它坐着小勺子滑梯滑进肚皮里！」"
+          "text": "想想也跟着咬下一口嫩嫩的绿色小树尖，又在花园后头认识了笑得露出一排金牙的「黄色甜玉米超人」（给小肚皮咕噜噜送快乐能量），和穿着紫色丝绸礼服的「紫茄子超人」（让小脑袋变得更机灵聪明）。兔警官跳跳还从菜畦角落里翻出了一小丛圆滚滚的白萝卜宝宝，敲一敲「咚咚响」，像在给彩虹花园打节奏呢！"
+        },
+        {
+          "type": "text",
+          "text": "小熊布丁好奇地凑过去闻了闻紫茄子的清香，又轻轻摸了摸甜玉米粒粒饱满的小衣裳，忍不住拍着圆肚皮说：「原来彩虹蔬菜花园里住的不是可怕的小怪兽，而是一群穿着彩色披风、专门来帮我长高高的小英雄呀！以后妈妈把青菜夹进我碗里的时候，我要先向绿色超人敬个礼，再请它坐着小勺子滑梯滑进肚皮里！」"
         },
         {
           "type": "text",
@@ -10228,15 +10601,18 @@
     },
     {
       "id": "S069",
-      "chapter_code": "STAR-76",
-      "chapter_slug": "76-story-ancient-myth-3",
+      "chapter_code": "STAR-77",
+      "chapter_slug": "77-story-ancient-myth-3",
       "title": "仓颉爷爷看鸟脚印：原来汉字是一幅小画",
       "series": "中国上古神话",
+      "moods": [
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-3-02.svg",
-        "assets/76-story-ancient-myth-3-02b.svg"
+        "assets/77-story-ancient-myth-3-02.svg",
+        "assets/77-story-ancient-myth-3-02b.svg"
       ],
       "part1": [
         {
@@ -10331,7 +10707,11 @@
         },
         {
           "type": "text",
-          "text": "六个发光的象形字——「日、月、山、水、木、火」，手拉着手在彩虹林地的暮色里转起圈圈舞，一会儿变回太阳、月牙、青山、溪流、大树和小篝火，一会儿又变回工整漂亮的方块中国字！更奇妙的是，它们还会手拉手玩「叠叠乐变新字」呢——「日」和「月」靠在一起亮闪闪，就成了代表光亮的「明」字；两棵「木」并排站在一起，就成了树荫凉爽的「林」字；三棵「木」聚在一起，就成了一大片「森」林！想想看得眼睛发亮，忍不住指着沙滩咯咯直笑：「原来汉字不仅自己是一幅小画，还会牵起好朋友的手一起演故事呢！」"
+          "text": "六个发光的象形字——「日、月、山、水、木、火」，手拉着手在彩虹林地的暮色里转起圈圈舞，一会儿变回太阳、月牙、青山、溪流、大树和小篝火，一会儿又变回工整漂亮的方块中国字！更奇妙的是，它们还会手拉手玩「叠叠乐变新字」呢——「日」和「月」靠在一起亮闪闪，就成了代表光亮的「明」字；两棵「木」并排站在一起，就成了树荫凉爽的「林」字；三棵「木」聚在一起，就成了一大片「森」林！"
+        },
+        {
+          "type": "text",
+          "text": "想想看得眼睛发亮，忍不住指着沙滩咯咯直笑：「原来汉字不仅自己是一幅小画，还会牵起好朋友的手一起演故事呢！」"
         },
         {
           "type": "text",
@@ -10363,15 +10743,19 @@
     },
     {
       "id": "S070",
-      "chapter_code": "STAR-76",
-      "chapter_slug": "76-story-ancient-myth-3",
+      "chapter_code": "STAR-77",
+      "chapter_slug": "77-story-ancient-myth-3",
       "title": "愚公老爷爷和大家一起搬走「积木大山」",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-3-03.svg",
-        "assets/76-story-ancient-myth-3-03b.svg"
+        "assets/77-story-ancient-myth-3-03.svg",
+        "assets/77-story-ancient-myth-3-03b.svg"
       ],
       "part1": [
         {
@@ -10522,15 +10906,20 @@
     },
     {
       "id": "S071",
-      "chapter_code": "STAR-77",
-      "chapter_slug": "77-story-ancient-myth-4",
+      "chapter_code": "STAR-78",
+      "chapter_slug": "78-story-ancient-myth-4",
       "title": "女孩也能跑得像风一样快：花木兰的红披风",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-4-01.svg",
-        "assets/77-story-ancient-myth-4-01b.svg"
+        "assets/78-story-ancient-myth-4-01.svg",
+        "assets/78-story-ancient-myth-4-01b.svg"
       ],
       "part1": [
         {
@@ -10677,15 +11066,20 @@
     },
     {
       "id": "S072",
-      "chapter_code": "STAR-77",
-      "chapter_slug": "77-story-ancient-myth-4",
+      "chapter_code": "STAR-78",
+      "chapter_slug": "78-story-ancient-myth-4",
       "title": "森林里会发光的九色鹿与「守信用」的小拉钩",
       "series": "中国上古神话",
+      "moods": [
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-4-02.svg",
-        "assets/77-story-ancient-myth-4-02b.svg"
+        "assets/78-story-ancient-myth-4-02.svg",
+        "assets/78-story-ancient-myth-4-02b.svg"
       ],
       "part1": [
         {
@@ -10832,15 +11226,21 @@
     },
     {
       "id": "S073",
-      "chapter_code": "STAR-77",
-      "chapter_slug": "77-story-ancient-myth-4",
+      "chapter_code": "STAR-78",
+      "chapter_slug": "78-story-ancient-myth-4",
       "title": "神笔马良给小村庄画出一座游乐园",
       "series": "中国上古神话",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-4-03.svg",
-        "assets/77-story-ancient-myth-4-03b.svg"
+        "assets/78-story-ancient-myth-4-03.svg",
+        "assets/78-story-ancient-myth-4-03b.svg"
       ],
       "part1": [
         {
@@ -10995,15 +11395,19 @@
     },
     {
       "id": "S074",
-      "chapter_code": "STAR-78",
-      "chapter_slug": "78-story-festivals-1",
+      "chapter_code": "STAR-79",
+      "chapter_slug": "79-story-festivals-1",
       "title": "春节：原来小年兽只是想来讨一颗甜糖吃",
       "series": "中国节日与生肖",
+      "moods": [
+        "💛 情绪与勇气",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/78-story-festivals-1-01.svg",
-        "assets/78-story-festivals-1-01b.svg"
+        "assets/79-story-festivals-1-01.svg",
+        "assets/79-story-festivals-1-01b.svg"
       ],
       "part1": [
         {
@@ -11094,7 +11498,11 @@
         },
         {
           "type": "text",
-          "text": "紧接着，全家围在圆圆的饭桌旁，开始吃一年里最丰盛的年夜饭！桌中央摆着热气腾腾的团圆锅，咕嘟咕嘟冒着鲜香的小泡泡。爸爸先给想想和团团各夹了一只炸得金黄酥脆的春卷，一口咬下去「咔嚓、咔嚓」直掉渣；妈妈笑眯眯地舀起冒着热气的四喜丸子和清蒸年年有余鱼，还特意把鱼肚子上最嫩、一根刺都没有的鱼肉挑进想想和团团的小碗里。团团吃得两腮鼓鼓的，像一只偷藏坚果的小仓鼠，激动得从鼻子里又吹出一串亮晶晶的彩虹泡泡！泡泡飘到红灯笼旁边，折射出红橙黄绿青蓝紫七种柔光，把整间客厅照得像童话里的糖果大厅！"
+          "text": "紧接着，全家围在圆圆的饭桌旁，开始吃一年里最丰盛的年夜饭！桌中央摆着热气腾腾的团圆锅，咕嘟咕嘟冒着鲜香的小泡泡。爸爸先给想想和团团各夹了一只炸得金黄酥脆的春卷，一口咬下去「咔嚓、咔嚓」直掉渣；妈妈笑眯眯地舀起冒着热气的四喜丸子和清蒸年年有余鱼，还特意把鱼肚子上最嫩、一根刺都没有的鱼肉挑进想想和团团的小碗里。"
+        },
+        {
+          "type": "text",
+          "text": "团团吃得两腮鼓鼓的，像一只偷藏坚果的小仓鼠，激动得从鼻子里又吹出一串亮晶晶的彩虹泡泡！泡泡飘到红灯笼旁边，折射出红橙黄绿青蓝紫七种柔光，把整间客厅照得像童话里的糖果大厅！"
         },
         {
           "type": "text",
@@ -11138,15 +11546,19 @@
     },
     {
       "id": "S075",
-      "chapter_code": "STAR-78",
-      "chapter_slug": "78-story-festivals-1",
+      "chapter_code": "STAR-79",
+      "chapter_slug": "79-story-festivals-1",
       "title": "元宵节：提着小兔子灯笼猜三个趣味灯谜",
       "series": "中国节日与生肖",
+      "moods": [
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/78-story-festivals-1-02.svg",
-        "assets/78-story-festivals-1-02b.svg"
+        "assets/79-story-festivals-1-02.svg",
+        "assets/79-story-festivals-1-02b.svg"
       ],
       "part1": [
         {
@@ -11297,15 +11709,19 @@
     },
     {
       "id": "S076",
-      "chapter_code": "STAR-78",
-      "chapter_slug": "78-story-festivals-1",
+      "chapter_code": "STAR-79",
+      "chapter_slug": "79-story-festivals-1",
       "title": "清明春游：把燕子风筝放飞到风婆婆怀里",
       "series": "中国节日与生肖",
+      "moods": [
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/78-story-festivals-1-03.svg",
-        "assets/78-story-festivals-1-03b.svg"
+        "assets/79-story-festivals-1-03.svg",
+        "assets/79-story-festivals-1-03b.svg"
       ],
       "part1": [
         {
@@ -11456,15 +11872,18 @@
     },
     {
       "id": "S077",
-      "chapter_code": "STAR-79",
-      "chapter_slug": "79-story-festivals-2",
+      "chapter_code": "STAR-80",
+      "chapter_slug": "80-story-festivals-2",
       "title": "端午节：香香的艾草香囊与莲花池龙舟赛",
       "series": "中国节日与生肖",
+      "moods": [
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-2-01.svg",
-        "assets/79-story-festivals-2-01b.svg"
+        "assets/80-story-festivals-2-01.svg",
+        "assets/80-story-festivals-2-01b.svg"
       ],
       "part1": [
         {
@@ -11615,15 +12034,21 @@
     },
     {
       "id": "S078",
-      "chapter_code": "STAR-79",
-      "chapter_slug": "79-story-festivals-2",
+      "chapter_code": "STAR-80",
+      "chapter_slug": "80-story-festivals-2",
       "title": "七夕节：小喜鹊搭起一座亮晶晶的银河桥",
       "series": "中国节日与生肖",
+      "moods": [
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-2-02.svg",
-        "assets/79-story-festivals-2-02b.svg"
+        "assets/80-story-festivals-2-02.svg",
+        "assets/80-story-festivals-2-02b.svg"
       ],
       "part1": [
         {
@@ -11766,15 +12191,19 @@
     },
     {
       "id": "S079",
-      "chapter_code": "STAR-79",
-      "chapter_slug": "79-story-festivals-2",
+      "chapter_code": "STAR-80",
+      "chapter_slug": "80-story-festivals-2",
       "title": "中秋节：玉兔捣年糕，给爸爸妈妈和想想切圆月饼",
       "series": "中国节日与生肖",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-2-03.svg",
-        "assets/79-story-festivals-2-03b.svg"
+        "assets/80-story-festivals-2-03.svg",
+        "assets/80-story-festivals-2-03b.svg"
       ],
       "part1": [
         {
@@ -11929,15 +12358,18 @@
     },
     {
       "id": "S080",
-      "chapter_code": "STAR-80",
-      "chapter_slug": "80-story-zodiac-1",
+      "chapter_code": "STAR-81",
+      "chapter_slug": "81-story-zodiac-1",
       "title": "十二生肖渡河赛：小个子也有大智慧",
       "series": "中国节日与生肖",
+      "moods": [
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-zodiac-1-01.svg",
-        "assets/80-story-zodiac-1-01b.svg"
+        "assets/81-story-zodiac-1-01.svg",
+        "assets/81-story-zodiac-1-01b.svg"
       ],
       "part1": [
         {
@@ -11998,7 +12430,11 @@
         },
         {
           "type": "text",
-          "text": "天空中忽然刮起一阵带着花香的清风，第五名神气的小金龙优雅地盘旋着落在了桂花大钟旁边！小悟空挠挠猴腮好奇地问：「咦，小金龙，你有一对呼风唤雨的本领，飞得明明最快，怎么排到第五名啦？」小金龙不好意思地笑了笑，用龙爪指了指河岸东边的小山坡：「刚才飞到半路，我看见山坡上那片小树苗和小村庄渴得叶子都卷起来啦，就赶紧绕路停下来，对着云朵轻轻吹了一口气，下了一场清凉的小甘雨给它们解渴，然后又顺手帮小白兔吹了一阵顺风把浮木推到岸边，所以才晚了一小会儿呀！」小悟空和想想听完，忍不住一起竖起大拇指给善良的小金龙鼓起掌来！"
+          "text": "天空中忽然刮起一阵带着花香的清风，第五名神气的小金龙优雅地盘旋着落在了桂花大钟旁边！小悟空挠挠猴腮好奇地问：「咦，小金龙，你有一对呼风唤雨的本领，飞得明明最快，怎么排到第五名啦？」"
+        },
+        {
+          "type": "text",
+          "text": "小金龙不好意思地笑了笑，用龙爪指了指河岸东边的小山坡：「刚才飞到半路，我看见山坡上那片小树苗和小村庄渴得叶子都卷起来啦，就赶紧绕路停下来，对着云朵轻轻吹了一口气，下了一场清凉的小甘雨给它们解渴，然后又顺手帮小白兔吹了一阵顺风把浮木推到岸边，所以才晚了一小会儿呀！」小悟空和想想听完，忍不住一起竖起大拇指给善良的小金龙鼓起掌来！"
         },
         {
           "type": "text",
@@ -12068,15 +12504,20 @@
     },
     {
       "id": "S081",
-      "chapter_code": "STAR-80",
-      "chapter_slug": "80-story-zodiac-1",
+      "chapter_code": "STAR-81",
+      "chapter_slug": "81-story-zodiac-1",
       "title": "生肖时钟村：十二位小伙伴轮流守着一天的整点",
       "series": "中国节日与生肖",
+      "moods": [
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-zodiac-1-02.svg",
-        "assets/80-story-zodiac-1-02b.svg"
+        "assets/81-story-zodiac-1-02.svg",
+        "assets/81-story-zodiac-1-02b.svg"
       ],
       "part1": [
         {
@@ -12159,7 +12600,11 @@
         },
         {
           "type": "text",
-          "text": "兔警官跳跳竖起食指做了个「嘘」的手势，神秘又温柔地微笑着：「想想别怕，半夜也有三位最可靠的值班大英雄守护着你呢！深夜十一点到凌晨一点（子时），机灵的小老鼠会轻手轻脚巡逻，把所有吵闹的小声音全关进门外；凌晨一点到三点（丑时），稳重的老黄牛会静静守在星光下，帮熟睡的小朋友悄悄长高高、长力气；凌晨三点到五点（寅时），勇敢的大老虎站在黎明前的山坡上，把噩梦怪兽全挡在山谷外面，一直守到天边亮起第一缕粉红色的晨光，再把接力棒交回给清晨吃胡萝卜的小兔子！」"
+          "text": "兔警官跳跳竖起食指做了个「嘘」的手势，神秘又温柔地微笑着：「想想别怕，半夜也有三位最可靠的值班大英雄守护着你呢！"
+        },
+        {
+          "type": "text",
+          "text": "深夜十一点到凌晨一点（子时），机灵的小老鼠会轻手轻脚巡逻，把所有吵闹的小声音全关进门外；凌晨一点到三点（丑时），稳重的老黄牛会静静守在星光下，帮熟睡的小朋友悄悄长高高、长力气；凌晨三点到五点（寅时），勇敢的大老虎站在黎明前的山坡上，把噩梦怪兽全挡在山谷外面，一直守到天边亮起第一缕粉红色的晨光，再把接力棒交回给清晨吃胡萝卜的小兔子！」"
         },
         {
           "type": "text",
@@ -12199,15 +12644,19 @@
     },
     {
       "id": "S082",
-      "chapter_code": "STAR-80",
-      "chapter_slug": "80-story-zodiac-1",
+      "chapter_code": "STAR-81",
+      "chapter_slug": "81-story-zodiac-1",
       "title": "冬至与腊八：雪夜里热腾腾的一锅团圆饺子",
       "series": "中国节日与生肖",
+      "moods": [
+        "🌙 睡前安抚",
+        "🏮 中国神话"
+      ],
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-zodiac-1-03.svg",
-        "assets/80-story-zodiac-1-03b.svg"
+        "assets/81-story-zodiac-1-03.svg",
+        "assets/81-story-zodiac-1-03b.svg"
       ],
       "part1": [
         {

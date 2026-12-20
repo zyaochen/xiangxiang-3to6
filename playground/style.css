@@ -738,3 +738,210 @@ body {
   font-weight: 700;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
+
+/* Mood filter row in 82-Story Library */
+.mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: -0.35rem 0 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.4px dashed var(--border);
+}
+.mood-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 0.2rem;
+}
+.mood-chip {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1.4px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.26rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mood-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* 200 Pictograph Hanzi Cards & Radical Magic Game */
+.hanzi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+.hanzi-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 3px 4px 0 var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.hanzi-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.hanzi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hanzi-glyph {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", "LXGW WenKai", serif;
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+  width: 68px;
+  height: 68px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  border: 1.8px dashed var(--amber);
+}
+.hanzi-picto { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+.hanzi-words { font-size: 0.84rem; font-weight: 700; color: var(--blue); }
+.hanzi-play {
+  font-size: 0.8rem;
+  color: var(--green);
+  border-top: 1px dashed var(--border);
+  padding-top: 0.4rem;
+  margin-top: auto;
+}
+.radical-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+.radical-tile {
+  min-width: 74px;
+  height: 74px;
+  padding: 0 0.8rem;
+  border-radius: 16px;
+  border: 2.2px solid var(--amber);
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-family: "Kaiti SC", "STKaiti", serif;
+  font-size: 2.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.radical-tile.mystery {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* A4 Screen-Free Printable Kit */
+.print-sheet {
+  padding: 1.25rem 1.5rem 2rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 1.15rem;
+}
+.print-block {
+  background: #ffffff;
+  color: #1f2430;
+  border: 1.8px solid #d8cfbc;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+.print-block h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.04rem;
+  color: #c85a32;
+  font-family: "Songti SC", "Kaiti SC", serif;
+}
+.print-cut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+@media (max-width: 640px) { .print-cut-grid { grid-template-columns: repeat(2, 1fr); } }
+.print-cut-card {
+  border: 1.5px dashed #8b8f9f;
+  border-radius: 10px;
+  padding: 0.65rem;
+  text-align: center;
+  background: #fffdf9;
+}
+.print-cut-big { font-size: 1.45rem; font-weight: 800; color: #2b2d42; }
+.print-cut-sub { font-size: 0.78rem; color: #5c6378; margin-top: 0.2rem; }
+.print-ten-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.print-ten-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 44px);
+  gap: 5px;
+}
+.print-ten-cell {
+  width: 44px;
+  height: 44px;
+  border: 1.8px solid #2b2d42;
+  border-radius: 6px;
+}
+.print-star-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 0.5rem;
+  font-size: 2rem;
+  color: #d4b475;
+}
+.print-sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.print-sched-table th, .print-sched-table td {
+  border: 1px solid #c9c0ad;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
+.print-sched-table th { background: #f5f0e3; }
+
+@media print {
+  body { background: #ffffff !important; color: #000000 !important; }
+  .paper-shell > *:not(#print-kit-modal) { display: none !important; }
+  #print-kit-modal {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  #print-kit-modal .reader-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  #print-kit-modal .reader-bar { display: none !important; }
+  .print-sheet { padding: 0 !important; overflow: visible !important; }
+  .print-block { break-inside: avoid; border: 1.4px solid #333 !important; }
+  .print-cut-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}

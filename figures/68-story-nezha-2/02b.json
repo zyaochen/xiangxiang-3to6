@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《荷叶上的莲花池趣味运动会》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "moon_palace",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "三个人趣味小运动会",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小哪吒",
+      "text": "摔倒可以拍拍手重来、帮助别人和开心参与同样值得发奖牌",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，今天的莲花池运动会大家都有属于自己的可爱奖牌！",
+  "english_egg": "Ready, steady, hop together!（预备，稳住，一起蹦蹦跳！）",
+  "layout": "stage"
+}

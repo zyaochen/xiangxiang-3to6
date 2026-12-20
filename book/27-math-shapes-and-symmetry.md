@@ -117,4 +117,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《冰雪城堡的六角水晶花》（STAR-77 · 故事三 · 双幅手绘插画）](57-story-math-treasures-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《冰雪城堡的六角水晶花》（STAR-78 · 故事三 · 双幅手绘插画）](58-story-math-treasures-1.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

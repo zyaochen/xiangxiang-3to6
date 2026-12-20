@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《十二生肖渡河赛：小个子也有大智慧》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "music_notes",
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "机灵小老鼠"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "原来大个子有大个子的稳当，小个子有小个子的机灵，大家互相帮忙！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "机灵小老鼠",
+      "text": "一鼠二牛三老虎！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "在今天的渡河赛里，有会合作搭木筏的小羊小猴小鸡，有热心停下来给小树浇水的小金龙，还有聪明又懂礼貌的小老鼠。",
+  "english_egg": "Twelve little friends cross the river!（十二位小伙伴一起渡过小河！）",
+  "layout": "comic_two_panel"
+}

@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《丢了最后一个音符的冰晶音乐盒》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "叮——咚——哒——啦——咪——发——嗦——叮！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "叮——咚——哒——啦——咪——发——嗦",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "我们一起 Listen 五秒钟，听听房间里或者窗外有没有藏着一个悄悄陪我们睡觉的晚安小音符呀？",
+  "english_egg": "Listen close, sweet dreams are singing!",
+  "layout": "comic_two_panel"
+}

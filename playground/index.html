@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>想想的手绘亲子互动游乐场 · 3–6 岁可演进成长伴侣</title>
-  <meta name="description" content="献给想想妈妈和想想的零广告离线 PWA 手绘亲子游乐场：月龄自适应成长雷达、82 个双幅手绘插画睡前故事馆、600 英语核心词卡、新加坡 CPA 数感屋、情绪安全岛。" />
+  <title>想想的手绘亲子互动游乐场 · 3–6 岁成长伴侣</title>
+  <meta name="description" content="献给想想妈妈和想想的零广告手绘亲子游乐场：月龄陪伴雷达、82 个双幅手绘插画睡前故事馆、600 英语核心词卡、200 象形汉字魔法台、新加坡 CPA 数感屋、情绪安全岛与 A4 无屏打印纸卡。" />
   <meta name="theme-color" content="#C85A32" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="想想游乐场" />
@@ -17,18 +17,20 @@
       <div class="brand">
         <a class="back-link" href="../">← 返回《想想的 3–6 岁成长手账》</a>
         <h1>想想的手绘亲子游乐场</h1>
-        <p class="subtitle">可离线收藏到手机主屏幕 · 82 个双图绘本故事 · 600 词朗读 · 月龄陪伴雷达</p>
+        <p class="subtitle">可离线收藏到手机主屏幕 · 82 个双图绘本 · 600 词 &amp; 200 象形字 · 无屏打印纸卡</p>
       </div>
       <div class="topbar-actions">
+        <button id="btn-print-kit" class="pill-btn" type="button">🖨️ 打印本周纸卡</button>
         <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效：开</button>
         <button id="btn-theme" class="pill-btn" type="button">🌙 睡前护眼</button>
       </div>
     </header>
 
-    <nav class="tab-bar" role="tablist" aria-label="八大亲子互动玩法">
+    <nav class="tab-bar" role="tablist" aria-label="九大亲子互动玩法">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月成长雷达</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 82 双图故事馆</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 双语词卡</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanzi">🀄 200 象形字卡</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感屋</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="emotion">💚 情绪安全岛</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 故事骰子机</button>
@@ -63,6 +65,7 @@
           <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
         </div>
         <div id="story-cats" class="chip-row"></div>
+        <div id="story-moods" class="mood-row"></div>
         <div id="story-list" class="story-grid"></div>
       </section>
 
@@ -93,6 +96,29 @@
           <button id="btn-wq-next" class="secondary-btn" type="button">✨ 下一题</button>
         </div>
         <div id="word-grid" class="word-grid"></div>
+      </section>
+
+      <!-- 2B. 200 象形字卡 & 偏旁魔法拼字台 -->
+      <section id="tab-hanzi" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>4.5–6 岁 200 象形汉字画意卡 &amp; 偏旁拼字魔法台</h2>
+            <p>同步全书 STAR-44 全部 200 个象形核心字（C001–C200）：不罚抄、不硬背，点卡片听温柔中文朗读、看画意、玩偏旁魔法拼字！</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <button id="btn-radical-toggle" class="secondary-btn" type="button">🧩 偏旁魔法拼字游戏</button>
+            <a class="ghost-btn" style="text-decoration:none;" href="../44-read-200-pictograph-characters/">📖 读识字指南 →</a>
+          </div>
+        </div>
+        <div id="hanzi-groups" class="chip-row"></div>
+        <div id="radical-game-box" class="sketch-card math-board" hidden>
+          <p id="rad-prompt" class="math-question"></p>
+          <div id="rad-visual" class="math-visual"></div>
+          <div id="rad-options" class="math-options"></div>
+          <div id="rad-feedback" class="feedback-line" aria-live="polite"></div>
+          <button id="btn-rad-next" class="primary-btn" type="button">✨ 下一道偏旁魔法</button>
+        </div>
+        <div id="hanzi-grid" class="hanzi-grid"></div>
       </section>
 
       <!-- 3. 新加坡 CPA 法宝数感屋 -->
@@ -228,10 +254,11 @@
             <h2 id="reader-title"></h2>
           </div>
           <div class="reader-bar-actions">
+            <button id="btn-reader-tts" class="secondary-btn" type="button">🔊 温柔朗读</button>
             <button id="btn-reader-font-dec" class="pill-btn" type="button" title="缩小字号">A-</button>
             <button id="btn-reader-font-inc" class="pill-btn" type="button" title="放大字号">A+</button>
-            <button id="btn-reader-ai" class="secondary-btn" type="button">✨ 复制 AI 续写提示词</button>
-            <button id="btn-reader-done" class="primary-btn" type="button">⭐ 今晚听完 +1 星</button>
+            <button id="btn-reader-ai" class="secondary-btn" type="button">✨ AI 续写提示词</button>
+            <button id="btn-reader-done" class="primary-btn" type="button">⭐ 听完 +1 星</button>
             <button id="btn-reader-close" class="pill-btn" type="button" aria-label="关闭绘本阅读器">✕ 关闭</button>
           </div>
         </div>
@@ -239,18 +266,39 @@
       </div>
     </div>
 
+    <!-- A4 Screen-Free Weekly Family Printable Kit Modal -->
+    <div id="print-kit-modal" class="reader-modal" hidden role="dialog" aria-modal="true" aria-labelledby="print-kit-title">
+      <div class="reader-sheet">
+        <div class="reader-bar">
+          <div>
+            <span class="reader-meta">A4 无屏离手纸质游戏套件 · 贴冰箱 / 剪字卡 / 摆十格阵</span>
+            <h2 id="print-kit-title">想想的本周家庭手账打印纸卡</h2>
+          </div>
+          <div class="reader-bar-actions">
+            <button id="btn-print-refresh" class="secondary-btn" type="button">🔀 换一批本周词卡</button>
+            <button id="btn-print-now" class="primary-btn" type="button">🖨️ 一键打印 A4</button>
+            <button id="btn-print-close" class="pill-btn" type="button" aria-label="关闭打印预览">✕ 关闭</button>
+          </div>
+        </div>
+        <div id="print-kit-body" class="print-sheet"></div>
+      </div>
+    </div>
+
     <footer class="foot">
       <span>献给想想、妈妈和爸爸 · 陪伴 3–6 岁的每一个温暖夜晚 · </span>
       <a href="../">返回电子书全集</a>
       <span> · </span>
-      <a href="../83-story-index-and-100-games/">82 故事总索引与 100 游戏</a>
+      <a href="../84-story-index-and-100-games/">82 故事总索引与 100 游戏</a>
       <span> · </span>
-      <a href="../84-ai-copilot-and-evolution-guide/">妈妈 AI 副驾手册</a>
+      <a href="../85-ai-copilot-and-evolution-guide/">妈妈 AI 副驾手册</a>
+      <span> · </span>
+      <a href="../86-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
     </footer>
   </div>
   <script src="curriculum.js"></script>
   <script src="stories.js"></script>
   <script src="vocab.js"></script>
+  <script src="hanzi.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

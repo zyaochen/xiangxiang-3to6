@@ -116,4 +116,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《大圣的七十二变规律暗号》（STAR-78 · 故事一 · 双幅手绘插画）](58-story-math-empathy-2.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《大圣的七十二变规律暗号》（STAR-79 · 故事一 · 双幅手绘插画）](59-story-math-empathy-2.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

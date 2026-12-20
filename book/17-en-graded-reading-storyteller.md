@@ -128,4 +128,4 @@
 
 ---
 
-> **今晚配套绘本故事已归入故事馆**：[《哪吒给雪国讲中国故事》（STAR-76 · 故事二 · 双幅手绘插画）](56-story-en-read-2.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。
+> **今晚配套绘本故事已归入故事馆**：[《哪吒给雪国讲中国故事》（STAR-77 · 故事二 · 双幅手绘插画）](57-story-en-read-2.md) — 妈妈晚上关灯可直接点开图文故事，或在 [手绘亲子游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) 播放。

@@ -1,0 +1,40 @@
+{
+  "type": "story_scene",
+  "title": "第二幕 · 《把火苗变成彩虹泡泡的小火龙》",
+  "subtitle": "第二幕绘本插画 · 读到故事中段时，指着这幅画陪想想聊聊剧情转折",
+  "badge": "第二幕 · 魔法时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "bubbles",
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小火龙"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "闻闻花香吸口气，圆圆肚皮鼓起来，慢慢吹出风儿来",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小火龙",
+      "text": "吸气 3 秒——鼓肚子——慢慢呼气 4 秒",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想，今天小火龙把烫烫的小火气变成了一串发光的彩虹泡泡。",
+  "english_egg": "Breathe in slow, blow a rainbow bubble!（慢慢吸口气，吹出彩虹泡泡！）",
+  "layout": "stage"
+}
