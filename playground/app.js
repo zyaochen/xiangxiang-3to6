@@ -772,7 +772,7 @@
     });
   }
 
-  // ---------- 2. 600 Graded Bilingual Flashcards + Audio Quiz ----------
+  // ---------- 2. 600 Illustrated Bilingual Flashcards + Picture Audio Quiz ----------
   var vocabTiers = [];
   allVocab.forEach(function (w) {
     if (vocabTiers.indexOf(w.tier) === -1) vocabTiers.push(w.tier);
@@ -780,6 +780,7 @@
   var curTier = vocabTiers[0] || "";
   var curWordGroup = "全部";
   var curQuarterVocabFilter = "";
+  var wordSearchQuery = "";
   var quizMode = false;
   var quizTarget = null;
   var quizSolved = false;
@@ -787,8 +788,324 @@
   var wordTiersEl = document.getElementById("word-tiers");
   var wordCatsEl = document.getElementById("word-cats");
   var wordGridEl = document.getElementById("word-grid");
+  var wordSearchEl = document.getElementById("word-search-input");
   var quizBoxEl = document.getElementById("word-quiz-box");
   var btnQuizToggle = document.getElementById("btn-word-quiz-toggle");
+
+  var WORD_THEMES = {
+    warm:    { bg: "#FFF7EC", stroke: "#E6C79C", accent: "#C85A32", soft: "#FDE8D7" },
+    sky:     { bg: "#F2F8FF", stroke: "#B5D3F5", accent: "#2563EB", soft: "#DCEEFF" },
+    meadow:  { bg: "#F2FAF3", stroke: "#B6DFC0", accent: "#2E7D5B", soft: "#DCF3E3" },
+    ocean:   { bg: "#EFF9FC", stroke: "#A8DCEE", accent: "#0E7490", soft: "#D4F1FA" },
+    magic:   { bg: "#F9F4FF", stroke: "#D4C0F5", accent: "#7C3AED", soft: "#ECE1FF" },
+    cozy:    { bg: "#FDF6F0", stroke: "#E2C9B4", accent: "#B45309", soft: "#F6E5D6" },
+    kitchen: { bg: "#FFF9EE", stroke: "#EBD09B", accent: "#D97706", soft: "#FDECC8" },
+    school:  { bg: "#F7F8FC", stroke: "#C5CDE6", accent: "#3B5BDB", soft: "#E4E9FA" },
+  };
+
+  function svgFrame(themeKey, inner) {
+    var t = WORD_THEMES[themeKey] || WORD_THEMES.warm;
+    return (
+      '<svg viewBox="0 0 220 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
+      '<rect x="2" y="2" width="216" height="112" rx="14" fill="' + t.bg + '" stroke="' + t.stroke + '" stroke-width="2.2" stroke-dasharray="7 4"/>' +
+      inner +
+      "</svg>"
+    );
+  }
+
+  function renderColorSvg(hex, sub) {
+    if (hex === "rainbow") {
+      var cols = ["#E63946", "#F97316", "#F4C430", "#2F9E44", "#2B7DE9", "#8B5CF6"];
+      var dots = cols.map(function (c, idx) {
+        var cx = 36 + idx * 30;
+        var cy = idx % 2 === 0 ? 52 : 66;
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="' + c + '" stroke="#2B2D42" stroke-width="1.8"/>';
+      }).join("");
+      return svgFrame("warm", dots + '<text x="192" y="30" font-size="22" text-anchor="middle">🎨</text>');
+    }
+    var isLight = hex === "#FFFFFF" || hex === "#F4C430" || hex === "#C0C8D4";
+    var faceCol = isLight ? "#2B2D42" : "#FFFFFF";
+    var splash =
+      '<path d="M58 64 C52 34, 86 18, 114 26 C140 16, 174 34, 166 64 C174 90, 140 102, 112 96 C82 104, 50 88, 58 64 Z" fill="' + hex + '" stroke="#2B2D42" stroke-width="2.4"/>' +
+      '<circle cx="96" cy="56" r="4" fill="' + faceCol + '"/>' +
+      '<circle cx="126" cy="56" r="4" fill="' + faceCol + '"/>' +
+      '<path d="M100 70 Q111 80 122 70" fill="none" stroke="' + faceCol + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="42" cy="36" r="6" fill="' + hex + '" stroke="#2B2D42" stroke-width="1.4"/>' +
+      '<circle cx="178" cy="84" r="5" fill="' + hex + '" stroke="#2B2D42" stroke-width="1.4"/>' +
+      (sub ? '<text x="188" y="34" font-size="24" text-anchor="middle">' + escapeHtml(sub) + "</text>" : "");
+    return svgFrame("warm", splash);
+  }
+
+  function renderNumberSvg(arg) {
+    if (arg === "more") {
+      return svgFrame(
+        "warm",
+        '<circle cx="44" cy="58" r="9" fill="#94A3B8"/><circle cx="66" cy="58" r="9" fill="#94A3B8"/>' +
+        '<text x="98" y="64" font-size="22" font-weight="800" fill="#C85A32" text-anchor="middle">＜</text>' +
+        '<circle cx="130" cy="44" r="9" fill="#F59E0B"/><circle cx="152" cy="44" r="9" fill="#F59E0B"/><circle cx="174" cy="44" r="9" fill="#F59E0B"/>' +
+        '<circle cx="141" cy="70" r="9" fill="#F59E0B"/><circle cx="163" cy="70" r="9" fill="#F59E0B"/>'
+      );
+    }
+    if (arg === "all") {
+      var g = "";
+      for (var ai = 0; ai < 6; ai++) {
+        g += '<circle cx="' + (52 + ai * 23) + '" cy="58" r="9" fill="#C85A32"/>';
+      }
+      return svgFrame("warm", '<rect x="34" y="34" width="152" height="48" rx="24" fill="#FDE8D7" stroke="#C85A32" stroke-width="2.2" stroke-dasharray="5 3"/>' + g);
+    }
+    if (arg === "half" || arg === "quarter") {
+      var slice = arg === "half"
+        ? '<path d="M110 20 A38 38 0 0 1 110 96 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="2.2"/>'
+        : '<path d="M110 58 L110 20 A38 38 0 0 1 148 58 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="2.2"/>';
+      var lbl = arg === "half" ? "1/2" : "1/4";
+      return svgFrame(
+        "kitchen",
+        '<circle cx="110" cy="58" r="38" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.2"/>' +
+        slice +
+        '<text x="176" y="66" font-size="22" font-weight="800" fill="#B45309" text-anchor="middle">' + lbl + "</text>"
+      );
+    }
+    if (arg === "pair") {
+      return svgFrame(
+        "warm",
+        '<text x="74" y="72" font-size="40" text-anchor="middle">🧦</text>' +
+        '<text x="146" y="72" font-size="40" text-anchor="middle">🧦</text>' +
+        '<path d="M90 36 Q110 20 130 36" fill="none" stroke="#C85A32" stroke-width="2.6" stroke-dasharray="4 3"/>' +
+        '<text x="110" y="32" font-size="14" font-weight="800" fill="#C85A32" text-anchor="middle">× 2</text>'
+      );
+    }
+    if (arg === "count") {
+      return svgFrame(
+        "school",
+        '<circle cx="52" cy="58" r="22" fill="#FDE8D7" stroke="#C85A32" stroke-width="2.2"/><text x="52" y="66" font-size="22" font-weight="800" fill="#C85A32" text-anchor="middle">1</text>' +
+        '<circle cx="110" cy="58" r="22" fill="#DCEEFF" stroke="#2563EB" stroke-width="2.2"/><text x="110" y="66" font-size="22" font-weight="800" fill="#2563EB" text-anchor="middle">2</text>' +
+        '<circle cx="168" cy="58" r="22" fill="#DCF3E3" stroke="#2E7D5B" stroke-width="2.2"/><text x="168" y="66" font-size="22" font-weight="800" fill="#2E7D5B" text-anchor="middle">3</text>'
+      );
+    }
+    var n = parseInt(arg, 10);
+    if (isNaN(n)) n = 0;
+    if (n === 0) {
+      return svgFrame(
+        "school",
+        '<text x="64" y="76" font-size="54" font-weight="900" fill="#3B5BDB" text-anchor="middle">0</text>' +
+        '<rect x="112" y="30" width="84" height="56" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>' +
+        '<text x="154" y="64" font-size="14" font-weight="700" fill="#94A3B8" text-anchor="middle">空空的</text>'
+      );
+    }
+    if (n === 100) {
+      return svgFrame(
+        "warm",
+        '<text x="110" y="68" font-size="48" font-weight="900" fill="#C85A32" text-anchor="middle">100</text>' +
+        '<text x="110" y="96" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">10 × 10 = 一百颗星 ⭐</text>'
+      );
+    }
+    // Draw clean numeral on left + hand-drawn 10-frame (or dual 10-frame for 11-20) on right!
+    var dotsHtml = "";
+    if (n <= 10) {
+      for (var i = 0; i < 10; i++) {
+        var colIdx = i % 5;
+        var rowIdx = Math.floor(i / 5);
+        var rx = 92 + colIdx * 23;
+        var ry = 34 + rowIdx * 26;
+        dotsHtml += '<rect x="' + rx + '" y="' + ry + '" width="20" height="22" rx="5" fill="#FFFFFF" stroke="#D5C7AE" stroke-width="1.5"/>';
+        if (i < n) {
+          dotsHtml += '<circle cx="' + (rx + 10) + '" cy="' + (ry + 11) + '" r="6.5" fill="#C85A32"/>';
+        }
+      }
+    } else {
+      for (var j = 0; j < 20; j++) {
+        var frame = Math.floor(j / 10);
+        var local = j % 10;
+        var c2 = local % 5;
+        var r2 = Math.floor(local / 5);
+        var x2 = 88 + c2 * 23;
+        var y2 = (frame === 0 ? 18 : 64) + r2 * 20;
+        dotsHtml += '<rect x="' + x2 + '" y="' + y2 + '" width="19" height="17" rx="4" fill="#FFFFFF" stroke="#D5C7AE" stroke-width="1.3"/>';
+        if (j < n) {
+          dotsHtml += '<circle cx="' + (x2 + 9.5) + '" cy="' + (y2 + 8.5) + '" r="5.2" fill="' + (frame === 0 ? "#C85A32" : "#2563EB") + '"/>';
+        }
+      }
+    }
+    return svgFrame(
+      "warm",
+      '<text x="46" y="76" font-size="48" font-weight="900" fill="#C85A32" text-anchor="middle">' + n + "</text>" +
+      dotsHtml
+    );
+  }
+
+  function renderShapeSvg(arg) {
+    var face = '<circle cx="101" cy="54" r="3" fill="#2B2D42"/><circle cx="119" cy="54" r="3" fill="#2B2D42"/><path d="M103 65 Q110 72 117 65" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/>';
+    var map = {
+      circle: '<circle cx="110" cy="58" r="38" fill="#FDE68A" stroke="#B45309" stroke-width="2.8"/>' + face,
+      round: '<circle cx="110" cy="58" r="38" fill="#FBCFE8" stroke="#BE185D" stroke-width="2.8" stroke-dasharray="8 3"/>' + face,
+      square: '<rect x="74" y="22" width="72" height="72" rx="6" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.8"/>' + face,
+      triangle: '<polygon points="110,18 66,94 154,94" fill="#BBF7D0" stroke="#15803D" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<circle cx="102" cy="68" r="3" fill="#2B2D42"/><circle cx="118" cy="68" r="3" fill="#2B2D42"/><path d="M104 77 Q110 83 116 77" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/>',
+      oval: '<ellipse cx="110" cy="58" rx="54" ry="32" fill="#E9D5FF" stroke="#7E22CE" stroke-width="2.8"/>' + face,
+      star: '<polygon points="110,14 123,43 155,46 130,67 138,98 110,81 82,98 90,67 65,46 97,43" fill="#FDE047" stroke="#CA8A04" stroke-width="2.6" stroke-linejoin="round"/>' + face,
+      heart: '<path d="M110 96 C66 68, 56 36, 78 24 C94 16, 106 28, 110 38 C114 28, 126 16, 142 24 C164 36, 154 68, 110 96 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="2.6"/>' + face,
+      diamond: '<polygon points="110,16 154,58 110,100 66,58" fill="#A5F3FC" stroke="#0E7490" stroke-width="2.8" stroke-linejoin="round"/>' + face,
+      hexagon: '<polygon points="88,20 132,20 154,58 132,96 88,96 66,58" fill="#FDE68A" stroke="#D97706" stroke-width="2.8" stroke-linejoin="round"/>' + face,
+      line: '<line x1="32" y1="58" x2="188" y2="58" stroke="#C85A32" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="58" r="6" fill="#2563EB"/><circle cx="188" cy="58" r="6" fill="#2563EB"/>',
+      dot: '<circle cx="110" cy="58" r="14" fill="#C85A32"/><circle cx="110" cy="58" r="24" fill="none" stroke="#C85A32" stroke-width="1.8" stroke-dasharray="4 4"/>',
+      cube: '<polygon points="110,18 152,36 110,54 68,36" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/><polygon points="68,36 110,54 110,98 68,80" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2.2"/><polygon points="152,36 110,54 110,98 152,80" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2.2"/>',
+      sphere: '<circle cx="110" cy="58" r="38" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2.4"/><ellipse cx="110" cy="58" rx="38" ry="13" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 3"/><circle cx="95" cy="40" r="7" fill="#FFFFFF" opacity="0.65"/>',
+      symmetry: '<line x1="110" y1="14" x2="110" y2="102" stroke="#C85A32" stroke-width="2.2" stroke-dasharray="5 4"/><ellipse cx="82" cy="48" rx="22" ry="16" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/><ellipse cx="138" cy="48" rx="22" ry="16" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/><ellipse cx="86" cy="74" rx="16" ry="13" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><ellipse cx="134" cy="74" rx="16" ry="13" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><rect x="106" y="34" width="8" height="48" rx="4" fill="#2B2D42"/>',
+      pattern: '<circle cx="40" cy="58" r="15" fill="#F97316"/><polygon points="84,42 68,74 100,74" fill="#2563EB"/><circle cx="128" cy="58" r="15" fill="#F97316"/><polygon points="172,42 156,74 188,74" fill="#2563EB"/>',
+      order: '<rect x="38" y="68" width="32" height="28" rx="5" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/><rect x="94" y="48" width="32" height="48" rx="5" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/><rect x="150" y="26" width="32" height="70" rx="5" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>',
+      shape: '<circle cx="52" cy="58" r="22" fill="#FDE68A" stroke="#B45309" stroke-width="2.2"/><rect x="90" y="36" width="42" height="42" rx="5" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.2"/><polygon points="172,34 148,78 196,78" fill="#BBF7D0" stroke="#15803D" stroke-width="2.2"/>',
+      midpoint: '<line x1="34" y1="62" x2="186" y2="62" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="62" r="5" fill="#64748B"/><circle cx="186" cy="62" r="5" fill="#64748B"/><circle cx="110" cy="62" r="10" fill="#F59E0B" stroke="#B45309" stroke-width="2.2"/><text x="110" y="40" font-size="13" font-weight="800" fill="#C85A32" text-anchor="middle">正中间</text>',
+      balance: '<polygon points="110,58 96,94 124,94" fill="#D97706" stroke="#2B2D42" stroke-width="2"/><line x1="46" y1="58" x2="174" y2="58" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="43" r="13" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2"/><circle cx="158" cy="43" r="13" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2"/>',
+      add: '<circle cx="50" cy="58" r="11" fill="#C85A32"/><circle cx="76" cy="58" r="11" fill="#C85A32"/><text x="110" y="68" font-size="30" font-weight="900" fill="#2563EB" text-anchor="middle">+</text><circle cx="148" cy="58" r="11" fill="#2E7D5B"/>',
+      plus: '<rect x="102" y="24" width="16" height="68" rx="6" fill="#2E7D5B"/><rect x="76" y="50" width="68" height="16" rx="6" fill="#2E7D5B"/>',
+      minus: '<rect x="66" y="50" width="88" height="16" rx="6" fill="#C85A32"/>',
+      equal: '<rect x="66" y="38" width="88" height="14" rx="6" fill="#2563EB"/><rect x="66" y="64" width="88" height="14" rx="6" fill="#2563EB"/>',
+      total: '<rect x="28" y="32" width="164" height="52" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/><text x="110" y="66" font-size="26" font-weight="900" fill="#B45309" text-anchor="middle">2 + 3 = 5</text>',
+    };
+    return svgFrame("school", map[arg] || map.circle);
+  }
+
+  function renderSpaceSvg(arg) {
+    var box = '<rect x="78" y="46" width="64" height="48" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>';
+    var ball = function (cx, cy, r) {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r || 15) + '" fill="#E63946" stroke="#7F1D1D" stroke-width="2.2"/>';
+    };
+    var map = {
+      in: '<rect x="74" y="44" width="72" height="52" rx="8" fill="#FEF3C7" stroke="#92400E" stroke-width="2.4"/>' + ball(110, 68, 16) + '<path d="M74 68 L146 68 L146 96 L74 96 Z" fill="#FDE68A" opacity="0.65"/>',
+      on: box + ball(110, 31, 15),
+      under: '<rect x="74" y="20" width="72" height="42" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>' + ball(110, 82, 15),
+      behind: ball(138, 46, 15) + '<rect x="76" y="44" width="66" height="50" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>',
+      beside: '<rect x="52" y="44" width="62" height="48" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>' + ball(148, 76, 16),
+      between: '<rect x="30" y="46" width="48" height="46" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.2"/>' + ball(110, 74, 16) + '<rect x="142" y="46" width="48" height="46" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="2.2"/>',
+      near: '<text x="78" y="72" font-size="34" text-anchor="middle">👧</text><text x="128" y="72" font-size="32" text-anchor="middle">🍎</text><line x1="94" y1="86" x2="114" y2="86" stroke="#2E7D5B" stroke-width="3"/>',
+      far: '<text x="44" y="72" font-size="30" text-anchor="middle">👧</text><line x1="68" y1="62" x2="150" y2="62" stroke="#64748B" stroke-width="2.4" stroke-dasharray="6 4"/><text x="176" y="72" font-size="30" text-anchor="middle">⛰️</text>',
+      up: '<path d="M110 92 L110 28 M84 52 L110 24 L136 52" fill="none" stroke="#2E7D5B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+      down: '<path d="M110 24 L110 88 M84 64 L110 92 L136 64" fill="none" stroke="#C85A32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+      left: '<path d="M168 58 L54 58 M80 34 L50 58 L80 82" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+      right: '<path d="M52 58 L166 58 M140 34 L170 58 L140 82" fill="none" stroke="#2E7D5B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+      front: '<rect x="78" y="34" width="64" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>' + ball(110, 78, 17),
+      back: ball(110, 34, 15) + '<rect x="76" y="42" width="68" height="50" rx="8" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.2"/>',
+      big: '<circle cx="84" cy="58" r="38" fill="#FDE68A" stroke="#B45309" stroke-width="2.6"/><circle cx="164" cy="76" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>',
+      small: '<circle cx="64" cy="58" r="32" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/><circle cx="152" cy="72" r="15" fill="#F472B6" stroke="#BE185D" stroke-width="2.4"/>',
+      tall: '<rect x="64" y="18" width="32" height="80" rx="8" fill="#86EFAC" stroke="#15803D" stroke-width="2.4"/><rect x="132" y="64" width="28" height="34" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>',
+      short: '<rect x="64" y="20" width="28" height="78" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/><rect x="130" y="64" width="32" height="34" rx="8" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2.4"/>',
+      long: '<rect x="26" y="34" width="168" height="18" rx="9" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2.2"/><rect x="26" y="68" width="56" height="18" rx="9" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>',
+      heavy: '<line x1="42" y1="74" x2="178" y2="44" stroke="#2B2D42" stroke-width="4"/><polygon points="110,60 98,94 122,94" fill="#94A3B8"/><text x="58" y="66" font-size="30" text-anchor="middle">🪨</text><text x="164" y="38" font-size="24" text-anchor="middle">🪶</text>',
+      light: '<text x="110" y="64" font-size="40" text-anchor="middle">🪶</text><path d="M56 82 Q110 66 164 82" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-dasharray="5 4"/>',
+      fast: '<text x="136" y="70" font-size="38" text-anchor="middle">🐆</text><line x1="36" y1="48" x2="88" y2="48" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><line x1="48" y1="62" x2="94" y2="62" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>',
+      slow: '<text x="110" y="74" font-size="42" text-anchor="middle">🐢</text><path d="M40 88 L180 88" stroke="#86EFAC" stroke-width="3" stroke-dasharray="4 6"/>',
+      thick: '<rect x="34" y="28" width="152" height="34" rx="8" fill="#FDBA74" stroke="#C2410C" stroke-width="2.4"/><rect x="34" y="78" width="152" height="8" rx="4" fill="#CBD5E1"/>',
+      thin: '<rect x="34" y="28" width="152" height="28" rx="6" fill="#E2E8F0"/><rect x="34" y="74" width="152" height="9" rx="4" fill="#3B82F6"/>',
+      wide: '<rect x="28" y="28" width="164" height="60" rx="10" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.4"/><path d="M44 58 L176 58 M56 48 L44 58 L56 68 M164 48 L176 58 L164 68" fill="none" stroke="#0369A1" stroke-width="2.6"/>',
+      narrow: '<rect x="90" y="22" width="40" height="72" rx="8" fill="#FBCFE8" stroke="#BE185D" stroke-width="2.4"/>',
+      deep: '<path d="M36 28 L184 28 L166 96 L54 96 Z" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.4"/><path d="M110 38 L110 84 M98 72 L110 86 L122 72" fill="none" stroke="#0369A1" stroke-width="3"/>',
+      straight: '<line x1="30" y1="58" x2="190" y2="58" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>',
+      curved: '<path d="M28 74 Q68 20 110 58 T192 46" fill="none" stroke="#C85A32" stroke-width="6" stroke-linecap="round"/>',
+      same: '<text x="72" y="74" font-size="38" text-anchor="middle">⭐</text><text x="110" y="68" font-size="22" font-weight="900" fill="#2E7D5B" text-anchor="middle">=</text><text x="148" y="74" font-size="38" text-anchor="middle">⭐</text>',
+      different: '<text x="72" y="74" font-size="38" text-anchor="middle">🍎</text><text x="110" y="68" font-size="22" font-weight="900" fill="#C85A32" text-anchor="middle">≠</text><text x="148" y="74" font-size="38" text-anchor="middle">🍌</text>',
+      empty: '<path d="M74 28 L146 28 L138 92 L82 92 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2.6" stroke-dasharray="6 3"/><text x="110" y="66" font-size="14" font-weight="700" fill="#94A3B8" text-anchor="middle">空杯子</text>',
+      full: '<path d="M74 28 L146 28 L138 92 L82 92 Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.6"/><ellipse cx="110" cy="34" rx="33" ry="6" fill="#F59E0B"/>',
+      bright: '<circle cx="110" cy="58" r="24" fill="#FDE047" stroke="#CA8A04" stroke-width="2.4"/><path d="M110 18 L110 28 M110 88 L110 98 M70 58 L80 58 M140 58 L150 58 M82 30 L89 37 M131 79 L138 86 M138 30 L131 37 M89 79 L82 86" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>',
+      dark: '<rect x="18" y="14" width="184" height="88" rx="12" fill="#1E293B"/><text x="92" y="68" font-size="34" text-anchor="middle">🌙</text><text x="142" y="54" font-size="20" text-anchor="middle">✨</text>',
+      first: '<circle cx="52" cy="58" r="22" fill="#C85A32"/><text x="52" y="66" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">1</text><circle cx="110" cy="58" r="18" fill="#E2E8F0"/><text x="110" y="64" font-size="16" fill="#64748B" text-anchor="middle">2</text><circle cx="164" cy="58" r="18" fill="#E2E8F0"/><text x="164" y="64" font-size="16" fill="#64748B" text-anchor="middle">3</text>',
+      next: '<circle cx="52" cy="58" r="18" fill="#E2E8F0"/><text x="52" y="64" font-size="16" fill="#64748B" text-anchor="middle">1</text><circle cx="110" cy="58" r="22" fill="#2563EB"/><text x="110" y="66" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">2</text><circle cx="164" cy="58" r="18" fill="#E2E8F0"/><text x="164" y="64" font-size="16" fill="#64748B" text-anchor="middle">3</text>',
+      then: '<text x="64" y="68" font-size="26" text-anchor="middle">🌱</text><text x="110" y="66" font-size="24" font-weight="900" fill="#2E7D5B" text-anchor="middle">➜</text><text x="156" y="68" font-size="28" text-anchor="middle">🌸</text>',
+      finally: '<circle cx="52" cy="58" r="18" fill="#E2E8F0"/><text x="52" y="64" font-size="16" fill="#64748B" text-anchor="middle">1</text><circle cx="110" cy="58" r="18" fill="#E2E8F0"/><text x="110" y="64" font-size="16" fill="#64748B" text-anchor="middle">2</text><circle cx="166" cy="58" r="22" fill="#2E7D5B"/><text x="166" y="66" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">🏁</text>',
+      before: '<circle cx="66" cy="58" r="22" fill="#FDE68A" stroke="#D97706" stroke-width="2.4"/><text x="66" y="64" font-size="14" font-weight="800" fill="#92400E" text-anchor="middle">先</text><text x="112" y="64" font-size="20" fill="#64748B" text-anchor="middle">➜</text><circle cx="156" cy="58" r="18" fill="#E2E8F0"/>',
+      after: '<circle cx="64" cy="58" r="18" fill="#E2E8F0"/><text x="110" y="64" font-size="20" fill="#64748B" text-anchor="middle">➜</text><circle cx="156" cy="58" r="22" fill="#DCF3E3" stroke="#2E7D5B" stroke-width="2.4"/><text x="156" y="64" font-size="14" font-weight="800" fill="#2E7D5B" text-anchor="middle">后</text>',
+    };
+    return svgFrame("sky", map[arg] || map.in);
+  }
+
+  function renderTimeSvg(arg) {
+    var calLabels = {
+      mon: ["MON", "星期一", "#EF4444"], tue: ["TUE", "星期二", "#F97316"],
+      wed: ["WED", "星期三", "#F59E0B"], thu: ["THU", "星期四", "#22C55E"],
+      fri: ["FRI", "星期五", "#3B82F6"], sat: ["SAT", "星期六", "#8B5CF6"],
+      sun: ["SUN", "星期日", "#EC4899"],
+      today: ["TODAY", "今天 ⭐", "#C85A32"], tomorrow: ["NEXT", "明天 ➜", "#2563EB"],
+      yesterday: ["PAST", "⬅ 昨天", "#64748B"], week: ["7 DAYS", "一周 7 天", "#2E7D5B"],
+      month: ["30 DAYS", "一个月", "#D97706"], year: ["12 MON", "春夏秋冬", "#7C3AED"],
+    };
+    if (calLabels[arg]) {
+      var info = calLabels[arg];
+      return svgFrame(
+        "school",
+        '<rect x="54" y="18" width="112" height="82" rx="12" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.2"/>' +
+        '<path d="M54 30 Q54 18 66 18 L154 18 Q166 18 166 30 L166 42 L54 42 Z" fill="' + info[2] + '"/>' +
+        '<circle cx="78" cy="20" r="4" fill="#2B2D42"/><circle cx="142" cy="20" r="4" fill="#2B2D42"/>' +
+        '<text x="110" y="70" font-size="22" font-weight="900" fill="#2B2D42" text-anchor="middle">' + info[0] + "</text>" +
+        '<text x="110" y="90" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">' + info[1] + "</text>"
+      );
+    }
+    if (arg === "morning" || arg === "afternoon" || arg === "evening" || arg === "night") {
+      if (arg === "night") {
+        return svgFrame("magic", '<rect x="14" y="14" width="192" height="88" rx="12" fill="#1E293B"/><text x="90" y="68" font-size="38" text-anchor="middle">🌙</text><text x="146" y="48" font-size="22" text-anchor="middle">⭐</text><text x="158" y="80" font-size="16" text-anchor="middle">✨</text>');
+      }
+      var sunPos = arg === "morning" ? [64, 62] : arg === "afternoon" ? [110, 38] : [156, 66];
+      var skyFill = arg === "evening" ? "#FDE68A" : "#E0F2FE";
+      return svgFrame(
+        "sky",
+        '<rect x="14" y="14" width="192" height="88" rx="12" fill="' + skyFill + '"/>' +
+        '<path d="M22 86 Q110 66 198 86 L198 102 L22 102 Z" fill="#86EFAC"/>' +
+        '<circle cx="' + sunPos[0] + '" cy="' + sunPos[1] + '" r="18" fill="#FACC15" stroke="#EA580C" stroke-width="2.2"/>'
+      );
+    }
+    // Clock / hour / minute
+    var handMin = arg === "minute" ? 'stroke="#2563EB" stroke-width="4.2"' : 'stroke="#2563EB" stroke-width="2.8"';
+    var handHr = arg === "hour" ? 'stroke="#C85A32" stroke-width="5.2"' : 'stroke="#C85A32" stroke-width="3.8"';
+    return svgFrame(
+      "warm",
+      '<circle cx="110" cy="58" r="40" fill="#FFFFFF" stroke="#B45309" stroke-width="2.8"/>' +
+      '<text x="110" y="30" font-size="11" font-weight="800" fill="#2B2D42" text-anchor="middle">12</text>' +
+      '<text x="140" y="62" font-size="11" font-weight="800" fill="#2B2D42" text-anchor="middle">3</text>' +
+      '<text x="110" y="92" font-size="11" font-weight="800" fill="#2B2D42" text-anchor="middle">6</text>' +
+      '<text x="80" y="62" font-size="11" font-weight="800" fill="#2B2D42" text-anchor="middle">9</text>' +
+      '<line x1="110" y1="58" x2="110" y2="33" ' + handMin + ' stroke-linecap="round"/>' +
+      '<line x1="110" y1="58" x2="132" y2="58" ' + handHr + ' stroke-linecap="round"/>' +
+      '<circle cx="110" cy="58" r="3.6" fill="#2B2D42"/>'
+    );
+  }
+
+  function renderSceneSvg(vis) {
+    var bg = vis.bg || "warm";
+    var t = WORD_THEMES[bg] || WORD_THEMES.warm;
+    var backdrop = "";
+    if (bg === "sky") {
+      backdrop = '<circle cx="40" cy="30" r="14" fill="#FFFFFF" opacity="0.85"/><circle cx="54" cy="32" r="11" fill="#FFFFFF" opacity="0.85"/><circle cx="182" cy="84" r="14" fill="#FFFFFF" opacity="0.8"/>';
+    } else if (bg === "meadow") {
+      backdrop = '<path d="M8 94 Q64 72 118 90 T212 88 L212 108 L8 108 Z" fill="' + t.soft + '"/>';
+    } else if (bg === "ocean") {
+      backdrop = '<path d="M12 88 Q44 76 76 88 T140 88 T208 88" fill="none" stroke="' + t.stroke + '" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="36" r="5" fill="#FFFFFF" stroke="' + t.stroke + '"/><circle cx="184" cy="30" r="4" fill="#FFFFFF" stroke="' + t.stroke + '"/>';
+    } else if (bg === "magic") {
+      backdrop = '<text x="34" y="36" font-size="14" fill="#A78BFA">✦</text><text x="184" y="36" font-size="14" fill="#F59E0B">✦</text><text x="42" y="94" font-size="12" fill="#F472B6">✧</text>';
+    } else if (bg === "school") {
+      backdrop = '<line x1="16" y1="32" x2="204" y2="32" stroke="' + t.soft + '" stroke-width="1.5"/><line x1="16" y1="58" x2="204" y2="58" stroke="' + t.soft + '" stroke-width="1.5"/><line x1="16" y1="84" x2="204" y2="84" stroke="' + t.soft + '" stroke-width="1.5"/>';
+    } else {
+      backdrop = '<circle cx="36" cy="30" r="5" fill="' + t.soft + '"/><circle cx="186" cy="88" r="6" fill="' + t.soft + '"/>';
+    }
+    var subHtml = vis.sub
+      ? '<circle cx="170" cy="34" r="17" fill="#FFFFFF" stroke="' + t.stroke + '" stroke-width="1.6"/>' +
+        '<text x="170" y="42" font-size="20" text-anchor="middle">' + escapeHtml(vis.sub) + "</text>"
+      : "";
+    return svgFrame(
+      bg,
+      backdrop +
+      '<circle cx="110" cy="58" r="39" fill="#FFFFFF" stroke="' + t.stroke + '" stroke-width="2.2"/>' +
+      '<text x="110" y="74" font-size="46" text-anchor="middle">' + escapeHtml(vis.icon || "⭐") + "</text>" +
+      subHtml
+    );
+  }
+
+  function renderWordPictureSvg(item) {
+    var vis = item && item.visual ? item.visual : { kind: "scene", icon: "⭐", bg: "warm" };
+    if (vis.kind === "color") return renderColorSvg(vis.arg, vis.sub);
+    if (vis.kind === "number") return renderNumberSvg(vis.arg);
+    if (vis.kind === "shape") return renderShapeSvg(vis.arg);
+    if (vis.kind === "space") return renderSpaceSvg(vis.arg);
+    if (vis.kind === "time") return renderTimeSvg(vis.arg);
+    return renderSceneSvg(vis);
+  }
 
   function groupsForTier(tier) {
     var out = ["全部"];
@@ -799,6 +1116,17 @@
   }
 
   function currentWordSlice() {
+    var q = (wordSearchQuery || "").trim().toLowerCase();
+    if (q) {
+      return allVocab.filter(function (w) {
+        return (
+          w.word.toLowerCase().indexOf(q) !== -1 ||
+          w.meaning.toLowerCase().indexOf(q) !== -1 ||
+          w.id.toLowerCase().indexOf(q) !== -1 ||
+          w.category.toLowerCase().indexOf(q) !== -1
+        );
+      });
+    }
     if (curQuarterVocabFilter) {
       return allVocab.filter(function (w) { return w.quarter === curQuarterVocabFilter; });
     }
@@ -817,14 +1145,17 @@
     var opts = shuffle(picked);
     document.getElementById("wq-feedback").textContent = "";
     document.getElementById("wq-prompt").textContent =
-      "听一听读的是哪个单词？（当前范围：" + (curQuarterVocabFilter || (curTier + " · " + curWordGroup)) + "）";
+      "听一听读的是哪张图画词卡？（当前范围：" + (curQuarterVocabFilter || (curTier + " · " + curWordGroup)) + "）";
     var optBox = document.getElementById("wq-options");
     optBox.innerHTML = "";
     opts.forEach(function (item) {
       var b = document.createElement("button");
-      b.className = "math-opt";
+      b.className = "math-opt wq-card-opt";
       b.style.fontSize = "1rem";
-      b.innerHTML = "<strong>" + escapeHtml(item.word) + "</strong><br><span style='font-size:0.82rem;font-weight:600'>" + escapeHtml(item.meaning) + "</span>";
+      b.innerHTML =
+        '<div class="word-picture">' + renderWordPictureSvg(item) + "</div>" +
+        "<strong>" + escapeHtml(item.word) + "</strong>" +
+        '<span style="font-size:0.82rem;font-weight:600;color:var(--muted);">' + escapeHtml(item.meaning) + "</span>";
       b.addEventListener("click", function () {
         if (quizSolved) return;
         if (item.id === quizTarget.id) {
@@ -835,7 +1166,7 @@
           playChime(784, 0.22);
         } else {
           b.classList.add("wrong");
-          document.getElementById("wq-feedback").textContent = "💡 再点一下喇叭听一遍试试看！";
+          document.getElementById("wq-feedback").textContent = "💡 再点一下喇叭听一遍，看看小图画试试看！";
           playChime(330, 0.16);
         }
       });
@@ -860,10 +1191,12 @@
     }
     vocabTiers.forEach(function (tier) {
       var b = document.createElement("button");
-      b.className = "chip" + (!curQuarterVocabFilter && tier === curTier ? " active" : "");
+      b.className = "chip" + (!curQuarterVocabFilter && !wordSearchQuery && tier === curTier ? " active" : "");
       b.textContent = tier;
       b.addEventListener("click", function () {
         curQuarterVocabFilter = "";
+        wordSearchQuery = "";
+        if (wordSearchEl) wordSearchEl.value = "";
         curTier = tier;
         curWordGroup = "全部";
         renderWords();
@@ -872,7 +1205,7 @@
       wordTiersEl.appendChild(b);
     });
     wordCatsEl.innerHTML = "";
-    if (!curQuarterVocabFilter) {
+    if (!curQuarterVocabFilter && !wordSearchQuery) {
       groups.forEach(function (g) {
         var b = document.createElement("button");
         b.className = "chip" + (g === curWordGroup ? " active" : "");
@@ -889,13 +1222,19 @@
     quizBoxEl.hidden = !quizMode;
     if (quizMode) return;
     wordGridEl.innerHTML = "";
-    currentWordSlice().forEach(function (item) {
+    var slice = currentWordSlice();
+    if (!slice.length) {
+      wordGridEl.innerHTML = '<div class="sketch-card" style="grid-column:1/-1;text-align:center;">没找到匹配的词卡，清空搜索框就能看到全部 600 张图画词卡啦！</div>';
+      return;
+    }
+    slice.forEach(function (item) {
       var card = document.createElement("div");
       card.className = "word-card";
       card.tabIndex = 0;
       card.innerHTML =
         '<div class="word-top"><span class="word-ph">' + escapeHtml(item.id) + " · " + escapeHtml(item.phonetic) +
         '</span><span class="speak-tag">🔊 朗读</span></div>' +
+        '<div class="word-picture">' + renderWordPictureSvg(item) + "</div>" +
         '<div class="word-en">' + escapeHtml(item.word) + "</div>" +
         '<div class="word-zh">' + escapeHtml(item.meaning) + "</div>" +
         '<div class="word-sent">' + escapeHtml(item.sentence) + "</div>" +
@@ -916,10 +1255,16 @@
     });
   }
 
+  if (wordSearchEl) {
+    wordSearchEl.addEventListener("input", function () {
+      wordSearchQuery = wordSearchEl.value || "";
+      renderWords();
+    });
+  }
   if (btnQuizToggle) {
     btnQuizToggle.addEventListener("click", function () {
       quizMode = !quizMode;
-      btnQuizToggle.textContent = quizMode ? "🃏 返回 600 词卡列表" : "👂 听音找词小闯关";
+      btnQuizToggle.textContent = quizMode ? "🃏 返回 600 图画词卡" : "👂 听音找图小闯关";
       renderWords();
       if (quizMode) newWordQuiz();
     });
@@ -929,17 +1274,48 @@
   });
   document.getElementById("btn-wq-next").addEventListener("click", newWordQuiz);
 
-  // ---------- 3. Singapore CPA Math Room (6 modes) ----------
+  // ---------- 3. Singapore CPA Math Studio (11 Interactive Modes) ----------
   var mathMode = "count";
   var mathStreak = 0;
   var mathAnswer = 0;
   var mathSolved = false;
+  var mathCurrentHint = "";
+  var mathCurrentSpeech = "";
+  var mathCurrentBond = null;
+  var subitizeTimer = null;
 
   var mathQEl = document.getElementById("math-question");
   var mathVisEl = document.getElementById("math-visual");
   var mathOptEl = document.getElementById("math-options");
   var mathFbEl = document.getElementById("math-feedback");
   var mathStreakEl = document.getElementById("math-streak");
+  var mathStageBadgeEl = document.getElementById("math-stage-badge");
+  var mathHintBoxEl = document.getElementById("math-hint-box");
+  var mathMomCueEl = document.getElementById("math-mom-cue");
+  var mathChapterLinkEl = document.getElementById("math-chapter-link");
+  var mathStarMeterEl = document.getElementById("math-star-meter");
+
+  var MATH_META = {
+    count:    { badge: "🟢 Concrete · 动手一一对应点数", href: "../25-math-counting-and-sorting/", linkLabel: "📖 读 STAR-25 点数与分类 →", cue: "💡 妈妈引导口诀：让想想用食指「点一个、唱一个数」，点完问「一共是几呀？」，帮她建立基数概念。" },
+    subitize: { badge: "🟢 Concrete · 一眼识数（不逐个数）", href: "../30-math-cpa-bonds-within-10/", linkLabel: "📖 读 STAR-30 数感与数分合 →", cue: "💡 妈妈引导口诀：1–5 颗点子尽量「一眼看形状」直接报数，这是告别掰手指的真正起点。" },
+    compare:  { badge: "🟡 Pictorial · 鳄鱼嘴巴比大小", href: "../25-math-counting-and-sorting/", linkLabel: "📖 读 STAR-25 数量比较 →", cue: "💡 妈妈引导口诀：告诉想想「小鳄鱼最爱吃多的一边」，开口永远冲着大数，一样多就画两条平平的等号桥！" },
+    bonds:    { badge: "🟡 Pictorial · 新加坡数分合树", href: "../30-math-cpa-bonds-within-10/", linkLabel: "📖 读 STAR-30 45 组数分合 →", cue: "💡 妈妈引导口诀：新加坡数学灵魂！永远说「总数 7 可以分成 4 和几？」，家里用 7 颗蓝莓摆成两堆最直观。" },
+    tenframe: { badge: "🟢+🟡 Concrete→Pictorial · 动手填十格阵", href: "../30-math-cpa-bonds-within-10/", linkLabel: "📖 读 STAR-30 十格阵凑十 →", cue: "💡 妈妈引导口诀：先让想想亲手把空格点满宝石，边点边数放进去了几颗，眼睛一下就记住「几和几凑成 10」！" },
+    make20:   { badge: "🟡→🔵 Pictorial→Abstract · 20 凑十破十", href: "../31-math-cpa-within-20-arithmetic/", linkLabel: "📖 读 STAR-31 20 以内凑十破十 →", cue: "💡 妈妈引导口诀：加法「看大数、拆小数、凑满 10」；减法「个位不够减，先从左边 10 格里拿走，再把剩下的合起来」。" },
+    pattern:  { badge: "🟡 Pictorial · 规律与代数萌芽", href: "../27-math-patterns-and-logic/", linkLabel: "📖 读 STAR-27 规律与逻辑 →", cue: "💡 妈妈引导口诀：带想想用节奏念出来（「雪花-星星、雪花-星星」），耳朵听出循环节比眼睛死盯更快！" },
+    balance:  { badge: "🟡→🔵 Pictorial→Abstract · 天平等量代换", href: "../33-math-cpa-logic-bar-model/", linkLabel: "📖 读 STAR-33 等量代换与 Bar Model →", cue: "💡 妈妈引导口诀：先用手指盖住中间那个水果，说「每个菠萝都变成 3 颗草莓」，孩子秒懂代数替换！" },
+    barmodel: { badge: "🟡→🔵 Pictorial→Abstract · 新加坡长条模型", href: "../33-math-cpa-logic-bar-model/", linkLabel: "📖 读 STAR-33 Bar Model 应用题 →", cue: "💡 妈妈引导口诀：永远不要死背「一共用加、比少用减」——看长条图哪段长、哪段短，算理一眼就透亮！" },
+    shop:     { badge: "🟢→🔵 生活数学 · 货币与超市找零", href: "../35-math-money-time-and-measurement/", linkLabel: "📖 读 STAR-35 货币与时间 →", cue: "💡 妈妈引导口诀：周末真的给想想 10 元去买一根香蕉或酸奶，让她在真实生活里验算找回的硬币！" },
+    clock:    { badge: "🟡 Pictorial · 十二生肖认时钟", href: "../35-math-money-time-and-measurement/", linkLabel: "📖 读 STAR-35 认识时钟 →", cue: "💡 妈妈引导口诀：短红针走得慢是「时针宝宝」，长蓝针指 12 是「整点」，指 6 刚好走半圈就是「半点（:30）」！" },
+  };
+
+  function updateStarMeter() {
+    if (!mathStarMeterEl) return;
+    var rem = mathStreak % 5;
+    var s = "";
+    for (var i = 0; i < 5; i++) s += i < rem ? "★" : "☆";
+    mathStarMeterEl.textContent = s;
+  }
 
   function drawClockSvg(hour, half) {
     var minAngle = half ? 180 : 0;
@@ -947,159 +1323,613 @@
     var ticks = "";
     for (var n = 1; n <= 12; n++) {
       var rad = ((n * 30 - 90) * Math.PI) / 180;
-      var x = 80 + Math.cos(rad) * 56;
-      var y = 85 + Math.sin(rad) * 56;
+      var x = 90 + Math.cos(rad) * 62;
+      var y = 95 + Math.sin(rad) * 62;
       ticks += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
-        '" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2d42">' + n + "</text>";
+        '" text-anchor="middle" font-size="14" font-weight="800" fill="#2b2d42">' + n + "</text>";
     }
+    var halfArc = half
+      ? '<path d="M90 90 L90 18 A72 72 0 0 1 90 162 Z" fill="#DBEAFE" opacity="0.55"/>'
+      : "";
     return (
-      '<svg width="160" height="160" viewBox="0 0 160 160" aria-label="手绘时钟">' +
-      '<circle cx="80" cy="80" r="72" fill="#fffdf5" stroke="#b45309" stroke-width="3" stroke-dasharray="6,3"/>' +
+      '<svg width="180" height="180" viewBox="0 0 180 180" aria-label="手绘时钟">' +
+      '<circle cx="90" cy="90" r="80" fill="#fffdf5" stroke="#b45309" stroke-width="3.2" stroke-dasharray="7,3"/>' +
+      halfArc +
       ticks +
-      '<line x1="80" y1="80" x2="' + (80 + Math.sin((hrAngle * Math.PI) / 180) * 34).toFixed(1) +
-      '" y2="' + (80 - Math.cos((hrAngle * Math.PI) / 180) * 34).toFixed(1) +
-      '" stroke="#c85a32" stroke-width="5.5" stroke-linecap="round"/>' +
-      '<line x1="80" y1="80" x2="' + (80 + Math.sin((minAngle * Math.PI) / 180) * 50).toFixed(1) +
-      '" y2="' + (80 - Math.cos((minAngle * Math.PI) / 180) * 50).toFixed(1) +
-      '" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<circle cx="80" cy="80" r="5" fill="#2b2d42"/>' +
+      '<line x1="90" y1="90" x2="' + (90 + Math.sin((hrAngle * Math.PI) / 180) * 38).toFixed(1) +
+      '" y2="' + (90 - Math.cos((hrAngle * Math.PI) / 180) * 38).toFixed(1) +
+      '" stroke="#c85a32" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="90" y1="90" x2="' + (90 + Math.sin((minAngle * Math.PI) / 180) * 56).toFixed(1) +
+      '" y2="' + (90 - Math.cos((minAngle * Math.PI) / 180) * 56).toFixed(1) +
+      '" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/>' +
+      '<circle cx="90" cy="90" r="5.5" fill="#2b2d42"/>' +
       "</svg>"
     );
   }
 
+  function drawDotsInCircle(cx, cy, count, color) {
+    var layouts = {
+      1: [[0, 0]],
+      2: [[-10, 0], [10, 0]],
+      3: [[0, -9], [-10, 8], [10, 8]],
+      4: [[-10, -9], [10, -9], [-10, 9], [10, 9]],
+      5: [[-12, -10], [12, -10], [0, 0], [-12, 10], [12, 10]],
+      6: [[-13, -9], [0, -9], [13, -9], [-13, 9], [0, 9], [13, 9]],
+      7: [[-14, -10], [0, -10], [14, -10], [-14, 2], [0, 2], [14, 2], [0, 14]],
+      8: [[-15, -10], [-5, -10], [5, -10], [15, -10], [-15, 8], [-5, 8], [5, 8], [15, 8]],
+      9: [[-13, -12], [0, -12], [13, -12], [-13, 0], [0, 0], [13, 0], [-13, 12], [0, 12], [13, 12]],
+      10: [[-18, -9], [-9, -9], [0, -9], [9, -9], [18, -9], [-18, 9], [-9, 9], [0, 9], [9, 9], [18, 9]],
+    };
+    var pts = layouts[count] || [];
+    return pts.map(function (p) {
+      return '<circle cx="' + (cx + p[0]) + '" cy="' + (cy + p[1]) + '" r="4.2" fill="' + color + '"/>';
+    }).join("");
+  }
+
+  function drawNumberBondSvg(whole, leftPart, revealRight) {
+    return (
+      '<div class="cpa-svg-wrap"><svg viewBox="0 0 360 195" xmlns="http://www.w3.org/2000/svg" aria-label="新加坡数分合树">' +
+      '<line x1="158" y1="74" x2="108" y2="122" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="202" y1="74" x2="252" y2="122" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="180" cy="52" r="42" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>' +
+      '<text x="180" y="34" font-size="18" font-weight="900" fill="#B45309" text-anchor="middle">' + whole + "</text>" +
+      drawDotsInCircle(180, 62, whole, "#C85A32") +
+      '<circle cx="96" cy="144" r="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>' +
+      '<text x="96" y="128" font-size="18" font-weight="900" fill="#1D4ED8" text-anchor="middle">' + leftPart + "</text>" +
+      drawDotsInCircle(96, 154, leftPart, "#2563EB") +
+      '<circle cx="264" cy="144" r="38" fill="#FCE7F3" stroke="#C85A32" stroke-width="3" stroke-dasharray="6 4"/>' +
+      (revealRight != null
+        ? '<text x="264" y="128" font-size="18" font-weight="900" fill="#C85A32" text-anchor="middle">' + revealRight + "</text>" + drawDotsInCircle(264, 154, revealRight, "#C85A32")
+        : '<text x="264" y="154" font-size="30" font-weight="900" fill="#C85A32" text-anchor="middle">?</text>') +
+      "</svg></div>"
+    );
+  }
+
+  function drawBalanceSvg(bp) {
+    return (
+      '<div class="cpa-svg-wrap"><svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" aria-label="手绘天平等量代换">' +
+      // Left scale
+      '<polygon points="110,126 94,162 126,162" fill="#D97706" stroke="#78350F" stroke-width="2.2"/>' +
+      '<line x1="36" y1="126" x2="184" y2="126" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="24" y="88" width="66" height="34" rx="10" fill="#FFFDF5" stroke="#D97706" stroke-width="2"/>' +
+      '<text x="57" y="112" font-size="24" text-anchor="middle">' + bp.big + "</text>" +
+      '<rect x="122" y="88" width="84" height="34" rx="10" fill="#FFFDF5" stroke="#D97706" stroke-width="2"/>' +
+      '<text x="164" y="111" font-size="21" text-anchor="middle">' + bp.mid.repeat(bp.m) + "</text>" +
+      '<text x="110" y="182" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">天平 ①：1 个 = ' + bp.m + " 个</text>" +
+      // Right scale
+      '<polygon points="350,126 334,162 366,162" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.2"/>' +
+      '<line x1="276" y1="126" x2="424" y2="126" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="260" y="88" width="64" height="34" rx="10" fill="#FFFDF5" stroke="#2563EB" stroke-width="2"/>' +
+      '<text x="292" y="112" font-size="23" text-anchor="middle">' + bp.mid + "</text>" +
+      '<rect x="348" y="88" width="98" height="34" rx="10" fill="#FFFDF5" stroke="#2563EB" stroke-width="2"/>' +
+      '<text x="397" y="111" font-size="19" text-anchor="middle">' + bp.small.repeat(bp.s) + "</text>" +
+      '<text x="350" y="182" font-size="13" font-weight="800" fill="#1E3A8A" text-anchor="middle">天平 ②：1 个 = ' + bp.s + " 个</text>" +
+      // Top question banner
+      '<rect x="116" y="14" width="228" height="44" rx="14" fill="#FCE7F3" stroke="#C85A32" stroke-width="2.2" stroke-dasharray="6 4"/>' +
+      '<text x="230" y="43" font-size="17" font-weight="900" fill="#C85A32" text-anchor="middle">1 个 ' + bp.big + " ＝ ？个 " + bp.small + "</text>" +
+      "</svg></div>"
+    );
+  }
+
+  function drawBarModelSvg(spec) {
+    if (spec.type === "partwhole") {
+      var w1 = Math.round((spec.a / (spec.a + spec.b)) * 340);
+      var w2 = 340 - w1;
+      return (
+        '<div class="cpa-svg-wrap"><svg viewBox="0 0 420 148" xmlns="http://www.w3.org/2000/svg" aria-label="新加坡长条模型">' +
+        '<rect x="40" y="34" width="' + w1 + '" height="48" rx="8" fill="#FDE68A" stroke="#B45309" stroke-width="2.4"/>' +
+        '<text x="' + (40 + w1 / 2) + '" y="64" font-size="16" font-weight="800" fill="#92400E" text-anchor="middle">' + escapeHtml(spec.labelA) + " (" + spec.a + ")</text>" +
+        '<rect x="' + (40 + w1) + '" y="34" width="' + w2 + '" height="48" rx="8" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.4"/>' +
+        '<text x="' + (40 + w1 + w2 / 2) + '" y="64" font-size="16" font-weight="800" fill="#1E40AF" text-anchor="middle">' + escapeHtml(spec.labelB) + " (" + spec.b + ")</text>" +
+        '<path d="M44 96 Q44 108 60 108 L195 108 Q210 108 210 120 Q210 108 225 108 L360 108 Q376 108 376 96" fill="none" stroke="#C85A32" stroke-width="2.6"/>' +
+        '<text x="210" y="140" font-size="18" font-weight="900" fill="#C85A32" text-anchor="middle">一共 = ? ' + escapeHtml(spec.unit) + "</text>" +
+        "</svg></div>"
+      );
+    }
+    // Comparison bar model: top bar = big, bottom bar = small + dashed diff
+    var bigW = 320;
+    var smallW = Math.round((spec.small / spec.big) * bigW);
+    var diffW = bigW - smallW;
+    return (
+      '<div class="cpa-svg-wrap"><svg viewBox="0 0 430 154" xmlns="http://www.w3.org/2000/svg" aria-label="新加坡比较长条模型">' +
+      '<text x="14" y="48" font-size="14" font-weight="800" fill="#1E40AF">' + escapeHtml(spec.whoBig) + "</text>" +
+      '<rect x="82" y="22" width="' + bigW + '" height="42" rx="8" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2.4"/>' +
+      '<text x="' + (82 + bigW / 2) + '" y="49" font-size="17" font-weight="900" fill="#1E40AF" text-anchor="middle">' + spec.big + " " + escapeHtml(spec.unit) + "</text>" +
+      '<text x="14" y="110" font-size="14" font-weight="800" fill="#C85A32">' + escapeHtml(spec.whoSmall) + "</text>" +
+      '<rect x="82" y="84" width="' + smallW + '" height="42" rx="8" fill="#FDE68A" stroke="#C85A32" stroke-width="2.4"/>' +
+      '<text x="' + (82 + smallW / 2) + '" y="111" font-size="17" font-weight="900" fill="#C85A32" text-anchor="middle">' + (spec.askDiff ? spec.small + " " + escapeHtml(spec.unit) : "?") + "</text>" +
+      '<rect x="' + (82 + smallW) + '" y="84" width="' + diffW + '" height="42" rx="8" fill="#FCE7F3" stroke="#C85A32" stroke-width="2.2" stroke-dasharray="6 4"/>' +
+      '<text x="' + (82 + smallW + diffW / 2) + '" y="111" font-size="15" font-weight="900" fill="#C85A32" text-anchor="middle">' + (spec.askDiff ? "多 ?" : "少 " + spec.diff) + "</text>" +
+      "</svg></div>"
+    );
+  }
+
   function newMathProblem() {
+    if (subitizeTimer) {
+      clearTimeout(subitizeTimer);
+      subitizeTimer = null;
+    }
     mathSolved = false;
     mathFbEl.textContent = "";
     mathVisEl.innerHTML = "";
     mathOptEl.innerHTML = "";
+    if (mathHintBoxEl) {
+      mathHintBoxEl.hidden = true;
+      mathHintBoxEl.innerHTML = "";
+    }
+    var meta = MATH_META[mathMode] || MATH_META.count;
+    if (mathStageBadgeEl) mathStageBadgeEl.textContent = meta.badge;
+    if (mathMomCueEl) mathMomCueEl.textContent = meta.cue;
+    if (mathChapterLinkEl) {
+      mathChapterLinkEl.href = meta.href;
+      mathChapterLinkEl.textContent = meta.linkLabel;
+    }
+    updateStarMeter();
+
     var choices = [];
+    var SCALE = [523, 587, 659, 698, 784, 880, 987, 1046, 1175];
 
     if (mathMode === "count") {
-      var icons = ["🪷", "⭐", "🍑", "❄️", "🍓", "🎈"];
+      var icons = ["🪷", "⭐", "🍑", "❄️", "🍓", "🎈", "🦋"];
       var icon = icons[randInt(0, icons.length - 1)];
-      mathAnswer = randInt(2, 9);
-      mathQEl.textContent = "帮小哪吒点一点，一共有几颗 " + icon + " ？（点一个会亮一个哦！）";
+      mathAnswer = randInt(3, 9);
+      mathQEl.textContent = "帮小哪吒点一点，一共有几颗 " + icon + " ？（每点一颗都会唱歌并亮出序号哦！）";
+      mathCurrentSpeech = "帮小哪吒点一点，数一数一共有几颗？";
+      mathCurrentHint = "🎵 <strong>一一对应法：</strong>从左往右点一颗、唱一个数，最后亮出的数字就是总数 <strong>" + mathAnswer + "</strong>！";
+
+      var wrapC = document.createElement("div");
+      wrapC.className = "count-wrap";
+      var rowC = document.createElement("div");
+      rowC.className = "count-items-row";
+      var liveBar = document.createElement("div");
+      liveBar.className = "count-live-bar";
+      liveBar.textContent = "👆 已点亮：0 颗";
+      var litOrder = [];
+
       for (var i = 0; i < mathAnswer; i++) {
-        var span = document.createElement("span");
-        span.className = "count-item";
-        span.textContent = icon;
-        span.addEventListener("click", function () {
-          this.classList.toggle("counted");
-          playChime(523 + randInt(0, 120), 0.12);
-        });
-        mathVisEl.appendChild(span);
+        (function () {
+          var span = document.createElement("span");
+          span.className = "count-item";
+          span.textContent = icon;
+          span.addEventListener("click", function () {
+            var idxIn = litOrder.indexOf(span);
+            if (idxIn === -1) {
+              litOrder.push(span);
+              span.classList.add("counted");
+              playChime(SCALE[Math.min(litOrder.length - 1, SCALE.length - 1)], 0.14);
+            } else {
+              litOrder.splice(idxIn, 1);
+              span.classList.remove("counted");
+              playChime(392, 0.08);
+            }
+            litOrder.forEach(function (el, nIdx) {
+              var oldB = el.querySelector(".count-num");
+              if (!oldB) {
+                oldB = document.createElement("span");
+                oldB.className = "count-num";
+                el.appendChild(oldB);
+              }
+              oldB.textContent = String(nIdx + 1);
+            });
+            Array.prototype.forEach.call(rowC.children, function (el) {
+              if (litOrder.indexOf(el) === -1) {
+                var ob = el.querySelector(".count-num");
+                if (ob) ob.remove();
+              }
+            });
+            liveBar.textContent = "👆 已点亮：" + litOrder.length + " 颗";
+          });
+          rowC.appendChild(span);
+        })();
       }
+      wrapC.appendChild(rowC);
+      wrapC.appendChild(liveBar);
+      mathVisEl.appendChild(wrapC);
+
       var set = [mathAnswer];
       while (set.length < 4) {
         var cand = randInt(1, 10);
         if (set.indexOf(cand) === -1) set.push(cand);
       }
       choices = shuffle(set).map(function (v) { return { label: String(v), val: v }; });
+
+    } else if (mathMode === "subitize") {
+      mathAnswer = randInt(2, 6);
+      var subColors = ["#C85A32", "#2563EB", "#2E7D5B", "#D97706", "#7C3AED"];
+      var dotCol = subColors[randInt(0, subColors.length - 1)];
+      mathQEl.textContent = "👀 一眼识数魔法卡！仔细看 2 秒，不用手指逐个数，刚才一共亮了几颗点子？";
+      mathCurrentSpeech = "一眼识数魔法卡！仔细看，刚才一共亮了几颗点子？";
+      mathCurrentHint = "✨ <strong>一眼识数秘诀：</strong>把点子看成骰子上的形状（例如 5 = 四个角加中间一颗），一眼就能认出是 <strong>" + mathAnswer + "</strong>！";
+
+      var cardS = document.createElement("div");
+      cardS.className = "subitize-card";
+      var svgDots = '<svg width="150" height="110" viewBox="0 0 150 110">' + drawDotsInCircle(75, 55, mathAnswer, dotCol).replace(/r="4\.2"/g, 'r="9"') + "</svg>";
+      function flashSubitize() {
+        if (subitizeTimer) clearTimeout(subitizeTimer);
+        cardS.innerHTML = svgDots;
+        subitizeTimer = setTimeout(function () {
+          cardS.innerHTML = '<div style="font-size:2.3rem;">☁️</div><div style="font-size:0.86rem;font-weight:700;color:var(--muted);">小云朵盖住啦！刚才有几颗？</div>';
+        }, 2200);
+      }
+      flashSubitize();
+      var replayBtn = document.createElement("button");
+      replayBtn.type = "button";
+      replayBtn.className = "pill-btn";
+      replayBtn.textContent = "👀 再闪 2 秒看一眼";
+      replayBtn.addEventListener("click", flashSubitize);
+
+      var subWrap = document.createElement("div");
+      subWrap.className = "count-wrap";
+      subWrap.appendChild(cardS);
+      subWrap.appendChild(replayBtn);
+      mathVisEl.appendChild(subWrap);
+
+      var sset = [mathAnswer];
+      while (sset.length < 4) {
+        var sc2 = randInt(1, 7);
+        if (sset.indexOf(sc2) === -1) sset.push(sc2);
+      }
+      choices = shuffle(sset).map(function (v) { return { label: String(v) + " 颗", val: v }; });
+
+    } else if (mathMode === "compare") {
+      var leftN = randInt(2, 8);
+      var rightN = randInt(0, 4) === 0 ? leftN : randInt(2, 8);
+      var fruitC = ["🍓", "🍎", "🍑", "⭐", "🍪"][randInt(0, 4)];
+      mathAnswer = leftN > rightN ? ">" : leftN < rightN ? "<" : "=";
+      mathQEl.textContent = "🐊 贪吃小鳄鱼来啦！左边有 " + leftN + " 个，右边有 " + rightN + " 个，鳄鱼嘴巴应该朝哪边张开？";
+      mathCurrentSpeech = "贪吃小鳄鱼来啦！左边有" + leftN + "个，右边有" + rightN + "个，鳄鱼嘴巴朝哪边？";
+      mathCurrentHint = "🐊 <strong>鳄鱼口诀：</strong>" +
+        (mathAnswer === ">" ? "左边 " + leftN + " 比右边 " + rightN + " 多，鳄鱼张大嘴吃左边 → 选 <strong>＞</strong>！"
+          : mathAnswer === "<" ? "右边 " + rightN + " 比左边 " + leftN + " 多，鳄鱼张大嘴吃右边 → 选 <strong>＜</strong>！"
+          : "两边都是 " + leftN + " 个一样多，鳄鱼闭上嘴巴搭起等号桥 → 选 <strong>＝</strong>！");
+
+      mathVisEl.innerHTML =
+        '<div class="compare-stage">' +
+        '<div class="compare-basket"><div class="compare-basket-title">左边果篮（' + leftN + ' 个）</div><div class="compare-dots">' + fruitC.repeat(leftN) + "</div></div>" +
+        '<div class="compare-mid" id="compare-mid-sign">🐊?</div>' +
+        '<div class="compare-basket"><div class="compare-basket-title">右边果篮（' + rightN + ' 个）</div><div class="compare-dots">' + fruitC.repeat(rightN) + "</div></div>" +
+        "</div>";
+      choices = [
+        { label: "＞ 左边大", val: ">" },
+        { label: "＝ 一样多", val: "=" },
+        { label: "＜ 右边大", val: "<" },
+      ];
+
+    } else if (mathMode === "bonds") {
+      var wholeB = randInt(5, 10);
+      var leftB = randInt(1, wholeB - 1);
+      mathAnswer = wholeB - leftB;
+      mathCurrentBond = { whole: wholeB, left: leftB, right: mathAnswer };
+      mathQEl.textContent = "🌳 新加坡数分合树！一共有 " + wholeB + " 颗小果子，左边篮子放了 " + leftB + " 颗，右边应该放几颗？";
+      mathCurrentSpeech = "新加坡数分合树！一共有" + wholeB + "颗果子，左边放了" + leftB + "颗，右边放几颗？";
+      mathCurrentHint = "🌳 <strong>数分合算理：</strong>总数 <strong>" + wholeB + "</strong> 分成 <strong>" + leftB + "</strong> 和 <strong>" + mathAnswer + "</strong>（" + leftB + " + " + mathAnswer + " = " + wholeB + "）。";
+      mathVisEl.innerHTML = drawNumberBondSvg(wholeB, leftB, null);
+
+      var bndSet = [mathAnswer];
+      while (bndSet.length < 4) {
+        var bndC = randInt(1, 9);
+        if (bndSet.indexOf(bndC) === -1) bndSet.push(bndC);
+      }
+      choices = shuffle(bndSet).map(function (v) { return { label: String(v) + " 颗", val: v }; });
+
     } else if (mathMode === "tenframe") {
       var have = randInt(2, 9);
       mathAnswer = 10 - have;
-      mathQEl.textContent = "女娲姐姐的十格阵已经有 " + have + " 颗五彩石，还差几颗凑满 10？";
+      mathQEl.textContent = "💎 女娲姐姐的十格阵已有 " + have + " 颗宝石，先点空格把十格阵填满，看看还差几颗凑成 10？";
+      mathCurrentSpeech = "女娲姐姐的十格阵已经有" + have + "颗宝石，先点空格填满，看看还差几颗凑成10？";
+      mathCurrentHint = "💎 <strong>十格阵凑十：</strong>上面一行 5 格 + 下面一行 5 格 = 10 格。已有 <strong>" + have + "</strong> 颗，把空格点满正好放进 <strong>" + mathAnswer + "</strong> 颗！";
+
+      var tfWrap = document.createElement("div");
+      tfWrap.className = "count-wrap";
       var frame = document.createElement("div");
       frame.className = "ten-frame";
+      var placedInfo = document.createElement("div");
+      placedInfo.className = "count-live-bar";
+      placedInfo.textContent = "👆 点虚线空格试着放宝石吧（已放入 0 颗）";
+      var userPlaced = 0;
+
       for (var c = 0; c < 10; c++) {
-        var cell = document.createElement("div");
-        cell.className = "ten-cell " + (c < have ? "filled" : "empty");
-        cell.textContent = c < have ? "💎" : "";
-        frame.appendChild(cell);
+        (function (isFixed) {
+          var cell = document.createElement("div");
+          if (isFixed) {
+            cell.className = "ten-cell filled";
+            cell.textContent = "💎";
+          } else {
+            cell.className = "ten-cell empty interactive";
+            cell.title = "点一下放进一颗蓝宝石";
+            cell.addEventListener("click", function () {
+              if (cell.classList.contains("user-placed")) {
+                cell.classList.remove("user-placed");
+                cell.classList.add("empty");
+                cell.textContent = "";
+                userPlaced -= 1;
+                playChime(392, 0.08);
+              } else {
+                cell.classList.remove("empty");
+                cell.classList.add("user-placed");
+                cell.textContent = "💠";
+                userPlaced += 1;
+                playChime(SCALE[Math.min(userPlaced - 1, SCALE.length - 1)], 0.14);
+              }
+              placedInfo.textContent = userPlaced === mathAnswer
+                ? "✨ 哇！刚好放满 10 格啦！你一共放了 " + userPlaced + " 颗蓝宝石！"
+                : "👆 已放入：" + userPlaced + " 颗蓝宝石";
+            });
+          }
+          frame.appendChild(cell);
+        })(c < have);
       }
-      mathVisEl.appendChild(frame);
+      tfWrap.appendChild(frame);
+      tfWrap.appendChild(placedInfo);
+      mathVisEl.appendChild(tfWrap);
+
       var tset = [mathAnswer];
       while (tset.length < 4) {
         var tcand = randInt(1, 9);
         if (tset.indexOf(tcand) === -1) tset.push(tcand);
       }
       choices = shuffle(tset).map(function (v) { return { label: String(v) + " 颗", val: v }; });
+
     } else if (mathMode === "make20") {
-      var a20 = randInt(6, 9);
-      var b20 = randInt(10 - a20 + 1, 9);
-      var need = 10 - a20;
-      var left = b20 - need;
-      mathAnswer = a20 + b20;
-      mathQEl.textContent = "双十格阵凑十法：" + a20 + " + " + b20 + " = ?（拆 " + need + " 填满左边 10，右边剩 " + left + "）";
-      var wrap = document.createElement("div");
-      wrap.className = "dual-frames";
-      function makeGrid(nRed, nBlue) {
-        var f = document.createElement("div");
-        f.className = "ten-frame";
-        for (var i2 = 0; i2 < 10; i2++) {
-          var ce = document.createElement("div");
-          if (i2 < nRed) { ce.className = "ten-cell filled"; ce.textContent = "🔴"; }
-          else if (i2 < nRed + nBlue) {
-            ce.className = "ten-cell filled";
-            ce.style.background = "var(--blue-soft)";
-            ce.style.borderColor = "var(--blue)";
-            ce.textContent = "🔵";
-          } else { ce.className = "ten-cell empty"; }
-          f.appendChild(ce);
+      var isSub = randInt(0, 1) === 1;
+      var wrap20 = document.createElement("div");
+      wrap20.className = "count-wrap";
+      var framesRow = document.createElement("div");
+      framesRow.className = "dual-frames";
+
+      if (!isSub) {
+        var a20 = randInt(6, 9);
+        var b20 = randInt(10 - a20 + 1, 9);
+        var need = 10 - a20;
+        var left = b20 - need;
+        mathAnswer = a20 + b20;
+        mathQEl.textContent = "🪄 凑十法加法：" + a20 + " + " + b20 + " = ?（从 " + b20 + " 里借 " + need + " 颗填满左边 10 格！）";
+        mathCurrentSpeech = "凑十法加法，" + a20 + " 加 " + b20 + " 等于几？";
+        mathCurrentHint = "🪄 <strong>凑十魔法：</strong>把 <strong>" + b20 + "</strong> 拆成 <strong>" + need + "</strong> 和 <strong>" + left + "</strong> → 先算 " + a20 + " + " + need + " = <strong>10</strong>，再算 10 + " + left + " = <strong>" + mathAnswer + "</strong>！";
+
+        function makeAddGrid(nRed, nBlue) {
+          var f = document.createElement("div");
+          f.className = "ten-frame";
+          for (var i2 = 0; i2 < 10; i2++) {
+            var ce = document.createElement("div");
+            if (i2 < nRed) { ce.className = "ten-cell filled"; ce.textContent = "🔴"; }
+            else if (i2 < nRed + nBlue) {
+              ce.className = "ten-cell user-placed";
+              ce.textContent = "🔵";
+            } else { ce.className = "ten-cell empty"; }
+            f.appendChild(ce);
+          }
+          return f;
         }
-        return f;
+        framesRow.appendChild(makeAddGrid(a20, need));
+        framesRow.appendChild(makeAddGrid(0, left));
+        wrap20.appendChild(framesRow);
+        var pillA = document.createElement("div");
+        pillA.className = "cpa-split-pill";
+        pillA.textContent = a20 + " + " + b20 + "  ➜  (" + a20 + " + " + need + ") + " + left + " = 10 + " + left;
+        wrap20.appendChild(pillA);
+        mathVisEl.appendChild(wrap20);
+
+        var mset = [mathAnswer];
+        while (mset.length < 4) {
+          var mc = randInt(11, 18);
+          if (mset.indexOf(mc) === -1) mset.push(mc);
+        }
+        choices = shuffle(mset).map(function (v) { return { label: String(v), val: v }; });
+      } else {
+        var whole20 = randInt(11, 17);
+        var ones20 = whole20 - 10;
+        var take20 = randInt(ones20 + 1, 9);
+        var rem10 = 10 - take20;
+        mathAnswer = whole20 - take20;
+        mathQEl.textContent = "🪄 破十法减法：" + whole20 + " − " + take20 + " = ?（右边不够拿，先从左边 10 格里拿走 " + take20 + " 颗！）";
+        mathCurrentSpeech = "破十法减法，" + whole20 + " 减 " + take20 + " 等于几？";
+        mathCurrentHint = "🪄 <strong>破十魔法：</strong>把 <strong>" + whole20 + "</strong> 看成 <strong>10</strong> 和 <strong>" + ones20 + "</strong> → 先算 10 − " + take20 + " = <strong>" + rem10 + "</strong>，再加上右边的 " + ones20 + " → " + rem10 + " + " + ones20 + " = <strong>" + mathAnswer + "</strong>！";
+
+        var fLeft = document.createElement("div");
+        fLeft.className = "ten-frame";
+        for (var j2 = 0; j2 < 10; j2++) {
+          var cl = document.createElement("div");
+          if (j2 < rem10) {
+            cl.className = "ten-cell filled";
+            cl.textContent = "🔴";
+          } else {
+            cl.className = "ten-cell empty";
+            cl.style.opacity = "0.45";
+            cl.textContent = "✖";
+          }
+          fLeft.appendChild(cl);
+        }
+        var fRight = document.createElement("div");
+        fRight.className = "ten-frame";
+        for (var j3 = 0; j3 < 10; j3++) {
+          var cr = document.createElement("div");
+          if (j3 < ones20) {
+            cr.className = "ten-cell user-placed";
+            cr.textContent = "🔵";
+          } else {
+            cr.className = "ten-cell empty";
+          }
+          fRight.appendChild(cr);
+        }
+        framesRow.appendChild(fLeft);
+        framesRow.appendChild(fRight);
+        wrap20.appendChild(framesRow);
+        var pillS = document.createElement("div");
+        pillS.className = "cpa-split-pill";
+        pillS.textContent = whole20 + " − " + take20 + "  ➜  (10 − " + take20 + ") + " + ones20 + " = " + rem10 + " + " + ones20;
+        wrap20.appendChild(pillS);
+        mathVisEl.appendChild(wrap20);
+
+        var sset2 = [mathAnswer];
+        while (sset2.length < 4) {
+          var sc3 = randInt(2, 11);
+          if (sset2.indexOf(sc3) === -1) sset2.push(sc3);
+        }
+        choices = shuffle(sset2).map(function (v) { return { label: String(v), val: v }; });
       }
-      wrap.appendChild(makeGrid(a20, need));
-      wrap.appendChild(makeGrid(0, left));
-      mathVisEl.appendChild(wrap);
-      var mset = [mathAnswer];
-      while (mset.length < 4) {
-        var mc = randInt(11, 18);
-        if (mset.indexOf(mc) === -1) mset.push(mc);
-      }
-      choices = shuffle(mset).map(function (v) { return { label: String(v), val: v }; });
+
     } else if (mathMode === "balance") {
       var bPool = [
         { big: "🍉", mid: "🍍", small: "🍎", m: 2, s: 2 },
         { big: "🍉", mid: "🍍", small: "🍓", m: 2, s: 3 },
         { big: "🎃", mid: "🍑", small: "🍒", m: 3, s: 2 },
-        { big: "🎂", mid: "🧁", small: "🍪", m: 2, s: 4 }
+        { big: "🎂", mid: "🧁", small: "🍪", m: 2, s: 4 },
+        { big: "🧺", mid: "🍊", small: "🍇", m: 3, s: 3 },
       ];
       var bp = bPool[randInt(0, bPool.length - 1)];
       mathAnswer = bp.m * bp.s;
-      mathQEl.textContent = "天平等量代换小侦探！1 个 " + bp.big + " 可以换几个 " + bp.small + " ？";
-      mathVisEl.innerHTML =
-        '<div class="balance-box">' +
-        '<div class="balance-row"><span>1 × ' + bp.big + "</span><span>＝</span><span>" + bp.mid.repeat(bp.m) + "（" + bp.m + " 个）</span></div>" +
-        '<div class="balance-row"><span>1 × ' + bp.mid + "</span><span>＝</span><span>" + bp.small.repeat(bp.s) + "（" + bp.s + " 个）</span></div>" +
-        '<div class="balance-row" style="border-color:var(--accent);color:var(--accent);"><span>1 × ' + bp.big + "</span><span>＝</span><span>？个 " + bp.small + "</span></div>" +
-        "</div>";
+      mathQEl.textContent = "⚖️ 天平等量代换小侦探！1 个 " + bp.big + " 可以换几个 " + bp.small + " ？";
+      mathCurrentSpeech = "天平等量代换！1 个大果子可以换几个小果子？";
+      mathCurrentHint = "⚖️ <strong>等量替换步骤：</strong>1 个 " + bp.big + " = " + bp.m + " 个 " + bp.mid + "，每个 " + bp.mid + " 又等于 " + bp.s + " 个 " + bp.small + " → 一共 <strong>" + bp.m + " 组 × " + bp.s + " 个 = " + mathAnswer + " 个</strong>！";
+      mathVisEl.innerHTML = drawBalanceSvg(bp);
+
       var bset = [mathAnswer];
       while (bset.length < 4) {
         var bc = randInt(3, 12);
         if (bset.indexOf(bc) === -1) bset.push(bc);
       }
       choices = shuffle(bset).map(function (v) { return { label: String(v) + " 个", val: v }; });
+
+    } else if (mathMode === "barmodel") {
+      var bmKind = randInt(0, 2);
+      var bmSpec;
+      if (bmKind === 0) {
+        var ba = randInt(3, 8);
+        var bb = randInt(2, 7);
+        mathAnswer = ba + bb;
+        bmSpec = { type: "partwhole", a: ba, b: bb, labelA: "想想", labelB: "妈妈给", unit: "颗蓝莓" };
+        mathQEl.textContent = "📊 Bar Model 长条图应用题：想想有 " + ba + " 颗蓝莓，妈妈又给了 " + bb + " 颗，现在一共有几颗？";
+        mathCurrentSpeech = "想想有" + ba + "颗蓝莓，妈妈又给了" + bb + "颗，现在一共有几颗？";
+        mathCurrentHint = "📊 <strong>长条模型一眼懂：</strong>把两段短条接成一条总长条 → " + ba + " + " + bb + " = <strong>" + mathAnswer + " 颗</strong>！";
+      } else if (bmKind === 1) {
+        var bBig = randInt(8, 14);
+        var bDiff = randInt(2, 5);
+        mathAnswer = bBig - bDiff;
+        bmSpec = { type: "compare", whoBig: "小哪吒", whoSmall: "想想", big: bBig, small: mathAnswer, diff: bDiff, askDiff: false, unit: "个桃" };
+        mathQEl.textContent = "📊 Bar Model 比较题：小哪吒摘了 " + bBig + " 个桃子，想想比他少 " + bDiff + " 个，想想摘了几个？";
+        mathCurrentSpeech = "小哪吒摘了" + bBig + "个桃子，想想比他少" + bDiff + "个，想想摘了几个？";
+        mathCurrentHint = "📊 <strong>长条模型一眼懂：</strong>想想的黄色短条比小哪吒短了 " + bDiff + " → " + bBig + " − " + bDiff + " = <strong>" + mathAnswer + " 个</strong>！";
+      } else {
+        var bSmall2 = randInt(4, 8);
+        var bDiff2 = randInt(2, 6);
+        var bBig2 = bSmall2 + bDiff2;
+        mathAnswer = bDiff2;
+        bmSpec = { type: "compare", whoBig: "艾莎", whoSmall: "想想", big: bBig2, small: bSmall2, diff: bDiff2, askDiff: true, unit: "朵雪花" };
+        mathQEl.textContent = "📊 Bar Model 比较题：艾莎画了 " + bBig2 + " 朵雪花，想想画了 " + bSmall2 + " 朵，艾莎比想想多画了几朵？";
+        mathCurrentSpeech = "艾莎画了" + bBig2 + "朵雪花，想想画了" + bSmall2 + "朵，艾莎比想想多画了几朵？";
+        mathCurrentHint = "📊 <strong>长条模型一眼懂：</strong>看虚线多出来的那一截 → " + bBig2 + " − " + bSmall2 + " = <strong>" + mathAnswer + " 朵</strong>！";
+      }
+      mathVisEl.innerHTML = drawBarModelSvg(bmSpec);
+      var bmSet = [mathAnswer];
+      while (bmSet.length < 4) {
+        var bmc = Math.max(1, mathAnswer + randInt(-3, 4));
+        if (bmSet.indexOf(bmc) === -1) bmSet.push(bmc);
+      }
+      choices = shuffle(bmSet).map(function (v) { return { label: String(v), val: v }; });
+
+    } else if (mathMode === "shop") {
+      var goods = [
+        { icon: "🍎", name: "红苹果", price: 3 },
+        { icon: "🍌", name: "甜香蕉", price: 2 },
+        { icon: "🧁", name: "纸杯蛋糕", price: 4 },
+        { icon: "🍓", name: "草莓盒", price: 5 },
+        { icon: "🥛", name: "鲜牛奶", price: 4 },
+        { icon: "🎈", name: "魔法气球", price: 3 },
+        { icon: "🍪", name: "小曲奇", price: 2 },
+      ];
+      var pickedG = shuffle(goods).slice(0, 2);
+      var totalCost = pickedG[0].price + pickedG[1].price;
+      var askChange = randInt(0, 1) === 1 && totalCost < 10;
+      if (askChange) {
+        mathAnswer = 10 - totalCost;
+        mathQEl.textContent = "🛒 想想逛超市！买了 " + pickedG[0].name + "（" + pickedG[0].price + "元）和 " + pickedG[1].name + "（" + pickedG[1].price + "元），付给老板 10 元，要找回几元？";
+        mathCurrentSpeech = "想想买两样东西一共花了" + totalCost + "元，付了10元，应该找回几元？";
+        mathCurrentHint = "🛒 <strong>两步算理：</strong>先算一共花掉 " + pickedG[0].price + " + " + pickedG[1].price + " = <strong>" + totalCost + " 元</strong>；再用十格阵凑十想：10 − " + totalCost + " = <strong>" + mathAnswer + " 元</strong>！";
+      } else {
+        mathAnswer = totalCost;
+        mathQEl.textContent = "🛒 想想逛超市！想买 " + pickedG[0].name + "（" + pickedG[0].price + "元）和 " + pickedG[1].name + "（" + pickedG[1].price + "元），一共要付几元？";
+        mathCurrentSpeech = "想想买" + pickedG[0].name + "和" + pickedG[1].name + "，一共要付几元？";
+        mathCurrentHint = "🛒 <strong>买单算理：</strong>把两张价格牌合起来 → " + pickedG[0].price + " 元 + " + pickedG[1].price + " 元 = <strong>" + mathAnswer + " 元</strong>！";
+      }
+      mathVisEl.innerHTML =
+        '<div class="shop-stage">' +
+        '<div class="shop-item-card"><div class="shop-item-icon">' + pickedG[0].icon + '</div><div class="shop-item-name">' + pickedG[0].name + '</div><div class="shop-price-tag">🪙 ' + pickedG[0].price + " 元</div></div>" +
+        '<div class="shop-item-card"><div class="shop-item-icon">' + pickedG[1].icon + '</div><div class="shop-item-name">' + pickedG[1].name + '</div><div class="shop-price-tag">🪙 ' + pickedG[1].price + " 元</div></div>" +
+        (askChange ? '<div class="shop-wallet">💵 想想递给老板一张 10 元纸币 → 请算算要找回几元？</div>' : '<div class="shop-wallet">🛍️ 请帮想想算算这两样一共需要几元？</div>') +
+        "</div>";
+      var shSet = [mathAnswer];
+      while (shSet.length < 4) {
+        var shc = randInt(1, 10);
+        if (shSet.indexOf(shc) === -1) shSet.push(shc);
+      }
+      choices = shuffle(shSet).map(function (v) { return { label: String(v) + " 元", val: v }; });
+
     } else if (mathMode === "pattern") {
       var sets = [
         ["❄️", "⭐", "🪷", "🍑"],
         ["🐰", "🐻", "🐵", "🐉"],
-        ["🍎", "🍓", "🍌", "🍇"]
+        ["🍎", "🍓", "🍌", "🍇"],
       ];
       var iconsP = sets[randInt(0, sets.length - 1)];
-      var kinds = [
-        [iconsP[0], iconsP[1], iconsP[0], iconsP[1], iconsP[0], iconsP[1]],
-        [iconsP[0], iconsP[0], iconsP[1], iconsP[0], iconsP[0], iconsP[1]],
-        [iconsP[0], iconsP[1], iconsP[2], iconsP[0], iconsP[1], iconsP[2]]
-      ];
-      var seq = kinds[randInt(0, kinds.length - 1)];
-      mathAnswer = seq[5];
-      mathQEl.textContent = "大圣的七十二变规律暗号！看一看前五个，最后一个问号应该放谁呀？";
+      var pType = randInt(0, 4);
       var row = document.createElement("div");
       row.className = "pattern-row";
-      for (var k = 0; k < 6; k++) {
-        var box = document.createElement("div");
-        box.className = "pattern-cell" + (k === 5 ? " blank" : "");
-        box.textContent = k === 5 ? "?" : seq[k];
-        row.appendChild(box);
+      if (pType === 4) {
+        // Growing number pattern: 1, 2, 3, 4, ? or 2, 4, 6, 8, ?
+        var step = randInt(0, 1) === 0 ? 1 : 2;
+        var start = step === 1 ? randInt(1, 4) : 2;
+        var seqN = [start, start + step, start + step * 2, start + step * 3, start + step * 4];
+        mathAnswer = seqN[4];
+        mathQEl.textContent = "🐒 大圣的递增规律暗号！看看数字每次变大几，问号应该是多少？";
+        mathCurrentSpeech = "大圣的递增规律暗号！看看数字每次变大几，问号应该是多少？";
+        mathCurrentHint = "🐒 <strong>递增规律：</strong>每个数都比前一个数多 <strong>+" + step + "</strong>，所以 " + seqN[3] + " + " + step + " = <strong>" + mathAnswer + "</strong>！";
+        for (var k2 = 0; k2 < 5; k2++) {
+          var boxN = document.createElement("div");
+          boxN.className = "pattern-cell" + (k2 === 4 ? " blank" : "");
+          boxN.textContent = k2 === 4 ? "?" : String(seqN[k2]);
+          row.appendChild(boxN);
+        }
+        mathVisEl.appendChild(row);
+        var pnSet = [mathAnswer];
+        while (pnSet.length < 4) {
+          var pnc = Math.max(1, mathAnswer + randInt(-3, 4));
+          if (pnSet.indexOf(pnc) === -1) pnSet.push(pnc);
+        }
+        choices = shuffle(pnSet).map(function (v) { return { label: String(v), val: v }; });
+      } else {
+        var kinds = [
+          { seq: [iconsP[0], iconsP[1], iconsP[0], iconsP[1], iconsP[0], iconsP[1]], tag: "AB-AB-AB（2 个一组轮流）" },
+          { seq: [iconsP[0], iconsP[0], iconsP[1], iconsP[0], iconsP[0], iconsP[1]], tag: "AAB-AAB（两个一样再换一个）" },
+          { seq: [iconsP[0], iconsP[1], iconsP[1], iconsP[0], iconsP[1], iconsP[1]], tag: "ABB-ABB（一个配两个）" },
+          { seq: [iconsP[0], iconsP[1], iconsP[2], iconsP[0], iconsP[1], iconsP[2]], tag: "ABC-ABC（3 个一组排排坐）" },
+        ];
+        var chosenK = kinds[pType];
+        mathAnswer = chosenK.seq[5];
+        mathQEl.textContent = "🐒 大圣的七十二变规律暗号！跟着节奏念一遍，问号应该放谁呀？";
+        mathCurrentSpeech = "大圣的七十二变规律暗号！看看前五个，最后一个问号放谁呀？";
+        mathCurrentHint = "🐒 <strong>循环节秘密：</strong>这是 <strong>" + chosenK.tag + "</strong>，所以最后一个放 <strong>" + mathAnswer + "</strong>！";
+        for (var k = 0; k < 6; k++) {
+          var box = document.createElement("div");
+          box.className = "pattern-cell" + (k === 5 ? " blank" : "");
+          box.textContent = k === 5 ? "?" : chosenK.seq[k];
+          row.appendChild(box);
+        }
+        mathVisEl.appendChild(row);
+        choices = shuffle(iconsP).map(function (v) { return { label: v, val: v }; });
       }
-      mathVisEl.appendChild(row);
-      choices = shuffle(iconsP).map(function (v) { return { label: v, val: v }; });
+
     } else {
       var hr = randInt(1, 12);
       var half = randInt(0, 1) === 1;
       mathAnswer = hr + (half ? ":30" : ":00");
-      mathQEl.textContent = "十二生肖的大时钟现在是几点啦？（红针短是时针，蓝针长是分针）";
+      var routineCue = hr === 8 ? "（可能是吃早饭或听睡前故事的时间哦！）"
+        : hr === 12 ? "（中午吃香喷喷午饭的时间！）"
+        : hr === 4 ? "（下午去公园玩滑梯的时间！）"
+        : "（短红针是时针，长蓝针指 12 是整点、指 6 是半点！）";
+      mathQEl.textContent = "🕐 十二生肖大时钟现在是几点啦？" + routineCue;
+      mathCurrentSpeech = "十二生肖大时钟现在是几点啦？红针短是时针，蓝针长是分针！";
+      mathCurrentHint = "🕐 <strong>认时钟口诀：</strong>短红针" + (half ? "刚走过 <strong>" + hr + "</strong> 一半，长蓝针指向 6（蓝色半圈）→ 就是 <strong>" + mathAnswer + "（" + hr + "点半）</strong>！" : "稳稳指向 <strong>" + hr + "</strong>，长蓝针指正上方 12 → 就是 <strong>" + mathAnswer + "（" + hr + "点整）</strong>！");
       mathVisEl.innerHTML = drawClockSvg(hr, half);
       var cset = [mathAnswer];
       while (cset.length < 4) {
@@ -1118,18 +1948,46 @@
         if (ch.val === mathAnswer) {
           mathSolved = true;
           btn.classList.add("correct");
+          if (mathMode === "compare") {
+            var midS = document.getElementById("compare-mid-sign");
+            if (midS) midS.textContent = mathAnswer;
+          } else if (mathMode === "bonds" && mathCurrentBond) {
+            mathVisEl.innerHTML = drawNumberBondSvg(mathCurrentBond.whole, mathCurrentBond.left, mathCurrentBond.right);
+          }
           mathStreak += 1;
           mathStreakEl.textContent = String(mathStreak);
+          updateStarMeter();
+          if (mathStreak % 5 === 0) {
+            profile.stars.math = (profile.stars.math || 0) + 1;
+            saveProfile();
+            renderStars();
+            showToast("⭐ 太厉害啦！连破 5 道数学关，已自动存入 1 颗星星到数学星星罐！");
+          }
           mathFbEl.textContent = "🎉 太棒啦想想！答对咯，小哪吒送你一颗闪亮法宝！";
           playChime(784, 0.22);
           setTimeout(function () { playChime(1046, 0.28); }, 140);
         } else {
           btn.classList.add("wrong");
-          mathFbEl.textContent = "💡 没关系，我们再用小手指慢慢点着数一遍试试看！";
+          mathFbEl.textContent = "💡 没关系，点一下右上角「💡 看 CPA 图解」再一起看看！";
           playChime(330, 0.18);
         }
       });
       mathOptEl.appendChild(btn);
+    });
+  }
+
+  var btnMathSpeak = document.getElementById("btn-math-speak");
+  if (btnMathSpeak) {
+    btnMathSpeak.addEventListener("click", function () {
+      speakChinese(mathCurrentSpeech || mathQEl.textContent, 0.88);
+    });
+  }
+  var btnMathHint = document.getElementById("btn-math-hint");
+  if (btnMathHint && mathHintBoxEl) {
+    btnMathHint.addEventListener("click", function () {
+      mathHintBoxEl.innerHTML = mathCurrentHint;
+      mathHintBoxEl.hidden = !mathHintBoxEl.hidden;
+      playChime(659, 0.12);
     });
   }
 
@@ -1669,6 +2527,7 @@
       .map(function (w) {
         return (
           '<div class="print-cut-card">' +
+          '<div class="print-cut-illust">' + renderWordPictureSvg(w) + "</div>" +
           '<div class="print-cut-big">' + escapeHtml(w.word) + "</div>" +
           '<div class="print-cut-sub">' + escapeHtml(w.meaning) + " · " + escapeHtml(w.phonetic || "") + "</div>" +
           "</div>"

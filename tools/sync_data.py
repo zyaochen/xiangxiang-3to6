@@ -656,6 +656,12 @@ def extract_vocab() -> list[dict]:
         ("19-en-vocab-200-age4to5.md", "4–5 岁 · 200 词"),
         ("20-en-vocab-200-age5to6.md", "5–6 岁 · 200 词"),
     ]
+    visuals_path = DATA_DIR / "vocab_visuals.json"
+    visuals_map: dict[str, dict] = (
+        json.loads(visuals_path.read_text(encoding="utf-8"))
+        if visuals_path.exists()
+        else {}
+    )
     row_re = re.compile(
         r"^\|\s*(W\d{3})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$"
     )
@@ -664,27 +670,28 @@ def extract_vocab() -> list[dict]:
         cat = "日常基础"
         for line in (BOOK_DIR / fname).read_text(encoding="utf-8").splitlines():
             if line.startswith("### "):
-                cat = re.sub(r"^###\s*第.+组\s*[·・]\s*", "", line).strip()
+                cat = re.sub(r"^###\s*第.+?组\s*[·・：:]\s*", "", line).strip()
                 cat = re.sub(r"（.*?）", "", cat).strip()
             m = row_re.match(line.strip())
             if m:
                 wid, word, phonetic, meaning, sentence, action = [
                     g.strip() for g in m.groups()
                 ]
-                items.append(
-                    {
-                        "id": wid,
-                        "word": word,
-                        "phonetic": phonetic,
-                        "meaning": meaning,
-                        "sentence": sentence,
-                        "action": action,
-                        "tier": tier,
-                        "category": cat,
-                        "quarter": _quarter_for_word(wid),
-                        "assets": {"audio_url": None, "illust_url": None},
-                    }
-                )
+                item: dict = {
+                    "id": wid,
+                    "word": word,
+                    "phonetic": phonetic,
+                    "meaning": meaning,
+                    "sentence": sentence,
+                    "action": action,
+                    "tier": tier,
+                    "category": cat,
+                    "quarter": _quarter_for_word(wid),
+                    "assets": {"audio_url": None, "illust_url": None},
+                }
+                if wid in visuals_map:
+                    item["visual"] = visuals_map[wid]
+                items.append(item)
     return items
 
 
@@ -1222,6 +1229,15 @@ def render_outputs() -> dict[Path, str]:
     hanzi = extract_hanzi()
 
     assert len(vocab) == 600, f"Expected 600 vocab words, got {len(vocab)}"
+    valid_kinds = {"color", "number", "shape", "space", "time", "scene"}
+    for w in vocab:
+        vis = w.get("visual")
+        assert isinstance(vis, dict) and vis.get("kind") in valid_kinds, (
+            f"Vocab {w['id']} {w['word']} is missing a valid visual illustration spec!"
+        )
+        assert not w["category"].startswith("#"), (
+            f"Vocab {w['id']} has unstripped markdown heading in category: {w['category']}"
+        )
     assert len(stories) == 120, f"Expected 120 stories, got {len(stories)}"
     assert len(hanzi) == 200, f"Expected 200 pictograph Hanzi, got {len(hanzi)}"
     for st in stories:

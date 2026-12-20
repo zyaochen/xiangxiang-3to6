@@ -228,9 +228,11 @@ body {
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
 .word-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-.word-top { display: flex; justify-content: space-between; align-items: center; }
+.word-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.45rem; }
 .word-emoji { font-size: 2rem; line-height: 1; }
 .speak-tag {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 0.18rem 0.55rem;
@@ -1056,6 +1058,329 @@ body {
 .reader-body.lang-zh .reader-theater-box {
   display: none;
 }
+
+/* 600 Illustrated Word Flashcards + Picture Audio Quiz + Print Cards */
+.word-search {
+  font-family: inherit;
+  font-size: 0.86rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 12px;
+  border: 1.6px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  min-width: 190px;
+}
+.word-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.word-picture {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.6px dashed var(--border);
+  background: #fcfbf7;
+  margin: 0.15rem 0 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.word-picture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 122px;
+}
+.wq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 240px));
+  justify-content: center;
+  gap: 0.85rem;
+}
+@media (max-width: 520px) {
+  .wq-grid { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+}
+.wq-card-opt {
+  padding: 0.55rem 0.65rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+.wq-card-opt .word-picture {
+  margin: 0;
+  border-width: 1.3px;
+}
+.wq-card-opt .word-picture svg {
+  max-height: 86px;
+}
+.print-cut-illust {
+  width: 100%;
+  max-width: 148px;
+  margin: 0 auto 0.35rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e4dac5;
+}
+.print-cut-illust svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 11-Mode Singapore CPA Math Studio */
+.math-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.math-star-meter {
+  font-size: 1.15rem;
+  letter-spacing: 0.12rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1.6px dashed var(--amber);
+  color: var(--amber);
+  font-weight: 800;
+}
+.math-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.4px dashed var(--border);
+}
+.math-stage-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1.4px solid var(--green);
+}
+.math-toolbar-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.math-hint-box {
+  max-width: 680px;
+  margin: 0 auto 1rem;
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  border: 1.6px dashed var(--amber);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+.math-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.math-mom-cue {
+  max-width: 680px;
+  margin: 0.45rem auto 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.3px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--muted);
+  text-align: left;
+}
+.count-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.count-items-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+.count-item {
+  position: relative;
+}
+.count-item .count-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+.count-live-bar {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--card);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1.4px solid var(--border);
+}
+.ten-cell.interactive {
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.ten-cell.interactive:hover {
+  transform: scale(1.06);
+  border-color: var(--blue);
+}
+.ten-cell.user-placed {
+  background: var(--blue-soft);
+  border-style: solid;
+  border-color: var(--blue);
+}
+.cpa-svg-wrap {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.cpa-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.subitize-card {
+  width: 230px;
+  min-height: 155px;
+  border-radius: 18px;
+  border: 2.2px solid var(--amber);
+  background: #fcfbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  box-shadow: 3px 4px 0 var(--shadow);
+}
+.compare-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+.compare-basket {
+  min-width: 165px;
+  max-width: 225px;
+  padding: 0.85rem 0.95rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 2px 3px 0 var(--shadow);
+}
+.compare-basket-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.compare-dots {
+  font-size: 1.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.12rem;
+}
+.compare-mid {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  border: 2.4px dashed var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 900;
+}
+.shop-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+.shop-item-card {
+  min-width: 120px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 2px 3px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.shop-item-icon { font-size: 2.2rem; line-height: 1.1; }
+.shop-item-name { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+.shop-price-tag {
+  margin-top: 0.15rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: 1.3px solid var(--amber);
+}
+.shop-wallet {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border: 1.5px dashed var(--blue);
+  color: var(--blue);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.dual-frames {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.cpa-split-pill {
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.6px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 
 @media print {
   body { background: #ffffff !important; color: #000000 !important; }

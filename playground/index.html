@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>想想的手绘亲子互动游乐场 · 3–6 岁成长伴侣</title>
-  <meta name="description" content="献给想想妈妈和想想的零广告手绘亲子游乐场：月龄陪伴雷达、82 个双幅手绘插画睡前故事馆、600 英语核心词卡、200 象形汉字魔法台、新加坡 CPA 数感屋、情绪安全岛与 A4 无屏打印纸卡。" />
+  <meta name="description" content="献给想想妈妈和想想的零广告手绘亲子游乐场：月龄陪伴雷达、120 个双幅手绘插画双语睡前故事馆、600 张带图英语核心词卡、200 象形汉字魔法台、11 合 1 新加坡 CPA 数感屋、情绪安全岛与 A4 无屏打印纸卡。" />
   <meta name="theme-color" content="#C85A32" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="想想游乐场" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=120bi" />
+  <link rel="stylesheet" href="style.css?v=600cpa" />
 </head>
 <body>
   <div class="paper-shell">
@@ -79,15 +79,16 @@
         <div id="story-list" class="story-grid"></div>
       </section>
 
-      <!-- 2. 600 核心双语词卡与听音闯关 -->
+      <!-- 2. 600 核心双语图画词卡与听音闯关 -->
       <section id="tab-words" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>3–6 岁英语 600 核心词卡 &amp; 听音找词小闯关</h2>
-            <p>同步全书 STAR-18 ~ 20 全部 600 个分级高频词（W001–W600）：点卡片听慢速发音与例句，支持按季度精准筛选。</p>
+            <h2>3–6 岁英语 600 图画词卡 &amp; 听音找图小闯关</h2>
+            <p>全部 600 词（W001–W600）均配专属手绘风卡片图解（颜色颜料、十格阵点数、几何形状、方位图与场景画）：点卡听慢速发音与例句！</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-            <button id="btn-word-quiz-toggle" class="secondary-btn" type="button">👂 听音找词小闯关</button>
+            <input id="word-search-input" class="word-search" type="search" placeholder="🔍 搜词（如 apple / 太阳）" aria-label="搜索600核心英语词卡" />
+            <button id="btn-word-quiz-toggle" class="secondary-btn" type="button">👂 听音找图小闯关</button>
             <label class="slow-toggle">
               <input type="checkbox" id="chk-slow-speech" checked />
               <span>3 岁慢速朗读</span>
@@ -97,11 +98,11 @@
         <div id="word-tiers" class="chip-row"></div>
         <div id="word-cats" class="chip-row"></div>
         <div id="word-quiz-box" class="sketch-card math-board" hidden>
-          <p id="wq-prompt" class="math-question">点一下喇叭听英文，帮想想找出正确的词卡吧！</p>
+          <p id="wq-prompt" class="math-question">点一下喇叭听英文，帮想想找出对应的图画词卡吧！</p>
           <div style="margin-bottom:0.9rem;">
             <button id="btn-wq-replay" class="primary-btn" type="button">🔊 再听一遍发音</button>
           </div>
-          <div id="wq-options" class="math-options"></div>
+          <div id="wq-options" class="math-options wq-grid"></div>
           <div id="wq-feedback" class="feedback-line" aria-live="polite"></div>
           <button id="btn-wq-next" class="secondary-btn" type="button">✨ 下一题</button>
         </div>
@@ -131,29 +132,49 @@
         <div id="hanzi-grid" class="hanzi-grid"></div>
       </section>
 
-      <!-- 3. 新加坡 CPA 法宝数感屋 -->
+      <!-- 3. 新加坡 CPA 法宝数感屋（11 大互动视觉训练台） -->
       <section id="tab-math" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>新加坡 CPA 法宝数感屋（6 大交互训练台）</h2>
-            <p>从 3 岁手口点数到 6 岁 20 以内双十格阵凑十、天平等量代换、规律暗号与生肖认时钟，不靠掰手指看懂算理。</p>
+            <h2>新加坡 CPA 法宝数感屋（11 大手绘互动训练台）</h2>
+            <p>严格遵循 Concrete 实物动手 → Pictorial 手绘模型 → Abstract 算式：覆盖点数、一眼识数、比大小、数分合树、动手填十格阵、20 以内凑十破十、规律暗号、SVG 天平代换、Bar Model 应用题、小超市找零与认时钟！</p>
           </div>
-          <div class="score-badge">今日已收集法宝：<strong id="math-streak">0</strong></div>
+          <div class="math-header-badges">
+            <div class="score-badge">今日已收集法宝：<strong id="math-streak">0</strong></div>
+            <div class="math-star-meter" id="math-star-meter" title="每答对 5 题自动存 1 颗星星进数学星星罐">☆☆☆☆☆</div>
+          </div>
         </div>
         <div class="chip-row" id="math-modes">
-          <button class="chip active" data-mode="count">3–4 岁 · 莲花池点数</button>
-          <button class="chip" data-mode="tenframe">4–5 岁 · 十格阵凑十</button>
-          <button class="chip" data-mode="make20">5–6 岁 · 20 以内凑十法</button>
-          <button class="chip" data-mode="pattern">4.5–5.5 岁 · 大圣规律暗号</button>
-          <button class="chip" data-mode="balance">5–6 岁 · 天平等量代换</button>
-          <button class="chip" data-mode="clock">5–6 岁 · 生肖认时钟</button>
+          <button class="chip active" data-mode="count">3–4岁 · 🪷 莲花池点数</button>
+          <button class="chip" data-mode="subitize">3–4.5岁 · 👀 一眼识数闪卡</button>
+          <button class="chip" data-mode="compare">3.5–4.5岁 · 🐊 鳄鱼比大小</button>
+          <button class="chip" data-mode="bonds">4–5岁 · 🌳 数分合树</button>
+          <button class="chip" data-mode="tenframe">4–5岁 · 💎 动手填十格阵</button>
+          <button class="chip" data-mode="make20">5–6岁 · 🪄 20凑十破十</button>
+          <button class="chip" data-mode="pattern">4.5–5.5岁 · 🐒 大圣规律暗号</button>
+          <button class="chip" data-mode="balance">5–6岁 · ⚖️ 天平等量代换</button>
+          <button class="chip" data-mode="barmodel">5–6岁 · 📊 Bar Model应用题</button>
+          <button class="chip" data-mode="shop">5–6岁 · 🛒 小超市找零</button>
+          <button class="chip" data-mode="clock">5–6岁 · 🕐 生肖认时钟</button>
         </div>
         <div class="sketch-card math-board">
+          <div class="math-toolbar">
+            <span id="math-stage-badge" class="math-stage-badge">🟢 Concrete 动手点数</span>
+            <div class="math-toolbar-btns">
+              <button id="btn-math-speak" class="pill-btn" type="button">🔊 读题目</button>
+              <button id="btn-math-hint" class="pill-btn" type="button">💡 看 CPA 图解</button>
+            </div>
+          </div>
           <p id="math-question" class="math-question"></p>
           <div id="math-visual" class="math-visual"></div>
+          <div id="math-hint-box" class="math-hint-box" hidden></div>
           <div id="math-options" class="math-options"></div>
           <div id="math-feedback" class="feedback-line" aria-live="polite"></div>
-          <button id="btn-math-next" class="primary-btn" type="button">✨ 下一道法宝题</button>
+          <div class="math-foot-actions">
+            <button id="btn-math-next" class="primary-btn" type="button">✨ 下一道法宝题</button>
+            <a id="math-chapter-link" class="ghost-btn" style="text-decoration:none;" href="../25-math-counting-and-sorting/">📖 读本关配套数学章 →</a>
+          </div>
+          <div id="math-mom-cue" class="math-mom-cue"></div>
         </div>
       </section>
 
@@ -312,10 +333,10 @@
       <a href="../98-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
     </footer>
   </div>
-  <script src="curriculum.js?v=120bi"></script>
-  <script src="stories.js?v=120bi"></script>
-  <script src="vocab.js?v=120bi"></script>
-  <script src="hanzi.js?v=120bi"></script>
-  <script src="app.js?v=120bi"></script>
+  <script src="curriculum.js?v=600cpa"></script>
+  <script src="stories.js?v=600cpa"></script>
+  <script src="vocab.js?v=600cpa"></script>
+  <script src="hanzi.js?v=600cpa"></script>
+  <script src="app.js?v=600cpa"></script>
 </body>
 </html>
