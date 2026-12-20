@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "动物小镇的雨后大侦探",
+  "subtitle": "STAR-68 玩词情景：跟着兔警官跳跳和小火龙用天气、方位与情绪词破案",
+  "badge": "4–5岁玩词手绘",
+  "backdrop": "animal_town",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "兔警官跳跳"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小火龙"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "兔警官跳跳",
+      "text": "It's sunny after the rain! Where is the crunchy carrot?",
+      "tone": "blue"
+    },
+    {
+      "speaker": "想想",
+      "text": "Look! Behind the bench, beside the green umbrella!",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果小火龙把胡萝卜藏在了滑梯下面或长椅后面，想想能用英文方位词告诉跳跳吗？",
+  "english_egg": "Sunny after rain! / Behind the bench! / Don't be shy, be brave!"
+}

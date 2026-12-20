@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "「暂时还没学会」的魔法词：大脑小肌肉越练越有力",
+  "subtitle": "STAR-63 成长型思维手绘：在阳光草地上，花木兰与小悟空陪想想把「我不会」变成「我暂时还没学会」",
+  "badge": "自信成长插画",
+  "backdrop": "park_meadow",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mulan",
+      "label": "花木兰"
+    },
+    {
+      "kind": "wukong",
+      "label": "小悟空"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "花木兰",
+      "text": "我第一天练剑也握不稳呀！加一个魔法词：我只是「暂时还没学会」，明天再试就会稳一点。",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小悟空",
+      "text": "俺老孙学筋斗云也摔过十几个屁股蹲呢！每摔一次，大脑里就多连上一条闪亮小星路！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "想想现在有没有哪件「暂时还没学会」的小本领呀？咱们把它拆成最容易的第一小步试试看？",
+  "english_egg": "I can't do it YET! / Mistakes help my brain grow!"
+}

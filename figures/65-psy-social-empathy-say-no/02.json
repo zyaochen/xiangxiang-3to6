@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "草坪游乐场的友谊约定：《轮流玩和说不》",
+  "subtitle": "先守住自己的物权边界，再听见好朋友的心情，不委屈讨好也不动手推人",
+  "badge": "同伴社交手绘场景",
+  "backdrop": "park_meadow",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "bear_pudding", "label": "小熊布丁"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小熊布丁",
+      "text": "想想，这把黄色小铲子我还没挖完城堡呢，等我挖完这一桶就轮到你，好吗？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "说得好清楚！既保护了正在玩的玩具，又给好朋友留了期待，咱们用小沙漏一起轮流吧！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果好朋友现在也想玩想想手里的小汽车，想想可以怎么温柔又清楚地告诉他「等我玩完这一圈」呀？",
+  "english_egg": "I am using it now. Your turn is next!（我现在正在玩，下一个就轮到你啦！）"
+}

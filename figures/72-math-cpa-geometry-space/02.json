@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "冰雪城堡的对称雪花与七巧板迷宫：想想、冰雪小公主与兔警官跳跳",
+  "subtitle": "折出对称雪花打开冰门，再用坐标线索帮兔警官跳跳找回藏在积木塔里的冰晶",
+  "badge": "CPA 空间情境",
+  "backdrop": "snow_castle",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "snow_princess", "label": "冰雪小公主"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "这扇雪花门只认对称图案！把正方形纸对折两次剪出小缺口，展开会是什么样子呀？",
+      "tone": "blue"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "宝藏坐标是「右走 2 格、上走 3 格」！还要数清二楼积木底下藏着几块隐形冰砖哦！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果用两块同样大的三角形冰砖拼在一起，想想能拼出正方形、大三角形还是平行四边形呢？",
+  "english_egg": "Fold it in half, snip a star, open it up — symmetric snow!（对折剪小星，打开就是对称雪花！）"
+}

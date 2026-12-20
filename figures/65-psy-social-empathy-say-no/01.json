@@ -1,0 +1,56 @@
+{
+  "type": "decision_tree",
+  "title": "游乐场发生抢玩具或推搡时，妈妈的三步观察与介入决策树",
+  "subtitle": "既不替孩子包办所有社交，也不在底线被踩时袖手旁观，把每次小摩擦变成练出边界与共情的课堂",
+  "badge": "社交介入决策",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "游乐场出现抢铲子、推搡或排挤，妈妈第一时间怎么做？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "先做 5 秒安全扫描：现场有没有打人、推倒或身体伤害风险？",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "立刻代抢代骂，或逼自己孩子委屈让出玩具",
+      "detail": "逼她大方会教会讨好压抑，替她出头包办会夺走她自己说「不」的练习机会。",
+      "tone": "red"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "有身体伤害：立刻挡停保护底线",
+      "detail": "稳稳隔开双方，温和坚定说「不能推人」，先抱住受伤的孩子不急着审案。",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "安全可控：退后 10 秒观察并轻声递台词",
+      "detail": "先看孩子自己回应；若卡住，蹲在她耳边提示「说：我还在玩，等下给你」。",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "冲突落定：复盘情绪表情，共创双赢办法",
+      "detail": "坐下来聊聊双方心情，把轮流沙漏和温和说「不」自然练进下次游戏。",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "a1", "label": "焦虑介入误区", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "先稳住观察", "tone": "green"},
+    {"from": "q2", "to": "r1", "label": "有推打风险", "tone": "coral"},
+    {"from": "q2", "to": "r2", "label": "安全可控", "tone": "blue"},
+    {"from": "r1", "to": "r3", "label": "安抚后复盘", "tone": "green"},
+    {"from": "r2", "to": "r3", "label": "自主解决过关", "tone": "green"}
+  ]
+}

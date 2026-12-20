@@ -70,98 +70,121 @@
     });
   });
 
-  // ---------- 1. Magic Bilingual Flashcards ----------
-  var WORD_DATA = {
-    "童话与神话": [
-      { emoji: "⭐", en: "star", zh: "星星", sent: "Twinkle, twinkle, little star!（一闪一闪小星星！）" },
-      { emoji: "🏰", en: "castle", zh: "城堡", sent: "Look at the snow castle!（看这座冰雪城堡！）" },
-      { emoji: "👑", en: "crown", zh: "小皇冠", sent: "Put on your shiny crown!（戴上闪亮的小皇冠！）" },
-      { emoji: "❄️", en: "snowflake", zh: "雪花", sent: "Catch a soft snowflake!（接住一片软绵绵的雪花！）" },
-      { emoji: "🪷", en: "lotus", zh: "莲花", sent: "Nezha has a pink lotus!（哪吒有一朵粉红莲花！）" },
-      { emoji: "☁️", en: "cloud", zh: "筋斗云", sent: "Jump onto the fluffy cloud!（跳上软软的筋斗云！）" },
-      { emoji: "🌙", en: "moon", zh: "月亮", sent: "Good night, bright moon!（晚安，亮亮的月亮！）" },
-      { emoji: "🌈", en: "rainbow", zh: "彩虹", sent: "Count the colors in the rainbow!（数数彩虹有几种颜色！）" },
-      { emoji: "🪄", en: "magic", zh: "魔法", sent: "Wave your magic wand!（挥挥你的魔法棒！）" },
-      { emoji: "🐉", en: "dragon", zh: "小龙", sent: "The friendly dragon blows bubbles!（温柔的小龙吐泡泡！）" },
-      { emoji: "🧜‍♀️", en: "mermaid", zh: "美人鱼", sent: "The mermaid loves reading books!（小美人鱼爱看书！）" },
-      { emoji: "🏮", en: "lantern", zh: "红灯笼", sent: "Light up the warm lantern!（点亮暖暖的红灯笼！）" }
-    ],
-    "动物好朋友": [
-      { emoji: "🐰", en: "rabbit", zh: "小兔子", sent: "Hop, hop, little rabbit!（蹦蹦跳跳的小兔子！）" },
-      { emoji: "🐻", en: "bear", zh: "小熊", sent: "Give the bear a big hug!（给小熊一个大拥抱！）" },
-      { emoji: "🐵", en: "monkey", zh: "小猴子", sent: "The monkey loves sweet peaches!（小猴子爱吃甜甜的桃子！）" },
-      { emoji: "🐱", en: "cat", zh: "小猫", sent: "Pet the soft cat gently!（轻轻摸摸软软的小猫！）" },
-      { emoji: "🐶", en: "puppy", zh: "小狗", sent: "The happy puppy wags its tail!（开心的小狗摇尾巴！）" },
-      { emoji: "🦋", en: "butterfly", zh: "蝴蝶", sent: "Fly like a colorful butterfly!（像花蝴蝶一样飞吧！）" },
-      { emoji: "🐸", en: "frog", zh: "小青蛙", sent: "Jump like a green frog!（像小青蛙一样跳！）" },
-      { emoji: "🦆", en: "duck", zh: "小鸭子", sent: "Quack, quack, swim in the pond!（嘎嘎，在池塘游泳！）" },
-      { emoji: "🐼", en: "panda", zh: "大熊猫", sent: "The panda eats green bamboo!（大熊猫吃绿竹子！）" },
-      { emoji: "🦉", en: "owl", zh: "猫头鹰", sent: "Hoo-hoo, time for bedtime stories!（咕咕，讲睡前故事啦！）" }
-    ],
-    "颜色与数字": [
-      { emoji: "🔴", en: "red", zh: "红色", sent: "Find something red in the room!（在房间找一个红色的东西！）" },
-      { emoji: "🔵", en: "blue", zh: "蓝色", sent: "The sky is bright blue!（天空是亮晶晶的蓝色！）" },
-      { emoji: "🟡", en: "yellow", zh: "黄色", sent: "A sunny yellow banana!（阳光一样的黄香蕉！）" },
-      { emoji: "🟢", en: "green", zh: "绿色", sent: "Soft green grass in the park!（公园里软软的绿草坪！）" },
-      { emoji: "🟣", en: "purple", zh: "紫色", sent: "Sweet purple grapes!（甜甜的紫葡萄！）" },
-      { emoji: "🌸", en: "pink", zh: "粉色", sent: "A pretty pink dress!（漂亮的粉色小裙子！）" },
-      { emoji: "1️⃣", en: "one", zh: "一", sent: "One little kiss for Mom!（给妈妈一个亲亲！）" },
-      { emoji: "3️⃣", en: "three", zh: "三", sent: "One, two, three, jump!（一、二、三，跳！）" },
-      { emoji: "5️⃣", en: "five", zh: "五", sent: "Give me a high five!（和我击个掌！）" },
-      { emoji: "🔟", en: "ten", zh: "十", sent: "Ten tiny fingers wiggle!（十根小手指扭一扭！）" }
-    ],
-    "食物与日常": [
-      { emoji: "🍎", en: "apple", zh: "苹果", sent: "Crunch, crunch, yummy apple!（咔嚓咔嚓，好吃的苹果！）" },
-      { emoji: "🍓", en: "strawberry", zh: "草莓", sent: "Share a sweet strawberry!（分享一颗甜草莓！）" },
-      { emoji: "🥛", en: "milk", zh: "牛奶", sent: "Warm milk before bed!（睡前喝杯温牛奶！）" },
-      { emoji: "🍰", en: "cake", zh: "小蛋糕", sent: "Let's have a pretend tea party!（我们来开假装下午茶！）" },
-      { emoji: "🛁", en: "bubbles", zh: "泡泡", sent: "Pop the soap bubbles!（戳破肥皂泡泡！）" },
-      { emoji: "🪥", en: "brush", zh: "刷牙", sent: "Brush, brush, shiny teeth!（刷呀刷，亮晶晶的小白牙！）" },
-      { emoji: "📖", en: "book", zh: "绘本", sent: "Pick your favorite book tonight!（今晚挑一本你最爱的书！）" },
-      { emoji: "🧸", en: "hug", zh: "抱抱", sent: "Come here for a cozy hug!（过来给个暖暖的抱抱！）" }
-    ],
-    "动作与情绪": [
-      { emoji: "🏃‍♀️", en: "jump", zh: "跳起来", sent: "Can you jump like Nezha?（你能像哪吒一样跳吗？）" },
-      { emoji: "💃", en: "spin", zh: "转圈圈", sent: "Spin around like a snowflake!（像雪花一样转个圈！）" },
-      { emoji: "👏", en: "clap", zh: "拍拍手", sent: "Clap your hands if you're happy!（开心就拍拍手！）" },
-      { emoji: "😊", en: "happy", zh: "开心", sent: "Your smile makes me so happy!（你的笑容让我好开心！）" },
-      { emoji: "😤", en: "angry", zh: "生气", sent: "Take a deep breath when angry!（生气时吹一口魔法长气！）" },
-      { emoji: "🦁", en: "brave", zh: "勇敢", sent: "You are as brave as Mulan!（你像花木兰一样勇敢！）" },
-      { emoji: "🤗", en: "kind", zh: "善良友好", sent: "Thank you for being so kind!（谢谢你这么温柔友好！）" },
-      { emoji: "😴", en: "sleepy", zh: "困困啦", sent: "Time to rest, sleepy star!（困困的小星星该休息啦！）" }
-    ]
-  };
+  // ---------- 1. 600 Graded Bilingual Flashcards + Audio Quiz ----------
+  var allVocab = Array.isArray(window.XIANGXIANG_VOCAB) ? window.XIANGXIANG_VOCAB : [];
+  var vocabTiers = [];
+  allVocab.forEach(function (w) {
+    if (vocabTiers.indexOf(w.tier) === -1) vocabTiers.push(w.tier);
+  });
+  var curTier = vocabTiers[0] || "";
+  var curWordGroup = "";
+  var quizMode = false;
+  var quizTarget = null;
+  var quizSolved = false;
 
-  var curWordCat = Object.keys(WORD_DATA)[0];
+  var wordTiersEl = document.getElementById("word-tiers");
   var wordCatsEl = document.getElementById("word-cats");
   var wordGridEl = document.getElementById("word-grid");
+  var quizBoxEl = document.getElementById("word-quiz-box");
+  var btnQuizToggle = document.getElementById("btn-word-quiz-toggle");
+
+  function groupsForTier(tier) {
+    var out = [];
+    allVocab.forEach(function (w) {
+      if (w.tier === tier && out.indexOf(w.group) === -1) out.push(w.group);
+    });
+    return out;
+  }
+
+  function currentWordSlice() {
+    return allVocab.filter(function (w) {
+      return w.tier === curTier && (!curWordGroup || w.group === curWordGroup);
+    });
+  }
+
+  function newWordQuiz() {
+    var pool = currentWordSlice();
+    if (pool.length < 4) pool = allVocab;
+    if (!pool.length) return;
+    quizSolved = false;
+    var picked = shuffle(pool).slice(0, 4);
+    quizTarget = picked[0];
+    var opts = shuffle(picked);
+    document.getElementById("wq-feedback").textContent = "";
+    document.getElementById("wq-prompt").textContent =
+      "听一听读的是哪个单词？（当前词库：" + curTier + " · " + curWordGroup + "）";
+    var optBox = document.getElementById("wq-options");
+    optBox.innerHTML = "";
+    opts.forEach(function (item) {
+      var b = document.createElement("button");
+      b.className = "math-opt";
+      b.style.fontSize = "1rem";
+      b.innerHTML = "<strong>" + item.en + "</strong><br><span style='font-size:0.82rem;font-weight:600'>" + item.zh + "</span>";
+      b.addEventListener("click", function () {
+        if (quizSolved) return;
+        if (item.id === quizTarget.id) {
+          quizSolved = true;
+          b.classList.add("correct");
+          document.getElementById("wq-feedback").textContent =
+            "🎉 想想耳朵真灵！就是 " + item.en + "（" + item.zh + "）！";
+          playChime(784, 0.22);
+        } else {
+          b.classList.add("wrong");
+          document.getElementById("wq-feedback").textContent = "💡 再点一下喇叭听一遍试试看！";
+          playChime(330, 0.16);
+        }
+      });
+      optBox.appendChild(b);
+    });
+    speakEnglish(quizTarget.en);
+  }
 
   function renderWords() {
-    wordCatsEl.innerHTML = "";
-    Object.keys(WORD_DATA).forEach(function (cat) {
+    var groups = groupsForTier(curTier);
+    if (groups.indexOf(curWordGroup) === -1) curWordGroup = groups[0] || "";
+    wordTiersEl.innerHTML = "";
+    vocabTiers.forEach(function (tier) {
       var b = document.createElement("button");
-      b.className = "chip" + (cat === curWordCat ? " active" : "");
-      b.textContent = cat;
+      b.className = "chip" + (tier === curTier ? " active" : "");
+      b.textContent = tier;
       b.addEventListener("click", function () {
-        curWordCat = cat;
+        curTier = tier;
+        curWordGroup = "";
         renderWords();
+        if (quizMode) newWordQuiz();
+      });
+      wordTiersEl.appendChild(b);
+    });
+    wordCatsEl.innerHTML = "";
+    groups.forEach(function (g) {
+      var b = document.createElement("button");
+      b.className = "chip" + (g === curWordGroup ? " active" : "");
+      b.textContent = g;
+      b.addEventListener("click", function () {
+        curWordGroup = g;
+        renderWords();
+        if (quizMode) newWordQuiz();
       });
       wordCatsEl.appendChild(b);
     });
+    wordGridEl.hidden = quizMode;
+    quizBoxEl.hidden = !quizMode;
+    if (quizMode) return;
     wordGridEl.innerHTML = "";
-    WORD_DATA[curWordCat].forEach(function (item) {
+    currentWordSlice().forEach(function (item) {
       var card = document.createElement("div");
       card.className = "word-card";
       card.tabIndex = 0;
       card.innerHTML =
-        '<div class="word-top"><span class="word-emoji">' + item.emoji +
-        '</span><span class="speak-tag">🔊 点我发音</span></div>' +
+        '<div class="word-top"><span class="word-ph">' + item.id + " · " + item.ph +
+        '</span><span class="speak-tag">🔊 朗读</span></div>' +
         '<div class="word-en">' + item.en + "</div>" +
         '<div class="word-zh">' + item.zh + "</div>" +
-        '<div class="word-sent">' + item.sent + "</div>";
+        '<div class="word-sent">' + item.sent + "</div>" +
+        '<div class="word-act">👐 ' + item.act + "</div>";
       function onPlay() {
         playChime(660, 0.12);
-        var cleanSent = item.sent.split("（")[0];
+        var cleanSent = item.sent.split("（")[0].split("(")[0];
         speakEnglish(item.en + ". " + cleanSent);
       }
       card.addEventListener("click", onPlay);
@@ -174,6 +197,19 @@
       wordGridEl.appendChild(card);
     });
   }
+
+  if (btnQuizToggle) {
+    btnQuizToggle.addEventListener("click", function () {
+      quizMode = !quizMode;
+      btnQuizToggle.textContent = quizMode ? "🃏 返回 600 词卡列表" : "👂 听音找词小闯关";
+      renderWords();
+      if (quizMode) newWordQuiz();
+    });
+  }
+  document.getElementById("btn-wq-replay").addEventListener("click", function () {
+    if (quizTarget) speakEnglish(quizTarget.en);
+  });
+  document.getElementById("btn-wq-next").addEventListener("click", newWordQuiz);
   renderWords();
 
   // ---------- 2. Nezha Math Room ----------
@@ -276,6 +312,58 @@
         if (tset.indexOf(tcand) === -1) tset.push(tcand);
       }
       choices = shuffle(tset).map(function (v) { return { label: String(v) + " 颗", val: v }; });
+    } else if (mathMode === "make20") {
+      var a20 = randInt(6, 9);
+      var b20 = randInt(10 - a20 + 1, 9);
+      var need = 10 - a20;
+      var left = b20 - need;
+      mathAnswer = a20 + b20;
+      mathQEl.textContent = "双十格阵凑十法：" + a20 + " + " + b20 + " = ?（把 " + b20 + " 拆成 " + need + " 填满左边 10，右边还剩 " + left + "）";
+      var wrap = document.createElement("div");
+      wrap.className = "dual-frames";
+      function makeGrid(nRed, nBlue) {
+        var f = document.createElement("div");
+        f.className = "ten-frame";
+        for (var i2 = 0; i2 < 10; i2++) {
+          var ce = document.createElement("div");
+          if (i2 < nRed) { ce.className = "ten-cell filled"; ce.textContent = "🔴"; }
+          else if (i2 < nRed + nBlue) { ce.className = "ten-cell filled"; ce.style.background = "var(--blue-soft)"; ce.style.borderColor = "var(--blue)"; ce.textContent = "🔵"; }
+          else { ce.className = "ten-cell empty"; }
+          f.appendChild(ce);
+        }
+        return f;
+      }
+      wrap.appendChild(makeGrid(a20, need));
+      wrap.appendChild(makeGrid(0, left));
+      mathVisEl.appendChild(wrap);
+      var mset = [mathAnswer];
+      while (mset.length < 4) {
+        var mc = randInt(11, 18);
+        if (mset.indexOf(mc) === -1) mset.push(mc);
+      }
+      choices = shuffle(mset).map(function (v) { return { label: String(v), val: v }; });
+    } else if (mathMode === "balance") {
+      var bPool = [
+        { big: "🍉", mid: "🍍", small: "🍎", m: 2, s: 2 },
+        { big: "🍉", mid: "🍍", small: "🍓", m: 2, s: 3 },
+        { big: "🎃", mid: "🍑", small: "🍒", m: 3, s: 2 },
+        { big: "🎂", mid: "🧁", small: "🍪", m: 2, s: 4 }
+      ];
+      var bp = bPool[randInt(0, bPool.length - 1)];
+      mathAnswer = bp.m * bp.s;
+      mathQEl.textContent = "天平等量代换小侦探！1 个 " + bp.big + " 可以换几个 " + bp.small + " ？";
+      mathVisEl.innerHTML =
+        '<div class="balance-box">' +
+        '<div class="balance-row"><span>1 × ' + bp.big + "</span><span>＝</span><span>" + bp.mid.repeat(bp.m) + "（" + bp.m + " 个）</span></div>" +
+        '<div class="balance-row"><span>1 × ' + bp.mid + "</span><span>＝</span><span>" + bp.small.repeat(bp.s) + "（" + bp.s + " 个）</span></div>" +
+        '<div class="balance-row" style="border-color:var(--accent);color:var(--accent);"><span>1 × ' + bp.big + "</span><span>＝</span><span>？个 " + bp.small + "</span></div>" +
+        "</div>";
+      var bset = [mathAnswer];
+      while (bset.length < 4) {
+        var bc = randInt(3, 12);
+        if (bset.indexOf(bc) === -1) bset.push(bc);
+      }
+      choices = shuffle(bset).map(function (v) { return { label: String(v) + " 个", val: v }; });
     } else if (mathMode === "pattern") {
       var sets = [
         ["❄️", "⭐", "🪷", "🍑"],
@@ -660,4 +748,125 @@
     });
   }
   renderStoryLibrary();
+
+  // ---------- 2.5 Emotion Safe Island (Mental Health) ----------
+  var EMOTIONS = [
+    {
+      key: "angry", label: "🔥 生气小火龙", color: "var(--accent)",
+      what: "想想此刻大脑「小盖子」掀开了，不是故意发脾气，而是心里觉得「我的愿望没被满足，或者事情失控了」。",
+      momSay: [
+        "「妈妈看见你现在气得像喷火小龙一样，没关系，生气是可以的，但我们不打人也不摔东西。」",
+        "「我们先来把小火苗吹成彩虹泡泡，等肚子凉下来再一起想办法好不好？」"
+      ],
+      action: "手心相对用力推 5 秒，或者抱紧大抱枕使劲捏三下，把力气安全放出来。",
+      link: "../62-psy-emotion-regulation/"
+    },
+    {
+      key: "scared", label: "☁️ 害怕小乌云", color: "var(--purple)",
+      what: "3–6 岁想象力大爆发，怕黑、怕打雷、怕和妈妈分开，都是大脑在努力保护自己，千万别说「这有什么好怕的」。",
+      momSay: [
+        "「妈妈知道你现在心里有点怕怕的，妈妈就在你身边，抓紧我的手，你很安全。」",
+        "「我们拿小手电照一照，看看那个黑影子原来是小熊的帽子呢！」"
+      ],
+      action: "做「蝴蝶拍」：两手交叉放肩膀上，像小蝴蝶翅膀一样左右轻轻拍 10 下。",
+      link: "../61-psy-secure-attachment/"
+    },
+    {
+      key: "sad", label: "🌧️ 伤心小雨滴", color: "var(--blue)",
+      what: "玩具坏了、好朋友没和自己玩、或者摔疼了，哭出来就是大脑在自我修复，不需要急着说「不许哭」。",
+      momSay: [
+        "「我知道你心里难过极了，想哭就靠在妈妈肩膀上哭一会儿，妈妈陪你。」",
+        "「等你眼泪掉完，我们再一起看看怎么帮小熊修好翅膀。」"
+      ],
+      action: "一个持续 20 秒的暖暖大拥抱，轻轻拍背，先接住情绪再谈解决。",
+      link: "../62-psy-emotion-regulation/"
+    },
+    {
+      key: "shy", label: "🦌 害羞小鹿", color: "var(--amber)",
+      what: "慢热、不敢打招呼是很多小女孩珍贵的谨慎气质，不是没礼貌；越被大人催着叫人，心里越紧张。",
+      momSay: [
+        "「没关系，小鹿刚到新森林都要先观察一下，你想躲在妈妈腿后面也没事。」",
+        "「如果还不想说话，轻轻挥挥小手或者点点头就已经很棒啦！」"
+      ],
+      action: "允许想想先在妈妈身边观察 3 分钟，给一个安全的小道具（牵着小玩偶）。",
+      link: "../65-psy-social-empathy-say-no/"
+    },
+    {
+      key: "happy", label: "☀️ 开心小太阳", color: "var(--green)",
+      what: "开心与自豪时刻最适合种下成长型思维！夸她刚才付出的努力、想出的办法和专注的过程。",
+      momSay: [
+        "「哇，你刚才试了三次都没放弃，最后自己想办法拼出来啦，妈妈为你骄傲！」",
+        "「今晚我们把这件开心的事记进想想的成长星星墙吧！」"
+      ],
+      action: "全家击掌三下，请想想讲一讲刚才最得意的那一小步是怎么做到的。",
+      link: "../63-psy-confidence-growth-mindset/"
+    }
+  ];
+
+  var curEmo = EMOTIONS[0];
+  var emoGrid = document.getElementById("emotion-grid");
+  var emoCard = document.getElementById("emotion-card");
+
+  function renderEmotion() {
+    if (!emoGrid || !emoCard) return;
+    emoGrid.innerHTML = "";
+    EMOTIONS.forEach(function (e) {
+      var b = document.createElement("button");
+      b.className = "chip" + (e.key === curEmo.key ? " active" : "");
+      b.textContent = e.label;
+      b.addEventListener("click", function () {
+        curEmo = e;
+        renderEmotion();
+        playChime(587, 0.14);
+      });
+      emoGrid.appendChild(b);
+    });
+    emoCard.innerHTML =
+      '<h3 style="margin:0 0 0.45rem;color:' + curEmo.color + ';">' + curEmo.label + "</h3>" +
+      "<p><strong>🧠 想想此刻怎么了：</strong>" + curEmo.what + "</p>" +
+      "<p><strong>💛 妈妈直接照念的 2 句接纳金句：</strong></p>" +
+      '<ul style="margin:0.2rem 0 0.7rem;padding-left:1.2rem;"><li>' + curEmo.momSay[0] + "</li><li>" + curEmo.momSay[1] + "</li></ul>" +
+      "<p><strong>🫶 身体降温小动作：</strong>" + curEmo.action + "</p>" +
+      '<p style="margin-top:0.75rem;"><a href="' + curEmo.link + '" style="color:var(--accent);font-weight:700;text-decoration:none;">📖 查看对应心理健康完整指南 →</a></p>';
+  }
+  renderEmotion();
+
+  var breathBtn = document.getElementById("btn-breath-start");
+  var breathCircle = document.getElementById("breath-circle");
+  var breathHint = document.getElementById("breath-hint");
+  var breathRunning = false;
+  if (breathBtn && breathCircle) {
+    breathBtn.addEventListener("click", function () {
+      if (breathRunning) return;
+      breathRunning = true;
+      breathBtn.disabled = true;
+      var round = 0;
+      function stepInhale() {
+        round += 1;
+        breathCircle.className = "breath-circle inhale";
+        breathCircle.textContent = "闻花香 4s";
+        breathHint.textContent = "第 " + round + "/3 轮：用鼻子慢慢吸气，像闻一朵香香的莲花…";
+        playChime(523, 0.2);
+        setTimeout(function () {
+          breathCircle.className = "breath-circle exhale";
+          breathCircle.textContent = "吹雪花 4s";
+          breathHint.textContent = "第 " + round + "/3 轮：嘟起小嘴巴，轻轻把雪花泡泡吹向远处…";
+          playChime(392, 0.24);
+          setTimeout(function () {
+            if (round < 3) {
+              stepInhale();
+            } else {
+              breathCircle.className = "breath-circle";
+              breathCircle.textContent = "💛 平静啦";
+              breathHint.textContent = "太棒啦！给想想一个暖暖的大抱抱吧！";
+              breathRunning = false;
+              breathBtn.disabled = false;
+              playChime(784, 0.3);
+            }
+          }, 4000);
+        }, 4000);
+      }
+      stepInhale();
+    });
+  }
 })();

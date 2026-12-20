@@ -1,0 +1,73 @@
+{
+  "type": "state_machine",
+  "title": "安全依恋的双向引擎：从安全基地出发探索，遇挫回安全港充电",
+  "subtitle": "John Bowlby & Mary Ainsworth 依恋循环：背后有一座不移位的港湾，孩子才敢走得更远",
+  "badge": "依恋循环",
+  "row_height": 175,
+  "states": [
+    {
+      "id": "base",
+      "label": "1 · 充满电的安全基地",
+      "sub": "妈妈在身边稳稳守候，想想心里踏实：世界安全，我可以放心玩",
+      "row": 0,
+      "col": 0,
+      "tone": "amber"
+    },
+    {
+      "id": "explore",
+      "label": "2 · 迈步出发去探索",
+      "sub": "松开妈妈手去玩滑梯、交朋友、搭积木，回头确认妈妈还在",
+      "row": 0,
+      "col": 1,
+      "tone": "blue"
+    },
+    {
+      "id": "haven",
+      "label": "3 · 遇挫回安全港充电",
+      "sub": "摔疼、害怕或想家时扑回怀里，妈妈不催不嘲笑，稳稳抱紧接住",
+      "row": 1,
+      "col": 1,
+      "tone": "coral"
+    },
+    {
+      "id": "recharged",
+      "label": "4 · 攒足底气再出发",
+      "sub": "眼泪擦干、心跳平稳，内心刻下信念：妈妈会一直如约接住我",
+      "row": 1,
+      "col": 0,
+      "tone": "green"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "base",
+      "to": "explore",
+      "label": "安全油箱满格，好奇心上线",
+      "tone": "blue"
+    },
+    {
+      "from": "explore",
+      "to": "haven",
+      "label": "遇到陌生、疲惫或小挫折",
+      "tone": "coral"
+    },
+    {
+      "from": "haven",
+      "to": "recharged",
+      "label": "温柔拥抱 + 命名感受 + 如约回应",
+      "tone": "green"
+    },
+    {
+      "from": "recharged",
+      "to": "base",
+      "label": "信任加深，探索半径越来越大",
+      "tone": "amber"
+    }
+  ],
+  "guards": [
+    "绝不趁孩子分神悄悄溜走：一次偷溜会让她接下来几周死盯脚跟、不敢专心玩",
+    "告别短而坚定（30 秒内完成）：妈妈越反复折返流泪，孩子越确信新环境有危险",
+    "退行黏人是省电保护：刚入园出现要抱抱、尿裤子，先温柔承接再慢慢找回节奏"
+  ],
+  "guards_title": "守护安全基地的三条护栏"
+}

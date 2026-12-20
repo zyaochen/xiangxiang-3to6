@@ -1,0 +1,62 @@
+{
+  "type": "decision_tree",
+  "title": "想想一画歪就撕纸、一输就大哭？妈妈的成长型思维引导路径",
+  "subtitle": "Carol Dweck 成长型思维实战：不替她修完美、不空夸「你最聪明」，用四步把挫败变成底气",
+  "badge": "抗挫力引导",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "想想画歪耳朵 / 拼图卡住，举起纸想撕掉大哭「我画得太丑了！」",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "先看当下状态：眼泪狂掉、大脑已翻盖？",
+      "tone": "coral"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "情绪稍缓，但缩在角落喊「我不会，妈妈帮我画！」？",
+      "tone": "blue"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "第一步：温柔拦住撕纸 + 共情落差感",
+      "detail": "轻按小手抱住她：「你心里想画圆圆的兔耳朵，笔滑歪了你好懊恼对不对？我们先歇一分钟。」",
+      "tone": "green"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "第二步：递上魔法词「Yet（暂时还没学会）」",
+      "detail": "「不是你不会画，是你现在暂时还没学会画弯弯的耳朵，大脑小肌肉多练两次就变强！」",
+      "tone": "green"
+    },
+    {
+      "id": "r3",
+      "kind": "recommend",
+      "label": "第三步：小台阶拆解 + 把画歪变新创意",
+      "detail": "问「要不要把歪线条变成小兔子的蝴蝶结，还是换张纸先只练画半个圆弧？」绝不抢笔代画",
+      "tone": "teal"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "避坑：抢笔重画 / 夸「你最聪明，歪一点没关系」",
+      "detail": "代画传递「你做不好」，敷衍安慰让完美主义更怕下次暴露不完美",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "情绪正沸腾", "tone": "coral"},
+    {"from": "q1", "to": "q3", "label": "想放弃求代劳", "tone": "blue"},
+    {"from": "q2", "to": "r1", "label": "先接感受不讲理", "tone": "green"},
+    {"from": "q3", "to": "r2", "label": "改写固定标签", "tone": "green"},
+    {"from": "r2", "to": "r3", "label": "搭小台阶再试", "tone": "teal"},
+    {"from": "q1", "to": "a1", "label": "常见好心陷阱", "tone": "red"}
+  ]
+}

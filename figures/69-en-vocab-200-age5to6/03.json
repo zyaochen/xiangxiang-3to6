@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "5–6 岁玩中学 200 词 + 100 视觉词：幼小衔接三招趣玩",
+  "subtitle": "用绘本寻词、四步编故事和反义词擂台，把词库彻底变成阅读与表达力",
+  "badge": "5–6岁玩词三招",
+  "cards": [
+    {
+      "title": "视觉词荧光寻宝赛",
+      "age": "5–6 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "一本初级英文绘本、透明贴纸或小指偶",
+      "play": "每晚挑 3 个视觉词（如 the / said / because），翻绘本看谁先找到并整句读出，贴一颗小星。",
+      "relay": "妈妈念目标视觉词 · 爸爸负责计时和夸张惊呼"
+    },
+    {
+      "title": "四步接龙童话剧场",
+      "age": "5–6 岁",
+      "tone": "purple",
+      "icon": "music",
+      "props": "4 张手写连词卡：First / Next / Then / Finally",
+      "play": "每人抽一张卡，用城堡、哪吒或火箭词各接一句英文故事，最后拼成一部睡前微电影。",
+      "relay": "妈妈用 First 开场 · 爸爸在 Then 里制造搞笑转折"
+    },
+    {
+      "title": "反义词与科普快问快答",
+      "age": "5–6 岁",
+      "tone": "green",
+      "icon": "clock",
+      "props": "一块磁铁、一杯水、树叶、硬币",
+      "play": "一边做浮沉/磁铁小实验一边抢答反义词：Float or sink? Bright or dark? Same or different?",
+      "relay": "爸爸当实验助手 · 妈妈引导想想用 Because 解释原因"
+    }
+  ],
+  "pocket_phrase": "First... Next... Finally! / Float or sink? / I wonder why! / Let's celebrate together!"
+}

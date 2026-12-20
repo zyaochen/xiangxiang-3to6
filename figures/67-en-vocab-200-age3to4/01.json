@@ -1,0 +1,56 @@
+{
+  "type": "matrix_diff",
+  "title": "3–4 岁核心 200 词（W001–W200）：八大词群生活分布图",
+  "subtitle": "每组 25 词紧贴吃喝玩睡，妈妈每天只抓 3–5 词在真实动作里自然复现",
+  "badge": "3–4岁词库全景",
+  "name_col_title": "双词群组合",
+  "name_col_width": 148,
+  "columns": [
+    "对应词群与编号",
+    "高频抓手词代表",
+    "最佳生活复现场"
+  ],
+  "rows": [
+    {
+      "name": "身体 × 家人礼貌",
+      "subtitle": "W001–W050（50词）",
+      "tone": "coral",
+      "cells": [
+        "1.身体五官 + 2.家人与礼貌称呼",
+        "head / eye / tummy / mom / please / hug",
+        "早安抱抱、洗澡指五官、绘本认角色"
+      ]
+    },
+    {
+      "name": "颜色 × 数字多少",
+      "subtitle": "W051–W100（50词）",
+      "tone": "amber",
+      "cells": [
+        "3.颜色与形状 + 4.数字1–20与多少",
+        "red / star / big / one–twenty / more / half",
+        "挑袜子选发夹、爬楼梯数数、分草莓"
+      ]
+    },
+    {
+      "name": "餐桌 × 萌宠动物",
+      "subtitle": "W101–W150（50词）",
+      "tone": "green",
+      "cells": [
+        "5.食物与水果 + 6.萌宠与农场动物",
+        "apple / milk / spoon / cat / duck / panda",
+        "一日三餐摆餐具、动物园散步学叫声"
+      ]
+    },
+    {
+      "name": "衣居 × 高频动作",
+      "subtitle": "W151–W200（50词）",
+      "tone": "blue",
+      "cells": [
+        "7.衣物与家居 + 8.全身TPR小动作",
+        "hat / shoe / blanket / jump / clap / wash",
+        "穿衣出门、睡前收拾、客厅动作指令"
+      ]
+    }
+  ],
+  "note": "3–4 岁绝不默写拼读，只要想想听到单词能指出来、做出动作或笑着蹦出词来，就是 100 分过关。"
+}

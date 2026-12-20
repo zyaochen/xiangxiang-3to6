@@ -21,13 +21,14 @@
       </div>
     </header>
 
-    <nav class="tab-bar" role="tablist" aria-label="六大亲子互动玩法">
+    <nav class="tab-bar" role="tablist" aria-label="七大亲子互动玩法">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="library">📚 82 故事点播台</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 魔法双语词卡</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 哪吒法宝数感屋</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 睡前故事骰子机</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 今日运动大转盘</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="stars">⭐ 想想成长星星墙</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 双语词卡</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感屋</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="emotion">💚 情绪安全岛</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 故事骰子机</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 运动大转盘</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="stars">⭐ 成长星星墙</button>
     </nav>
 
     <main class="stage">
@@ -45,19 +46,32 @@
         <div id="story-list" class="story-grid"></div>
       </section>
 
-      <!-- 1. 魔法双语词卡 -->
+      <!-- 1. 600 核心双语词卡与听音闯关 -->
       <section id="tab-words" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>魔法双语词卡（点击听英语发音）</h2>
-            <p>不要求背诵，点开听两遍、做个动作笑一笑，英语就会悄悄住进耳朵里。</p>
+            <h2>3–6 岁英语 600 核心词卡 &amp; 听音找词小闯关</h2>
+            <p>同步全书 STAR-67 ~ 69 全部 600 个分级高频词：点卡片听慢速发音与生活例句，或切到「听音找词」玩 3 分钟小游戏。</p>
           </div>
-          <label class="slow-toggle">
-            <input type="checkbox" id="chk-slow-speech" checked />
-            <span>3 岁宝宝慢速朗读</span>
-          </label>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <button id="btn-word-quiz-toggle" class="secondary-btn" type="button">👂 听音找词小闯关</button>
+            <label class="slow-toggle">
+              <input type="checkbox" id="chk-slow-speech" checked />
+              <span>3 岁慢速朗读</span>
+            </label>
+          </div>
         </div>
+        <div id="word-tiers" class="chip-row"></div>
         <div id="word-cats" class="chip-row"></div>
+        <div id="word-quiz-box" class="sketch-card math-board" hidden>
+          <p id="wq-prompt" class="math-question">点一下喇叭听英文，帮想想找出正确的词卡吧！</p>
+          <div style="margin-bottom:0.9rem;">
+            <button id="btn-wq-replay" class="primary-btn" type="button">🔊 再听一遍发音</button>
+          </div>
+          <div id="wq-options" class="math-options"></div>
+          <div id="wq-feedback" class="feedback-line" aria-live="polite"></div>
+          <button id="btn-wq-next" class="secondary-btn" type="button">✨ 下一题</button>
+        </div>
         <div id="word-grid" class="word-grid"></div>
       </section>
 
@@ -65,15 +79,17 @@
       <section id="tab-math" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>哪吒法宝数感屋（看见数字的脾气）</h2>
-            <p>按想想的年龄切换玩法：3–4 岁手口点数，4–5 岁十格阵凑十，5–6 岁十二生肖认时钟。</p>
+            <h2>新加坡 CPA 法宝数感屋（6 大交互训练台）</h2>
+            <p>从 3 岁手口点数到 6 岁 20 以内双十格阵凑十、天平等量代换、规律暗号与生肖认时钟，不靠掰手指看懂算理。</p>
           </div>
           <div class="score-badge">今日已收集法宝：<strong id="math-streak">0</strong></div>
         </div>
         <div class="chip-row" id="math-modes">
           <button class="chip active" data-mode="count">3–4 岁 · 莲花池点数</button>
-          <button class="chip" data-mode="tenframe">4–5 岁 · 女娲五彩石凑十</button>
+          <button class="chip" data-mode="tenframe">4–5 岁 · 十格阵凑十</button>
+          <button class="chip" data-mode="make20">5–6 岁 · 20 以内凑十法</button>
           <button class="chip" data-mode="pattern">4.5–5.5 岁 · 大圣规律暗号</button>
+          <button class="chip" data-mode="balance">5–6 岁 · 天平等量代换</button>
           <button class="chip" data-mode="clock">5–6 岁 · 生肖认时钟</button>
         </div>
         <div class="sketch-card math-board">
@@ -82,6 +98,26 @@
           <div id="math-options" class="math-options"></div>
           <div id="math-feedback" class="feedback-line" aria-live="polite"></div>
           <button id="btn-math-next" class="primary-btn" type="button">✨ 下一道法宝题</button>
+        </div>
+      </section>
+
+      <!-- 2.5 想想情绪安全岛（幼儿心理健康） -->
+      <section id="tab-emotion" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>想想的情绪温度计与冷静安全岛</h2>
+            <p>生气、害怕或委屈时先不讲道理：请想想点一点「现在心里像哪只小怪兽」，妈妈跟着屏幕一起吹泡泡降温。</p>
+          </div>
+          <a class="secondary-btn" style="text-decoration:none;" href="../62-psy-emotion-regulation/">📖 读幼儿心理健康卷 →</a>
+        </div>
+        <div id="emotion-grid" class="chip-row"></div>
+        <div class="pe-layout">
+          <div class="sketch-card" id="emotion-card"></div>
+          <div class="sketch-card pe-timer-box">
+            <div class="breath-circle" id="breath-circle">吹泡泡</div>
+            <p class="timer-hint" id="breath-hint">点下面按钮，陪想想一起做 3 轮「闻花香 4 秒 → 吹雪花 4 秒」</p>
+            <button id="btn-breath-start" class="primary-btn" type="button">🫧 开始吹泡泡深呼吸</button>
+          </div>
         </div>
       </section>
 
@@ -161,6 +197,7 @@
     </footer>
   </div>
   <script src="stories.js"></script>
+  <script src="vocab.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

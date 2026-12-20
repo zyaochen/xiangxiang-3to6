@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "4–5 岁玩中学 200 词：把天气、方位和情绪演成小剧场",
+  "subtitle": "边散步边侦探破案，让形容词、动词和介词长进日常对话里",
+  "badge": "4–5岁玩词三招",
+  "cards": [
+    {
+      "title": "兔警官方位捉迷藏",
+      "age": "4–5 岁",
+      "tone": "blue",
+      "icon": "star",
+      "props": "一只小玩偶、沙发、桌子、书包",
+      "play": "轮流藏玩偶并给英文线索：It's under the chair / behind the sofa，用介词破案得分。",
+      "relay": "爸爸藏玩偶给谜面 · 妈妈陪想想大声复述方位"
+    },
+    {
+      "title": "厨房蒙眼尝滋味",
+      "age": "4–5 岁",
+      "tone": "coral",
+      "icon": "puzzle",
+      "props": "番茄/胡萝卜/柠檬/酸奶/饼干各一小口",
+      "play": "闭眼尝一小口，喊出食材和味道词：Crunchy carrot! Sour lemon! Sweet yogurt!",
+      "relay": "妈妈切小块递到嘴边 · 爸爸做夸张酸甜表情"
+    },
+    {
+      "title": "情绪天气播报员",
+      "age": "4–5 岁",
+      "tone": "purple",
+      "icon": "music",
+      "props": "一面镜子或一张天气情绪简笔画",
+      "play": "早晚对着镜子播报天气和心情：Today is windy, and I feel excited and brave!",
+      "relay": "妈妈先播报自己的心情 · 爸爸当观众鼓掌采访"
+    }
+  ],
+  "pocket_phrase": "Under the chair! / Sweet and crunchy! / I feel proud! / Let's share and help!"
+}

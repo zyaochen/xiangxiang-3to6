@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "小帐篷里的“摸一摸猜词派对”",
+  "subtitle": "STAR-67 玩词情景：和小熊布丁一起听英语指五官、分苹果、拍手跳",
+  "badge": "3–4岁玩词手绘",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "爸爸妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈",
+      "text": "Touch Pudding's nose! Now give him a red apple!",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "Nose! Apple! One, two, three—jump!",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "今晚钻进小帐篷，请想想当小老师，给小熊布丁点名 5 个身体和水果单词吧！",
+  "english_egg": "Touch your nose! / Red apple! / Clap and jump! / Hug, please!"
+}

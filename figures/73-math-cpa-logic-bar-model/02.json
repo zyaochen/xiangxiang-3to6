@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "云端仙山的石秤与积木条：想想、小悟空与女娲破应用题",
+  "subtitle": "天平两边等量换桃子，积木长条排齐比高低，复杂文字题一眼变简单图画",
+  "badge": "CPA 建模情境",
+  "backdrop": "cloud_mountain",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "wukong", "label": "小悟空"},
+    {"kind": "nuwa", "label": "女娲姐姐"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小悟空",
+      "text": "1 颗大西瓜换 2 颗菠萝，1 颗菠萝换 3 颗仙桃！把每个菠萝都变身，大西瓜就能换 6 颗仙桃！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "女娲姐姐",
+      "text": "排队题也别急！把想想画在中间，前面点 3 个点、后面点 4 个点，千万别把自己算丢啦！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小悟空有 10 颗桃子，想想有 6 颗桃子，把两根积木条左端对齐，小悟空给想想几颗，两人就一样多啦？",
+  "english_egg": "Line them up, compare the gap, move half over — fair and flat!（对齐比差，搬走一半就一样平！）"
+}

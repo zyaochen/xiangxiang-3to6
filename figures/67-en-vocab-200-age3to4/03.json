@@ -1,0 +1,36 @@
+{
+  "type": "activity_cards",
+  "title": "3–4 岁玩中学 200 词：客厅零成本三招复现游戏",
+  "subtitle": "用动作、手电筒和水果盘替代单词卡，笑声越多记得越牢",
+  "badge": "3–4岁玩词三招",
+  "cards": [
+    {
+      "title": "布丁小熊指挥官",
+      "age": "3–4 岁",
+      "tone": "coral",
+      "icon": "star",
+      "props": "一只毛绒小熊、客厅软垫",
+      "play": "妈妈替小熊发令 Touch ear / Jump / Clap，想想照做，下一轮换成想想给爸妈发令。",
+      "relay": "妈妈替玩偶配童声 · 爸爸夸张慢动作配合"
+    },
+    {
+      "title": "神秘口袋摸一摸",
+      "age": "3–4 岁",
+      "tone": "amber",
+      "icon": "puzzle",
+      "props": "一只布袋、苹果/勺子/小袜子/积木",
+      "play": "不许偷看，小手伸进袋子摸轮廓猜英文：Is it an apple? 猜对立刻拍手欢呼。",
+      "relay": "爸爸悄悄换道具 · 妈妈给颜色和形状提示"
+    },
+    {
+      "title": "关灯手电筒寻宝",
+      "age": "3–4 岁",
+      "tone": "blue",
+      "icon": "music",
+      "props": "一支小手电筒、房间里的日常物品",
+      "play": "拉上窗帘，妈妈喊 Find the blue pillow / red cup，想想用手电筒光柱照出来大声喊词。",
+      "relay": "妈妈念词调节奏 · 爸爸负责开灯颁奖抱抱"
+    }
+  ],
+  "pocket_phrase": "Touch your nose! / What color is it? / One, two, three—jump! / More apple, please!"
+}

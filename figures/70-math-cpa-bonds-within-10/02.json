@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "荷花池畔的十格莲蓬阵：想想、小哪吒与女娲分彩石",
+  "subtitle": "把 2 到 10 的分合藏进莲蓬小洞里，藏起几颗彩石，一眼就能猜出另一半",
+  "badge": "CPA 情境示范",
+  "backdrop": "lotus_pond",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "nezha", "label": "小哪吒"},
+    {"kind": "nuwa", "label": "女娲姐姐"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "这朵莲蓬一共 10 个洞，我放了 7 颗红莲子，想想快看还空着几个小座位？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "女娲姐姐",
+      "text": "上排 5 颗坐满啦，下排坐了 2 颗，右边空着 3 格，7 和 3 就是好朋友！",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果小哪吒用荷叶盖住莲蓬里的 4 颗五彩石，外面露出 6 颗，想想怎么不用数手指就猜出来呢？",
+  "english_egg": "Five on top and three below, eight and two make ten, let's go!（上五下三是八颗，八和二凑十真快活！）"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "彩虹森林的守护盾牌：《我的身体我做主》",
+  "subtitle": "温和坚定的安全启蒙：礼貌挥手代替勉强抱抱，坏秘密要立刻告诉信任的大人",
+  "badge": "身体边界手绘场景",
+  "backdrop": "rainbow_forest",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mulan", "label": "花木兰"},
+    {"kind": "rabbit_detective", "label": "兔警官跳跳"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "花木兰",
+      "text": "小勇士记得哦：背心和裤衩遮住的地方是隐私小城堡，只有自己能做主！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "兔警官跳跳",
+      "text": "要是谁让你不舒服、还叫你别告诉妈妈，立刻大声说不、马上跑开、告诉信任的大人！",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "想想见到不太熟的客人时，不想被抱抱，可以用哪三种有礼貌的小动作打招呼呀？",
+  "english_egg": "My body belongs to me! No, stop, run, and tell Mom!（我的身体我做主！大声说不、跑开、告诉妈妈！）"
+}

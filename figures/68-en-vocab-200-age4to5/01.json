@@ -1,0 +1,40 @@
+{
+  "type": "evolution_chain",
+  "title": "4–5 岁词汇大跃迁：从单个名词升级到“形容词+动词+方位”造句",
+  "subtitle": "W201–W400 补齐天气、情绪、进阶动词与介词，让想想开始说完整画面",
+  "badge": "4–5岁造句跃迁",
+  "steps": [
+    {
+      "era": "第 1 阶 · 3–4 岁底座（W001–W200）",
+      "title": "指物蹦名词 + 基础小动作",
+      "problem": "只会喊 Dog! Apple! Jump!，还说不清小狗在哪里、是什么心情",
+      "breakthrough": "积累 200 个身边的吃穿玩名词，建立声音到实物的直觉反射",
+      "new_pain": "绘本剧情变丰富，需要天气、情绪和细节词来描述画面",
+      "tone": "amber"
+    },
+    {
+      "era": "第 2 阶 · 4–5 岁扩容（W201–W350）",
+      "title": "自然天气 + 滋味情绪 + 丰富动词",
+      "problem": "想表达“开心的小狐狸在雨天吃脆胡萝卜”却卡在形容词与动词",
+      "breakthrough": "引入 rainy / crunchy / brave / climb / share 等 150 个描写与行动词",
+      "new_pain": "有了角色和动作，还缺把人和物精准放进空间的“方位胶水”",
+      "tone": "coral"
+    },
+    {
+      "era": "第 3 阶 · 4.5–5 岁组装（W351–W400）",
+      "title": "方位介词 + 对比词 + 校园日用组装整句",
+      "problem": "单个词记了不少，但遇到捉迷藏和看图说话仍停留在蹦词",
+      "breakthrough": "用 under / behind / fast / quiet + backpack 串出 The shy fox hides behind the tall tree!",
+      "new_pain": "自然衔接 5–6 岁童话科普词、连接词与 100 高频视觉词",
+      "tone": "green"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "2+1 扩句魔法公式",
+      "text": "想想每蹦出一个名词（如 fox），妈妈笑着加 1 个形容词或方位词接住：Yes, a clever fox under the tree!",
+      "tone": "blue"
+    }
+  ],
+  "note": "4–5 岁是形容词和介词爆发期：把两个已知词和一个新词拼成短语，比孤立背 10 个生词管用五倍。"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "story_scene",
+  "title": "月宫灯下的温柔约定：《足够好的妈妈》",
+  "subtitle": "孩子最需要的不是滴水不漏的满分超人，而是会累、会修复、把爱稳稳接住的真实爸妈",
+  "badge": "家庭气候手绘场景",
+  "backdrop": "moon_palace",
+  "characters": [
+    {"kind": "xiangxiang", "label": "想想"},
+    {"kind": "mom_dad", "label": "妈妈和爸爸"},
+    {"kind": "change", "label": "嫦娥姐姐"}
+  ],
+  "bubbles": [
+    {
+      "speaker": "嫦娥姐姐",
+      "text": "月光有时圆有时弯，一样照亮回家的路；妈妈偶尔累了歇一歇，爱一点也没少呀！",
+      "tone": "purple"
+    },
+    {
+      "speaker": "妈妈和爸爸",
+      "text": "刚才爸爸妈妈商量事情声音大了点，现在已经和好啦，我们永远是最爱想想的一家人！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "如果妈妈今天电量只剩一格、想靠在沙发上闭眼歇五分钟，想想可以给妈妈送上一份什么小小的充电礼物呀？",
+  "english_egg": "Good enough is more than enough. We fix it with love!（足够好就已经很棒，我们用爱把裂痕修好！）"
+}

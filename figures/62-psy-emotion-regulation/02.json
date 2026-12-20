@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "想想的冷静安全岛：不是惩罚角，而是心灵充电屋",
+  "subtitle": "STAR-62 情绪调节手绘：在柔软的冰雪安全岛上，小火龙学会先深呼吸合上大脑盖子，再说出心里话",
+  "badge": "冷静安全岛",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_dragon",
+      "label": "小火龙"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "冰雪小公主",
+      "text": "大脑盖子翻开时别硬撑，来冷静岛坐坐！我们一起吹三片慢悠悠的雪花呼吸吧。",
+      "tone": "blue"
+    },
+    {
+      "speaker": "小火龙",
+      "text": "呼——我抱紧软靠垫拍拍肩膀，胸口的小火苗凉下来啦，现在我能好好说啦！",
+      "tone": "coral"
+    }
+  ],
+  "story_prompt": "当想想的大脑盖子快要翻开时，在咱家的冷静安全岛里，你最想先抱哪一件软软的小道具呀？",
+  "english_egg": "Let's visit our calm island. / Breathe in, blow a snowflake!"
+}

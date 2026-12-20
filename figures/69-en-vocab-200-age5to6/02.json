@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "title": "冰雪城堡的英文神话剧场",
+  "subtitle": "STAR-69 玩词情景：冰雪小公主、小哪吒和马良陪想想用连接词讲自己的双语冒险",
+  "badge": "5–6岁玩词手绘",
+  "backdrop": "snow_castle",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "nezha",
+      "label": "小哪吒"
+    },
+    {
+      "kind": "maliang",
+      "label": "马良"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "小哪吒",
+      "text": "First, I spin my fire wheel! Then we find the crystal lantern!",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "Because we work together, our magic wish will come true!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "请想想用 First... Next... Finally... 编一段冰雪小公主、小哪吒和马良一起去宝岛寻宝的小故事吧！",
+  "english_egg": "First, next, finally! / Because we share! / Imagine a magic castle!"
+}

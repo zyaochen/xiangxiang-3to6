@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "title": "手心里的爱心按钮：妈妈走了也会如约回来",
+  "subtitle": "STAR-61 家庭安全基地手绘：把无形的思念藏进手心爱心，让每一次告别都有稳稳的寄托",
+  "badge": "安全依恋插画",
+  "backdrop": "cozy_tent",
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom_dad",
+      "label": "妈妈爸爸"
+    },
+    {
+      "kind": "bear_pudding",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "妈妈",
+      "text": "我在你手心画一颗暖暖的小爱心，想妈妈时按一按，下午吃完香蕉点心我准时来接你！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想",
+      "text": "嗯！我把爱心攥紧啦，小熊布丁也在家里帮我守着，等妈妈回来我们再抱满十秒！",
+      "tone": "amber"
+    }
+  ],
+  "story_prompt": "如果想想在幼儿园突然有点想妈妈，按下手心里的小爱心按钮时，脑海里会浮现妈妈什么模样呀？",
+  "english_egg": "Mommy always comes back. / Press the little heart!"
+}
