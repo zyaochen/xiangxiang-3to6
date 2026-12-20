@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《仰望星空时，爸爸就在心里发光》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "savanna_sunset",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "lion_cub",
+      "label": "小狮王辛巴宝"
+    },
+    {
+      "kind": "dad",
+      "label": "星光爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "爸爸出发前是不是留给你一个星空秘密？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小狮王辛巴宝",
+      "text": "Tonight, Papa Lion had to travel across the vall!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果哪天爸爸或妈妈加班晚回家、或者出差去别的城市？",
+  "english_egg": "Same bright stars, same warm love!"
+}

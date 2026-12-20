@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《火山妈妈脱下红披风》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "tropical_island",
+  "props": [
+    "bubbles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "ocean_girl",
+      "label": "椰岛莫娜"
+    },
+    {
+      "kind": "mermaid",
+      "label": "海洋浪花"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "它不是坏怪兽，",
+      "tone": "coral"
+    },
+    {
+      "speaker": "椰岛莫娜",
+      "text": "At the edge of the bay stood a grumbling volcano!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "当你心里气鼓鼓、像小火山一样想大喊的时候，其实是不是特别希望爸爸妈妈蹲下来轻轻抱抱你呀？",
+  "english_egg": "Soft song, gentle hug, little volcano cools right down.（!"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《踩到自己大耳朵的小象朵朵》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "小老鼠"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哈哈，怎么有人长着这么大的耳朵呀！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "At the Starlight Circus meadow lived a chubby ba!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果班里或游乐场里有小朋友长得跟别人不太一样，我们应该笑话他？",
+  "english_egg": "Different is special, special is bright!"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《漂浮在湖面上的千盏星星天灯》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "小画师佩佩"
+    },
+    {
+      "kind": "little_fox",
+      "label": "变色龙豆豆"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "千盏星星天灯节",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小画师佩佩",
+      "text": "At last came the magical night of the Floating S!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果此刻我们也在小木船上放飞一盏亮晶晶的天灯，你想在上面画什么、许一个什么小愿望呀？",
+  "english_egg": "Shine bright, little lantern, love lights up our night!"
+}

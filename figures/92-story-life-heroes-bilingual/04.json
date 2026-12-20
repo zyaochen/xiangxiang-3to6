@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《高铁小桌板上的奇迹小布袋》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语生活 · 第一幕",
+  "backdrop": "animal_town",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "妈妈，还要好久才到呀，好无聊哦……",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "Whoosh went the sleek white high-speed train!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "坐火车或者坐汽车时，窗外飞快跑过去的大桥、白云、小山洞和红屋顶？",
+  "english_egg": "Look out the window, laugh and play!"
+}

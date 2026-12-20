@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《把玩具送回星星小床的晚安巡逻》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 守护时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "一起走近看清影子 + 和家具说晚安",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "Moonlight poured gently through the window. Ther!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今晚关灯前，想想想不想和妈妈一起手拉手，跟房间里的小椅子、小外套和小玩偶都挥挥手说一声G？",
+  "english_egg": "Safe and warm, cozy and tight!"
+}

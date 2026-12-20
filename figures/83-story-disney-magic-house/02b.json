@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《力气姐姐偷偷卸下的大石头》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "今天妈妈有点累，需要想想帮我递一下拖鞋",
+      "tone": "amber"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "From that day on, whenever she felt tired!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "哪怕是力气最大的超人或者大人，累了的时候可不可以放下重东西、歇五分钟再继续呀？",
+  "english_egg": "Even heroes rest! It is okay to ask for help.（小英雄也要休息!"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《把高塔画成彩虹森林的小画师》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "小画师佩佩"
+    },
+    {
+      "kind": "little_fox",
+      "label": "变色龙豆豆"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "既然窗外下着雨，那我们就在屋里画一个永远天晴的彩虹游乐场吧！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小画师佩佩",
+      "text": "Deep in the woods stood a tall round tower where!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果今天送你一整面可以随便画的魔法墙壁，你最想在上面先画一只小动物？",
+  "english_egg": "Red, yellow, blue and bright!"
+}

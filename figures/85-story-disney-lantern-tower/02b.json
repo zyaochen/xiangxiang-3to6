@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《脚丫第一次踩到软绵绵的青草》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 天灯时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "小画师佩佩"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "谢谢你陪我迈出第一步，明天的世界肯定还有好多惊喜！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小画师佩佩",
+      "text": "Back in her cozy bed, Peipei smiled at Xiangxian!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想第一次去新游乐场或者第一次认识新朋友时，肚子里有没有飞过既兴奋又紧张的小蝴蝶呀？",
+  "english_egg": "One tiny step, brave and new!"
+}

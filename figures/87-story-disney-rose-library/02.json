@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《不要只看毛茸茸的皱眉头》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rose_castle",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "teacup",
+      "label": "小茶杯叮叮"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "大熊伯爵"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "大家别害怕，大熊伯爵的声音虽然像大鼓！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小茶杯叮叮",
+      "text": "After a warm sun-shower!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "我们交朋友的时候，是看他长得好不好看、声音大不大？",
+  "english_egg": "Look with your heart, kind and true!"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《举着小盾牌的紫色卫士怕怕》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语情绪 · 拥抱时刻",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "谢谢你的怕怕小卫士提醒我们检查安全，我们一起先看一看！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "At bedtime, all four little helpers put on their!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "原来害怕并不是胆小鬼，而是提醒我们先看清楚安不安全的小卫士！",
+  "english_egg": "Check it safe, breathe it slow!"
+}

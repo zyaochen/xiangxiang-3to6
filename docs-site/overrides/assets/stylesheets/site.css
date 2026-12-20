@@ -248,6 +248,57 @@
   font-size: 0.82rem;
   font-weight: 700;
 }
+.pg-hero-btn-print {
+  background: var(--site-mark);
+  color: #78350f;
+  border: 1.5px solid #d97706;
+}
+[data-md-color-scheme="slate"] .pg-hero-btn-print {
+  color: #fde68a;
+  border-color: #b45309;
+}
+
+/* Prominent per-chapter A4 print action bar */
+.site-a4-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: -0.35rem 0 1.25rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: var(--site-story-bg);
+  border: 1.5px dashed var(--site-story-border);
+  font-size: 0.8rem;
+  color: var(--site-muted);
+}
+.site-a4-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.site-a4-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  border: 1.6px solid var(--site-accent);
+  background: var(--site-accent);
+  color: #ffffff !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none !important;
+  font-family: inherit;
+}
+.site-a4-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.site-a4-btn-ghost {
+  background: var(--site-card);
+  color: var(--site-accent) !important;
+}
 .pg-hero-sub {
   font-size: 0.74rem;
   color: var(--site-muted);
@@ -432,6 +483,7 @@ body {
   .md-footer,
   .md-top,
   .site-read-progress,
+  .site-a4-bar,
   .pg-hero-wrap,
   .headerlink {
     display: none !important;

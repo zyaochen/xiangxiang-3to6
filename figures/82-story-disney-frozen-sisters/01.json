@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《小雪人棉花的夏令营草帽》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "snow_castle",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "永远吹凉风的魔法小雪云",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "In the sparkling snow castle lived a round littl!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果小雪人棉花来到咱们家的夏天，你最想带它去吃冰冰凉的西瓜，还是去公园看绿绿的大树呀？",
+  "english_egg": "Warm hugs and sweet dreams, my little snowflake!"
+}

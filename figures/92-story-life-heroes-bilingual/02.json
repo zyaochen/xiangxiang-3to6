@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《打疫苗的小蚊子骑士勋章》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语生活 · 第一幕",
+  "backdrop": "animal_town",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "保护小身体的盾牌疫苗",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "Tomorrow morning was vaccine shield day at the c!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "打针害怕或者酸酸的时候，可不可以大声哭出来呀？",
+  "english_egg": "One, two, three, blow the breeze!"
+}

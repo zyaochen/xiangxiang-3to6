@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《奶声奶气的第一声小狮吼》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 星空时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "lion_cub",
+      "label": "小狮王辛巴宝"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "爸爸像你这么大的时候，吼出来的声音比你还小！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小狮王辛巴宝",
+      "text": "Snuggled beside Papa Lion at sunset!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "想想现在有哪些事情是以前不会、慢慢练着练着就会啦的小本领呀？",
+  "english_egg": "Little by little, day by day!"
+}

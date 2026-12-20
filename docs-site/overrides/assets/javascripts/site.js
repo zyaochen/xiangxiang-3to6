@@ -59,4 +59,33 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   if (typeof document$ !== "undefined") document$.subscribe(updateProgress);
   updateProgress();
+
+  // Prominent A4 print bar right under H1 on every book chapter page
+  function injectA4PrintBar() {
+    var content = document.querySelector(".md-content__inner.md-typeset");
+    if (!content || content.querySelector(".site-a4-bar")) return;
+    var h1 = content.querySelector("h1");
+    if (!h1) return;
+    var barEl = document.createElement("div");
+    barEl.className = "site-a4-bar";
+    var baseLink = document.querySelector(".pg-announce-cta");
+    var pgHref = baseLink ? baseLink.getAttribute("href") : "playground/";
+    var printCenterHref = pgHref.replace(/#.*$/, "") + "#print";
+    barEl.innerHTML =
+      '<span>🖨️ <strong>无屏纸质共读</strong>：本页已专门做好 A4 打印排版，可干净印出文字与手绘插画</span>' +
+      '<span class="site-a4-actions">' +
+      '<button type="button" class="site-a4-btn" id="site-btn-print-page">🖨️ 一键打印本页 A4</button>' +
+      '<a class="site-a4-btn site-a4-btn-ghost" href="' + printCenterHref + '">✂️ 去打印本周纸卡/十格阵</a>' +
+      "</span>";
+    h1.insertAdjacentElement("afterend", barEl);
+    var btn = barEl.querySelector("#site-btn-print-page");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
+  injectA4PrintBar();
+  if (typeof document$ !== "undefined") document$.subscribe(injectA4PrintBar);
 })();

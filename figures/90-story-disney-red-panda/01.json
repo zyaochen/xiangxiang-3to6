@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《砰！变身毛茸茸大红熊猫啦》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "完啦完啦，我又变身大怪兽了，妈妈肯定要生气啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "Little Meimei had the funniest magic secret: whe!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "当你心里着急得快要变身大红熊猫时，小身体最先哪里会发热呀？",
+  "english_egg": "Breathe in slow, let the rush go!"
+}

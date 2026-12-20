@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《象妈妈长鼻子的摇篮秋千》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "小老鼠"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "象妈妈摇篮秋千",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "After a busy day soaring through the clouds!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "现在妈妈也把胳膊变成象妈妈摇篮秋千轻轻抱住你，你想听妈妈数几下摇一摇进入梦乡呀？",
+  "english_egg": "Baby mine, don't you cry, Mama's love holds you high.（小宝!"
+}

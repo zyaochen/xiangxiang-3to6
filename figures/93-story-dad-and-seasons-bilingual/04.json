@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《冬至九九红梅花与暖暖汤圆夜》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语暖心 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "一颗白玉汤圆、两颗太阳汤圆，咕嘟咕嘟浮起来啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "Winter Solstice arrived—the longest cozy night o!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "今晚窗外虽然有点冷，可是家里有暖暖的汤圆、亮晶晶的故事书和爱你的爸爸妈妈？",
+  "english_egg": "Nine red blossoms, snow falls white!"
+}

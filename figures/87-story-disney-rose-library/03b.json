@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《叮叮当当的睡前茶杯圆舞曲》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 书香时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "teacup",
+      "label": "小茶杯叮叮"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哇，连一首歌都还没唱完，整个客厅就已经亮闪闪啦！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小茶杯叮叮",
+      "text": "Under the moonlight, the magic rose gently folde!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今晚听完故事前，我们明天要不要也在家里放一首茶杯圆舞曲，把小熊和积木跳着舞送回小床呀？",
+  "english_egg": "One, two, three, tidy and bright!"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《踩到自己大耳朵的小象朵朵》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 飞翔时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安啦，明天继续一起冒险！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "Duoduo sprayed a sparkling fountain from his tru!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果班里或游乐场里有小朋友长得跟别人不太一样，我们应该笑话他？",
+  "english_egg": "Different is special, special is bright!"
+}

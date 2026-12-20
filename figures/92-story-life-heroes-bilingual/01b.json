@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《小熊布丁左手心的亲亲魔法》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语生活 · 勇敢时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "dad",
+      "label": "想想爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "妈妈，我的亲亲手心魔法灵验啦！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "When the blue gate opened!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果想想去幼儿园想妈妈了，除了摸摸左手心的亲亲魔法，还可以看看时钟？",
+  "english_egg": "A kiss in your hand, warm and true!"
+}

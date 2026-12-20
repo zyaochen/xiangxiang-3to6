@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《毛茸茸的尾巴也能帮大忙》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语情绪 · 冷静时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安啦，明天继续一起冒险！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "Quiet and gentle, or bold and bright—every singl!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "小女孩是不是既可以安安静静画画看书，也可以大大方方奔跑、大笑、当勇敢的超级小英雄呀？",
+  "english_egg": "Gentle and bold, warm and bright!"
+}

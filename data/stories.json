@@ -1,6 +1,6 @@
 {
   "version": "4.0",
-  "count": 82,
+  "count": 120,
   "stories": [
     {
       "id": "S001",
@@ -8,6 +8,25 @@
       "chapter_slug": "55-story-cozy-home-1",
       "title": "星星月亮的魔法钥匙",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "💛 情绪与勇气",
@@ -172,6 +191,25 @@
       "chapter_slug": "55-story-cozy-home-1",
       "title": "想想的魔法小帐篷",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚"
       ],
@@ -314,6 +352,25 @@
       "chapter_slug": "55-story-cozy-home-1",
       "title": "周末早上不起床的云朵被子",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚"
       ],
@@ -424,9 +481,29 @@
       "chapter_slug": "56-story-en-magic-1",
       "title": "唱歌的彩虹桥",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
-        "🌈 英语与童话"
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
       ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
@@ -579,6 +656,25 @@
       "chapter_slug": "56-story-en-magic-1",
       "title": "冰雪小公主的下午茶",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "《冰雪小公主的下午茶》故事里的魔法英文",
+          "en": "Wash, wash, wash!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话"
       ],
@@ -729,6 +825,25 @@
       "chapter_slug": "56-story-en-magic-1",
       "title": "动物小城的英文暗号",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "《动物小城的英文暗号》故事里的魔法英文",
+          "en": "Let's go together!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🏮 中国神话"
@@ -876,6 +991,25 @@
       "chapter_slug": "57-story-en-read-2",
       "title": "神笔马良的魔法字母树",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "《神笔马良的魔法字母树》故事里的魔法英文",
+          "en": "Good night, little star."
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -1020,6 +1154,25 @@
       "chapter_slug": "57-story-en-read-2",
       "title": "哪吒给雪国讲中国故事",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -1196,6 +1349,25 @@
       "chapter_slug": "57-story-en-read-2",
       "title": "盘古醒来的彩虹天空",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -1360,6 +1532,25 @@
       "chapter_slug": "58-story-math-treasures-1",
       "title": "哪吒莲花池里的三件法宝",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -1516,6 +1707,25 @@
       "chapter_slug": "58-story-math-treasures-1",
       "title": "女娲姐姐的凑十五彩石",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -1660,6 +1870,25 @@
       "chapter_slug": "58-story-math-treasures-1",
       "title": "冰雪城堡的六角水晶花",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -1820,10 +2049,30 @@
       "chapter_slug": "59-story-math-empathy-2",
       "title": "大圣的七十二变规律暗号",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
-        "🏮 中国神话"
+        "🏮 中国神话",
+        "🤸 习惯与运动"
       ],
       "age": "3–6 岁",
       "seed": "成长主线经典",
@@ -1976,6 +2225,25 @@
       "chapter_slug": "59-story-math-empathy-2",
       "title": "十二生肖的时间大转盘",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🏮 中国神话"
@@ -2123,6 +2391,25 @@
       "chapter_slug": "59-story-math-empathy-2",
       "title": "爱喷火的小火龙与冰雪微风",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话"
@@ -2298,6 +2585,25 @@
       "chapter_slug": "60-story-myth-courage",
       "title": "花木兰的勇敢披风与秘密地图",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🌈 英语与童话",
@@ -2458,6 +2764,25 @@
       "chapter_slug": "60-story-myth-courage",
       "title": "月亮船上的中秋星光派对",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -2613,6 +2938,25 @@
       "chapter_slug": "60-story-myth-courage",
       "title": "小美人鱼与龙宫发光图书馆",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -2773,6 +3117,25 @@
       "chapter_slug": "60-story-myth-courage",
       "title": "小哪吒借我一对风火轮",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话",
@@ -2945,6 +3308,25 @@
       "chapter_slug": "61-story-pe-champions",
       "title": "大圣的筋斗云七彩障碍赛",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -3090,6 +3472,25 @@
       "chapter_slug": "61-story-pe-champions",
       "title": "雪花舞鞋与森林小天鹅",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🤸 习惯与运动"
@@ -3225,6 +3626,25 @@
       "chapter_slug": "61-story-pe-champions",
       "title": "大禹和森林小队的治水接力",
       "series": "成长主线经典",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "晚安啦想想，我们一起翻开今晚的故事书！",
+          "en": "Good night, Xiangxiang! Let's open our storybook together!"
+        },
+        {
+          "zh": "深吸一口气，一步一步慢慢来。",
+          "en": "Take a slow breath—step by step, we can do it!"
+        },
+        {
+          "zh": "谢谢你今天这么勇敢又温柔！",
+          "en": "Thank you for being so brave and kind today!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🏮 中国神话",
         "🤸 习惯与运动"
@@ -3348,6 +3768,25 @@
       "chapter_slug": "62-story-snow-castle-1",
       "title": "第一片听得懂悄悄话的雪花",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "轻声说，小雪花，祝你好梦！",
+          "en": "Whisper softly, little snowflake, sweet dreams!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🌈 英语与童话"
@@ -3503,6 +3942,25 @@
       "chapter_slug": "62-story-snow-castle-1",
       "title": "城堡不怕黑的暖黄小夜灯",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "暖暖小夜灯，今晚平安守护我！",
+          "en": "Warm little light, keep me safe tonight!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话"
@@ -3642,6 +4100,25 @@
       "chapter_slug": "62-story-snow-castle-1",
       "title": "飘在半空中的云朵下午茶",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "一个抱抱给妈妈，一个抱抱给爸爸，晚安！",
+          "en": "One hug for Mom, one hug for Dad, good night!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🤸 习惯与运动"
@@ -3781,6 +4258,25 @@
       "chapter_slug": "63-story-snow-castle-2",
       "title": "丢了最后一个音符的冰晶音乐盒",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "仔细听，甜甜的好梦在唱歌呢！",
+          "en": "Listen close, sweet dreams are singing!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话"
@@ -3928,6 +4424,25 @@
       "chapter_slug": "63-story-snow-castle-2",
       "title": "躲在雪松后面不敢打招呼的小鹿",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "挥挥小手，慢慢说你好，祝你好梦！",
+          "en": "Wave your hand, say hello slowly, sweet dreams!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🔢 数感思维",
@@ -4069,6 +4584,25 @@
       "chapter_slug": "63-story-snow-castle-2",
       "title": "雪国大厅里的三句话小演讲",
       "series": "冰雪城堡",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "欢迎来到亮晶晶的冰雪城堡！",
+          "en": "Welcome to the sparkling Snow Castle!"
+        },
+        {
+          "zh": "雪花轻轻落，别怕犯错，再试一次！",
+          "en": "Soft snowflakes fall—mistakes are okay, try again!"
+        },
+        {
+          "zh": "伸出暖暖的小手，我们手拉手！",
+          "en": "Hold my warm hand, let's walk together!"
+        },
+        {
+          "zh": "深呼吸，你真勇敢，晚安！",
+          "en": "Take a deep breath, you are so brave, good night!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🏮 中国神话",
@@ -4213,6 +4747,25 @@
       "chapter_slug": "64-story-animal-town-1",
       "title": "兔警官跳跳的彩色失物招领处",
       "series": "动物小城",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "你好呀，动物小城的好朋友们！",
+          "en": "Hello, friendly neighbors of Animal Town!"
+        },
+        {
+          "zh": "请排队轮流来，礼貌小侦探最棒！",
+          "en": "Wait your turn please—kind detectives are the best!"
+        },
+        {
+          "zh": "我们一起合作，问题马上解决啦！",
+          "en": "Let's work as a team and solve it together!"
+        },
+        {
+          "zh": "分好玩具送它们回家，晚安！",
+          "en": "Sort the toys, send them home, good night!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🤸 习惯与运动"
@@ -4348,6 +4901,25 @@
       "chapter_slug": "64-story-animal-town-1",
       "title": "小熊布丁的蓝莓分享派",
       "series": "动物小城",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "你好呀，动物小城的好朋友们！",
+          "en": "Hello, friendly neighbors of Animal Town!"
+        },
+        {
+          "zh": "请排队轮流来，礼貌小侦探最棒！",
+          "en": "Wait your turn please—kind detectives are the best!"
+        },
+        {
+          "zh": "我们一起合作，问题马上解决啦！",
+          "en": "Let's work as a team and solve it together!"
+        },
+        {
+          "zh": "分享一块派，快乐翻倍，祝你好梦！",
+          "en": "Share a slice, double the sweet, sweet dreams!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -4488,6 +5060,25 @@
       "chapter_slug": "64-story-animal-town-1",
       "title": "胡萝卜市集里的十颗星币",
       "series": "动物小城",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "你好呀，动物小城的好朋友们！",
+          "en": "Hello, friendly neighbors of Animal Town!"
+        },
+        {
+          "zh": "请排队轮流来，礼貌小侦探最棒！",
+          "en": "Wait your turn please—kind detectives are the best!"
+        },
+        {
+          "zh": "我们一起合作，问题马上解决啦！",
+          "en": "Let's work as a team and solve it together!"
+        },
+        {
+          "zh": "十颗亮星币，数完安稳睡好觉！",
+          "en": "Ten bright coins, count and sleep tight!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -4624,10 +5215,30 @@
       "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "海浪寄来的发光贝壳信",
       "series": "海底星空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "咕噜噜，海底世界真奇妙！",
+          "en": "Splash and bubble—the ocean world is full of wonder!"
+        },
+        {
+          "zh": "就算唱破音也没关系，勇敢开口就很酷！",
+          "en": "Even a squeaky note is okay—singing bravely is super cool!"
+        },
+        {
+          "zh": "听听海浪轻轻唱晚安歌。",
+          "en": "Listen to the gentle waves singing a lullaby."
+        },
+        {
+          "zh": "我想你，我爱你，祝你好梦！",
+          "en": "I miss you, I love you, sweet dreams!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
-        "🌈 英语与童话"
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
       ],
       "age": "3–5 岁",
       "seed": "安抚想念与分离、倾听联结与英语词 Miss you",
@@ -4752,6 +5363,25 @@
       "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "唱破音也不害羞的小人鱼合唱团",
       "series": "海底星空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "咕噜噜，海底世界真奇妙！",
+          "en": "Splash and bubble—the ocean world is full of wonder!"
+        },
+        {
+          "zh": "就算唱破音也没关系，勇敢开口就很酷！",
+          "en": "Even a squeaky note is okay—singing bravely is super cool!"
+        },
+        {
+          "zh": "听听海浪轻轻唱晚安歌。",
+          "en": "Listen to the gentle waves singing a lullaby."
+        },
+        {
+          "zh": "出错没关系，明天再试试，晚安！",
+          "en": "Mistakes are okay, try again tomorrow, good night!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🌈 英语与童话"
@@ -4879,6 +5509,25 @@
       "chapter_slug": "65-story-ocean-mermaid-1",
       "title": "搭一座颜色对称的彩虹珊瑚桥",
       "series": "海底星空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "咕噜噜，海底世界真奇妙！",
+          "en": "Splash and bubble—the ocean world is full of wonder!"
+        },
+        {
+          "zh": "就算唱破音也没关系，勇敢开口就很酷！",
+          "en": "Even a squeaky note is okay—singing bravely is super cool!"
+        },
+        {
+          "zh": "听听海浪轻轻唱晚安歌。",
+          "en": "Listen to the gentle waves singing a lullaby."
+        },
+        {
+          "zh": "左和右，对称亮晶晶，晚安！",
+          "en": "Left and right, match them bright, good night!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -5031,6 +5680,25 @@
       "chapter_slug": "66-story-magic-forest-1",
       "title": "穿上就会轻轻踮脚的蒲公英舞鞋",
       "series": "星光森林",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "走进星光森林，看看今晚藏着什么小魔法！",
+          "en": "Step into the Starlight Forest and discover tonight's magic!"
+        },
+        {
+          "zh": "轻轻摸一摸树叶，倾听大自然的声音。",
+          "en": "Touch the green leaves gently and listen to nature."
+        },
+        {
+          "zh": "好朋友互相分享，快乐变成双倍啦！",
+          "en": "Sharing with a friend makes happiness twice as bright!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话"
@@ -5194,6 +5862,25 @@
       "chapter_slug": "66-story-magic-forest-1",
       "title": "把火苗变成彩虹泡泡的小火龙",
       "series": "星光森林",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "走进星光森林，看看今晚藏着什么小魔法！",
+          "en": "Step into the Starlight Forest and discover tonight's magic!"
+        },
+        {
+          "zh": "轻轻摸一摸树叶，倾听大自然的声音。",
+          "en": "Touch the green leaves gently and listen to nature."
+        },
+        {
+          "zh": "好朋友互相分享，快乐变成双倍啦！",
+          "en": "Sharing with a friend makes happiness twice as bright!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -5398,9 +6085,29 @@
       "chapter_slug": "66-story-magic-forest-1",
       "title": "妈妈口袋里的三颗隐形星光抱抱",
       "series": "星光森林",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "走进星光森林，看看今晚藏着什么小魔法！",
+          "en": "Step into the Starlight Forest and discover tonight's magic!"
+        },
+        {
+          "zh": "轻轻摸一摸树叶，倾听大自然的声音。",
+          "en": "Touch the green leaves gently and listen to nature."
+        },
+        {
+          "zh": "好朋友互相分享，快乐变成双倍啦！",
+          "en": "Sharing with a friend makes happiness twice as bright!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
-        "🌈 英语与童话"
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
       ],
       "age": "3–6 岁",
       "seed": "星光森林",
@@ -5569,6 +6276,25 @@
       "chapter_slug": "67-story-nezha-1",
       "title": "跑太快的风火轮学会轻轻刹车",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🏮 中国神话"
@@ -5724,6 +6450,25 @@
       "chapter_slug": "67-story-nezha-1",
       "title": "混天绫变成会跳绳的红丝带",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -5893,6 +6638,25 @@
       "chapter_slug": "67-story-nezha-1",
       "title": "乾坤圈套住五颗亮晶晶的莲子",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🏮 中国神话",
@@ -6069,6 +6833,25 @@
       "chapter_slug": "68-story-nezha-2",
       "title": "不打架啦！小哪吒和东海小龙握手言和",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🏮 中国神话"
       ],
@@ -6231,6 +7014,25 @@
       "chapter_slug": "68-story-nezha-2",
       "title": "荷叶上的莲花池趣味运动会",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -6380,6 +7182,25 @@
       "chapter_slug": "68-story-nezha-2",
       "title": "轰隆隆！原来打雷是云朵在敲大鼓",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "💛 情绪与勇气",
@@ -6540,6 +7361,25 @@
       "chapter_slug": "69-story-nezha-3",
       "title": "在沙滩上画字母和汉字的小英雄",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🏮 中国神话"
@@ -6683,6 +7523,25 @@
       "chapter_slug": "69-story-nezha-3",
       "title": "能坐十只小青蛙的荷叶渡船",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -6836,6 +7695,25 @@
       "chapter_slug": "69-story-nezha-3",
       "title": "小哪吒给妈妈包了一盘歪歪扭扭的月牙饺子",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🏮 中国神话"
@@ -6975,6 +7853,25 @@
       "chapter_slug": "70-story-nezha-4",
       "title": "小哪吒去雪国做客，暖融融的莲花汤圆",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "《小哪吒去雪国做客，暖融融的莲花汤圆》故事里的魔法英文",
+          "en": "Knock, knock! May I come in?"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -7139,6 +8036,25 @@
       "chapter_slug": "70-story-nezha-4",
       "title": "不小心撞倒积木塔，说声「对不起」有多酷",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "《不小心撞倒积木塔，说声「对不起」有多酷》故事里的魔法英文",
+          "en": "I am sorry! Let's build it together!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -7318,6 +8234,25 @@
       "chapter_slug": "70-story-nezha-4",
       "title": "真正的英雄，也会轻轻抱起受伤的小蜗牛",
       "series": "小哪吒东海",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "踩上风火轮，一、二、三，勇敢出发！",
+          "en": "Step onto the fire wheels—one, two, three, let's go!"
+        },
+        {
+          "zh": "荷花池边数一数，红莲花真漂亮！",
+          "en": "Count by the lotus pond—look at the bright red blossoms!"
+        },
+        {
+          "zh": "力量大大的小英雄，也要温柔守护伙伴！",
+          "en": "A mighty little hero always protects friends with a kind heart!"
+        },
+        {
+          "zh": "《真正的英雄，也会轻轻抱起受伤的小蜗牛》故事里的魔法英文",
+          "en": "Gentle hands, brave heart!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -7477,6 +8412,25 @@
       "chapter_slug": "71-story-wukong-1",
       "title": "跳不高没关系！筋斗云的软绵绵跳远垫",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《跳不高没关系！筋斗云的软绵绵跳远垫》故事里的魔法英文",
+          "en": "Bend your knees, jump with ease!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -7656,6 +8610,25 @@
       "chapter_slug": "71-story-wukong-1",
       "title": "水帘洞门口嘀嗒嘀嗒的密码规律",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《水帘洞门口嘀嗒嘀嗒的密码规律》故事里的魔法英文",
+          "en": "Listen close, find the pattern!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -7856,6 +8829,25 @@
       "chapter_slug": "71-story-wukong-1",
       "title": "八颗大蟠桃，怎么分给四只小猴才公平",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《八颗大蟠桃，怎么分给四只小猴才公平》故事里的魔法英文",
+          "en": "One for you, one for me, fair and sweet!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "💛 情绪与勇气",
@@ -8056,6 +9048,25 @@
       "chapter_slug": "72-story-wukong-2",
       "title": "练出火眼金睛！花果山找不同大挑战",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《练出火眼金睛！花果山找不同大挑战》故事里的魔法英文",
+          "en": "Look up, look down, five differences found!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -8231,6 +9242,25 @@
       "chapter_slug": "72-story-wukong-2",
       "title": "七十二变变小动物：猜猜我说的英文词",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《七十二变变小动物：猜猜我说的英文词》故事里的魔法英文",
+          "en": "Hop like a frog!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -8415,6 +9445,25 @@
       "chapter_slug": "72-story-wukong-2",
       "title": "真假小猴谁在说真话？诚实是最亮的宝石",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《真假小猴谁在说真话？诚实是最亮的宝石》故事里的魔法英文",
+          "en": "Tell the truth, your heart shines bright!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🌈 英语与童话",
@@ -8571,6 +9620,25 @@
       "chapter_slug": "73-story-wukong-3",
       "title": "水帘洞后面藏着一座安静的树洞图书馆",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《水帘洞后面藏着一座安静的树洞图书馆》故事里的魔法英文",
+          "en": "Quiet voice, gentle hands, turn the page!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -8732,6 +9800,25 @@
       "chapter_slug": "73-story-wukong-3",
       "title": "借来神奇芭蕉扇，把夏天的烦恼吹成泡泡",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《借来神奇芭蕉扇，把夏天的烦恼吹成泡泡》故事里的魔法英文",
+          "en": "Breathe in cool air, blow worries away!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -8887,6 +9974,25 @@
       "chapter_slug": "73-story-wukong-3",
       "title": "为什么排队玩滑梯大家都能更快轮到",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《为什么排队玩滑梯大家都能更快轮到》故事里的魔法英文",
+          "en": "Wait in line, take turns, so much fun!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话",
@@ -9051,6 +10157,25 @@
       "chapter_slug": "74-story-wukong-4",
       "title": "花果山早操课：大圣教大家拉伸热身",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《花果山早操课：大圣教大家拉伸热身》故事里的魔法英文",
+          "en": "Stretch up high, touch your toes!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话",
@@ -9199,6 +10324,25 @@
       "chapter_slug": "74-story-wukong-4",
       "title": "输了也击掌的白龙马森林跑步赛",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《输了也击掌的白龙马森林跑步赛》故事里的魔法英文",
+          "en": "Good game! High five, friend!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -9376,6 +10520,25 @@
       "chapter_slug": "74-story-wukong-4",
       "title": "软软的筋斗云变成晚安小被子",
       "series": "花果山小悟空",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "花果山集合啦！眨眨眼睛找规律！",
+          "en": "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!"
+        },
+        {
+          "zh": "七十二变真有趣，动动小脑瓜猜一猜！",
+          "en": "Magic transformations are fun—use your clever mind to guess!"
+        },
+        {
+          "zh": "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+          "en": "Brush off the dust and bounce back up with a big smile!"
+        },
+        {
+          "zh": "《软软的筋斗云变成晚安小被子》故事里的魔法英文",
+          "en": "Soft cloud blanket, sweet dreams, my little star!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话",
@@ -9536,6 +10699,25 @@
       "chapter_slug": "75-story-ancient-myth-1",
       "title": "大巨人盘古伸懒腰，变出高山、小河和微风",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《大巨人盘古伸懒腰，变出高山、小河和微风》故事里的魔法英文",
+          "en": "Big stretch! Hello mountains, rivers, and breeze!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -9687,6 +10869,25 @@
       "chapter_slug": "75-story-ancient-myth-1",
       "title": "女娲姐姐在河边捏出会咯咯笑的小泥人",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《女娲姐姐在河边捏出会咯咯笑的小泥人》故事里的魔法英文",
+          "en": "Roll the clay, make a smiling friend!"
+        }
+      ],
       "moods": [
         "🏮 中国神话"
       ],
@@ -9837,6 +11038,25 @@
       "chapter_slug": "75-story-ancient-myth-1",
       "title": "缺了一小块的天空：五彩石对称大拼图",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《缺了一小块的天空：五彩石对称大拼图》故事里的魔法英文",
+          "en": "Match left and right, patch the rainbow sky!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -10009,6 +11229,25 @@
       "chapter_slug": "76-story-ancient-myth-2",
       "title": "小小的精卫鸟，每天衔一颗彩石筑起温柔小岛",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《小小的精卫鸟，每天衔一颗彩石筑起温柔小岛》故事里的魔法英文",
+          "en": "One tiny stone each day, never give up!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🔢 数感思维",
@@ -10154,6 +11393,25 @@
       "chapter_slug": "76-story-ancient-myth-2",
       "title": "大禹哥哥教我们：堵不如疏，挖条小渠引水走",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《大禹哥哥教我们：堵不如疏，挖条小渠引水走》故事里的魔法英文",
+          "en": "Don't block it, guide the water gently!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -10297,10 +11555,30 @@
       "chapter_slug": "76-story-ancient-myth-2",
       "title": "天上十个调皮小太阳，轮流值班晒被子",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《天上十个调皮小太阳，轮流值班晒被子》故事里的魔法英文",
+          "en": "Take turns! Ten minus nine makes one!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
-        "🏮 中国神话"
+        "🏮 中国神话",
+        "🤸 习惯与运动"
       ],
       "age": "3–6 岁",
       "seed": "中国上古神话",
@@ -10469,6 +11747,25 @@
       "chapter_slug": "77-story-ancient-myth-3",
       "title": "神农爷爷的彩虹蔬菜花园",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《神农爷爷的彩虹蔬菜花园》故事里的魔法英文",
+          "en": "One brave bite of rainbow veggies!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🏮 中国神话",
@@ -10605,6 +11902,25 @@
       "chapter_slug": "77-story-ancient-myth-3",
       "title": "仓颉爷爷看鸟脚印：原来汉字是一幅小画",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《仓颉爷爷看鸟脚印：原来汉字是一幅小画》故事里的魔法英文",
+          "en": "Sun, moon, mountain, every word is a little picture!"
+        }
+      ],
       "moods": [
         "🏮 中国神话"
       ],
@@ -10747,8 +12063,28 @@
       "chapter_slug": "77-story-ancient-myth-3",
       "title": "愚公老爷爷和大家一起搬走「积木大山」",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "《愚公老爷爷和大家一起搬走「积木大山」》故事里的魔法英文",
+          "en": "Teamwork! Tidy up one basket at a time!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
+        "🌈 英语与童话",
         "🏮 中国神话"
       ],
       "age": "3–6 岁",
@@ -10910,6 +12246,25 @@
       "chapter_slug": "78-story-ancient-myth-4",
       "title": "女孩也能跑得像风一样快：花木兰的红披风",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话",
@@ -11070,6 +12425,25 @@
       "chapter_slug": "78-story-ancient-myth-4",
       "title": "森林里会发光的九色鹿与「守信用」的小拉钩",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🌈 英语与童话",
@@ -11230,6 +12604,25 @@
       "chapter_slug": "78-story-ancient-myth-4",
       "title": "神笔马良给小村庄画出一座游乐园",
       "series": "中国上古神话",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "好久好久以前，古老的星空藏着奇妙故事。",
+          "en": "Long, long ago, the starry sky held wonderful legends."
+        },
+        {
+          "zh": "一点一点坚持下去，小石子也能搭起彩虹岛！",
+          "en": "Keep going bit by bit—tiny stones can build a rainbow island!"
+        },
+        {
+          "zh": "用智慧和善良，把难题变成好玩的魔法！",
+          "en": "Use kindness and wisdom to turn big problems into magic!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -11399,6 +12792,25 @@
       "chapter_slug": "79-story-festivals-1",
       "title": "春节：原来小年兽只是想来讨一颗甜糖吃",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "💛 情绪与勇气",
         "🏮 中国神话"
@@ -11550,6 +12962,25 @@
       "chapter_slug": "79-story-festivals-1",
       "title": "元宵节：提着小兔子灯笼猜三个趣味灯谜",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌈 英语与童话",
         "🏮 中国神话"
@@ -11713,6 +13144,25 @@
       "chapter_slug": "79-story-festivals-1",
       "title": "清明春游：把燕子风筝放飞到风婆婆怀里",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🏮 中国神话",
         "🤸 习惯与运动"
@@ -11876,6 +13326,25 @@
       "chapter_slug": "80-story-festivals-2",
       "title": "端午节：香香的艾草香囊与莲花池龙舟赛",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🏮 中国神话"
       ],
@@ -12038,6 +13507,25 @@
       "chapter_slug": "80-story-festivals-2",
       "title": "七夕节：小喜鹊搭起一座亮晶晶的银河桥",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🔢 数感思维",
@@ -12195,6 +13683,25 @@
       "chapter_slug": "80-story-festivals-2",
       "title": "中秋节：玉兔捣年糕，给爸爸妈妈和想想切圆月饼",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -12362,6 +13869,25 @@
       "chapter_slug": "81-story-zodiac-1",
       "title": "十二生肖渡河赛：小个子也有大智慧",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🏮 中国神话"
       ],
@@ -12508,6 +14034,25 @@
       "chapter_slug": "81-story-zodiac-1",
       "title": "生肖时钟村：十二位小伙伴轮流守着一天的整点",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🔢 数感思维",
         "🌈 英语与童话",
@@ -12648,6 +14193,25 @@
       "chapter_slug": "81-story-zodiac-1",
       "title": "冬至与腊八：雪夜里热腾腾的一锅团圆饺子",
       "series": "中国节日与生肖",
+      "bilingual_mode": "theater",
+      "bilingual_lines": [
+        {
+          "zh": "红灯笼亮起来，全家团圆真开心！",
+          "en": "Red lanterns glow bright—family time is the happiest time!"
+        },
+        {
+          "zh": "十二生肖排排站，每个伙伴都特别棒！",
+          "en": "All twelve zodiac friends stand proud—everyone is special!"
+        },
+        {
+          "zh": "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+          "en": "Sweet treats and warm hugs—wishing you the sweetest dreams!"
+        },
+        {
+          "zh": "甜甜好梦，亲爱的想想，明天早上见！",
+          "en": "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        }
+      ],
       "moods": [
         "🌙 睡前安抚",
         "🏮 中国神话"
@@ -12788,6 +14352,2410 @@
       ],
       "mom_tip": "#### 妈妈演读小贴士 & 双语晚安咒语\n- 妈妈演读小贴士：念到「摸一摸两只小耳朵看看是不是暖烘烘」时，妈妈可以把自己的双手搓得暖暖的，轻轻捂住想想的两只小耳朵和小脸颊停留五秒钟，那种瞬间传进心底的暖意，会让孩子带着满满的安全感快速滑入深睡眠。\n- 双语晚安咒语（关灯前轻声念三遍）：`Warm dumplings on a snowy night! Cozy ears, sweet dreams, good night!`（下雪的夜晚，吃热腾腾的饺子！耳朵暖烘烘，好梦，宝贝晚安！）",
       "goodnight_spell": "",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S083",
+      "chapter_code": "STAR-82",
+      "chapter_slug": "82-story-disney-frozen-sisters",
+      "title": "小雪人棉花的夏令营草帽",
+      "series": "冰雪姐妹与小雪人",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "好奇心、友谊与“有备无患”的巧思",
+      "illustrations": [
+        "assets/82-story-disney-frozen-sisters-01.svg",
+        "assets/82-story-disney-frozen-sisters-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "晶晶亮亮的冰雪城堡里，住着一只圆滚滚、爱笑的小雪人，名叫「棉花」。棉花长着一根橙色胡萝卜小鼻子，每天都在雪地里蹦蹦跳跳，可它心里藏着一个甜甜的梦：它好想知道「夏天」到底是什么味道！",
+          "en": "In the sparkling snow castle lived a round little snowman named Cotton. He had a bright orange carrot nose and one sweet dream: to see what summer feels like!"
+        },
+        {
+          "type": "text",
+          "text": "这天早上，想想戴着太阳草帽来敲门，手里还举着一把彩色小阳伞。冰雪小公主和暖心妹妹笑眯眯地替棉花戴上一顶大草帽，又给它披上一朵「永远吹凉风的魔法小雪云」。",
+          "en": "\"Good morning, Cotton!\" said Xiangxiang with a sun hat. The Snow Princess floated a tiny cool snow cloud right over his head!"
+        },
+        {
+          "type": "text",
+          "text": "推开城堡大门，温暖的阳光像金色的蜂蜜洒在草地上！棉花好奇地闻了闻粉红色的小雏菊，打了一个清脆的小喷嚏——「阿嚏！」一朵小雪花从它头顶飘下来，正好落在小蜜蜂的翅膀上。",
+          "en": "Warm golden sunshine poured over the green meadow. Cotton sniffed a pink daisy and gave a tiny snowy sneeze: \"Achoo!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果小雪人棉花来到咱们家的夏天，你最想带它去吃冰冰凉的西瓜，还是去公园看绿绿的大树呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "他们沿着会唱歌的小溪走到沙滩边。海风暖暖地吹过来，棉花紧张地摸摸自己的圆肚子，怕自己变成一摊水。冰雪小公主轻轻拉住它的树枝小手说：「别怕，只要小雪云稳稳飘在头顶，你就可以安心玩！」",
+          "en": "They walked to the sunny beach by the singing sea. \"Don't worry, Cotton,\" said the princess softly. \"My little snow cloud will keep you cool and safe!\""
+        },
+        {
+          "type": "text",
+          "text": "棉花立刻开心得转起了圈！它和想想一起用小铲子堆起一座「沙滩雪人城堡」，还学会了夏天最酷的魔法口令。太阳慢慢变成橘子色时，棉花满足地抱住想想说：「原来夏天是温暖的、亮晶晶的，而且有好朋友的拥抱！」",
+          "en": "Cotton spun in joy and built a sandcastle with Xiangxiang. \"Summer is warm, bright, and full of warm hugs!\" he laughed."
+        },
+        {
+          "type": "text",
+          "text": "回到城堡的小夜灯下，棉花把一朵干干的小雏菊夹进绘本里，闭上眼睛呼呼睡着了。窗外星光轻轻眨眼，梦里既有夏天的花香，也有冬天软绵绵的雪被子。",
+          "en": "Under the soft nightlight, Cotton tucked a little daisy into his book and drifted into sweet dreams. Good night, little snowman!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读到「阿嚏！」和转圈时，妈妈可以轻轻挠一下想想的小下巴，再一起戴着隐形草帽说英文！双语晚安咒语：*Warm hugs and sweet dreams, my little snowflake!*（暖暖拥抱，甜甜好梦，我的小雪花！）",
+      "goodnight_spell": "Warm hugs and sweet dreams, my little snowflake!（暖暖拥抱，甜甜好梦，我的小雪花！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S084",
+      "chapter_code": "STAR-82",
+      "chapter_slug": "82-story-disney-frozen-sisters",
+      "title": "姐妹俩的极光冰桥",
+      "series": "冰雪姐妹与小雪人",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–5.5 岁",
+      "seed": "害怕犯错时的温柔接纳与姐妹/同伴守望",
+      "illustrations": [
+        "assets/82-story-disney-frozen-sisters-02.svg",
+        "assets/82-story-disney-frozen-sisters-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "北风吹过安静的山谷，天空中挂起一条绿盈盈、紫莹莹的丝带——那是极光姐姐在跳舞！今晚，松鼠一家要过河去给奶奶送松果馅饼，可横在小河上的水晶冰桥不小心裂开了一条小缝。",
+          "en": "Green and purple ribbons danced across the night sky. Across the quiet river, the crystal ice bridge had a tiny crack, and the squirrel family needed to cross!"
+        },
+        {
+          "type": "text",
+          "text": "冰雪小公主深吸一口气，举起星星魔杖想要立刻修好冰桥。可是她越着急、心里越怕修不好，指尖变出来的冰花反而歪歪扭扭的。小公主垂下肩膀，小声说：「万一我又弄砸了怎么办？」",
+          "en": "The Snow Princess waved her wand fast, trying to fix the bridge. The more she worried, the wobblier the ice grew. \"What if I mess up again?\" she whispered."
+        },
+        {
+          "type": "text",
+          "text": "想想走过去，把暖呼呼的小手轻轻贴在小公主冰凉的掌心上；暖心妹妹也挽起姐姐的胳膊说：「姐姐，你不用一个人变出整座大桥！我们三个手拉手，你修左边，我们放星光小石子！」",
+          "en": "Xiangxiang placed her warm little hand in hers. \"You don't have to do it all alone!\" said the younger sister. \"Let's hold hands and try together!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：当你画画画歪或者积木搭倒、心里有点慌张的时候，你想先深吸一口气，还是拉着妈妈的手一起试试看呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "冰雪小公主慢慢呼出一口长长的气，心跳像平静的小湖面一样稳下来。她轻轻一挥魔杖，不再追求一秒变完，而是先铺好第一块稳稳的冰砖；想想和妹妹紧接着摆上发光的星星灯。",
+          "en": "The princess breathed out slowly until her heart felt calm like a still lake. One steady ice brick at a time, they built a shining path together!"
+        },
+        {
+          "type": "text",
+          "text": "咔哒、咔哒，一块接一块，整座极光冰桥不仅修得牢牢实实，还闪着温暖的彩虹光！松鼠妈妈提着小灯笼，牵着三只小松鼠稳稳走过河，回头挥手大喊：「谢谢你们，最棒的桥梁小队！」",
+          "en": "Step by step, the rainbow ice bridge glowed bright and strong. Mother Squirrel waved her lantern and cheered, \"Thank you, brave bridge team!\""
+        },
+        {
+          "type": "text",
+          "text": "三个好朋友在桥头紧紧拥抱。原来最厉害的魔法从来不是「永远不犯错」，而是紧张时有人轻轻牵着你的手，陪你一块一块慢慢搭起来。",
+          "en": "The three friends shared a cozy hug by the glowing bridge. True magic is never being perfect—it is holding hands and trying again!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇非常契合 `STAR-08` 抗挫力引导，读到小公主深呼吸时，带着想想一起做一次「吸气闻雪花、呼气吹冰桥」。双语晚安咒语：*Hold my hand, step by step, we can do it!*（拉着我的手，一步一步来，我们能做到！）",
+      "goodnight_spell": "Hold my hand, step by step, we can do it!（拉着我的手，一步一步来，我们能做到！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S085",
+      "chapter_code": "STAR-82",
+      "chapter_slug": "82-story-disney-frozen-sisters",
+      "title": "不会融化的冬日睡前摇篮曲",
+      "series": "冰雪姐妹与小雪人",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "睡前慢下来、倾听身体的困意信号",
+      "illustrations": [
+        "assets/82-story-disney-frozen-sisters-03.svg",
+        "assets/82-story-disney-frozen-sisters-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "夜晚九点钟，冰雪城堡的蓝色大钟轻轻敲了九下。可想想的小脚丫还在被子里踢踢踏踏，小雪人棉花也兴奋地滚来滚去，谁都不舍得闭上亮晶晶的小眼睛。",
+          "en": "The blue castle clock chimed nine soft times. Still, Xiangxiang's little feet were kicking under the blanket, and Cotton was rolling around wide awake!"
+        },
+        {
+          "type": "text",
+          "text": "「我们怎么把玩了一整天的小精力藏进枕头里呢？」冰雪小公主没有催促，而是拿出一条银闪闪的「雪花晚安丝带」，请大家一起玩一个「给身体各个部位说晚安」的小魔法。",
+          "en": "\"Let's tuck our busy wiggles into the pillow,\" smiled the Snow Princess. She waved a silver ribbon to say good night to every tiny part of us!"
+        },
+        {
+          "type": "text",
+          "text": "「晚安，跑了一整天的小脚丫，现在可以软软地躺平啦！」想想立刻把脚丫藏进被窝。小雪人棉花也学着把两根小树枝手臂轻轻放平，打了一个圆圆的小哈欠。",
+          "en": "\"Good night, busy little toes!\" Xiangxiang tucked her feet deep inside the blanket. Cotton folded his twig arms and gave a big, round yawn."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：现在我们把小手贴在软软的小肚皮上，感受一下呼吸像不像小船在轻轻上下摇晃呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "接着，暖心妹妹轻声哼起一首缓慢的雪花摇篮曲。雪花在窗玻璃外慢慢地、轻轻地飘下来，每一片雪花都像一个温柔的晚安吻，落在城堡的屋顶上。",
+          "en": "The younger sister hummed a slow, gentle snow lullaby. Outside the window, soft snowflakes floated down like quiet goodnight kisses."
+        },
+        {
+          "type": "text",
+          "text": "「晚安，爱讲故事的小嘴巴；晚安，看了一整天画册的小眼睛。」想想的眼皮像盖上两片软绵绵的云朵，呼吸变得又深又慢，嘴角还挂着一个甜甜的小酒窝。",
+          "en": "\"Good night, smiling mouth. Good night, bright sleepy eyes.\" Xiangxiang's eyelids felt as soft as two warm clouds."
+        },
+        {
+          "type": "text",
+          "text": "冰雪小公主轻轻拉高被角，关掉主灯，只留下一盏暖暖的月亮小夜灯。整个雪花城堡安静下来，只剩下温柔的呼吸声，陪着想想滑进亮晶晶的童话梦乡。",
+          "en": "The princess tucked the cozy blanket up to her chin and left one warm moonlamp glowing. Sweet dreams, dear Xiangxiang!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读最后三段时，妈妈刻意把语速放慢到平时的一半、音量逐渐压低，就是天然的睡前渐进式放松引导。双语晚安咒语：*Close your eyes, soft and slow, into dreamy snow we go.*（闭上眼睛，轻又慢，飘进温柔雪梦乡。）",
+      "goodnight_spell": "Close your eyes, soft and slow, into dreamy snow we go.（闭上眼睛，轻又慢，飘进温柔雪梦乡。）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S086",
+      "chapter_code": "STAR-83",
+      "chapter_slug": "83-story-disney-magic-house",
+      "title": "会眨眼睛的彩绘魔法奇屋",
+      "series": "魔法奇屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "每个人的独特价值、接纳自己的普通与闪光",
+      "illustrations": [
+        "assets/83-story-disney-magic-house-01.svg",
+        "assets/83-story-disney-magic-house-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "在开满九重葛的温暖山谷里，住着一座神奇的「彩绘魔法奇屋」。这栋房子有自己的小心情：高兴时会用木地板跳踢踏舞，早上还会轻轻抖一抖台阶，帮大家把小鞋子摆得整整齐齐！",
+          "en": "In a sunny valley full of pink flowers stood a living painted house! When it felt happy, the wooden floor tapped a cheerful beat and lined up everyone's shoes!"
+        },
+        {
+          "type": "text",
+          "text": "奇屋里，大姐姐一挥手就能变出满墙鲜花，力气姐姐能单手托起三只小羊，顺风耳表姐能听见蝴蝶扇翅膀。只有戴着绿色圆眼镜的「米拉姐姐」没有发光的天赋门，她有时会悄悄低头问：「我是不是不够特别呀？」",
+          "en": "One sister could grow bright flowers, and another could lift giant rocks. Only Mira, in her green round glasses, had no glowing magic door."
+        },
+        {
+          "type": "text",
+          "text": "这天，奇屋突然打了个响亮的喷嚏，墙角冒出一道细细的小裂纹！大家急得团团转：鲜花姐姐拼命变花想挡住裂缝，力气姐姐扛来大木头想顶住墙，可奇屋反而抖得更厉害了。",
+          "en": "One morning, the house gave a loud wobble and a tiny crack appeared on the wall! Everyone rushed around trying harder and harder, yet the house only shook more."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果好朋友心里有点累、直发抖，我们是催着她「快点振作」，还是蹲下来抱抱她、先听她说说话呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想拉着米拉姐姐的手，一起蹲下来轻轻拍着温暖的木地板。米拉姐姐温柔地问：「奇屋呀，是不是我们最近太忙着展示超能力，忘了坐下来一起吃晚饭啦？」",
+          "en": "Xiangxiang and Mira knelt down and patted the warm wooden floor. \"Dear house,\" asked Mira softly, \"have we been too busy being perfect to share a quiet dinner?\""
+        },
+        {
+          "type": "text",
+          "text": "奇屋立刻发出「嘎吱——」一声安心的叹息！大家听见米拉姐姐的话，全都放下手里的魔法，围到长木桌边互相抱了抱。奇迹就在那一秒发生了：一群体发光的金色蝴蝶飞进院子，裂缝慢慢合拢，屋顶重新亮起暖烘烘的金光！",
+          "en": "The house let out a happy sigh! The whole family put down their magic and hugged around the dinner table. Golden butterflies danced in, and the crack healed right away!"
+        },
+        {
+          "type": "text",
+          "text": "那天晚上，全家人把一块画着爱心的木牌挂在米拉姐姐门上。想想笑眯眯地说：「原来不需要变魔术，一颗会倾听、会爱人的心，就是最厉害的魔法！」",
+          "en": "That night, everyone hung a painted heart on Mira's door. \"A kind and listening heart is the greatest magic of all!\" smiled Xiangxiang."
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇特别适合在孩子对比别人、觉得「我不如某某厉害」时读，帮她稳住内在自我价值感。双语晚安咒语：*You are the magic, just as you are!*（你本来就是魔法，做你自己就闪闪发光！）",
+      "goodnight_spell": "You are the magic, just as you are!（你本来就是魔法，做你自己就闪闪发光！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S087",
+      "chapter_code": "STAR-83",
+      "chapter_slug": "83-story-disney-magic-house",
+      "title": "力气姐姐偷偷卸下的大石头",
+      "series": "魔法奇屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "允许求助、不硬撑的勇敢",
+      "illustrations": [
+        "assets/83-story-disney-magic-house-02.svg",
+        "assets/83-story-disney-magic-house-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "山谷里大家都夸力气姐姐最能干！村口桥歪了找她扶，水缸空了找她搬，连小羊迷路了也要请她背回来。力气姐姐总是笑着说「没问题」，可其实她的肩膀早就酸得像背了两座小山。",
+          "en": "Everyone praised the strong sister because she could carry anything! She always smiled and said \"No problem,\" even when her shoulders ached like carrying two hills."
+        },
+        {
+          "type": "text",
+          "text": "下午，力气姐姐一口气抱起五块大石头往坡上走，脚步越来越慢，额头滴下豆大的汗珠。想想看见她的眼眶有点红，赶紧跑过去拉住她的衣角说：「姐姐，这么重的东西，能不能分我一小块呀？」",
+          "en": "One afternoon, she carried five heavy rocks up the hill, her steps slowing down. Xiangxiang ran over and tugged her sleeve: \"May I carry one little piece for you?\""
+        },
+        {
+          "type": "text",
+          "text": "力气姐姐一开始连连摆手：「不行不行，我是力气最大的姐姐，如果我放下石头，大家会不会觉得我没用啦？」想想认真地摇摇头，把小熊布丁塞进她怀里。",
+          "en": "\"Oh no, I have to be strong all the time!\" the sister worried. Xiangxiang shook her head gently and placed Pudding Bear right into her arms."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：哪怕是力气最大的超人或者大人，累了的时候可不可以放下重东西、歇五分钟再继续呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "米拉姐姐和村里的小朋友们听见了，全都跑过来！你捧一块、我抱一块，大石头一下子就变成了五个轻轻松松的小包裹。力气姐姐第一次放下肩膀上的重担，长长地吐出一口气，舒服得差点笑出眼泪。",
+          "en": "Mira and all the friends ran over to help. One rock each, and the heavy pile felt light as feathers! The strong sister sighed in sweet relief."
+        },
+        {
+          "type": "text",
+          "text": "大家拉着她躺进花丛里软绵绵的吊床，递上一杯冰甜的百香果汁。太阳暖洋洋地照在吊床上，力气姐姐发现：原来大家爱她，并不是因为她能扛多少石头，而是因为她本来就是最可爱的姐姐。",
+          "en": "They tucked her into a soft hammock with sweet fruit juice. She realized everyone loved her not for how much she lifted, but simply for being herself!"
+        },
+        {
+          "type": "text",
+          "text": "从那以后，每当力气姐姐觉得累，她就会大声念出想想教她的魔法新口令：「今天我需要一点点帮忙！」说完，就会有好多双温暖的手立刻伸过来。",
+          "en": "From that day on, whenever she felt tired, she proudly used Xiangxiang's new magic words: \"I need a little help today!\""
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇其实也是写给总想扛起全世界的「想想妈妈」的——当妈妈在孩子面前大方说「今天妈妈有点累，需要想想帮我递一下拖鞋」，孩子反而会学会爱与分担！双语晚安咒语：*Even heroes rest! It is okay to ask for help.*（小英雄也要休息，开口求助真勇敢。）",
+      "goodnight_spell": "Even heroes rest! It is okay to ask for help.（小英雄也要休息，开口求助真勇敢。）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S088",
+      "chapter_code": "STAR-83",
+      "chapter_slug": "83-story-disney-magic-house",
+      "title": "花朵姐姐的歪脖子小仙人掌",
+      "series": "魔法奇屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🔢 数感思维",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "告别完美主义，欣赏“不完美”的鲜活之美",
+      "illustrations": [
+        "assets/83-story-disney-magic-house-03.svg",
+        "assets/83-story-disney-magic-house-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "鲜花姐姐的房间像一座完美的童话花房：每一朵玫瑰都粉得一模一样，每一片花瓣都整整齐齐。可每天必须保持「零瑕疵」，让鲜花姐姐连打个滚、把裙子沾上泥点都不敢！",
+          "en": "The flower sister's room looked picture-perfect—every pink rose matched to the last petal. Yet trying to be spotless all day made her afraid to even giggle or get dusty!"
+        },
+        {
+          "type": "text",
+          "text": "这天，想想在窗台边陪她画画，不小心把一滴绿色颜料甩在了画纸正中间！鲜花姐姐吓了一跳，刚想换一张白纸，想想却眼睛一亮：「哇！快看，这滴绿颜料像不像一棵戴着小红帽的小仙人掌？」",
+          "en": "While painting with Xiangxiang, a splash of green paint dropped right in the middle! \"Look!\" cried Xiangxiang happily. \"It looks like a funny little cactus wearing a red hat!\""
+        },
+        {
+          "type": "text",
+          "text": "鲜花姐姐愣了一下，试着不再只变规规矩矩的粉玫瑰，而是轻轻一甩手——「砰！」一棵歪着脑袋、开着亮黄色野花的胖仙人掌蹦了出来，旁边还跟着几朵蓝紫色的喇叭花！",
+          "en": "The sister gasped and waved her hand freely—POP! Out sprang a chubby, crooked cactus blooming with bright yellow wildflowers!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：你是喜欢全都长得一模一样的小花，还是喜欢红的、黄的、圆的、歪脖子全都开在一起的彩虹花园呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "花房瞬间变成了一座充满笑声的五彩游乐场！鲜花姐姐脱掉拘束的小皮鞋，和想想光着脚踩在彩色的花瓣地毯上，脸上还不小心蹭了一道黄色花粉，可她笑得比哪一天都灿烂。",
+          "en": "The room turned into a joyful rainbow playground! With a smudge of yellow pollen on her cheek, the flower sister laughed louder than ever before."
+        },
+        {
+          "type": "text",
+          "text": "「原来不用每朵花都完美无缺，歪一点、怪一点、不一样一点，反而超级有趣！」鲜花姐姐把那幅带绿墨点的画贴在床头最显眼的地方。",
+          "en": "\"Not every flower needs to be perfect! Crooked and colorful is even more fun!\" she cheered, hanging the green-splashed painting above her bed."
+        },
+        {
+          "type": "text",
+          "text": "晚安时刻到了，胖嘟嘟的小仙人掌合上黄色小花苞，像在对着想想眨眼睛。明天画画哪怕不小心画歪一笔，我们也可以笑着把它变成一只奇妙的新怪兽！",
+          "en": "At bedtime, the chubby cactus closed its yellow petals and winked good night. Tomorrow, every little paint splash can become a brand-new surprise!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完可以和想想玩「一滴墨水变魔法」涂鸦游戏，专门帮容易画歪就生气的完美主义小女孩松绑。双语晚安咒语：*Mistakes make magic! Colorful and free!*（小失误也能变魔法，五彩又自由！）",
+      "goodnight_spell": "Mistakes make magic! Colorful and free!（小失误也能变魔法，五彩又自由！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S089",
+      "chapter_code": "STAR-84",
+      "chapter_slug": "84-story-disney-ocean-voyager",
+      "title": "大海轻轻送来一颗绿宝石",
+      "series": "椰岛海洋之心",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "善良同理心与亲近大自然的好奇心",
+      "illustrations": [
+        "assets/84-story-disney-ocean-voyager-01.svg",
+        "assets/84-story-disney-ocean-voyager-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "在阳光暖融融的椰子岛上，住着一位头发卷卷、爱赤脚踩浪花的椰岛小女孩「莫娜」。这天早上，她牵着想想在金黄色的沙滩上散步，忽然听见椰树叶后面传来「沙沙沙」的小声音。",
+          "en": "On a sunny coconut island lived a curly-haired little girl named Mona. Walking on the golden sand with Xiangxiang, she heard a tiny \"rustle, rustle\" behind a palm leaf."
+        },
+        {
+          "type": "text",
+          "text": "原来是一只刚破壳的小海龟迷路了！它巴掌那么大，四只小脚蹼拼命往海边划，却被一片大大的香蕉叶挡住了去路。莫娜和想想赶紧蹲下来，用芭蕉叶搭起一把绿色小遮阳伞，替小海龟挡住头顶热乎乎的太阳。",
+          "en": "It was a baby sea turtle trying to reach the water! Mona and Xiangxiang held up a big green leaf like a little umbrella to keep the tiny turtle cool in the shade."
+        },
+        {
+          "type": "text",
+          "text": "「一步、两步，加油呀小海龟！」想想轻声给它鼓掌。终于，一朵白花花的温柔小浪花卷上沙滩，把小海龟稳稳托进碧蓝的大海里！",
+          "en": "\"One step, two steps, you can do it!\" cheered Xiangxiang softly. Soon a gentle white wave scooped the baby turtle safely into the blue sea!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：当你看见草丛里的小蚂蚁或者迷路的小蜗牛时，你会怎么轻轻保护它呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "神奇的事情发生了！碧蓝的海水突然像有了笑脸一样，轻轻卷成一只透明的大水手，把一颗圆润发光的绿色小鹅卵石——「海洋之心」——轻轻放进莫娜和想想的掌心里！",
+          "en": "Then magic happened! The blue ocean rose like a friendly wave and gently placed a glowing green seashell stone—the Heart of the Ocean—right into their hands!"
+        },
+        {
+          "type": "text",
+          "text": "浪花还调皮地蹭了蹭想想的小脚丫，发出「哗啦啦」的笑声，好像在说：「谢谢你们温柔对待大海里的每一个小生命！」",
+          "en": "The waves tickled Xiangxiang's toes and laughed \"Splash, splash!\" as if saying thank you for being so kind to every tiny creature."
+        },
+        {
+          "type": "text",
+          "text": "夕阳把海面染成橘子汽水的颜色。莫娜把亮晶晶的海洋之心戴在脖子上，牵着想想踩着细软的沙子往家走，耳边全是海浪唱的晚安小夜曲。",
+          "en": "The sunset painted the sea bright tangerine orange. Hand in hand, they walked home along the soft sand while the waves sang a gentle lullaby."
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：洗澡玩水时，妈妈可以顺手重演这一段，问想想「Ocean, wave, splash!」让海洋英文词直接绑定触觉记忆。双语晚安咒语：*Kind hands, brave heart, the ocean smiles with you!*（温柔的手，勇敢的心，大海陪你笑盈盈！）",
+      "goodnight_spell": "Kind hands, brave heart, the ocean smiles with you!（温柔的手，勇敢的心，大海陪你笑盈盈！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S090",
+      "chapter_code": "STAR-84",
+      "chapter_slug": "84-story-disney-ocean-voyager",
+      "title": "举起小手量星星的方向魔法",
+      "series": "椰岛海洋之心",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "4–6 岁",
+      "seed": "空间方向感、沉着观察与独立思考",
+      "illustrations": [
+        "assets/84-story-disney-ocean-voyager-02.svg",
+        "assets/84-story-disney-ocean-voyager-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "小帆船「星星号」扬起绘着红太阳的船帆，带着莫娜、想想和一只爱打鸣的小彩鸡出发去邻岛采甜椰子！风吹得白帆鼓鼓的，船头激起一串串亮晶晶的白色水花。",
+          "en": "Their little sailboat \"Star\" raised its red-sun sail and glided across the sparkling sea! The wind puffed the sail round as they headed out to pick sweet coconuts."
+        },
+        {
+          "type": "text",
+          "text": "可刚开到海湾中间，一团调皮的白雾悄悄飘了过来，四周白茫茫的，看不清小岛在哪里啦！小彩鸡吓得「咯咯咯」拍起翅膀，想想也有点紧张地抓住船舷。",
+          "en": "Halfway across the bay, a playful white mist floated in and hid the island! The little rooster clucked nervously, and Xiangxiang held tight to the wooden rail."
+        },
+        {
+          "type": "text",
+          "text": "莫娜没有慌张，反而笑着拉起想想的小手：「别急，大海上有最棒的指路老师！快看，风是从左边脸颊吹过来的，抬头看天上——那颗最亮的北极星正对着我们眨眼睛呢！」",
+          "en": "Mona stayed calm and smiled. \"Look up, Xiangxiang! Feel the breeze on your left cheek, and see that brightest star twinkling ahead—it is our sky compass!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：晚上我们出门散步时，怎么知道哪边是回家的路呀？是不是也可以找一找亮灯的大楼或者弯弯的月亮当记号？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "莫娜教想想把小手举到海平面上，用手指轻轻量着星星的高度：「向左转一点点，对准星星，出发！」想想稳稳当起小小领航员，一边感受海风一边数着星光。",
+          "en": "Mona showed Xiangxiang how to hold up her hand to measure the stars above the water. \"Turn a little left, follow the star—let's go!\""
+        },
+        {
+          "type": "text",
+          "text": "没过五分钟，白雾像纱帘一样散开了！眼前出现一片挂满金黄甜椰子的温暖沙滩，小岛上的灯火正欢快地闪着光。小彩鸡骄傲地昂起头，好像全是它找到的路，把莫娜和想想逗得哈哈大笑！",
+          "en": "Five minutes later, the mist parted like a curtain! Right ahead glowed the golden coconut beach, and the funny rooster puffed up his feathers proudly."
+        },
+        {
+          "type": "text",
+          "text": "那天晚上，大家喝着清甜的椰子汁，仰望满天星河。想想明白了：遇到看不清前路的时候，先停下来深呼吸、抬头看看星光，路就会慢慢亮起来。",
+          "en": "Sipping sweet coconut juice under the starry sky, Xiangxiang learned a secret: when the way looks foggy, pause, breathe, and look for the guiding stars!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇把「风向、左右、地标观察」融进童话，带想想去公园或商场时也能玩「小小领航员指路」游戏！双语晚安咒语：*Follow the stars, steady and bright, you always find your way!*（跟着星星稳稳走，你总能找到方向！）",
+      "goodnight_spell": "Follow the stars, steady and bright, you always find your way!（跟着星星稳稳走，你总能找到方向！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S091",
+      "chapter_code": "STAR-84",
+      "chapter_slug": "84-story-disney-ocean-voyager",
+      "title": "火山妈妈脱下红披风",
+      "series": "椰岛海洋之心",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "看见愤怒背后的委屈、用温柔化解发火怪兽",
+      "illustrations": [
+        "assets/84-story-disney-ocean-voyager-03.svg",
+        "assets/84-story-disney-ocean-voyager-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "海湾尽头有一座脾气大大的「红披风火山」，只要有人靠近，它就会「呼呼呼」喷出一串红泡泡，把海面搅得哗啦啦响！岛上的小动物都以为它是一只爱发火的大怪兽。",
+          "en": "At the edge of the bay stood a grumbling volcano wearing a fiery red cape. Whenever anyone came near, it puffed red bubbles and roared!"
+        },
+        {
+          "type": "text",
+          "text": "可莫娜拉着想想划近一看，却发现了秘密：红披风火山每喷完一次火花，就会悄悄叹一口长长的气，眼角好像还亮晶晶的。「它不是坏怪兽，」想想小声说，「它是不是丢了最心爱的宝贝，心里又着急又难过呀？」",
+          "en": "Sailing closer, Mona and Xiangxiang spotted a secret: after every loud puff, the volcano let out a sad, lonely sigh. \"Maybe she lost something precious,\" whispered Xiangxiang."
+        },
+        {
+          "type": "text",
+          "text": "莫娜点点头，把手里发光的「海洋之心」轻轻举高。她们没有大声吼着让火山安静，而是像妈妈安抚生气的小想想一样，轻轻唱起一首温柔的歌，一步一步稳稳走过去。",
+          "en": "Mona nodded and lifted the glowing green Heart of the Ocean. Instead of shouting back, they sang a soft, gentle song and walked slowly forward."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：当你心里气鼓鼓、像小火山一样想大喊的时候，其实是不是特别希望爸爸妈妈蹲下来轻轻抱抱你呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "红披风火山停住了轰隆隆的声音，慢慢低下头。想想和莫娜把圆润的绿色宝石轻轻贴在火山心口——唰啦！滚烫的红披风瞬间化作一条铺满嫩绿青草和粉红小花的柔软披肩！",
+          "en": "The roaring stopped! Gently, they placed the green stone back over her heart. WHOOSH—the fiery red cape melted into a soft green blanket covered in blooming flowers!"
+        },
+        {
+          "type": "text",
+          "text": "原来凶巴巴的火山怪兽，一直都是最温柔的花岛妈妈！她用开满茉莉花的大手轻轻抱住莫娜和想想，把最甜的芒果和满天花瓣雨送给了两位勇敢的小女孩。",
+          "en": "The grumpy volcano had been the kind Flower Island Mother all along! She wrapped both girls in a fragrant hug of jasmine petals and sweet mangoes."
+        },
+        {
+          "type": "text",
+          "text": "海风吹过花香四溢的小岛，夜幕温柔地降临了。记住这个秘密哦：每一座生气的“小火山”心里，都藏着一颗渴望被温柔抱抱的柔软小星星。",
+          "en": "A warm breeze drifted over the blooming island as night fell. Remember: inside every angry little volcano beats a soft heart waiting for a gentle hug!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇和卷二 `STAR-07`「情绪大脑与冷静安全岛」无缝呼应！下次想想发脾气时，妈妈可以笑着问：「哎呀，咱们家的小火山是不是也想找回绿宝石啦？」双语晚安咒语：*Soft song, gentle hug, little volcano cools right down.*（轻声歌，温柔抱，小火山慢慢变清凉。）",
+      "goodnight_spell": "Soft song, gentle hug, little volcano cools right down.（轻声歌，温柔抱，小火山慢慢变清凉。）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S092",
+      "chapter_code": "STAR-85",
+      "chapter_slug": "85-story-disney-lantern-tower",
+      "title": "把高塔画成彩虹森林的小画师",
+      "series": "高塔星星天灯",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "创造力、用画画表达心情与自由涂鸦",
+      "illustrations": [
+        "assets/85-story-disney-lantern-tower-01.svg",
+        "assets/85-story-disney-lantern-tower-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "森林深处有一座圆圆的高石塔，里面住着一位留着金色长辫子、手握七支画笔的小画师「佩佩」，还有她肩膀上巴掌大的小变色龙「豆豆」。下雨天不能出门时，佩佩一点儿也不无聊！",
+          "en": "Deep in the woods stood a tall round tower where a golden-haired little painter named Peipei lived with her tiny green chameleon, Doudou. Even on rainy days, she never felt bored!"
+        },
+        {
+          "type": "text",
+          "text": "这天，想想穿着小围裙来做客。墙面上空荡荡的，佩佩递给想想一支沾满亮黄色颜料的大刷子，眨眨眼说：「既然窗外下着雨，那我们就在屋里画一个永远天晴的彩虹游乐场吧！」",
+          "en": "Xiangxiang put on a little apron and picked up a big brush dipped in sunny yellow paint. \"Since it's raining outside, let's paint our own sunny playground inside!\" smiled Peipei."
+        },
+        {
+          "type": "text",
+          "text": "哗啦一笔，灰石墙长出了绿油油的大树；刷啦一笔，天花板飘起了软绵绵的棉花糖云朵！小变色龙豆豆好奇地爬过红颜料和蓝颜料，瞬间把自己变成了一只滑稽的条纹小彩龙！",
+          "en": "Swish went green trees up the wall! Swoosh went cotton-candy clouds across the ceiling! Little Doudou crawled through the paint and turned into a funny striped rainbow lizard!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果今天送你一整面可以随便画的魔法墙壁，你最想在上面先画一只小动物，还是先画一座星星城堡呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想画了一只踩着风火轮的小哪吒，佩佩画了一座飘在云上的花船。画着画着，两个人脸蛋上都点上了五颜六色的小颜料点点，像两只刚从调色盘里钻出来的小花猫！",
+          "en": "Xiangxiang painted little Nezha on his fire wheels, and Peipei painted a cloud boat. Soon both girls had colorful paint freckles on their cheeks like playful kittens!"
+        },
+        {
+          "type": "text",
+          "text": "就在她们画完最后一颗金色星星时，窗外的雨嘀嗒嘀嗒停啦！一道弯弯的真彩虹挂在远方的树梢上，和屋子墙上画出来的彩虹刚好连成了一个大大的彩色圆环！",
+          "en": "Just as they painted the final golden star, the rain stopped outside! A real rainbow arched over the treetops, meeting their painted rainbow right at the window!"
+        },
+        {
+          "type": "text",
+          "text": "佩佩高兴地抱住想想说：「画笔真神奇，就算外面下雨，心里的太阳也能把世界涂得暖烘烘的！」",
+          "en": "\"A paintbrush is real magic!\" cheered Peipei. \"Even on rainy days, we can paint sunshine with our own hands!\""
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：雨天在家困不住孩子？在墙上贴一大张牛皮纸，和想想玩 15 分钟「高塔小画师」自由涂鸦吧！双语晚安咒语：*Red, yellow, blue and bright, paint your dreams into the night!*（红黄蓝，亮晶晶，把好梦画进夜空里！）",
+      "goodnight_spell": "Red, yellow, blue and bright, paint your dreams into the night!（红黄蓝，亮晶晶，把好梦画进夜空里！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S093",
+      "chapter_code": "STAR-85",
+      "chapter_slug": "85-story-disney-lantern-tower",
+      "title": "脚丫第一次踩到软绵绵的青草",
+      "series": "高塔星星天灯",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "迈出陌生第一步、接纳「又兴奋又有点紧张」的混合心情",
+      "illustrations": [
+        "assets/85-story-disney-lantern-tower-02.svg",
+        "assets/85-story-disney-lantern-tower-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "佩佩一直想亲眼去看看森林外面的大草坪，可真正站在高塔门口的那一秒，她的心跳突然「扑通扑通」加快了——一会儿兴奋地想转圈，一会儿又缩回一只脚说：「外面那么大，万一草扎脚怎么办？」",
+          "en": "Peipei had dreamed of seeing the wide green meadow outside. Yet right at the doorway, her heart went thump-thump—excited one second, a little nervous the next!"
+        },
+        {
+          "type": "text",
+          "text": "小变色龙豆豆立刻变成温暖的淡蓝色，轻轻拍拍她的耳朵。想想也牵起佩佩的手，笑着说：「又开心、又有点怕怕，这是『探险小蝴蝶』在肚子里飞呢！我们先只伸出一只脚丫试一试，好不好？」",
+          "en": "Little Doudou turned a soothing sky blue and patted her ear. \"It's okay to feel excited and a tiny bit shy!\" said Xiangxiang. \"Let's test it with just one toe first!\""
+        },
+        {
+          "type": "text",
+          "text": "佩佩深吸一口气，轻轻把右脚尖探出去，点了一下露珠晶莹的青草。「哇——！」她惊喜地睁大眼睛，「青草一点也不扎人，像小猫咪的肚皮一样软绵绵、凉丝丝的！」",
+          "en": "Peipei took a deep breath and tapped the dewy grass with one toe. \"Ooh!\" she gasped with sparkling eyes. \"The grass feels soft and cool like a kitten's belly!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：想想第一次去新游乐场或者第一次认识新朋友时，肚子里有没有飞过「既兴奋又紧张的小蝴蝶」呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "迈出第一步后，第二步立刻变得轻快无比！佩佩和想想在满地蒲公英的草坪上转起了圈，深吸一口气「呼——」地吹散白色的小绒球，几十把蒲公英小伞乘着风飞向蓝天。",
+          "en": "After the first brave step, the second step felt light as air! They twirled across the meadow and blew fluffy white dandelions floating into the blue sky."
+        },
+        {
+          "type": "text",
+          "text": "小溪水唱着叮咚歌，蝴蝶停在佩佩的金色发辫上歇脚。原来最难的从来不是走完一百步，而是站在门口犹豫时，勇敢伸出那小小的一只脚尖。",
+          "en": "A butterfly rested right on Peipei's golden braid. The hardest part is never walking a hundred miles—it is taking that very first tiny step!"
+        },
+        {
+          "type": "text",
+          "text": "晚上回到温暖的小被窝里，佩佩摸摸还沾着青草香味的小脚丫，甜笑着对想想说：「谢谢你陪我迈出第一步，明天的世界肯定还有好多惊喜！」",
+          "en": "Back in her cozy bed, Peipei smiled at Xiangxiang. \"Thank you for holding my hand on my first step. Tomorrow holds even more wonders!\""
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇特别适合在想想面临新环境（新兴趣班、新游乐场、第一次登台）前夜读，帮她把“紧张”翻译成“肚子里的小蝴蝶”！双语晚安咒语：*One tiny step, brave and new, a whole wide world is waiting for you!*（小小一步真勇敢，宽广世界在等你！）",
+      "goodnight_spell": "One tiny step, brave and new, a whole wide world is waiting for you!（小小一步真勇敢，宽广世界在等你！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S094",
+      "chapter_code": "STAR-85",
+      "chapter_slug": "85-story-disney-lantern-tower",
+      "title": "漂浮在湖面上的千盏星星天灯",
+      "series": "高塔星星天灯",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "许下心愿、感受家人的爱与星光下的宁静",
+      "illustrations": [
+        "assets/85-story-disney-lantern-tower-03.svg",
+        "assets/85-story-disney-lantern-tower-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "每年想想和佩佩最期待的夜晚终于来啦——「千盏星星天灯节」！傍晚时分，爸爸妈妈划着一叶小小木船，载着想想、佩佩和小变色龙豆豆，轻轻飘在像镜子一样的静谧湖面上。",
+          "en": "At last came the magical night of the Floating Star Lanterns! Mom and Dad rowed a wooden boat onto the mirror-still lake with Xiangxiang, Peipei, and little Doudou."
+        },
+        {
+          "type": "text",
+          "text": "远处的城堡亮起第一盏暖黄色的灯火，紧接着，第二盏、第十盏、第一千盏纸灯笼像会飞的金色蒲公英，顺着晚风缓缓升上紫蓝色的夜空！湖水里倒映着同样的千点星光，小木船仿佛漂在银河正中央。",
+          "en": "One warm golden lantern rose from the castle, then ten, then a thousand! Floating gently into the twilight sky, their reflection turned the lake into a glowing river of stars."
+        },
+        {
+          "type": "text",
+          "text": "佩佩递给想想一盏画着金色小太阳的纸灯笼，轻声问：「今晚你最想往天灯里装进哪一个甜甜的小心愿呀？」",
+          "en": "Peipei handed Xiangxiang a paper lantern painted with a golden sun. \"What sweet wish would you like to tuck inside your lantern tonight?\" she whispered."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果此刻我们也在小木船上放飞一盏亮晶晶的天灯，你想在上面画什么、许一个什么小愿望呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想闭上眼睛认真想了一秒，笑着说：「我许愿爸爸妈妈永远开开心心，我每天都有好听的睡前故事，所有小朋友都不怕黑！」大家一起数着英文：「One, two, three—fly!」",
+          "en": "Xiangxiang closed her eyes and wished: \"I wish for happy Mom and Dad, sweet bedtime stories, and bright courage for every child!\" Together they counted: \"One, two, three—fly!\""
+        },
+        {
+          "type": "text",
+          "text": "温暖的天灯带着大家的心愿，稳稳地飞向星河深处，像一颗会微笑的小星星。佩佩抬头看着满天温柔的光，眼角闪着开心的光：「原来真正照亮黑夜的，不只是天灯，还有坐在同一条小船里的家人们！」",
+          "en": "Their golden lantern drifted softly into the starry sky. \"What truly lights up the dark,\" smiled Peipei, \"is having the people we love right beside us!\""
+        },
+        {
+          "type": "text",
+          "text": "小木船慢慢摇晃着靠了岸，天灯化作远天温柔的微光。晚安，亲爱的小画师，晚安，我们亮晶晶的小想想。",
+          "en": "The little boat rocked gently back to shore under the glowing sky. Good night, little painter—good night, our shining Xiangxiang!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完可以关掉大灯，打开一盏暖黄色小夜灯照在天花板上，和想想一起数三下「One, two, three, shine!」许下今晚的晚安小愿望。双语晚安咒语：*Shine bright, little lantern, love lights up our night!*（亮晶晶的小天灯，爱照亮我们的夜晚！）",
+      "goodnight_spell": "Shine bright, little lantern, love lights up our night!（亮晶晶的小天灯，爱照亮我们的夜晚！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S095",
+      "chapter_code": "STAR-86",
+      "chapter_slug": "86-story-disney-emotion-hq",
+      "title": "蓝色雨滴精灵「忧忧」的神奇魔力",
+      "series": "脑海情绪控制台",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "接纳悲伤、明白哭出来能召唤温柔安慰",
+      "illustrations": [
+        "assets/86-story-disney-emotion-hq-01.svg",
+        "assets/86-story-disney-emotion-hq-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "在想想软乎乎的小脑袋里，藏着一座五颜六色的「情绪控制台」。那里住着爱发光的黄色精灵「乐乐」、戴大圆眼镜的蓝色精灵「忧忧」、爱冒小火花的红色精灵「怒怒」，还有总举着小盾牌的紫色精灵「怕怕」。",
+          "en": "Inside Xiangxiang's cozy mind sat a colorful Control Room with four tiny helpers: bright yellow Joy, gentle blue Sadness, fiery red Anger, and careful purple Fear!"
+        },
+        {
+          "type": "text",
+          "text": "这天下午，想想在公园花了好久捏出一块最漂亮的小花泥巴蛋糕，结果刚一转身，一只调皮的小狗摇着尾巴踩扁了它！控制台上，乐乐赶紧按按钮喊：「别哭别哭，咱们快笑一个，假装没看见！」",
+          "en": "One afternoon, a playful puppy stepped right on Xiangxiang's mud flower cake! Yellow Joy rushed to the buttons: \"Don't cry—let's smile fast and pretend it's fine!\""
+        },
+        {
+          "type": "text",
+          "text": "可越是硬憋着不哭，想想的小胸口就越觉得闷闷的、酸酸的，像塞了一团湿漉漉的小乌云。这时，蓝色精灵忧忧轻轻走了过来，对乐乐小声说：「让我按一下蓝色的小按钮，好不好？」",
+          "en": "Yet holding back tears only made her chest feel heavy like a raincloud. Gently, blue Sadness stepped up and asked, \"May I press the blue button for a little while?\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：当你心爱的气球飞走了或者积木倒了，你是更希望大人说「不许哭」，还是轻轻抱着你让你哭一会儿呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "忧忧轻轻摸了一下按钮，两颗晶莹剔透的小泪珠从想想眼角滚了下来。妈妈立刻蹲下身，张开双臂把想想紧紧抱进怀里说：「你捏了那么久的小花蛋糕被踩扁了，心里好难过对不对？妈妈抱抱你。」",
+          "en": "Two clear little tears rolled down Xiangxiang's cheeks. Mom knelt right down for a warm hug: \"You worked so hard on that cake—it feels really sad, doesn't it?\""
+        },
+        {
+          "type": "text",
+          "text": "奇妙的事情发生了！哭完那两颗小泪珠、窝在妈妈肩膀上抱了三十秒，那团湿漉漉的小乌云竟然慢慢散开了！控制台里亮起一颗既带淡蓝又带金黄的「双色回忆水晶球」。",
+          "en": "After a thirty-second cuddle on Mom's shoulder, the heavy raincloud melted away! A shimmering blue-and-gold memory crystal glowed inside the Control Room."
+        },
+        {
+          "type": "text",
+          "text": "乐乐惊喜地抱住忧忧说：「原来蓝色眼泪不是坏东西呀，它是帮想想把心里委屈倒出来、再召唤出妈妈拥抱的魔法按钮！」",
+          "en": "Joy hugged Sadness tightly. \"Blue tears aren't bad at all—they let the hurt out and call in warm hugs!\""
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇是 `STAR-07`「情绪接纳」最形象的睡前绘本版！以后孩子伤心哭泣时，可以轻声说「今天是蓝色小忧忧来值班啦，妈妈陪你坐一会儿」。双语晚安咒语：*Tears wash clouds away, warm hugs help us heal.*（眼泪洗走小乌云，拥抱让心暖起来。）",
+      "goodnight_spell": "Tears wash clouds away, warm hugs help us heal.（眼泪洗走小乌云，拥抱让心暖起来。）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S096",
+      "chapter_code": "STAR-86",
+      "chapter_slug": "86-story-disney-emotion-hq",
+      "title": "小红精灵「怒怒」的降温冰激凌",
+      "series": "脑海情绪控制台",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "读懂生气背后的边界信号、学会安全表达愤怒",
+      "illustrations": [
+        "assets/86-story-disney-emotion-hq-02.svg",
+        "assets/86-story-disney-emotion-hq-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "周末的滑梯旁边，想想排了好久的队，马上就要轮到她滑下去啦！可突然冲过来一个小男孩，「嗖」地一下挤到她前面，还差点撞掉了她的小发卡。",
+          "en": "At the playground slide, Xiangxiang waited patiently in line. Suddenly, another child squeezed right in front of her!"
+        },
+        {
+          "type": "text",
+          "text": "「噗嗤！」脑海控制台里，红色精灵「怒怒」的头顶立刻冒出两朵呼呼燃烧的小火苗，跺着小脚大喊：「这不公平！我想推他一下，我还想大吼一声！」",
+          "en": "POOF! Inside the Control Room, red Anger's head sparked with tiny flames. \"That's not fair! I want to push and shout!\" he stomped."
+        },
+        {
+          "type": "text",
+          "text": "乐乐和怕怕吓得往后躲，可想想想起了妈妈教的「安全岛密码」——她没有动手推人，而是先对怒怒点点头说：「怒怒，谢谢你大声提醒我『别人插队不公平』！不过我们不用拳头，先吃一口降温冰激凌呼吸吧！」",
+          "en": "Instead of pushing, Xiangxiang whispered to red Anger: \"Thank you for telling me it's unfair! Let's take a cool ice-cream breath before we speak!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果有人抢你的玩具或者插你的队，除了哭和推人，想想还可以用哪一句响亮又礼貌的话保护自己呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想深深吸进一口清凉的空气，再对着掌心慢慢吹凉「呼——」，脑海里的小红精灵怒怒立刻捧起一杯草莓冰激凌，头顶的火苗变回一盏亮堂堂的勇气小灯笼！",
+          "en": "Xiangxiang breathed in cool air and blew out slowly. Red Anger cooled down with a strawberry ice cream, turning his sparks into a bright lantern of courage!"
+        },
+        {
+          "type": "text",
+          "text": "接着，想想站得笔直，看着对方大声而清晰地说：「请不要插队！我刚才排在这里，现在轮到我滑啦！」小男孩听见这么坚定的声音，不好意思地退回了队伍后面。",
+          "en": "Standing tall, Xiangxiang spoke clearly and firmly: \"Please wait in line! It is my turn now!\" The boy stepped back right away."
+        },
+        {
+          "type": "text",
+          "text": "怒怒骄傲地竖起大拇指！原来愤怒小火苗只要不乱烧伤人，就能变成保护自己小边界的勇敢力量！",
+          "en": "Anger gave a proud thumbs-up! When we keep our hands safe, anger turns into brave words that protect our boundaries!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：帮孩子区分「情绪（生气完全可以）vs 行为（不能打人推人）」，并用 `STAR-10` 社交说不金句一起演练。双语晚安咒语：*Cool breath, strong voice, kind hands every day!*（清凉呼吸，响亮声音，温柔小手每一天！）",
+      "goodnight_spell": "Cool breath, strong voice, kind hands every day!（清凉呼吸，响亮声音，温柔小手每一天！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S097",
+      "chapter_code": "STAR-86",
+      "chapter_slug": "86-story-disney-emotion-hq",
+      "title": "举着小盾牌的紫色卫士「怕怕」",
+      "series": "脑海情绪控制台",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "理解“害怕”其实是身体的安全雷达，带着一点点害怕照样往前走",
+      "illustrations": [
+        "assets/86-story-disney-emotion-hq-03.svg",
+        "assets/86-story-disney-emotion-hq-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "公园里新搭了一座彩色木头平衡桥，其实只有半个小膝盖那么高，可想想刚把脚踩上去，脑海里的紫色精灵「怕怕」就「叮铃铃」拉响了安全小警报：「哎呀呀！万一滑倒摔屁股墩怎么办？快下来快下来！」",
+          "en": "At the park stood a colorful wooden balance beam. As soon as Xiangxiang stepped up, purple Fear rang his tiny safety bell: \"Whoa! What if we wobble and fall?\""
+        },
+        {
+          "type": "text",
+          "text": "想想一听，小腿也跟着微微发抖，差点就想跳下来放弃了。可她低头看了一眼站在旁边的爸爸，又摸摸脑海里的紫色小卫士说：「怕怕，我知道你想保护我不要摔疼！谢谢你提醒我，那你帮我当『安全检查员』好不好？」",
+          "en": "Xiangxiang's knees wiggled a little. Then she smiled at purple Fear: \"Thank you for keeping me safe! Will you be my safety inspector while I check the bridge?\""
+        },
+        {
+          "type": "text",
+          "text": "紫色怕怕一听有重要任务，立刻戴上安全帽，认真帮想想检查：「嗯！木头干干的不滑，下面铺着软绵绵的草地，而且爸爸的大手就在旁边护着呢！」",
+          "en": "Fear put on his tiny helmet and checked carefully: \"The wood is dry, the grass below is soft, and Dad's hand is right beside us!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：原来害怕并不是胆小鬼，而是提醒我们先看清楚安不安全的小卫士！想想今天有没有做过一件「有点怕怕，但还是勇敢试了一下」的小事呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "检查完毕！想想张开双臂像一架小飞机，先牵着爸爸一根手指走了一步，再稳稳走第二步、第三步……最后两步，她竟然自己放开手，稳稳当当跳上了终点软垫！",
+          "en": "Spreading her arms like a little airplane, Xiangxiang took one careful step, then two, then jumped onto the soft mat all by herself!"
+        },
+        {
+          "type": "text",
+          "text": "控制台里，黄色乐乐、蓝色忧忧、红色怒怒和紫色怕怕四个小精灵抱成一团大声欢呼！想想笑着说：「谢谢你呀，怕怕！有你先帮我检查安全，我走得又稳又勇敢！」",
+          "en": "Joy, Sadness, Anger, and Fear all cheered together in the Control Room! With Fear checking safety first, courage feels steady and bright!"
+        },
+        {
+          "type": "text",
+          "text": "夜晚降临，四个小情绪精灵全都换上星星睡衣，在温暖的控制台里盖上被子。不管是开心、难过、生气还是害怕，全都是保护想想长大的好朋友。",
+          "en": "At bedtime, all four little helpers put on their starry pajamas. Joy, Sadness, Anger, and Fear—every feeling is welcome here!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：孩子害怕高处、黑影或新事物时，千万别说「这有什么好怕的」，试着说「谢谢你的怕怕小卫士提醒我们检查安全，我们一起先看一看！」双语晚安咒语：*Check it safe, breathe it slow, brave little heart is ready to go!*（查好安全，慢慢呼吸，勇敢小心准备好啦！）",
+      "goodnight_spell": "Check it safe, breathe it slow, brave little heart is ready to go!（查好安全，慢慢呼吸，勇敢小心准备好啦！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S098",
+      "chapter_code": "STAR-87",
+      "chapter_slug": "87-story-disney-rose-library",
+      "title": "通往天花板的黄金绘本图书馆",
+      "series": "玫瑰书香城堡",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "对书籍的热爱、探索与安静阅读的快乐",
+      "illustrations": [
+        "assets/87-story-disney-rose-library-01.svg",
+        "assets/87-story-disney-rose-library-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "玫瑰花藤爬满墙壁的童话城堡里，藏着全天下最让小女孩心动的秘密房间！这天下午，圆鼓鼓、长着粉红笑脸的瓷娃娃小茶杯「叮叮」蹦蹦跳跳地跑来拉着想想说：「快闭上眼睛，我带你去一个装满魔法的地方！」",
+          "en": "Inside the rose-covered castle hid the most magical room in the world! Little dancing teacup Ding-Ding hopped over: \"Close your eyes, Xiangxiang—I have a sparkling surprise!\""
+        },
+        {
+          "type": "text",
+          "text": "「喀嚓」一声，高高的木门轻轻推开——哇！一排排温暖的橡木书架一直伸向画着星空的穹顶，上面摆着一万本会发光的图画书，还有一架带小轮子、可以滑着找书的木梯子！",
+          "en": "The tall wooden doors opened wide—WHOA! Golden shelves reached all the way to the starry ceiling, filled with ten thousand picture books and a rolling ladder!"
+        },
+        {
+          "type": "text",
+          "text": "小茶杯叮叮骄傲地转了个圈：「这一排是会下雪的童话书，那一排是会喷泡泡的海底书，最暖和的窗台垫子专门留给爱听故事的想想！」",
+          "en": "Ding-Ding twirled proudly: \"Here are snowy fairytales, there are bubbling ocean stories, and the sunniest window cushion is saved just for you!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果走进这座一万本书的魔法图书馆，想想最想先坐上滑轮小梯子，去拿一本关于恐龙、小公主，还是月亮玉兔的绘本呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想挑了一本封面画着金色帆船的大绘本，刚坐到阳光暖融融的绒布垫子上，门口探进来一个毛茸茸的大脑袋——原来是城堡的主人大熊伯爵，他虽然嗓门粗粗的，却小心翼翼捧着一盘刚烤好的蜂蜜小曲奇！",
+          "en": "Xiangxiang chose a big storybook with a golden sailboat. At the door peeked the furry Bear Lord—his voice was deep, yet he gently carried a warm tray of honey cookies!"
+        },
+        {
+          "type": "text",
+          "text": "大熊伯爵有点害羞地问：「我、我可以坐旁边，一起听你和叮叮讲故事吗？」想想立刻往旁边挪出大大一块软垫：「当然可以呀，一人读一页，故事更好听！」",
+          "en": "\"May I sit beside you and listen too?\" asked the Bear Lord shyly. Xiangxiang patted the soft cushion: \"Of course! Reading together is twice the fun!\""
+        },
+        {
+          "type": "text",
+          "text": "阳光透过彩绘玻璃洒在书页上，粗嗓门的大熊配大鲸鱼，清脆的小茶杯配小雨滴，想想配勇敢的小女孩。那一整个下午，图书馆里全是脆生生的笑声。",
+          "en": "Sunlight streamed through the stained-glass window as they read together in silly voices. The golden library echoed with warm giggles all afternoon!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完可以顺势指指家里的小绘本角（`STAR-02`），告诉想想：「咱们客厅的书架就是迷你玫瑰图书馆！」双语晚安咒语：*Open a book, open a door, a thousand sweet adventures to explore!*（翻开一本书，推开一扇门，一千场甜梦在等你！）",
+      "goodnight_spell": "Open a book, open a door, a thousand sweet adventures to explore!（翻开一本书，推开一扇门，一千场甜梦在等你！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S099",
+      "chapter_code": "STAR-87",
+      "chapter_slug": "87-story-disney-rose-library",
+      "title": "不要只看毛茸茸的皱眉头",
+      "series": "玫瑰书香城堡",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "不以貌取人、看见外表下的善良与善意",
+      "illustrations": [
+        "assets/87-story-disney-rose-library-02.svg",
+        "assets/87-story-disney-rose-library-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "玫瑰花园里刚下了一场太阳雨。大熊伯爵因为嗓门像打雷一样嗡嗡响、眉毛又浓又密，走过花坛时，小知更鸟和小兔子都吓得「嗖」一下躲进了灌木丛。",
+          "en": "After a warm sun-shower, the Bear Lord walked through the rose garden. Because his voice boomed like thunder and his brows looked bushy, the little birds hid in the bushes."
+        },
+        {
+          "type": "text",
+          "text": "大熊伯爵垂下大耳朵，叹了口气。可躲在亭子里的想想和小茶杯叮叮却看清了刚才那一幕：大熊伯爵蹲在泥巴边，笨手笨脚地拿两片大荷叶搭成一座小帐篷，专门挡住雨水，不让一只刚睡着的小刺猬淋湿！",
+          "en": "Yet Xiangxiang and Ding-Ding saw what really happened: the Bear Lord gently built a little leaf tent over a sleeping baby hedgehog so it wouldn't get wet!"
+        },
+        {
+          "type": "text",
+          "text": "想想笑着跑进花园，拉起大熊伯爵毛茸茸的大手，又对着灌木丛里的小鸟们挥挥手说：「大家别害怕，大熊伯爵的声音虽然像大鼓，可他的心像棉花糖一样软呢！」",
+          "en": "Xiangxiang held his big furry paw and called to the little birds: \"Don't be scared! His voice sounds like a drum, yet his heart is as soft as a marshmallow!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：我们交朋友的时候，是看他长得好不好看、声音大不大，还是看他对别人温不温柔、愿不愿意帮忙呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "大熊伯爵试着把声音放得轻轻的，往手心里撒了几颗香喷喷的葵花籽。第一只勇敢的小知更鸟飞了下来，轻轻落在大熊厚实的肩膀上，还用小翅膀蹭了蹭他的脸颊！",
+          "en": "The Bear Lord softened his voice and held out crunchy sunflower seeds. A brave little robin fluttered down and perched right on his shoulder!"
+        },
+        {
+          "type": "text",
+          "text": "紧接着，小兔子、小松鼠全从草丛里钻了出来，围在玫瑰花架下面喝小茶杯叮叮倒的温热洋甘菊花茶。大熊伯爵开心得胡子都翘起来了！",
+          "en": "Soon rabbits and squirrels hopped out to share warm chamomile tea poured by Ding-Ding. The Bear Lord's whiskers curled up in the happiest smile!"
+        },
+        {
+          "type": "text",
+          "text": "原来真正的美丽从来不写在浓眉毛或漂亮裙子上，而是藏在每一次弯腰保护小生命的温柔举动里。",
+          "en": "True beauty never lives on the outside—it shines through every kind and gentle thing we do!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇特别适合陪 4–6 岁爱在意“漂不漂亮、好不好看”的小女孩聊内在美与同理心。双语晚安咒语：*Look with your heart, kind and true, beauty shines from inside you!*（用心去看，善良又真诚，最美的光来自心底！）",
+      "goodnight_spell": "Look with your heart, kind and true, beauty shines from inside you!（用心去看，善良又真诚，最美的光来自心底！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S100",
+      "chapter_code": "STAR-87",
+      "chapter_slug": "87-story-disney-rose-library",
+      "title": "叮叮当当的睡前茶杯圆舞曲",
+      "series": "玫瑰书香城堡",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–5 岁",
+      "seed": "睡前收拾玩具仪式感与规律节奏",
+      "illustrations": [
+        "assets/87-story-disney-rose-library-03.svg",
+        "assets/87-story-disney-rose-library-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "晚饭后的玫瑰城堡大厅里，小彩纸、小积木和饼干碟子摊了一地。平时最让人犯愁的「收拾时间」到了，可小茶杯叮叮却敲着杯沿唱起歌：「一、二、三！欢迎来到睡前茶杯圆舞曲！」",
+          "en": "After dinner, toys and cups were scattered everywhere. Instead of grumbling, little teacup Ding-Ding clinked merrily: \"One, two, three—it's time for the Bedtime Tidy Waltz!\""
+        },
+        {
+          "type": "text",
+          "text": "叮叮当当！小汤匙拉着小叉子，踏着「哒—哒—哒」的三拍子跳进亮晶晶的木抽屉；金黄色的蜡烛哥哥优雅地鞠个躬，帮绘本排好整齐的小队列；想想也跟着节奏，三步两步把彩色积木送回小布筐！",
+          "en": "Clink, clank, twirl! Little spoons danced into the drawer, picture books marched onto the shelf, and Xiangxiang waltzed every block back into its basket!"
+        },
+        {
+          "type": "text",
+          "text": "「哇，连一首歌都还没唱完，整个客厅就已经亮闪闪啦！」想想拉着小茶杯转了一个轻盈的圈，一点儿也没觉得累。",
+          "en": "\"Whoa! Before the song even ended, the whole room is sparkling clean!\" cheered Xiangxiang with a happy spin."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：今晚听完故事前，我们明天要不要也在家里放一首「茶杯圆舞曲」，把小熊和积木跳着舞送回小床呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "圆舞曲慢慢放轻了节奏。小茶杯叮叮跳回软绵绵的绒布茶托里，轻轻吹出一口甜甜的奶香泡泡，打了个小小的哈欠。",
+          "en": "The waltz grew softer and slower. Ding-Ding hopped onto his velvet saucer, blew one sweet milk bubble, and let out a tiny yawn."
+        },
+        {
+          "type": "text",
+          "text": "水晶玻璃罩里的那朵魔法红玫瑰，在月光下安心地微微合拢花瓣，像盖上了一条丝绒小被子。整座玫瑰城堡伴随着温柔的嘀嗒钟声，稳稳进入甜蜜的梦乡。",
+          "en": "Under the moonlight, the magic rose gently folded its velvet petals like a cozy blanket. Good night, dear little teacup! Good night, Xiangxiang!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：把「收拾玩具」变成 3 分钟三拍子「圆舞曲游戏」，不吼不催，孩子主动抢着收！双语晚安咒语：*One, two, three, tidy and bright, now it's time to say good night!*（一二三，亮晶晶，现在轻轻说晚安！）",
+      "goodnight_spell": "One, two, three, tidy and bright, now it's time to say good night!（一二三，亮晶晶，现在轻轻说晚安！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S101",
+      "chapter_code": "STAR-88",
+      "chapter_slug": "88-story-disney-toy-club",
+      "title": "失踪的左脚小草莓袜子大营救",
+      "series": "玩具悄悄话",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "团队合作、观察推理与爱惜物品",
+      "illustrations": [
+        "assets/88-story-disney-toy-club-01.svg",
+        "assets/88-story-disney-toy-club-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "夜深了，想想在被窝里发出均匀又香甜的呼吸声。月光刚一照到地毯上，床头的小熊布丁眨眨黑豆眼睛，轻轻跳下来拍拍手：「玩具小分队集合！想想明天早上最想穿的左脚小草莓袜子不见啦！」",
+          "en": "As soon as Xiangxiang drifted into sweet sleep, moonlight touched the rug. Pudding Bear hopped down and whispered: \"Toy Team, assemble! Xiangxiang's left strawberry sock is missing!\""
+        },
+        {
+          "type": "text",
+          "text": "戴着小草帽的积木牛仔立刻甩出一条彩色毛线绳，银盔甲的小太空人打开头盔上的萤火虫小夜灯：「放心吧！为了不让想想明天急得团团转，我们一定在天亮前找到它！」",
+          "en": "Cowboy Block swung his yarn lasso, and little Space Buddy switched on his glow-bug helmet light: \"To the rescue—we'll find it before sunrise!\""
+        },
+        {
+          "type": "text",
+          "text": "他们先踮起脚尖查了查拖鞋船——没有！又顺着毛线绳滑进沙发缝大峡谷，只找到一颗亮晶晶的小弹珠和一片干树叶。小太空人灵机一动：「快看，洗衣篮旁边露出一小截红红的边儿！」",
+          "en": "They checked the slipper boat—nope! They slid down the sofa canyon—only a shiny marble! Suddenly Space Buddy spotted a tiny red stripe peeking behind the laundry basket!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：平时你的小袜子、小发卡爱藏在家里哪个神秘角落里呀？明天起床我们一起当小侦探检查一下好不好？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "「一、二、三，拉——！」小熊布丁抓前头，积木牛仔拉中间，小太空人垫后，三个小家伙齐心协力，「啵」的一声把躲猫猫的草莓小袜子救了出来！",
+          "en": "\"One, two, three—PULL!\" Together, Pudding Bear, Cowboy Block, and Space Buddy rescued the hiding strawberry sock with a happy POP!"
+        },
+        {
+          "type": "text",
+          "text": "他们像最温柔的管家一样，把左脚和右脚两只草莓袜子并排摆在床头小椅子上，还帮袜子抚平了褶皱。做完这一切，玩具小分队悄悄爬回原位，重新变成静静微笑的玩偶。",
+          "en": "They placed both strawberry socks side by side on the little chair, smoothed them neatly, and tiptoed right back to their spots on the bed."
+        },
+        {
+          "type": "text",
+          "text": "第二天早上，想想睁开眼睛惊喜地大喊：「妈妈快看！我的两只小草莓袜子自己牵手排好队啦！」床头的小熊布丁，仿佛偷偷眨了眨眼睛。",
+          "en": "The next morning, Xiangxiang gasped: \"Look, Mom! Both strawberry socks are holding hands!\" And Pudding Bear seemed to give a tiny secret wink."
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完这个故事，晚上让想想自己把明天要穿的袜子「摆好让玩具小队巡逻」，早上穿衣拖拉能少一半！双语晚安咒语：*Teamwork makes the dream work, toys keep watch all night!*（齐心协力真厉害，玩具整晚守护你！）",
+      "goodnight_spell": "Teamwork makes the dream work, toys keep watch all night!（齐心协力真厉害，玩具整晚守护你！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S102",
+      "chapter_code": "STAR-88",
+      "chapter_slug": "88-story-disney-toy-club",
+      "title": "新来的发光小恐龙别紧张",
+      "series": "玩具悄悄话",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3.5–5.5 岁",
+      "seed": "接纳新朋友、分享爱不减少（缓解嫉妒与迎新焦虑）",
+      "illustrations": [
+        "assets/88-story-disney-toy-club-02.svg",
+        "assets/88-story-disney-toy-club-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "生日那天，外婆送给想想一只会发淡绿色夜光的软绵绵小恐龙「咕噜」。晚上一关灯，小恐龙的背鳍亮晶晶的，想想爱不释手地抱在怀里。",
+          "en": "On her birthday, Grandma gave Xiangxiang a soft glow-in-the-dark dinosaur named Gulu. When the lights went out, Gulu's little back glowed a gentle starry green!"
+        },
+        {
+          "type": "text",
+          "text": "坐在枕头边的小熊布丁心里却酸溜溜的，像含了一颗小青梅。它悄悄缩到角落里想：「新来的恐龙又会发光又崭新，想想是不是以后只爱它，不再需要旧旧的我啦？」",
+          "en": "Sitting by the pillow, Pudding Bear felt a tiny pinch of worry. \"Gulu is shiny and brand-new,\" he sighed. \"Will Xiangxiang forget about old furry me?\""
+        },
+        {
+          "type": "text",
+          "text": "没想到，新来的小恐龙咕噜其实也紧张得尾巴直抖！它小声爬过来问小熊布丁：「你好……这是我第一次住进新家，你最了解想想啦，能不能教我怎么哄她开心呀？」",
+          "en": "To his surprise, little Gulu was nervous too! \"Hello,\" whispered Gulu shyly. \"It's my first night here. You know Xiangxiang best—will you show me how to be her friend?\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果玩具箱里来了新玩偶，或者幼儿园班里来了新同学，旧朋友的爱会不会变少呀？还是像蜡烛一样越点越亮呢？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "小熊布丁心里的酸溜溜一秒钟化成了暖洋洋！它大方地拉起小恐龙的爪子说：「我来告诉你秘密——想想睡着爱摸软耳朵，我守在左边给她枕，你发着暖暖的绿光守在右边帮她赶走黑影！」",
+          "en": "Pudding Bear's worry melted into warmth! \"Let's be partners!\" he smiled. \"I'll guard her left side for cuddles, and your soft green glow can guard her right side!\""
+        },
+        {
+          "type": "text",
+          "text": "正睡得迷迷糊糊的想想，突然伸出两只小胳膊，左手紧紧搂住旧旧的软小熊，右手轻轻搭在发光小恐龙身上，嘴里嘟囔了一句：「你们两个都是我最好的宝贝……」",
+          "en": "In her sleep, Xiangxiang wrapped her left arm around Pudding Bear and rested her right hand on Gulu: \"You are both my best friends...\""
+        },
+        {
+          "type": "text",
+          "text": "小熊布丁和小恐龙相视一笑！原来爱从来不是一块切开就变小的蛋糕，爱是一盏盏越点越亮的小星星灯。",
+          "en": "Pudding Bear and Gulu smiled together. Love never shrinks when shared—it only grows twice as bright!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇既适合处理「孩子喜新厌旧/交新朋友醋意」，也特别适合作为二胎家庭或班里迎新同学时的温柔桥梁。双语晚安咒语：*Old friend, new friend, love grows bright and wide!*（老朋友，新朋友，爱越分享越宽广！）",
+      "goodnight_spell": "Old friend, new friend, love grows bright and wide!（老朋友，新朋友，爱越分享越宽广！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S103",
+      "chapter_code": "STAR-88",
+      "chapter_slug": "88-story-disney-toy-club",
+      "title": "把玩具送回星星小床的晚安巡逻",
+      "series": "玩具悄悄话",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "不怕黑、把关灯后的卧室变成安心守卫营",
+      "illustrations": [
+        "assets/88-story-disney-toy-club-03.svg",
+        "assets/88-story-disney-toy-club-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "刚一关掉客厅大灯，卧室门后的衣架上投下一团弯弯的长影子。想想缩进被窝里，眨着眼睛问妈妈：「门后面那个黑黑的长影子，是不是一只大怪兽呀？」",
+          "en": "Right after the hallway light clicked off, a long curved shadow appeared behind the bedroom door. \"Mom,\" whispered Xiangxiang, \"is that a shadow monster?\""
+        },
+        {
+          "type": "text",
+          "text": "话音刚落，小熊布丁和小太空人立刻启动「夜光小巡逻」！妈妈微笑着把暖黄小夜灯打开，带着想想一起走近门后——哈哈！原来那根本不是怪兽，而是爸爸挂在钩子上的格子大外套，加上想想的小草帽，拼成了一只滑稽的「长颈鹿衣架」！",
+          "en": "Mom clicked on the warm lamp and walked over with Xiangxiang. HAHA! The \"monster\" was just Dad's cozy jacket and Xiangxiang's sun hat looking like a silly giraffe!"
+        },
+        {
+          "type": "text",
+          "text": "想想忍不住笑出声，对着衣架挥挥手说：「晚安啦，长颈鹿外套！刚才吓我一跳呢！」小太空人也在心里画了一个大大的安全对勾。",
+          "en": "Xiangxiang giggled and waved: \"Good night, Giraffe Jacket! You tricked me!\" Space Buddy drew a big shiny checkmark for safety."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：今晚关灯前，想想想不想和妈妈一起手拉手，跟房间里的小椅子、小外套和小玩偶都挥挥手说一声「Good night」呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "回到香喷喷的被窝里，想想把小熊布丁放在枕边，把积木牛仔靠在书架上，向整间屋子发出晚安口令：「晚安，小窗帘！晚安，玩具小分队！明天太阳出来我们继续玩！」",
+          "en": "Back under the cozy quilt, Xiangxiang whispered her bedtime call: \"Good night, curtains! Good night, Toy Team! See you when the sun wakes up!\""
+        },
+        {
+          "type": "text",
+          "text": "窗外月光像银色的牛奶轻轻流进来，整间卧室安安静静、暖暖和和。黑夜里没有怪兽，只有爱你的爸爸妈妈，和整晚微笑守候的玩具好朋友。",
+          "en": "Moonlight poured gently through the window. There are no monsters in the dark—only loving Mom and Dad and loyal toy friends keeping watch!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：孩子 3–5 岁想象力暴涨期极易怕黑，千万别嘲笑“胆小”，用「一起走近看清影子 + 和家具说晚安」两招最灵！双语晚安咒语：*Safe and warm, cozy and tight, sweet little dreams through the starry night!*（安全又温暖，甜甜好梦一整晚！）",
+      "goodnight_spell": "Safe and warm, cozy and tight, sweet little dreams through the starry night!（安全又温暖，甜甜好梦一整晚！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S104",
+      "chapter_code": "STAR-89",
+      "chapter_slug": "89-story-disney-savanna-cub",
+      "title": "奶声奶气的第一声小狮吼",
+      "series": "草原小狮王",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "不怕自己现在还小、相信“慢慢练就会变强”",
+      "illustrations": [
+        "assets/89-story-disney-savanna-cub-01.svg",
+        "assets/89-story-disney-savanna-cub-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "太阳把广阔的金色草原涂成暖暖的蜂蜜色。大石头崖上，毛茸茸的小狮子「辛巴宝」站得笔直，学着狮子爸爸的样子挺起小胸脯，准备发出全草原最威风的一声狮吼！",
+          "en": "The sunset painted the wide savanna warm honey gold. Little lion cub Simbao puffed out his fluffy chest on the big rock, ready to give his very first mighty roar!"
+        },
+        {
+          "type": "text",
+          "text": "他深吸一口气，张大嘴巴用力一喊——「咪——呜！」声音细细软软的，像一只刚喝完牛奶的小奶猫！旁边草丛里的两只小蚱蜢都没吓跑，还好奇地蹦到了他的鼻尖上。",
+          "en": "He took a deep breath and opened wide—\"Meee-ow!\" Out came a tiny squeak like a baby kitten! Even two little grasshoppers hopped right onto his nose."
+        },
+        {
+          "type": "text",
+          "text": "辛巴宝羞得把头埋进两只胖爪子里：「哎呀，我什么时候才能像爸爸一样，吼出响当当的声音呀？」想想走过来，轻轻摸摸他毛茸茸的小鬃毛说：「别急呀，大树以前也是小小一颗嫩芽呢！」",
+          "en": "Simbao hid his face in his paws. \"Will I ever roar big like Dad?\" Xiangxiang patted his fluffy mane gently: \"Don't worry—even tall trees start as tiny sprouts!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：想想现在有哪些事情是「以前不会、慢慢练着练着就会啦」的小本领呀？（比如自己穿小鞋、双脚跳或者数到十！）"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "狮子爸爸迈着稳稳的步子走过来，低下大脑袋温柔地蹭了蹭辛巴宝的额头，笑着说：「爸爸像你这么大的时候，吼出来的声音比你还小，连小瓢虫都逗笑了呢！」",
+          "en": "Papa Lion walked over and nuzzled Simbao's forehead. \"When I was your size, my roar was even squeakier—it made the ladybugs giggle!\""
+        },
+        {
+          "type": "text",
+          "text": "爸爸带着辛巴宝和想想一起玩「肚子鼓气球」游戏：先慢吸一口气把小肚皮鼓圆，再稳稳地呼出声音——「嗷呜！」这一次，声音比刚才响亮了一倍，在山谷里荡起可爱的回声！",
+          "en": "Together they played the Belly Balloon game: breathe in deep, then let out a steady \"ROAR!\" This time it echoed happily across the sunny valley!"
+        },
+        {
+          "type": "text",
+          "text": "夕阳慢慢落进草原远方，辛巴宝靠在爸爸暖暖的大腿边。原来长大从来不用着急，每天进步一点点，小奶音也会慢慢长成明亮的大嗓门！",
+          "en": "Snuggled beside Papa Lion at sunset, Simbao smiled. Growing up takes sweet time—one little try each day!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇由爸爸来配大嗓门狮子爸爸、想想配奶声奶气的小狮吼，全家能笑到打滚！双语晚安咒语：*Little by little, day by day, brave little cub will find his way!*（一点一点，一天一天，勇敢小狮慢慢长！）",
+      "goodnight_spell": "Little by little, day by day, brave little cub will find his way!（一点一点，一天一天，勇敢小狮慢慢长！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S105",
+      "chapter_code": "STAR-89",
+      "chapter_slug": "89-story-disney-savanna-cub",
+      "title": "没关系歌：跌倒拍拍灰继续跑",
+      "series": "草原小狮王",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "乐观豁达、跌倒后的轻快自我安抚",
+      "illustrations": [
+        "assets/89-story-disney-savanna-cub-02.svg",
+        "assets/89-story-disney-savanna-cub-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "草地上飞过一只蓝翅膀大蝴蝶！小狮子辛巴宝和想想追得太起劲，「哎哟」一声双双滚进软绵绵的绿草堆里，头上顶着两根歪歪扭扭的小狗尾巴草，小膝盖也蹭了一点点草汁。",
+          "en": "Chasing a bright blue butterfly, Simbao and Xiangxiang tumbled right into a soft pile of green grass with funny twigs stuck in their hair!"
+        },
+        {
+          "type": "text",
+          "text": "辛巴宝扁扁嘴，眼看就要哭鼻子。这时，树干后面跳出来两位超级爱笑的好朋友——瘦高的小狐獴「丁丁」和圆滚滚的小野猪「胖胖」！他们敲着椰子壳唱起一首神奇的草原快乐歌：",
+          "en": "Simbao's lip wobbled—until two cheerful friends hopped out from behind a log: tall meerkat Ding and round warthog Pang, drumming on coconut shells!"
+        },
+        {
+          "type": "text",
+          "text": "「哈库那·没关系！跌倒拍拍小灰尘，抬头还有蓝蓝天！哈库那·没关系，只要没有摔破皮，笑着爬起真神气！」一边唱，胖胖还故意笨拙地翻了个圆滚滚的大跟头！",
+          "en": "\"Hakuna—no worries! Brush the dust right off your knees, look up at the sunny breeze! Bounce back up and laugh with me!\" sang Pang with a silly somersault!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：平时不小心绊倒了、没有摔痛时，我们是不是也可以拍拍小手唱一句「哈库那·没关系」，笑着站起来呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "辛巴宝和想想被逗得「咯咯咯」笑个不停！他们先互相检查了一下小手和小膝盖——「没破皮，安全！」接着站起身拍掉草屑，高高兴兴加入唱歌大队伍！",
+          "en": "Simbao and Xiangxiang burst into giggles! They checked their knees—\"All safe!\"—brushed off the grass, and joined the joyful parade!"
+        },
+        {
+          "type": "text",
+          "text": "四位好朋友排成一列，一摇一摆走过开满野花的独木小桥，歌声飘过小河，连河里的小鸭子也跟着「嘎嘎嘎」打起拍子。",
+          "en": "Walking in a row across the mossy log bridge, they sang so happily that even the little ducks quacked along in rhythm!"
+        },
+        {
+          "type": "text",
+          "text": "心里学会唱这首「没关系歌」，生活中 90% 的小磕绊、小插曲，都能在一阵笑声里变成好玩的小冒险！",
+          "en": "With a cheerful \"No worries!\" song in your pocket, tiny tumbles turn right into fun adventures!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇超适合平时怕摔怕脏、一蹭点灰就大哭的小朋友，把「拍拍灰 + 检查安全 + 唱没关系歌」练成条件反射！双语晚安咒语：*Brush off the dust, smile at the sky, no worries tonight!*（拍拍小灰尘，笑看星空，今晚没烦恼！）",
+      "goodnight_spell": "Brush off the dust, smile at the sky, no worries tonight!（拍拍小灰尘，笑看星空，今晚没烦恼！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S106",
+      "chapter_code": "STAR-89",
+      "chapter_slug": "89-story-disney-savanna-cub",
+      "title": "仰望星空时，爸爸就在心里发光",
+      "series": "草原小狮王",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "爸爸出差/晚归时的心里联结与安全感内化",
+      "illustrations": [
+        "assets/89-story-disney-savanna-cub-03.svg",
+        "assets/89-story-disney-savanna-cub-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "今晚，狮子爸爸要去山谷另一头巡逻修水坝，要到明天太阳升起才回家。太阳一落山，小狮子辛巴宝趴在温暖的草坡上，心里空落落的，小尾巴也懒得摇了。",
+          "en": "Tonight, Papa Lion had to travel across the valley to fix the river dam until sunrise. As twilight fell, Simbao rested his chin on his paws, missing his dad."
+        },
+        {
+          "type": "text",
+          "text": "想想搬来一块软绵绵的格纹野餐布，和辛巴宝并排躺下来，一起仰望慢慢亮起来的深蓝色夜空。「快看呀！」想想指着天顶闪烁的星星说，「爸爸出发前是不是留给你一个星空秘密？」",
+          "en": "Xiangxiang spread a soft blanket so they could lie side by side and gaze up at the velvet sky. \"Remember the starry secret Dad told you before he left?\" she asked gently."
+        },
+        {
+          "type": "text",
+          "text": "辛巴宝眼睛一亮，想起了爸爸临走前蹲下来对他说的话：「无论爸爸走到多远的山谷，我们头顶看的都是同一片星星！只要你抬头眨眨眼，爸爸也正在星星底下想着你、爱着你！」",
+          "en": "Simbao's eyes sparkled as he remembered Papa's words: \"No matter how far I go, we share the exact same sky! Whenever you wink at a star, I am winking right back with love!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果哪天爸爸或妈妈加班晚回家、或者出差去别的城市，想想想对着哪一颗星星眨眨眼、传一个晚安飞吻呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "微风轻轻吹过草原，满天繁星像撒了一把亮晶晶的碎钻石。辛巴宝和想想一起对着最亮的那颗大星星眨了三下眼睛，又送出一个响亮的飞吻：「啵！晚安，爸爸！」",
+          "en": "A warm breeze swept over the grass as stars sparkled like diamonds. Simbao and Xiangxiang winked three times at the brightest star and blew a big kiss: \"Good night, Dad!\""
+        },
+        {
+          "type": "text",
+          "text": "那一刻，风里仿佛真的飘来了爸爸暖暖的笑声和掌心的温度。辛巴宝不再孤单了，心里像点亮了一盏永不熄灭的小暖灯，安心地蜷在妈妈怀里睡着了。",
+          "en": "Right then, the breeze felt just like Papa's warm hug. With a glowing lamp of love inside his heart, Simbao drifted peacefully to sleep."
+        },
+        {
+          "type": "text",
+          "text": "无论白天有多远的距离，抬头看见同一片星空，家人的爱永远贴在想想的心口上。",
+          "en": "No distance can dim family love—under the same starry sky, our hearts are always right together!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：爸爸加班或出差时念这一篇，再让爸爸提前发一条 10 秒晚安语音，能瞬间稳住孩子的分离想念！双语晚安咒语：*Same bright stars, same warm love, watching softly from above!*（同一片星光，同一份暖爱，轻轻守护你的梦！）",
+      "goodnight_spell": "Same bright stars, same warm love, watching softly from above!（同一片星光，同一份暖爱，轻轻守护你的梦！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S107",
+      "chapter_code": "STAR-90",
+      "chapter_slug": "90-story-disney-red-panda",
+      "title": "「砰！」变身毛茸茸大红熊猫啦",
+      "series": "红熊猫冷静屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "觉察身体“情绪爆发信号”、用 4 秒深呼吸降温",
+      "illustrations": [
+        "assets/90-story-disney-red-panda-01.svg",
+        "assets/90-story-disney-red-panda-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "爱穿红色背带裙的小女孩「美美」心里藏着一个搞笑的小魔法：每当她又着急又委屈、小脸胀得红扑扑时，「砰——！」一阵粉红烟雾散开，她就会变身成一只圆滚滚、毛茸茸的大红熊猫！",
+          "en": "Little Meimei had the funniest magic secret: whenever she felt super frustrated and her cheeks turned rosy red—POOF! She transformed into a giant, fluffy red panda!"
+        },
+        {
+          "type": "text",
+          "text": "这天下午，美美和想想搭了一座三层楼高的彩虹积木塔，可最后一块尖尖屋顶刚放上去，「哗啦啦」整座塔塌了一地！美美的呼吸瞬间加快，心跳砰砰响——「砰！」客厅里多出一只瞪着圆眼睛、晃着条纹大尾巴的大红熊猫！",
+          "en": "Their tall rainbow block tower came tumbling down—CRASH! Meimei's heart raced fast, and POOF! A huge fluffy red panda with a striped tail sat right on the rug!"
+        },
+        {
+          "type": "text",
+          "text": "红熊猫美美急得捂住大耳朵：「完啦完啦，我又变身大怪兽了，妈妈肯定要生气啦！」想想却笑着走过去，揉了揉她软绵绵的大肚皮说：「哇，你好暖和呀！别着急，我们先一起吹三朵冷静小云朵吧！」",
+          "en": "\"Oh no, I'm a big furry mess!\" worried Panda Meimei. Xiangxiang hugged her fluffy belly gently: \"You're so warm and soft! Let's blow three calm clouds together first!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：当你心里着急得快要变身「大红熊猫」时，小身体最先哪里会发热呀？是小脸蛋、小拳头，还是扑通扑通的小心脏？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想递给大红熊猫一只彩色小风车：「跟我一起吸气闻草莓，1、2、3、4——再轻轻吹动风车，呼——！」吹第一下，红熊猫的尾巴不抖了；吹第二下，耳朵放松了；吹第三下，「啵！」一阵暖暖的金光闪过，大红熊猫稳稳变回了微笑的小美美！",
+          "en": "Xiangxiang handed her a paper pinwheel: \"Smell the strawberries—1, 2, 3, 4—now blow the pinwheel slow!\" On the third calm breath, POP—back appeared smiling Meimei!"
+        },
+        {
+          "type": "text",
+          "text": "两个人相视大笑，一起捡起彩虹积木，这次先把底座摆得宽宽稳稳的。原来变身大红熊猫一点也不丢人，只要记得吹风车深呼吸，自己就能当魔法的小主人！",
+          "en": "Both girls giggled and rebuilt the tower with a wide, steady base. With three calm breaths, you are always the captain of your own magic!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：下次想想急得快炸毛时，妈妈笑着说「哎呀！毛茸茸红熊猫要出来打招呼啦，快拿隐形风车吹三下！」幽默感比讲十句道理管用一百倍！双语晚安咒语：*Breathe in slow, let the rush go, soft and calm from head to toe!*（慢慢吸气，赶走着急，从头到脚软乎乎！）",
+      "goodnight_spell": "Breathe in slow, let the rush go, soft and calm from head to toe!（慢慢吸气，赶走着急，从头到脚软乎乎！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S108",
+      "chapter_code": "STAR-90",
+      "chapter_slug": "90-story-disney-red-panda",
+      "title": "毛茸茸的尾巴也能帮大忙",
+      "series": "红熊猫冷静屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–5.5 岁",
+      "seed": "接纳自己活泼奔放的一面，看见“高能量”的正向价值",
+      "illustrations": [
+        "assets/90-story-disney-red-panda-02.svg",
+        "assets/90-story-disney-red-panda-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "公园里，橘色小奶猫「糖豆」为了追一只蜻蜓，一溜烟爬到了高高的槐树枝上，结果低头一看高高的地面，吓得「喵呜喵呜」不敢下来啦！",
+          "en": "At the park, little orange kitten Tangdou climbed up a tall tree branch chasing a dragonfly, then froze and meowed nervously!"
+        },
+        {
+          "type": "text",
+          "text": "大家急得伸长胳膊也够不着。美美看着高高的树枝，小声问想想：「如果我现在故意变身成红熊猫，跳上去轻轻抱住小猫，会不会太调皮、太不像乖乖女呀？」",
+          "en": "\"If I turn into my big red panda to help, will people think I'm too wild?\" asked Meimei shyly."
+        },
+        {
+          "type": "text",
+          "text": "想想用力摇摇头，拉起美美的手大声说：「才不是呢！你又活泼、又热心、毛茸茸的尾巴还软得像大棉花垫子，现在正需要超级红熊猫出马呀！」",
+          "en": "Xiangxiang shook her head brightly: \"Not at all! Your big energy and soft fluffy tail are just what our little kitten needs!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：小女孩是不是既可以安安静静画画看书，也可以大大方方奔跑、大笑、当勇敢的超级小英雄呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "「砰！」红熊猫美美闪亮登场！她轻巧一跃，用软绵绵的大爪子稳稳托住吓坏的小奶猫，又用蓬松的条纹大尾巴垫在身下，像坐软滑梯一样稳稳落回草坪上！",
+          "en": "POOF! Red Panda Meimei leaped up smoothly, cradled the little kitten safely in her soft paws, and landed gently on the green grass!"
+        },
+        {
+          "type": "text",
+          "text": "小奶猫舒服地蹭着红熊猫暖烘烘的毛打起呼噜，公园里的小朋友们全部鼓起掌来！美美摸摸自己的大红耳朵，第一次发现：原来自己热情、大嗓门、爱跑爱跳的这一面，同样超级可爱、超级有用！",
+          "en": "The kitten purred happily in her fluffy fur while everyone cheered! Meimei realized her bold, joyful energy was wonderful too!"
+        },
+        {
+          "type": "text",
+          "text": "晚风轻轻吹过，美美牵着想想蹦蹦跳跳回家。无论是安静的小姑娘，还是热情的大红熊猫，都是独一无二的闪光宝贝。",
+          "en": "Quiet and gentle, or bold and bright—every single part of you is wonderfully right!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：帮小女孩打破「女孩只能文静乖巧」的刻板印象，接纳她既能安静共读、又能活力奔跑的双面美好！双语晚安咒语：*Gentle and bold, warm and bright, every side of you shines with light!*（温柔又勇敢，每一面的你都闪闪发光！）",
+      "goodnight_spell": "Gentle and bold, warm and bright, every side of you shines with light!（温柔又勇敢，每一面的你都闪闪发光！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S109",
+      "chapter_code": "STAR-90",
+      "chapter_slug": "90-story-disney-red-panda",
+      "title": "妈妈也曾藏着一只小红熊猫",
+      "series": "红熊猫冷静屋",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "母女互相体谅、吼完修复与双向道歉的温暖示范",
+      "illustrations": [
+        "assets/90-story-disney-red-panda-03.svg",
+        "assets/90-story-disney-red-panda-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "这天早上快要迟到了，美美怎么也扣不上外套的最后一颗纽扣，妈妈急得皱起眉头、嗓门突然变得像打雷一样大：「快点呀！怎么扣这么慢！」说完，美美眼圈一红，妈妈自己也懊恼地低下了头。",
+          "en": "One rushed morning, Meimei couldn't button her coat, and Mom raised her voice in a hurry. Right away, Meimei's eyes filled with tears—and Mom felt sorry too."
+        },
+        {
+          "type": "text",
+          "text": "晚上洗完香喷喷的澡，暖黄小夜灯亮起来。妈妈没有假装早上的事没发生，而是拉着美美和想想坐在地毯上，轻轻揭开一个大人的秘密：「其实呀，妈妈心里也住着一只毛茸茸的小红熊猫！早上我怕迟到、心里一着急，红熊猫就跑出来大喊了。」",
+          "en": "That night under the warm lamp, Mom shared a grown-up secret: \"I have a little red panda inside my heart too! This morning I felt rushed, and my panda shouted loudly.\""
+        },
+        {
+          "type": "text",
+          "text": "妈妈认真地看着美美的眼睛说：「对不起，早上妈妈声音太大吓到你啦！就算妈妈心里着急，也不该冲你吼。明天我们提前五分钟出门，妈妈先帮你深呼吸，好不好？」",
+          "en": "Mom looked warmly into her eyes: \"I'm sorry I yelled and scared you. Even when grown-ups feel hurried, we should speak gently. Let's leave five minutes earlier tomorrow!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果哪天爸爸妈妈不小心声音变大、像红熊猫一样急躁了，听见爸爸妈妈认真说「对不起，我爱你」，你心里是不是一下子就暖回来啦？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "美美一下子扑进妈妈怀里，咯咯笑着说：「哈哈，原来妈妈也有红熊猫呀！那以后妈妈快要变身时，我也举起彩色小风车帮妈妈吹一吹！」",
+          "en": "Meimei jumped into Mom's arms with a big giggle: \"Mom has a red panda too! Next time your panda pops out, I'll hold up my pinwheel to help you cool down!\""
+        },
+        {
+          "type": "text",
+          "text": "想想也赶紧伸出小手指，三个人一起拉钩盖章！母女之间从来不需要「永远不犯错的完美妈妈」，每一次坦诚的道歉和暖暖的修复拥抱，都会让爱变得更结实！",
+          "en": "All three hooked pinky fingers and sealed their promise with a cozy hug. Honest apologies make family love even stronger!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇专门呼应 `STAR-12`「吼完修复剧本」——如果今天不小心对想想发了脾气，今晚睡前就读这一篇，母女俩笑着抱成一团，彻底清零内疚感！双语晚安咒语：*I'm sorry, I love you, we start fresh with a hug!*（对不起，我爱你，抱一抱重新开始！）",
+      "goodnight_spell": "I'm sorry, I love you, we start fresh with a hug!（对不起，我爱你，抱一抱重新开始！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S110",
+      "chapter_code": "STAR-91",
+      "chapter_slug": "91-story-disney-flying-elephant",
+      "title": "踩到自己大耳朵的小象朵朵",
+      "series": "大耳朵小飞象",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "接纳身体差异、不嘲笑别人的特别之处",
+      "illustrations": [
+        "assets/91-story-disney-flying-elephant-01.svg",
+        "assets/91-story-disney-flying-elephant-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "星星马戏团的暖阳草坪上，新来了一只圆滚滚的灰色小象「朵朵」。朵朵长着一双全草原最宽、最软的蒲扇大耳朵，扇一下能吹跑三朵蒲公英，可走路一快，小脚丫就老是踩到自己的耳尖，「扑通」摔个圆滚滚的小跟头！",
+          "en": "At the Starlight Circus meadow lived a chubby baby elephant named Duoduo. His ears were as wide and soft as big fluffy fans—so wide he sometimes tripped right over them!"
+        },
+        {
+          "type": "text",
+          "text": "几只调皮的小猴子捂着嘴笑起来：「哈哈，怎么有人长着这么大的耳朵呀！」朵朵委屈得把大耳朵往前一折，把整个圆脸蛋严严实实挡了起来。",
+          "en": "A few silly monkeys giggled at his big ears. Feeling shy, Duoduo folded both giant ears right over his round little face."
+        },
+        {
+          "type": "text",
+          "text": "想想赶紧跑过去，蹲下来轻轻敲了敲他软绵绵的大耳朵说：「朵朵，别藏起来呀！你的耳朵软乎乎、像两朵云朵大披风，既能替好朋友遮太阳，下雨还能当雨伞呢，才不是缺点！」",
+          "en": "Xiangxiang ran over and gently tapped his soft ear: \"Don't hide, Duoduo! Your ears look like two cozy cloud capes—they are wonderfully special!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果班里或游乐场里有小朋友长得跟别人不太一样，我们应该笑话他，还是像想想一样发现他特别酷的闪光点呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "话音刚落，天上滴答滴答飘起一阵调皮的太阳雨！小猴子们抱头乱跑，小象朵朵却灵机一动，大方地张开一对软乎乎的大耳朵，像撑起一把最暖和的灰色云朵大伞！",
+          "en": "Just then, a playful sun-shower began to drizzle! Duoduo spread his giant ears wide like the coziest cloud umbrella in the whole park!"
+        },
+        {
+          "type": "text",
+          "text": "想想、小老鼠、连刚才调皮的小猴子全都躲进朵朵大耳朵下面避雨！小猴子不好意思地抓抓头说：「对不起朵朵，刚才不该笑话你，你的大耳朵其实是全马戏团最棒的超能力！」",
+          "en": "Xiangxiang, little Mouse, and even the monkeys huddled happily underneath. \"Sorry we laughed, Duoduo—your ears are a real superpower!\""
+        },
+        {
+          "type": "text",
+          "text": "朵朵开心得扬起长鼻子喷出一串亮晶晶的水花！原来世界上没有「长错的地方」，每一处特别都藏着惊喜。",
+          "en": "Duoduo sprayed a sparkling fountain from his trunk. Every special difference holds a wonderful gift!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：帮 3–6 岁孩子建立温和的「尊重差异观」，绝不嘲笑他人外貌，也不因自己的小胎记/小个子/小雀斑而羞怯。双语晚安咒语：*Different is special, special is bright, shine just as you are tonight!*（不一样就是特别，特别就会发光！）",
+      "goodnight_spell": "Different is special, special is bright, shine just as you are tonight!（不一样就是特别，特别就会发光！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S111",
+      "chapter_code": "STAR-91",
+      "chapter_slug": "91-story-disney-flying-elephant",
+      "title": "藏在魔法羽毛里的真勇气",
+      "series": "大耳朵小飞象",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "从外在安抚物过渡到内在真正的自信心",
+      "illustrations": [
+        "assets/91-story-disney-flying-elephant-02.svg",
+        "assets/91-story-disney-flying-elephant-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "小象朵朵做梦都想飞上星星云朵看一看，可每次站到小土坡上，他就紧张地缩回小脚丫：「我这么胖乎乎的，大耳朵真的能带我飞起来吗？」",
+          "en": "Duoduo dreamed of soaring up to the fluffy clouds, yet at the top of the grassy hill he froze: \"Can big ears like mine really fly?\""
+        },
+        {
+          "type": "text",
+          "text": "小老鼠朋友和想想眨眨眼，从草地上捡起一根沾着露珠、亮晶晶的「彩虹小羽毛」，轻轻塞进朵朵的象鼻尖里：「看！这是『星星勇气羽毛』，只要卷着它，用力扇动你的大耳朵，你一定能飞起来！」",
+          "en": "Little Mouse and Xiangxiang tucked a shiny feather into Duoduo's trunk: \"Hold this Magic Courage Feather, flap your big ears, and believe!\""
+        },
+        {
+          "type": "text",
+          "text": "朵朵深吸一口气，卷紧小羽毛，呼啦——呼啦——大力扇起宽宽的耳朵！一阵清凉的风托起他圆滚滚的小肚子，哇！小脚丫真的离开草地，稳稳飘在半空中啦！",
+          "en": "Duoduo took a deep breath and flapped—WHOOSH, WHOOSH! A warm breeze lifted his round belly right off the grass—he was FLYING!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：猜猜看，如果那根小羽毛不小心被风吹跑了，小象朵朵还能不能靠自己勇敢飞起来呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "飞到云朵旁边时，一阵调皮的晚风「呼」地把那根彩虹小羽毛吹飘走了！朵朵吓了一大跳，身子晃了一下，想想在草地上大声喊：「朵朵别怕！羽毛其实是一根普通的野鸟羽毛——让你飞起来的，一直都是你自己勤奋扇动的大耳朵和勇敢的心！」",
+          "en": "Up by the clouds, a breeze blew the feather away! Xiangxiang cheered from below: \"It was just an ordinary feather, Duoduo—the real magic was YOUR own brave ears all along!\""
+        },
+        {
+          "type": "text",
+          "text": "朵朵恍然大悟！他不再害怕，稳稳用力一扇——呼啦！他像一颗闪闪发光的小流星，绕着金色月牙优雅地画了一个大圆圈，稳稳降落在想想面前！",
+          "en": "Duoduo's eyes lit up! Flapping strong and steady, he looped gracefully around the crescent moon and landed smoothly beside Xiangxiang!"
+        },
+        {
+          "type": "text",
+          "text": "原来安抚小手帕、小勋章都是起步时的温暖小帮手，可最后真正托着我们飞起来的，是心里那颗相信自己的小太阳！",
+          "en": "True courage never lives in a lucky charm—it shines right inside your own brave heart!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇特别适合陪学骑车、学游泳或刚戒安抚物的小朋友读，让孩子明白「你靠自己就做得到！」双语晚安咒语：*You had the magic all along—flap your wings and soar so strong!*（魔法一直在你心里，展开翅膀稳稳飞！）",
+      "goodnight_spell": "You had the magic all along—flap your wings and soar so strong!（魔法一直在你心里，展开翅膀稳稳飞！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S112",
+      "chapter_code": "STAR-91",
+      "chapter_slug": "91-story-disney-flying-elephant",
+      "title": "象妈妈长鼻子的摇篮秋千",
+      "series": "大耳朵小飞象",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5 岁",
+      "seed": "母爱深厚的安全港湾与睡前深度安抚",
+      "illustrations": [
+        "assets/91-story-disney-flying-elephant-03.svg",
+        "assets/91-story-disney-flying-elephant-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "热闹的马戏团巡演结束啦，彩色的帐篷一盏接一盏熄了灯。飞了一整天的小象朵朵飞累了，耷拉着两只软软的大耳朵，慢吞吞走到象妈妈宽宽厚厚的身边。",
+          "en": "After a busy day soaring through the clouds, tired little Duoduo walked slowly back to his dear Mama Elephant under the soft moonlight."
+        },
+        {
+          "type": "text",
+          "text": "象妈妈笑眯眯地伸出长长又温暖的鼻子，像一座世界上最安全的小秋千，轻轻把小象朵朵托进怀里，一下、两下，慢慢地左右摇晃起来。",
+          "en": "Mama Elephant curved her warm, gentle trunk like the safest cradle swing in the world and rocked little Duoduo softly back and forth."
+        },
+        {
+          "type": "text",
+          "text": "想想也钻进自己妈妈暖呼呼的臂弯里，看着象妈妈一边摇秋千，一边低声哼起一首古老的《宝贝别哭摇篮曲》。月光像银色的羽绒被，轻轻盖在两对依偎在一起的母女和母子身上。",
+          "en": "Xiangxiang snuggled right into her own mom's cozy arms as Mama Elephant hummed a tender lullaby beneath the silver moon."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：现在妈妈也把胳膊变成「象妈妈摇篮秋千」轻轻抱住你，你想听妈妈数几下摇一摇进入梦乡呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "「宝贝呀，飞得再高再远，累了随时飞回妈妈的长鼻子秋千边！」象妈妈用长鼻子轻轻亲了一下朵朵的圆额头。",
+          "en": "\"No matter how high you fly, my sweet baby, Mama's cozy cradle is always right here for you!\" whispered Mama Elephant with a gentle kiss."
+        },
+        {
+          "type": "text",
+          "text": "朵朵的大耳朵像两块绒布小被子盖住身子，发出香甜均匀的呼噜声。想想也在妈妈的轻拍下，眼皮沉沉合上，嘴角弯成一轮小小的新月。",
+          "en": "Duoduo folded his soft ears like a warm blanket and drifted fast asleep. Good night, little flying star—Mama loves you forever!"
+        },
+        {
+          "type": "text",
+          "text": "晚安，勇敢的小飞象；晚安，妈妈永远最爱的小想想。",
+          "en": "Good night, brave little elephant. Good night, sweet Xiangxiang."
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完轻轻把手臂圈成小摇篮抱一抱想想，这首温柔收尾能让全晚的睡前仪式充满浓浓的安全感！双语晚安咒语：*Baby mine, don't you cry, Mama's love holds you high.*（小宝贝，安心睡，妈妈的爱永远托着你。）",
+      "goodnight_spell": "Baby mine, don't you cry, Mama's love holds you high.（小宝贝，安心睡，妈妈的爱永远托着你。）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S113",
+      "chapter_code": "STAR-92",
+      "chapter_slug": "92-story-life-heroes-bilingual",
+      "title": "小熊布丁左手心的亲亲魔法",
+      "series": "双语生活小英雄",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–4.5 岁",
+      "seed": "入园分离焦虑安抚、信任妈妈准时来接",
+      "illustrations": [
+        "assets/92-story-life-heroes-bilingual-01.svg",
+        "assets/92-story-life-heroes-bilingual-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "今天是想想和小熊布丁第一天去「向日葵幼儿园」！背上崭新的粉色小书包，想想一开始蹦蹦跳跳的，可一走到彩色大门口，看着那么多还不认识的小朋友，她的小手突然紧紧抓住了妈妈的衣角。",
+          "en": "Today was Xiangxiang's very first day at Sunflower Kindergarten! At the colorful gate, seeing so many new faces, she held tightly onto Mom's hand."
+        },
+        {
+          "type": "text",
+          "text": "妈妈没有催着她「快点进去别哭」，而是蹲下来和她眼睛齐平，温柔地抱了她二十秒，神秘地眨眨眼说：「想想，今天妈妈要送你一个『亲亲手心魔法』！」",
+          "en": "Mom knelt right down to eye level for a warm hug and winked gently: \"Today I'm giving you a secret Kissing Hand magic!\""
+        },
+        {
+          "type": "text",
+          "text": "妈妈轻轻拉起想想的小左手，在掌心正中央响亮地亲了一口——「啵！」然后帮她把五根小指头轻轻合拢成一朵暖烘烘的小花苞：「只要在幼儿园想妈妈了，就把左手贴在脸颊上，妈妈的亲亲一直热乎乎的，陪着你呢！」",
+          "en": "Mom pressed a warm kiss right in the center of Xiangxiang's left palm—\"Mwah!\" \"Whenever you miss me, press your hand to your cheek—my love stays warm all day!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：如果想想去幼儿园想妈妈了，除了摸摸左手心的亲亲魔法，还可以看看时钟，等吃完下午哪样小点心妈妈就第一个来接你呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "妈妈认真约定好：「等你吃完下午的小苹果点心、玩完滑梯，妈妈第一个站在蓝色大门外面接你！」说完挥挥手，笑着跟想想告别。",
+          "en": "Mom made a clear promise: \"Right after afternoon apple snack, I'll be the very first one waiting by the blue gate!\""
+        },
+        {
+          "type": "text",
+          "text": "一开始想想眼眶有点湿湿的，她偷偷把左手贴在暖暖的小脸蛋上——哇，真的像妈妈抱抱一样安心！接着，温柔的老师拉着她去看彩虹积木角，想想很快和新朋友搭起了一座小城堡。",
+          "en": "Xiangxiang pressed her kissing hand to her cheek—warm and safe! Soon she was happily building a rainbow block castle with a new friend."
+        },
+        {
+          "type": "text",
+          "text": "下午点心刚吃完，蓝色大门一开，第一个冲过来张开双臂大笑的，果然是准时守约的妈妈！想想骄傲地喊：「妈妈，我的亲亲手心魔法灵验啦！」",
+          "en": "When the blue gate opened, there was Mom with wide-open arms! \"Mom, the Kissing Hand magic worked!\" cheered Xiangxiang."
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：入园前两周每晚睡前读这一篇，真到开学那天亲一下她的左手心，分离眼泪会少一半以上！双语晚安咒语：*A kiss in your hand, warm and true, Mommy always comes back for you!*（手心里的亲亲暖洋洋，妈妈永远准时回来接你！）",
+      "goodnight_spell": "A kiss in your hand, warm and true, Mommy always comes back for you!（手心里的亲亲暖洋洋，妈妈永远准时回来接你！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S114",
+      "chapter_code": "STAR-92",
+      "chapter_slug": "92-story-life-heroes-bilingual",
+      "title": "打疫苗的小蚊子骑士勋章",
+      "series": "双语生活小英雄",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "💛 情绪与勇气",
+        "🔢 数感思维",
+        "🌈 英语与童话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "看病打针不害怕、诚实预告与勇敢吹风车呼吸",
+      "illustrations": [
+        "assets/92-story-life-heroes-bilingual-02.svg",
+        "assets/92-story-life-heroes-bilingual-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "明天上午要去社区医院打「保护小身体的盾牌疫苗」。晚上睡前，想想有点紧张地缩着小手臂问：「妈妈，打针是不是特别特别疼呀？」",
+          "en": "Tomorrow morning was vaccine shield day at the clinic. Xiangxiang tucked her little arm close and asked, \"Mom, will the shot hurt a lot?\""
+        },
+        {
+          "type": "text",
+          "text": "妈妈诚实地握住她的小手说：「妈妈绝不骗你『一点都不疼』——它会像一只小蚊子轻轻叮你一下，有一点点酸酸胀胀，我们慢慢数『One, two, three』，小蚊子就飞走，把超级健康盾牌留在身体里啦！」",
+          "en": "Mom answered honestly: \"I won't trick you—it feels like a tiny mosquito pinch for just three seconds: One, two, three, and a super health shield stays inside to protect you!\""
+        },
+        {
+          "type": "text",
+          "text": "接着，她们拿来塑料小听诊器给小熊布丁做预演：「咚咚咚，布丁熊心跳真有力！明天想想可以自己挑选：先伸左手臂，还是右手臂？打的时候你想吹纸风车，还是看着妈妈唱歌？」",
+          "en": "They practiced doctor play on Pudding Bear first! \"Tomorrow YOU get to choose: left arm or right arm, blowing the pinwheel or singing with Mom?\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：打针害怕或者酸酸的时候，可不可以大声哭出来呀？只要小手臂稳稳不动，哭着也能领勇敢勋章对不对？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "第二天坐在诊室小椅子上，想想选了左手臂，举起彩色小风车深深吸气——「呼——！」当医生阿姨轻轻擦完冰冰凉的消毒棉、数到三时，风车转得飞快，小蚊子一眨眼就飞走啦！",
+          "en": "At the clinic, Xiangxiang picked her left arm and blew her colorful pinwheel steady and slow. One, two, three—all done in a blink!"
+        },
+        {
+          "type": "text",
+          "text": "想想挤出了两颗金豆豆，却一点也没乱动小手臂！医生阿姨立刻给她贴上一片画着小星星的「勇敢创可贴勋章」，妈妈紧紧抱住她夸奖道：「你明明心里有点害怕，却还是稳稳伸出了小手臂，这就是最真正的勇敢呀！」",
+          "en": "Two little tears popped out, yet her arm stayed super steady! The nurse placed a starry Brave Bandage on her arm, and Mom cheered for her true courage!"
+        },
+        {
+          "type": "text",
+          "text": "回家路上，想想摸着亮晶晶的小星星创可贴，感觉身体里的小白细胞骑士全都穿上了闪亮新盔甲！",
+          "en": "Walking home, Xiangxiang smiled at her starry badge—her tiny body knights had brand-new shiny shields!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：绝不骗孩子「不疼」，而是提前预演 + 给选择权 + 允许哭出声 + 吹风车松弛肌肉！双语晚安咒语：*One, two, three, blow the breeze, brave little knight with a shiny shield!*（一二三，吹微风，勇敢小骑士穿上新盾牌！）",
+      "goodnight_spell": "One, two, three, blow the breeze, brave little knight with a shiny shield!（一二三，吹微风，勇敢小骑士穿上新盾牌！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S115",
+      "chapter_code": "STAR-92",
+      "chapter_slug": "92-story-life-heroes-bilingual",
+      "title": "亮晶晶小珍珠的牙医探险",
+      "series": "双语生活小英雄",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "💛 情绪与勇气",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "克服看牙与张嘴检查恐惧、爱上早晚认真刷牙",
+      "illustrations": [
+        "assets/92-story-life-heroes-bilingual-03.svg",
+        "assets/92-story-life-heroes-bilingual-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "牙科诊所里有一把像宇宙飞船一样会慢慢升降的「蓝色太空椅」！今天，想想带着小熊布丁来做「小珍珠牙齿涂氟大冒险」，可一看见头顶亮晶晶的小圆灯，她的嘴巴就紧紧抿成了一条小缝。",
+          "en": "The dental clinic had a cool blue spaceship chair that moved up and down! Seeing the bright round lamp overhead, Xiangxiang zipped her lips tight."
+        },
+        {
+          "type": "text",
+          "text": "温柔的牙医阿姨笑着举起一面巴掌大的「小星星牙镜」和一把吹风的「微风小吹管」，先吹了吹想想的手背：「哈哈，痒痒的对不对？我们约定一个『举手暂停暗号』——只要想想举起左手挥一挥，阿姨一秒钟就停下来休息！」",
+          "en": "The kind dentist puffed gentle air onto Xiangxiang's hand—tickle, tickle! \"Let's make a magic pause signal: raise your left hand anytime, and I stop right away!\""
+        },
+        {
+          "type": "text",
+          "text": "有了随时可以喊停的控制权，想想心里一下子踏实啦！她学着小河马张大嘴巴发出响亮的「啊——！」，牙医阿姨惊喜地数起来：「一颗、两颗……哇！这里藏着二十颗雪白亮晶晶的小珍珠！」",
+          "en": "Feeling safely in charge, Xiangxiang opened wide like a happy hippo—\"AHHH!\" \"Twenty sparkling white pearls!\" cheered the dentist."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：今晚刷牙的时候，我们要不要也用小牙刷像小火车一样「咔嚓咔嚓」，帮二十颗小珍珠穿上亮晶晶的睡衣呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "接着，牙医阿姨用软绵绵的小刷子，给每颗牙齿涂上一层甜甜草莓味的「隐形防蛀魔法雨衣」。全程不到三分钟，一点儿也不疼，嘴巴里还香喷喷的！",
+          "en": "With a tiny soft brush, the dentist painted a sweet strawberry shield onto every tooth. In less than three minutes, it was all finished!"
+        },
+        {
+          "type": "text",
+          "text": "检查结束，想想对着小星星镜子露出大大咧咧的灿烂笑容，领到一枚「亮晶晶珍珠小卫士」贴纸！原来牙医叔叔阿姨不是可怕的大人，而是帮小珍珠打败蛀牙虫的超级盟友！",
+          "en": "Xiangxiang beamed into the star mirror with her Pearl Hero sticker. Dentists aren't scary at all—they are our teeth's best teammates!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：看牙前先在家里躺在沙发上玩「张嘴数小珍珠 + 举手暂停」游戏，正式进诊室配合度会暴涨！双语晚安咒语：*Open wide, sparkle bright, twenty shiny pearls say good night!*（张大嘴，亮晶晶，二十颗小珍珠说晚安！）",
+      "goodnight_spell": "Open wide, sparkle bright, twenty shiny pearls say good night!（张大嘴，亮晶晶，二十颗小珍珠说晚安！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S116",
+      "chapter_code": "STAR-92",
+      "chapter_slug": "92-story-life-heroes-bilingual",
+      "title": "高铁小桌板上的奇迹小布袋",
+      "series": "双语生活小英雄",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–6 岁",
+      "seed": "无屏旅途专注力、享受窗外风景与全家互动乐趣",
+      "illustrations": [
+        "assets/92-story-life-heroes-bilingual-04.svg",
+        "assets/92-story-life-heroes-bilingual-04b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "呜——咔哒咔哒！白色的高铁像一条会飞的银色小龙，载着爸爸、妈妈和想想出发去外婆家啦！坐了二十分钟后，想想开始在座位上扭来扭去，小脚晃呀晃：「妈妈，还要好久才到呀，好无聊哦……」",
+          "en": "Whoosh went the sleek white high-speed train! After twenty minutes, Xiangxiang wiggled in her seat: \"Mom, are we there yet? I'm getting bored!\""
+        },
+        {
+          "type": "text",
+          "text": "妈妈没有掏出手机放动画片，而是神秘兮兮地从妈咪包外兜里摸出一个巴掌大的「奇迹小布袋」：「叮咚！欢迎来到高铁小桌板游乐场！今天咱们要挑战三个无屏大任务！」",
+          "en": "Instead of handing over a phone, Mom pulled out a tiny Magic Pouch: \"Welcome to the Train Table Playground—time for three screen-free missions!\""
+        },
+        {
+          "type": "text",
+          "text": "第一个任务是「便利贴搞笑变脸」！妈妈在五张彩色便利贴上画出圆眼睛、卷胡子、大笑嘴和兔耳朵，想想咯咯笑着把它们贴成一只「戴蝴蝶结的彩虹怪兽」。第二个任务是「纽扣凑 5 藏猫猫」，爸爸捂住两颗小纽扣，想想一秒猜出藏了几颗！",
+          "en": "Mission One: funny sticky-note monster faces! Mission Two: hide-and-seek button math with Dad—Xiangxiang guessed how many buttons were hiding in one second!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：坐火车或者坐汽车时，窗外飞快跑过去的大桥、白云、小山洞和红屋顶，你最喜欢给哪一样画上寻宝小星星呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "第三个任务最好玩——「窗外风景寻宝九宫格」！纸上画着大桥、山洞、白房子、大风车、云朵、小河、绿树林、红卡车和金色太阳。想想趴在亮堂堂的车窗边眼睛闪闪发光：「妈妈快看！大风车！我又画亮一颗小星星啦！」",
+          "en": "Mission Three was Window Bingo! Pressing near the window, Xiangxiang cheered: \"Look, Mom—a giant windmill! Another star checked off!\""
+        },
+        {
+          "type": "text",
+          "text": "一路上笑声不断、一口也没要看手机，等想想刚好连成一条三颗星的「寻宝大满贯」，广播里响起温柔的播报：「前方到站啦！」原来没有屏幕的旅途，眼睛能装下整片流动的风景和全家人的大笑！",
+          "en": "With zero screens and endless giggles, the train arrived right as Xiangxiang scored Bingo! Real windows hold way more magic than tiny screens!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：出门前按 `STAR-98` 清单装好「奇迹小布袋」（便利贴 + 蜡笔 + 丝带 + 纸），3 小时高铁轻松通关！双语晚安咒语：*Look out the window, laugh and play, magic rides with us all the way!*（看看窗外，笑声一路伴着我们出发！）",
+      "goodnight_spell": "Look out the window, laugh and play, magic rides with us all the way!（看看窗外，笑声一路伴着我们出发！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S117",
+      "chapter_code": "STAR-93",
+      "chapter_slug": "93-story-dad-and-seasons-bilingual",
+      "title": "爸爸肩膀上的长颈鹿观景台",
+      "series": "爸爸与四季古诗",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "爸爸专属的体能游戏、力量感与家庭幽默",
+      "illustrations": [
+        "assets/93-story-dad-and-seasons-bilingual-01.svg",
+        "assets/93-story-dad-and-seasons-bilingual-01b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "周末的阳光穿过公园高高的梧桐树叶，在石子路上洒满跳跃的小光斑。平时总是仰着小脑袋看大世界的想想，忽然听见身后传来爸爸响亮的吆喝：「哔哔——『爸爸牌长颈鹿高空观景台』准备发车啦！」",
+          "en": "Sunday sunshine danced through the tall park trees. Behind Xiangxiang, Dad announced cheerfully: \"All aboard the Daddy Giraffe Sky Tower!\""
+        },
+        {
+          "type": "text",
+          "text": "爸爸稳稳蹲下身，牢牢握住想想的两只小手，一二三轻轻一托——哇！想想稳稳当当坐到了爸爸宽阔的肩膀上！世界一下子长高了一倍：刚才摸不到的小树枝就在头顶打招呼，远处的湖面像一块闪闪发光的蓝玻璃！",
+          "en": "Up, up, UP onto Dad's broad shoulders! Suddenly the whole world looked brand-new—green leaves waved hello, and the lake sparkled like blue glass!"
+        },
+        {
+          "type": "text",
+          "text": "「爸爸长颈鹿，向左转弯！小心矮树枝——低头！」想想当起小小船长，一边咯咯大笑一边帮爸爸指挥方向，爸爸也配合地「哒哒哒」迈起滑稽的大步伐！",
+          "en": "\"Captain Xiangxiang here—turn left! Duck under the branch!\" she giggled, while Dad marched along with silly giant footsteps."
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：爸爸最拿手的超能力小游戏是哪一个呀？是当「长颈鹿观景台」、搭「枕头山大堡垒」，还是用大嗓门给故事配音？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "从高空观景台稳稳滑下来后，爸爸又变成客厅草坪上的「大象滑梯」，让想想咯咯笑着溜了五趟！妈妈在旁边举起水杯加油，还给大家切了甜甜的冰凉西瓜。",
+          "en": "Next, Dad turned into a giant elephant slide on the lawn while Mom cheered with juicy sweet watermelon slices!"
+        },
+        {
+          "type": "text",
+          "text": "夕阳把爸爸、妈妈和想想三个人的影子拉得又细又长。想想左手牵着温柔的妈妈，右手牵着大力士爸爸，快乐地荡起「空中飞人小秋千」：「一、二、三，飞起来啦！」",
+          "en": "Holding Mom's left hand and Dad's right hand at sunset, Xiangxiang swung high between them: \"One, two, three—WHEEE!\""
+        },
+        {
+          "type": "text",
+          "text": "原来世界上最高最美的观景台不在高楼顶上，而在爸爸稳稳托举的肩膀和全家人紧紧牵着的手心里！",
+          "en": "The best view in the whole wide world is right on Dad's shoulders, wrapped in family laughter!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：这一篇交给爸爸来大声演读最棒，读完可以顺势在卧室床上玩 2 分钟「稳稳托举小飞机」（护好安全垫哦）！双语晚安咒语：*Up so high, safe and strong, Dad's big shoulders all day long!*（高高托起，稳稳当当，爸爸的肩膀最有力量！）",
+      "goodnight_spell": "Up so high, safe and strong, Dad's big shoulders all day long!（高高托起，稳稳当当，爸爸的肩膀最有力量！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S118",
+      "chapter_code": "STAR-93",
+      "chapter_slug": "93-story-dad-and-seasons-bilingual",
+      "title": "周末厨房的会飞星星松饼",
+      "series": "爸爸与四季古诗",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌙 睡前安抚",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话",
+        "🤸 习惯与运动"
+      ],
+      "age": "3–6 岁",
+      "seed": "生活动手能力、厨房数感测量与包容小失误",
+      "illustrations": [
+        "assets/93-story-dad-and-seasons-bilingual-02.svg",
+        "assets/93-story-dad-and-seasons-bilingual-02b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "星期天早上，爸爸和想想决定偷偷给还在睡懒觉的妈妈准备一顿「五星级星星松饼早餐」！一大一小两位厨师戴上纸折的高高厨师帽，踮着脚尖溜进暖黄色的魔法厨房。",
+          "en": "On Sunday morning, Dad and Xiangxiang tiptoed into the kitchen in tall paper chef hats to surprise sleeping Mom with Five-Star Pancakes!"
+        },
+        {
+          "type": "text",
+          "text": "「我们需要两颗圆圆的鸡蛋、一杯白白的牛奶、三勺甜甜的面粉！」想想负责大声数数、拿着小木勺使劲搅拌。呼啦一搅，一团调皮的白面粉「噗」地飞出来，正好落在爸爸的眼镜片和想想的小鼻尖上！",
+          "en": "\"Two round eggs, one cup of milk, three spoons of flour!\" counted Xiangxiang. POOF—a playful puff of white flour landed right on Dad's glasses and her tiny nose!"
+        },
+        {
+          "type": "text",
+          "text": "两个人一照镜子，活像两只刚从面粉袋里钻出来的白胡子小老头，憋着笑差点把锅铲笑掉！第一块松饼摊进平底锅时，形状有点歪歪扭扭，爸爸挠挠头说：「哎呀，它怎么不像圆形呀？」",
+          "en": "Looking like two silly flour-dusted grandpas, they giggled softly. When the first pancake came out crooked, Dad scratched his head!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：要是你煎出一块歪歪扭扭的松饼，你会把它想象成一只游水的小海豚、一朵棉花糖白云，还是小熊的胖耳朵呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想眼睛一亮，赶紧抓来两颗蓝莓当眼睛、半颗红草莓当笑嘴巴：「爸爸快看！它不是歪圆圈，它是游在蜂蜜海里的『开心小鲸鱼松饼』！」",
+          "en": "Xiangxiang added two blueberries for eyes and a strawberry smile: \"It's not crooked, Dad—it's a Happy Whale Pancake swimming in honey!\""
+        },
+        {
+          "type": "text",
+          "text": "香喷喷的松饼香气把妈妈从被窝里勾出来啦！看见桌子上那块戴着草莓笑脸的小鲸鱼松饼，还有两张挂着白面粉的得意笑脸，妈妈笑着给两位大厨每人颁了一枚响亮的亲亲勋章！",
+          "en": "The yummy aroma woke Mom right up! Seeing the smiling Whale Pancake and two floury noses, she awarded both chefs a big happy kiss!"
+        },
+        {
+          "type": "text",
+          "text": "最美味的早餐从来不用米其林大厨，只要加满爸爸和想想的笑声、一勺耐心和满满的爱，就是天下第一甜！",
+          "en": "The yummiest breakfast in the world is mixed with giggles, patience, and lots of love!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：周末让爸爸带想想真做一次「水果笑脸松饼」，一口气练完英语食物词 + 厨房数感量杯 + 精细动作！双语晚安咒语：*Mix and stir, flip it high, yummy pancakes touch the sky!*（搅一搅，翻一翻，香喷喷松饼甜进心里！）",
+      "goodnight_spell": "Mix and stir, flip it high, yummy pancakes touch the sky!（搅一搅，翻一翻，香喷喷松饼甜进心里！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S119",
+      "chapter_code": "STAR-93",
+      "chapter_slug": "93-story-dad-and-seasons-bilingual",
+      "title": "春风纸鸢与池塘白鹅的古诗野餐",
+      "series": "爸爸与四季古诗",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
+      "age": "3–5.5 岁",
+      "seed": "春分节气、经典古诗《咏鹅》《村居》的鲜活意象",
+      "illustrations": [
+        "assets/93-story-dad-and-seasons-bilingual-03.svg",
+        "assets/93-story-dad-and-seasons-bilingual-03b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "春分那天，暖融融的东风像一把隐形的绿色小剪刀，裁出一树又一树细细长长的嫩柳叶！想想牵着爸爸妈妈，提着一只画着彩蝶的竹骨纸鸢，来到波光粼粼的小池塘边。",
+          "en": "On the Spring Equinox, a warm breeze trimmed the willow branches bright green! Xiangxiang carried a colorful butterfly kite down to the sparkling pond."
+        },
+        {
+          "type": "text",
+          "text": "池塘里，三只雪白的大白鹅正弯着长长的脖子对着蓝天「嘎嘎」唱歌，两只红红的小脚掌在水底下轻轻划出圆圆的波纹。想想眼睛一亮，笑着拍手念出刚玩过的诗：「鹅，鹅，鹅，曲项向天歌！白毛浮绿水，红掌拨清波！」",
+          "en": "Three snowy white geese sang to the sky as their bright red feet paddled green ripples. Xiangxiang clapped and cheered: \"White feathers float on green water, red feet paddle clear waves!\""
+        },
+        {
+          "type": "text",
+          "text": "紧接着，东风轻轻吹来！爸爸帮忙高高托起蝴蝶纸鸢，想想迎着春风拉着线轴稳稳往前跑——呼啦！蝴蝶风筝乘着东风越飞越高，和两只剪刀尾巴的小燕子在蓝天里跳起了圆舞曲！",
+          "en": "A gentle breeze lifted the butterfly kite high into the sky, dancing right alongside two swift spring swallows!"
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：听听春天的声音——大白鹅「嘎嘎」、小燕子「叽叽」、风筝「呼呼」，想想最喜欢学哪一个声音呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "放完风筝，他们在柳树荫下铺开格子野餐布，玩起春分最神奇的「立鸡蛋」小实验！想想屏住呼吸，两只小手轻轻扶着圆鸡蛋慢慢松开——哇，鸡蛋竟然稳稳当当站起来啦！",
+          "en": "Under the willow shade, they played the Spring Equinox egg-balancing game! Holding her breath, Xiangxiang balanced an egg standing tall all by itself!"
+        },
+        {
+          "type": "text",
+          "text": "咬一口脆脆的春卷，再回头看看高飞的纸鸢和戏水的白鹅，古诗不再是课本上遥远的文字，而是风吹在脸上的香甜、脚踩在青草上的欢喜。",
+          "en": "Crunching on crisp spring rolls beneath flying kites, ancient poetry came alive right in the spring breeze!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：读完顺手翻看 [`STAR-47`](47-read-36-poems-and-24-solar-terms.md) 的春之卷与春分仪式，带着想想真去草坪上立一次鸡蛋、放一次纸鸢！双语晚安咒语：*Spring breeze blows, kites soar high, little poems dance across the sky!*（春风吹，风筝高，小诗在蓝天跳起舞！）",
+      "goodnight_spell": "Spring breeze blows, kites soar high, little poems dance across the sky!（春风吹，风筝高，小诗在蓝天跳起舞！）",
+      "assets": {
+        "audio_url": null,
+        "ai_illust_urls": []
+      }
+    },
+    {
+      "id": "S120",
+      "chapter_code": "STAR-93",
+      "chapter_slug": "93-story-dad-and-seasons-bilingual",
+      "title": "冬至九九红梅花与暖暖汤圆夜",
+      "series": "爸爸与四季古诗",
+      "bilingual_mode": "full",
+      "bilingual_lines": [],
+      "moods": [
+        "🌍 逐段双语绘本",
+        "🔢 数感思维",
+        "🌈 英语与童话",
+        "🏮 中国神话"
+      ],
+      "age": "3.5–6 岁",
+      "seed": "冬至节气、耐心等待春天的时间感与团圆暖意",
+      "illustrations": [
+        "assets/93-story-dad-and-seasons-bilingual-04.svg",
+        "assets/93-story-dad-and-seasons-bilingual-04b.svg"
+      ],
+      "part1": [
+        {
+          "type": "text",
+          "text": "一年里黑夜最长的「冬至」夜晚来啦！窗外飘起细细软软的小雪花，屋子里却亮着橘黄色的暖灯，飘着甜丝丝的桂花和芝麻香气。",
+          "en": "Winter Solstice arrived—the longest cozy night of the year! Soft snowflakes floated outside while the kitchen glowed warm with sweet sesame aroma."
+        },
+        {
+          "type": "text",
+          "text": "爸爸妈妈和想想围在木桌边，一起搓五彩糯米小汤圆：南瓜黄、紫薯紫、菠菜绿、牛奶白！想想把每一颗面团放进小掌心里转圈圈搓得圆滚滚，数着数放进冒着热气的小锅里：「一颗白玉汤圆、两颗太阳汤圆，咕嘟咕嘟浮起来啦！」",
+          "en": "Together they rolled colorful sweet rice balls—sunny pumpkin yellow, purple yam, and snowy white—counting them as they bobbed happily in the pot!"
+        },
+        {
+          "type": "text",
+          "text": "吃完暖呼呼的甜汤圆，妈妈拿出一张画着 **九朵空白白梅花** 的手绘海报贴在冰箱上，神秘地笑着说：「这是古人传下来的『九九消寒图』！每过九天，想想就给一朵梅花涂上红颜色，等九朵红梅花全部涂满，春天的小燕子就飞回来啦！」",
+          "en": "After yummy rice balls, Mom hung a poster with nine blank plum blossoms on the fridge: \"Color one flower red every nine days—when all nine bloom red, spring arrives!\""
+        },
+        {
+          "type": "pause",
+          "text": "**停下来问想想**：今晚窗外虽然有点冷，可是家里有暖暖的汤圆、亮晶晶的故事书和爱你的爸爸妈妈，想想心里是不是像抱着一个小太阳一样暖呼呼的呀？"
+        }
+      ],
+      "part2": [
+        {
+          "type": "text",
+          "text": "想想拿起小红蜡笔，认认真真把第一朵梅花涂得红彤彤、亮晶晶！窗外墙角那株真的小红梅，仿佛也在白雪里轻轻摇了摇花枝，送来一阵淡淡的清香。",
+          "en": "Xiangxiang carefully colored the very first plum blossom bright crimson red! Outside in the snow, real plum buds seemed to wave hello."
+        },
+        {
+          "type": "text",
+          "text": "盖好软绵绵的被子，一百二十个温暖的故事就像一百二十颗亮晶晶的小星星，一颗一颗排满从三岁到六岁的银河。无论春夏秋冬，只要翻开手账，爸爸妈妈的故事、笑声和拥抱，永远都在想想身边！",
+          "en": "Tucked snug under the quilt, one hundred and twenty glowing stories shine across the sky from age three to six. Through every season, Mom and Dad's love and stories stay right beside you!"
+        }
+      ],
+      "mom_tip": "**妈妈演读小贴士**：冬至那天真的在冰箱贴上「九九消寒梅花图」，陪想想用 81 天亲眼见证冬天一步一步走进春天！双语晚安咒语：*Nine red blossoms, snow falls white, warm family love keeps winter bright!*（九朵红梅，白雪轻轻，家的温暖照亮整个冬天！）",
+      "goodnight_spell": "Nine red blossoms, snow falls white, warm family love keeps winter bright!（九朵红梅，白雪轻轻，家的温暖照亮整个冬天！）",
       "assets": {
         "audio_url": null,
         "ai_illust_urls": []

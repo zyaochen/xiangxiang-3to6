@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《姐妹俩的极光冰桥》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "snow_castle",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "万一我又弄砸了怎么办？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "Green and purple ribbons danced across the night!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "当你画画画歪或者积木搭倒、心里有点慌张的时候，你想先深吸一口气？",
+  "english_egg": "Hold my hand, step by step, we can do it!"
+}

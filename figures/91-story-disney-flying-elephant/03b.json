@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《象妈妈长鼻子的摇篮秋千》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 飞翔时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "宝贝呀，飞得再高再远，累了随时飞回妈妈的长鼻子秋千边！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "Good night, brave little elephant. Good night!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "现在妈妈也把胳膊变成象妈妈摇篮秋千轻轻抱住你，你想听妈妈数几下摇一摇进入梦乡呀？",
+  "english_egg": "Baby mine, don't you cry, Mama's love holds you high.（小宝!"
+}

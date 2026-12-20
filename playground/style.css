@@ -924,23 +924,177 @@ body {
 }
 .print-sched-table th { background: #f5f0e3; }
 
+/* Prominent A4 Print Spotlight Banner on Playground Home */
+.a4-spotlight-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--amber-soft), var(--accent-soft));
+  border: 2px dashed var(--accent);
+  box-shadow: 3px 4px 0 var(--shadow);
+}
+.a4-spotlight-copy strong {
+  display: block;
+  font-size: 1.04rem;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+.a4-spotlight-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.a4-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* 3-Mode Bilingual Picture-Book Switcher & English Read-Along Lines */
+.bilingual-switch {
+  display: inline-flex;
+  border-radius: 12px;
+  border: 1.6px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+}
+.bi-btn {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.42rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bi-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+.reader-para-wrap {
+  margin-bottom: 1.15em;
+}
+.reader-para-wrap p.reader-zh {
+  margin: 0 0 0.35em;
+  text-indent: 2em;
+}
+.reader-en-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.8rem;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border-left: 3.5px solid var(--blue);
+  font-size: 0.92em;
+  line-height: 1.62;
+  color: var(--ink);
+  font-style: italic;
+}
+.reader-en-speak {
+  flex-shrink: 0;
+  border: 1.4px solid var(--blue);
+  background: var(--card);
+  color: var(--blue);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-style: normal;
+}
+.reader-body.lang-zh .reader-en-line {
+  display: none;
+}
+.reader-body.lang-en p.reader-zh {
+  font-size: 0.82em;
+  color: var(--muted);
+  text-indent: 0;
+  margin-top: 0.25em;
+}
+.reader-body.lang-en .reader-en-line {
+  font-size: 1.06em;
+  font-weight: 700;
+  font-style: normal;
+  background: var(--amber-soft);
+  border-left-color: var(--amber);
+}
+.reader-theater-box {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.8px dashed var(--blue);
+}
+.reader-theater-box h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.98rem;
+  color: var(--blue);
+}
+.theater-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.45rem;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1.2px solid var(--border);
+}
+.theater-item:last-child { margin-bottom: 0; }
+.theater-en { font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+.theater-zh { font-size: 0.82rem; color: var(--muted); }
+.reader-body.lang-zh .reader-theater-box {
+  display: none;
+}
+
 @media print {
   body { background: #ffffff !important; color: #000000 !important; }
-  .paper-shell > *:not(#print-kit-modal) { display: none !important; }
-  #print-kit-modal {
+  body:not(.printing-story) .paper-shell > *:not(#print-kit-modal) { display: none !important; }
+  body.printing-story .paper-shell > *:not(#story-reader-modal) { display: none !important; }
+  #print-kit-modal,
+  body.printing-story #story-reader-modal {
     position: static !important;
     background: #ffffff !important;
     padding: 0 !important;
     display: block !important;
   }
-  #print-kit-modal .reader-sheet {
+  #print-kit-modal .reader-sheet,
+  body.printing-story #story-reader-modal .reader-sheet {
     max-width: 100% !important;
     max-height: none !important;
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
   }
-  #print-kit-modal .reader-bar { display: none !important; }
+  #print-kit-modal .reader-bar,
+  body.printing-story #story-reader-modal .reader-bar-actions,
+  body.printing-story .reader-en-speak,
+  body.printing-story .reader-audio-box { display: none !important; }
+  body.printing-story #story-reader-modal .reader-bar {
+    background: #ffffff !important;
+    border-bottom: 1.5px solid #333 !important;
+    padding: 0 0 0.5rem !important;
+    margin-bottom: 0.7rem !important;
+  }
+  body.printing-story .reader-body {
+    max-width: 100% !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: 11pt !important;
+    line-height: 1.72 !important;
+  }
+  body.printing-story .reader-fig-wrap,
+  body.printing-story .reader-pause,
+  body.printing-story .reader-theater-box { break-inside: avoid; page-break-inside: avoid; }
   .print-sheet { padding: 0 !important; overflow: visible !important; }
   .print-block { break-inside: avoid; border: 1.4px solid #333 !important; }
   .print-cut-grid { grid-template-columns: repeat(3, 1fr) !important; }

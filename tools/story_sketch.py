@@ -710,6 +710,81 @@ def _draw_backdrop(
             f'rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>'
         )
 
+    elif kind == "tropical_island":
+        # Turquoise ocean bay, golden sandbar & gentle coconut palm
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#E0F2FE"/>'
+        )
+        out.append(
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 62)}" r="26" fill="#FDE047" stroke="#F59E0B" stroke-width="1.8"/>'
+        )
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 34)}" width="{_f1(w - 4)}" height="40" fill="#7DD3FC" opacity="0.72"/>'
+        )
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y + 2)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 20)} '
+            f"{_f1(x + w - 2)},{_f1(ground_y + 2)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>'
+        )
+
+    elif kind == "rose_castle":
+        # Romantic fairytale library & rose garden courtyard
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#FDF2F8"/>'
+        )
+        # Tall arched golden storybook window
+        wx = x + w * 0.5
+        out.append(
+            f'<path d="M{_f1(wx - 48)},{_f1(ground_y)} L{_f1(wx - 48)},{_f1(y + 72)} '
+            f'A48,48 0 0,1 {_f1(wx + 48)},{_f1(y + 72)} L{_f1(wx + 48)},{_f1(ground_y)} Z" '
+            f'fill="#FEF9C3" stroke="#D97706" stroke-width="1.8" opacity="0.8"/>'
+        )
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
+            f'rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.6"/>'
+        )
+
+    elif kind == "savanna_sunset":
+        # Warm golden-apricot savanna twilight sky & rolling acacia hill
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#FFEDD5"/>'
+        )
+        out.append(
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(ground_y - 42)}" r="46" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8" opacity="0.85"/>'
+        )
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 26)} '
+            f"{_f1(x + w - 2)},{_f1(ground_y + 4)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#FED7AA" stroke="#C2410C" stroke-width="1.6"/>'
+        )
+
+    elif kind == "lantern_sky":
+        # Dreamy lavender-indigo sky dotted with floating golden wish lanterns
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
+            f'rx="14" fill="#EDE9FE"/>'
+        )
+        for lx, ly in [
+            (w * 0.36, 62),
+            (w * 0.5, 42),
+            (w * 0.64, 68),
+            (w * 0.44, 108),
+            (w * 0.57, 112),
+        ]:
+            out.append(
+                f'<rect x="{_f1(x + lx - 10)}" y="{_f1(y + ly - 14)}" width="20" height="26" rx="6" '
+                f'fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>'
+                f'<circle cx="{_f1(x + lx)}" cy="{_f1(y + ly + 4)}" r="4" fill="#F59E0B"/>'
+            )
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 16)} '
+            f"{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>'
+        )
+
     else:  # rainbow_forest or park_meadow (warm sunny green meadow + magic tree)
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
@@ -1041,6 +1116,103 @@ def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[st
                 '<circle cx="-6" cy="-62" r="2.3" fill="#2B2D42"/>',
                 '<circle cx="6" cy="-62" r="2.3" fill="#2B2D42"/>',
                 '<circle cx="0" cy="-54" r="2.6" fill="#2B2D42"/>',
+            ]
+        )
+    elif kind == "snowman":
+        # Cheerful little fairytale snowman with carrot nose & blue scarf
+        out.extend(
+            [
+                '<circle cx="0" cy="-22" r="24" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>',
+                '<circle cx="0" cy="-58" r="18" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>',
+                '<rect x="-16" y="-43" width="32" height="7" rx="3.5" fill="#93C5FD" stroke="#2563EB" stroke-width="1.3"/>',
+                '<polygon points="0,-58 14,-54 0,-51" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>',
+                '<circle cx="-6" cy="-62" r="2.2" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-62" r="2.2" fill="#2B2D42"/>',
+                '<circle cx="0" cy="-26" r="2.5" fill="#2B2D42"/>',
+                '<circle cx="0" cy="-14" r="2.5" fill="#2B2D42"/>',
+            ]
+        )
+    elif kind == "ocean_girl":
+        # Brave island navigator girl with hibiscus flower & shell necklace
+        out.extend(
+            [
+                '<path d="M-24,-2 L-18,-48 L18,-48 L24,-2 Z" fill="#FED7AA" stroke="#C2410C" stroke-width="2"/>',
+                '<rect x="-19" y="-22" width="38" height="8" rx="3" fill="#FB7185" stroke="#BE185D" stroke-width="1.2"/>',
+                '<circle cx="0" cy="-66" r="20" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>',
+                '<path d="M-22,-66 Q-20,-90 0,-88 Q20,-90 22,-66" fill="#3B2F2F" stroke="#2B2D42" stroke-width="1.6"/>',
+                '<circle cx="16" cy="-78" r="7" fill="#FDA4AF" stroke="#BE185D" stroke-width="1.3"/>',
+                '<circle cx="-6" cy="-68" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-68" r="2.3" fill="#2B2D42"/>',
+                '<path d="M-6,-58 Q0,-52 6,-58" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round"/>',
+            ]
+        )
+    elif kind == "lion_cub":
+        # Cute golden savanna lion cub with fluffy star mane
+        out.extend(
+            [
+                '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>',
+                '<circle cx="0" cy="-62" r="25" fill="#FDBA74" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="5,3"/>',
+                '<circle cx="0" cy="-62" r="19" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>',
+                '<circle cx="-15" cy="-78" r="6.5" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>',
+                '<circle cx="15" cy="-78" r="6.5" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>',
+                '<circle cx="-6" cy="-64" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="6" cy="-64" r="2.3" fill="#2B2D42"/>',
+                '<polygon points="-4,-57 4,-57 0,-53" fill="#92400E"/>',
+            ]
+        )
+    elif kind == "red_panda":
+        # Fluffy smiling red panda friend with striped tail
+        out.extend(
+            [
+                '<ellipse cx="28" cy="-16" rx="18" ry="10" fill="#FB923C" stroke="#9A3412" stroke-width="1.8"/>',
+                '<ellipse cx="0" cy="-26" rx="26" ry="25" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>',
+                '<circle cx="0" cy="-62" r="20" fill="#FB923C" stroke="#9A3412" stroke-width="2"/>',
+                '<circle cx="-15" cy="-78" r="7" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>',
+                '<circle cx="15" cy="-78" r="7" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>',
+                '<ellipse cx="0" cy="-56" rx="11" ry="7" fill="#FFF7ED"/>',
+                '<circle cx="-7" cy="-64" r="2.4" fill="#2B2D42"/>',
+                '<circle cx="7" cy="-64" r="2.4" fill="#2B2D42"/>',
+                '<circle cx="0" cy="-58" r="2.5" fill="#2B2D42"/>',
+            ]
+        )
+    elif kind == "flying_elephant":
+        # Adorable big-eared baby elephant with star circus hat
+        out.extend(
+            [
+                '<ellipse cx="-26" cy="-58" rx="17" ry="21" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>',
+                '<ellipse cx="26" cy="-58" rx="17" ry="21" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>',
+                '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>',
+                '<circle cx="0" cy="-60" r="19" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>',
+                '<polygon points="-10,-77 10,-77 0,-94" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>',
+                '<path d="M0,-54 Q12,-46 6,-36" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>',
+                '<circle cx="-7" cy="-63" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="7" cy="-63" r="2.3" fill="#2B2D42"/>',
+            ]
+        )
+    elif kind == "teacup":
+        # Enchanted dancing porcelain teacup with rosy cheeks
+        out.extend(
+            [
+                '<ellipse cx="0" cy="-4" rx="28" ry="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>',
+                '<path d="M-22,-54 L22,-54 L16,-8 L-16,-8 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>',
+                '<path d="M20,-44 Q34,-44 34,-30 Q34,-18 18,-18" fill="none" stroke="#D97706" stroke-width="3.2"/>',
+                '<line x1="-20" y1="-46" x2="20" y2="-46" stroke="#F472B6" stroke-width="3"/>',
+                '<circle cx="-7" cy="-32" r="2.3" fill="#2B2D42"/>',
+                '<circle cx="7" cy="-32" r="2.3" fill="#2B2D42"/>',
+                '<path d="M-5,-23 Q0,-18 5,-23" fill="none" stroke="#BE185D" stroke-width="1.7" stroke-linecap="round"/>',
+            ]
+        )
+    elif kind == "dad":
+        # Warm smiling Dad with glasses & storybook / star badge
+        out.extend(
+            [
+                '<path d="M-26,-2 L-20,-52 L20,-52 L26,-2 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>',
+                '<circle cx="0" cy="-70" r="20" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>',
+                '<path d="M-20,-74 Q-16,-94 0,-92 Q16,-94 20,-74 Z" fill="#2B2D42"/>',
+                '<circle cx="-7" cy="-70" r="5" fill="none" stroke="#2B2D42" stroke-width="1.5"/>',
+                '<circle cx="7" cy="-70" r="5" fill="none" stroke="#2B2D42" stroke-width="1.5"/>',
+                '<line x1="-2" y1="-70" x2="2" y2="-70" stroke="#2B2D42" stroke-width="1.4"/>',
+                '<path d="M-6,-60 Q0,-54 6,-60" fill="none" stroke="#C85A32" stroke-width="1.8" stroke-linecap="round"/>',
             ]
         )
     else:  # bear_pudding or zodiac_trio

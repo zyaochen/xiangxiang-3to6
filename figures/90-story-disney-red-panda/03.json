@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《妈妈也曾藏着一只小红熊猫》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "快点呀！怎么扣这么慢！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "One rushed morning, Meimei couldn't button her c!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果哪天爸爸妈妈不小心声音变大、像红熊猫一样急躁了，听见爸爸妈妈认真说对不起，我爱你？",
+  "english_egg": "I'm sorry, I love you, we start fresh with a hug!"
+}

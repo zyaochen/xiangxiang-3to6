@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《小红精灵怒怒的降温冰激凌》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "starlight_bed",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_fox",
+      "label": "情绪小精灵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "这不公平！我想推他一下，我还想大吼一声！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "情绪小精灵",
+      "text": "At the playground slide!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果有人抢你的玩具或者插你的队，除了哭和推人？",
+  "english_egg": "Cool breath, strong voice, kind hands every day!"
+}

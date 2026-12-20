@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《举起小手量星星的方向魔法》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "tropical_island",
+  "props": [
+    "bubbles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "ocean_girl",
+      "label": "椰岛莫娜"
+    },
+    {
+      "kind": "mermaid",
+      "label": "海洋浪花"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "向左转一点点，对准星星，出发！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "椰岛莫娜",
+      "text": "Their little sailboat \"Star\" raised its red-sun!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "晚上我们出门散步时，怎么知道哪边是回家的路呀？",
+  "english_egg": "Follow the stars, steady and bright!"
+}

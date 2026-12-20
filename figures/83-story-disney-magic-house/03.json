@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《花朵姐姐的歪脖子小仙人掌》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哇！快看，这滴绿颜料像不像一棵戴着小红帽的小仙人掌？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "The flower sister's room looked picture-perfect—!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "你是喜欢全都长得一模一样的小花，还是喜欢红的、黄的、圆的、歪脖子全都开在一起的彩虹花园呀？",
+  "english_egg": "Mistakes make magic! Colorful and free!（小失误也能变魔法，五彩又自由！）"
+}

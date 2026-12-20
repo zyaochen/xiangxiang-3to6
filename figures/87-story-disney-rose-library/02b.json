@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《不要只看毛茸茸的皱眉头》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 书香时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "teacup",
+      "label": "小茶杯叮叮"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安啦，明天继续一起冒险！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小茶杯叮叮",
+      "text": "True beauty never lives on the outside—it shines!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "我们交朋友的时候，是看他长得好不好看、声音大不大？",
+  "english_egg": "Look with your heart, kind and true!"
+}

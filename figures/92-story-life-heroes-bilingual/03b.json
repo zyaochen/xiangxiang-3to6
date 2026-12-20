@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《亮晶晶小珍珠的牙医探险》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语生活 · 勇敢时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "dad",
+      "label": "想想爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "张嘴数小珍珠 + 举手暂停",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "Xiangxiang beamed into the star mirror with her!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今晚刷牙的时候，我们要不要也用小牙刷像小火车一样咔嚓咔嚓？",
+  "english_egg": "Open wide, sparkle bright, twenty shiny pearls say good!"
+}

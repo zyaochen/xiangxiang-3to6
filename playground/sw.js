@@ -1,5 +1,5 @@
 // Offline-first Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
-const CACHE_NAME = "xiangxiang-pg-v5";
+const CACHE_NAME = "xiangxiang-pg-v6";
 const SHELL_URLS = [
   "./",
   "./index.html",

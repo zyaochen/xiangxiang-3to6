@@ -1,7 +1,7 @@
 # STAR-00｜总览｜献给想想妈妈和想想的 3–6 岁手绘成长手账
 
 > 写给正在用心陪着两岁半小想想的妈妈，也写给即将在童话、神话与好奇心里长到 6 岁的想想。  
-> 这是一座专为妈妈和女儿打造的 **三年手绘成长图书馆**（陪伴 **30 到 66 个月 · 12 个季度 · 1,095 个夜晚**）：八卷清清爽爽的主线书目（`STAR-01` ~ `86`），配齐 **322 幅纯手绘插画** 与 **82 个双幅插画童话神话睡前故事**，外加一个可以收藏到手机 / iPad 主屏幕、关掉网络也能随时翻开的 **[手绘亲子互动游乐场](playground/)**。
+> 这是一座专为妈妈和女儿打造的 **三年手绘成长图书馆**（陪伴 **30 到 66 个月 · 12 个季度 · 1,095 个夜晚**）：八卷清清爽爽的主线书目（`STAR-01` ~ `98`），配齐 **398 幅纯手绘插画** 与 **120 个双幅插画双语童话神话睡前故事**，外加一个可以收藏到手机 / iPad 主屏幕、关掉网络也能随时翻开并一键 **A4 打印无屏纸卡** 的 **[手绘亲子互动游乐场](playground/)**。
 
 ![3–6 岁五大主轴像四季花园，顺着月龄慢慢发芽](assets/00-overview-01.svg)
 
@@ -10,8 +10,8 @@
 ## 一、这本手账怎么翻开最舒服？
 
 1. **按月龄顺着读（卷一 `STAR-03 ~ 05`）**：妈妈完全不用自己费心排课。翻开想想当前所在的季度日历，或者打开 **[游乐场本月成长雷达](playground/)**，就能看见这个月最适合一起玩的心理小仪式、英语核心词、新加坡 CPA 数感、厨房科学实验和主打绘本故事。
-2. **白天看方法，晚上看绘本**：前面六卷专注给妈妈一份清澈、零焦虑的陪伴指南；晚上关掉大灯、钻进被窝后，直接翻开 **卷七《想想的故事馆》（`STAR-55 ~ 81`）**——82 个故事里**每一篇都画好了「第一幕开场 + 第二幕魔法时刻」两幅手绘插画**，指着画慢慢念，就是一天里最温柔的十五分钟。
-3. **一本会跟着想想一起长大的书**：全书的能力日历、600 词库和故事馆背后都留好了温柔的扩展位置（见 [`STAR-85`](85-ai-copilot-and-evolution-guide.md)），无论用 AI 帮妈妈 10 秒写一篇贴合今天经历的新故事，还是以后替故事配上妈妈爸爸的真实声音，都不必重写一页正文。
+2. **白天看方法，晚上看绘本**：前面六卷专注给妈妈一份清澈、零焦虑的陪伴指南；晚上关掉大灯、钻进被窝后，直接翻开 **卷七《想想的故事馆》（`STAR-55 ~ 93`）**——**120 个故事里每一篇都画好了「第一幕开场 + 第二幕魔法时刻」两幅手绘插画**（其中 38 篇逐段中英双语、82 篇带双语小剧场对话卡），指着画慢慢念，就是一天里最温柔的十五分钟。
+3. **一本会跟着想想一起长大的书**：全书的能力日历、600 词库、200 象形字和 120 故事馆背后都留好了温柔的扩展位置（见 [`STAR-97`](97-ai-copilot-and-evolution-guide.md)），无论用 AI 帮妈妈 10 秒写一篇贴合今天经历的新故事，还是把任意章节 / 故事直接 **A4 打印成无屏纸质绘本**，都不必折腾排版。
 
 ![童话城堡与中国神话伙伴，一起陪想想从 3 岁长到 6 岁](assets/00-overview-02.svg)
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 二、全书 86 篇完整目录（八卷 · 322 幅手绘插画）
+## 二、全书 98 篇完整目录（八卷 · 398 幅手绘插画 · 120 个双图双语故事）
 
 ### 卷一 · 总控日历与起步（`STAR-01` ~ `05` · 5 篇）
 
@@ -105,21 +105,23 @@
 | [STAR-53](53-pe-girl-grace-and-5-skills.md) | 女孩优雅体态与五大运动技能分步陪练 | 严守 6 岁前禁强制下腰红线 |
 | [STAR-54](54-pe-eyes-sleep-nutrition.md) | 每天 2 小时大户外：视力保护、睡眠与吃动平衡手账 | 远视储备 · 10–13h 睡眠 |
 
-### 卷七 · 想想的双图睡前故事馆（`STAR-55` ~ `81` · 27 篇 · 82 故事 · 164 幅专属插画）
+### 卷七 · 想想的双图双语睡前故事馆（`STAR-55` ~ `93` · 39 篇 · 120 故事 · 240 幅专属插画）
 
-- **成长主线经典故事集（22 故事 · 44 图）**：[STAR-55 温暖的家](55-story-cozy-home-1.md) · [STAR-56 英语奇遇①](56-story-en-magic-1.md) · [STAR-57 英语阅读②](57-story-en-read-2.md) · [STAR-58 数学法宝①](58-story-math-treasures-1.md) · [STAR-59 数学情绪②](59-story-math-empathy-2.md) · [STAR-60 编故事与感统](60-story-myth-courage.md) · [STAR-61 运动小冠军](61-story-pe-champions.md)
+- **成长主线经典故事集（22 故事 · 44 图 · 双语小剧场）**：[STAR-55 温暖的家](55-story-cozy-home-1.md) · [STAR-56 英语奇遇①](56-story-en-magic-1.md) · [STAR-57 英语阅读②](57-story-en-read-2.md) · [STAR-58 数学法宝①](58-story-math-treasures-1.md) · [STAR-59 数学情绪②](59-story-math-empathy-2.md) · [STAR-60 编故事与感统](60-story-myth-courage.md) · [STAR-61 运动小冠军](61-story-pe-champions.md)
 - **冰雪城堡 · 动物小城 · 海底星空 · 星光森林（15 故事 · 30 图）**：[STAR-62](62-story-snow-castle-1.md) · [STAR-63](63-story-snow-castle-2.md) · [STAR-64](64-story-animal-town-1.md) · [STAR-65](65-story-ocean-mermaid-1.md) · [STAR-66](66-story-magic-forest-1.md)
 - **小哪吒与东海莲花池（12 故事 · 24 图）**：[STAR-67](67-story-nezha-1.md) · [STAR-68](68-story-nezha-2.md) · [STAR-69](69-story-nezha-3.md) · [STAR-70](70-story-nezha-4.md)
 - **齐天大圣与花果山学院（12 故事 · 24 图）**：[STAR-71](71-story-wukong-1.md) · [STAR-72](72-story-wukong-2.md) · [STAR-73](73-story-wukong-3.md) · [STAR-74](74-story-wukong-4.md)
 - **中国上古神话与英雄少女（12 故事 · 24 图）**：[STAR-75](75-story-ancient-myth-1.md) · [STAR-76](76-story-ancient-myth-2.md) · [STAR-77](77-story-ancient-myth-3.md) · [STAR-78](78-story-ancient-myth-4.md)
 - **中国传统节日与十二生肖（9 故事 · 18 图）**：[STAR-79](79-story-festivals-1.md) · [STAR-80](80-story-festivals-2.md) · [STAR-81](81-story-zodiac-1.md)
+- **迪士尼童话致敬 · 逐段中英双语绘本十部曲（30 故事 · 60 图）**：[STAR-82 冰雪姐妹与小雪人](82-story-disney-frozen-sisters.md) · [STAR-83 魔法奇屋与天赋门](83-story-disney-magic-house.md) · [STAR-84 椰岛海洋之心](84-story-disney-ocean-voyager.md) · [STAR-85 高塔画师与星星天灯](85-story-disney-lantern-tower.md) · [STAR-86 脑海情绪控制台](86-story-disney-emotion-hq.md) · [STAR-87 玫瑰书香城堡](87-story-disney-rose-library.md) · [STAR-88 玩具半夜悄悄话](88-story-disney-toy-club.md) · [STAR-89 草原小狮王与星光爸爸](89-story-disney-savanna-cub.md) · [STAR-90 毛茸茸红熊猫](90-story-disney-red-panda.md) · [STAR-91 大耳朵小飞象](91-story-disney-flying-elephant.md)
+- **生活小英雄 & 爸爸与四季古诗 · 逐段中英双语（8 故事 · 16 图）**：[STAR-92 入园看病与高铁小英雄](92-story-life-heroes-bilingual.md) · [STAR-93 爸爸的周末大冒险与四季古诗童话](93-story-dad-and-seasons-bilingual.md)
 
-### 卷八 · 家庭工具箱与 AI 副驾（`STAR-82` ~ `86` · 5 篇）
+### 卷八 · 家庭工具箱与 AI 副驾（`STAR-94` ~ `98` · 5 篇）
 
 | 篇号 | 篇名 | 核心内容 |
 |---|---|---|
-| [STAR-82](82-weekly-rhythm-and-pact.md) | 爸妈一周节奏表与 0 焦虑陪伴清单 | 工作日 20 分钟微脚本 · 单人急救箱 |
-| [STAR-83](83-curated-books-movies-myths.md) | 3–6 岁精选绘本、动画与神话地图 | 正版迪士尼分龄片单 · 中国神话绘本梯队 |
-| [STAR-84](84-story-index-and-100-games.md) | 82 个双图睡前故事总索引与 100 个 5 分钟亲子游戏卡 | 全书 82 故事一键检索 + 100 小游戏 |
-| [STAR-85](85-ai-copilot-and-evolution-guide.md) | AI 演进与妈妈副驾手册 | 10 秒定制今晚故事 · 语音与水彩绘本扩展位 |
-| [STAR-86](86-life-scenarios-survival-kit.md) | 高频生活通关手账：入园适应、看病打针与无屏旅途锦囊 | 30 天入园过渡 · 看病演练 · 15 个口袋游戏 |
+| [STAR-94](94-weekly-rhythm-and-pact.md) | 爸妈一周节奏表与 0 焦虑陪伴清单 | 工作日 20 分钟微脚本 · 单人急救箱 |
+| [STAR-95](95-curated-books-movies-myths.md) | 3–6 岁精选绘本、动画与神话地图 | 正版迪士尼分龄片单 · 中国神话绘本梯队 |
+| [STAR-96](96-story-index-and-100-games.md) | 82 个双图睡前故事总索引与 100 个 5 分钟亲子游戏卡 | 全书 82 故事一键检索 + 100 小游戏 |
+| [STAR-97](97-ai-copilot-and-evolution-guide.md) | AI 演进与妈妈副驾手册 | 10 秒定制今晚故事 · 语音与水彩绘本扩展位 |
+| [STAR-98](98-life-scenarios-survival-kit.md) | 高频生活通关手账：入园适应、看病打针与无屏旅途锦囊 | 30 天入园过渡 · 看病演练 · 15 个口袋游戏 |

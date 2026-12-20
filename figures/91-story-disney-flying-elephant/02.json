@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《藏在魔法羽毛里的真勇气》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "zodiac_mouse",
+      "label": "小老鼠"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "我这么胖乎乎的，大耳朵真的能带我飞起来吗？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "Duoduo dreamed of soaring up to the fluffy cloud!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "猜猜看，如果那根小羽毛不小心被风吹跑了，小象朵朵还能不能靠自己勇敢飞起来呀？",
+  "english_egg": "You had the magic all along—flap your wings and soar so!"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《砰！变身毛茸茸大红熊猫啦》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语情绪 · 冷静时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哎呀！毛茸茸红熊猫要出来打招呼啦，快拿隐形风车吹三下！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "Both girls giggled and rebuilt the tower with a!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "当你心里着急得快要变身大红熊猫时，小身体最先哪里会发热呀？",
+  "english_egg": "Breathe in slow, let the rush go!"
+}

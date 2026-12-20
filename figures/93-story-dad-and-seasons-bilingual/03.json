@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《春风纸鸢与池塘白鹅的古诗野餐》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语暖心 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "鹅，鹅，鹅，曲项向天歌！白毛浮绿水，红掌拨清波！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "On the Spring Equinox, a warm breeze trimmed the!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "听听春天的声音——大白鹅嘎嘎、小燕子叽叽、风筝呼呼，想想最喜欢学哪一个声音呀？",
+  "english_egg": "Spring breeze blows, kites soar high!"
+}

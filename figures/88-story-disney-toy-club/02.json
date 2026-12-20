@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《新来的发光小恐龙别紧张》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "积木牛仔"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "你们两个都是我最好的宝贝……",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "On her birthday, Grandma gave Xiangxiang a soft!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果玩具箱里来了新玩偶，或者幼儿园班里来了新同学，旧朋友的爱会不会变少呀？",
+  "english_egg": "Old friend, new friend, love grows bright and wide!"
+}

@@ -17,10 +17,10 @@
       <div class="brand">
         <a class="back-link" href="../">← 返回《想想的 3–6 岁成长手账》</a>
         <h1>想想的手绘亲子游乐场</h1>
-        <p class="subtitle">可离线收藏到手机主屏幕 · 82 个双图绘本 · 600 词 &amp; 200 象形字 · 无屏打印纸卡</p>
+        <p class="subtitle">可离线收藏到手机主屏幕 · 120 双图双语绘本 · 600 词 &amp; 200 象形字 · A4 无屏打印</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-print-kit" class="pill-btn" type="button">🖨️ 打印本周纸卡</button>
+        <button id="btn-print-kit" class="primary-btn" type="button">🖨️ A4 打印中心（纸卡 / 十格阵）</button>
         <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效：开</button>
         <button id="btn-theme" class="pill-btn" type="button">🌙 睡前护眼</button>
       </div>
@@ -28,7 +28,7 @@
 
     <nav class="tab-bar" role="tablist" aria-label="九大亲子互动玩法">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月成长雷达</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 82 双图故事馆</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 120 双图双语故事馆</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 双语词卡</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanzi">🀄 200 象形字卡</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感屋</button>
@@ -51,16 +51,26 @@
             <input id="birth-month-input" type="month" value="2024-06" />
           </div>
         </div>
+        <div class="a4-spotlight-banner">
+          <div class="a4-spotlight-copy">
+            <strong>🖨️ A4 无屏家庭打印中心（护眼离手玩！）</strong>
+            <p>一键把本周冰箱节奏表、空白双十格阵、12 张剪裁英语/象形字卡，或 120 篇任意双图双语睡前绘本印到 A4 纸上！</p>
+          </div>
+          <div class="a4-spotlight-actions">
+            <button id="btn-radar-print-kit" class="primary-btn" type="button">🖨️ 打印本周纸卡 &amp; 十格阵</button>
+            <button id="btn-radar-print-story" class="secondary-btn" type="button">📖 选一篇双图绘本打印 A4</button>
+          </div>
+        </div>
         <div id="radar-quarters" class="chip-row"></div>
         <div id="radar-dashboard"></div>
       </section>
 
-      <!-- 1. 82 双图睡前故事馆 -->
+      <!-- 1. 120 双图双语睡前故事馆 -->
       <section id="tab-library" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>想想的 82 个双幅手绘插画睡前故事馆（共 164 幅专属插画）</h2>
-            <p>每篇故事自带「第一幕开场 + 第二幕魔法时刻」两幅手绘插画！点任意卡片直接打开绘本阅读器，还可一键复制 AI 续写提示词。</p>
+            <h2>想想的 120 个双图双语睡前故事馆（共 240 幅手绘插画 · 全库支持双语）</h2>
+            <p>含 38 篇逐段中英双语绘本（含 30 篇全新迪士尼童话致敬）+ 82 篇经典双语小剧场！支持纯中文 / 中英对照 / 英语磨耳朵切换、双语朗读与单篇 A4 打印。</p>
           </div>
           <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
         </div>
@@ -254,11 +264,18 @@
             <h2 id="reader-title"></h2>
           </div>
           <div class="reader-bar-actions">
-            <button id="btn-reader-tts" class="secondary-btn" type="button">🔊 温柔朗读</button>
+            <div class="bilingual-switch" role="group" aria-label="双语阅读模式切换">
+              <button type="button" class="bi-btn" data-lang="zh">📖 纯中文</button>
+              <button type="button" class="bi-btn active" data-lang="bi">🌍 中英对照</button>
+              <button type="button" class="bi-btn" data-lang="en">🔤 英语磨耳朵</button>
+            </div>
+            <button id="btn-reader-tts" class="secondary-btn" type="button">🔊 中文朗读</button>
+            <button id="btn-reader-en-tts" class="secondary-btn" type="button">🔤 英文朗读</button>
+            <button id="btn-reader-print" class="primary-btn" type="button">🖨️ 打印本篇 A4</button>
             <button id="btn-reader-font-dec" class="pill-btn" type="button" title="缩小字号">A-</button>
             <button id="btn-reader-font-inc" class="pill-btn" type="button" title="放大字号">A+</button>
-            <button id="btn-reader-ai" class="secondary-btn" type="button">✨ AI 续写提示词</button>
-            <button id="btn-reader-done" class="primary-btn" type="button">⭐ 听完 +1 星</button>
+            <button id="btn-reader-ai" class="pill-btn" type="button">✨ AI 续写</button>
+            <button id="btn-reader-done" class="pill-btn" type="button">⭐ +1 星</button>
             <button id="btn-reader-close" class="pill-btn" type="button" aria-label="关闭绘本阅读器">✕ 关闭</button>
           </div>
         </div>
@@ -288,11 +305,11 @@
       <span>献给想想、妈妈和爸爸 · 陪伴 3–6 岁的每一个温暖夜晚 · </span>
       <a href="../">返回电子书全集</a>
       <span> · </span>
-      <a href="../84-story-index-and-100-games/">82 故事总索引与 100 游戏</a>
+      <a href="../96-story-index-and-100-games/">120 故事总索引与 100 游戏</a>
       <span> · </span>
-      <a href="../85-ai-copilot-and-evolution-guide/">妈妈 AI 副驾手册</a>
+      <a href="../97-ai-copilot-and-evolution-guide/">妈妈 AI 副驾手册</a>
       <span> · </span>
-      <a href="../86-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
+      <a href="../98-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
     </footer>
   </div>
   <script src="curriculum.js"></script>

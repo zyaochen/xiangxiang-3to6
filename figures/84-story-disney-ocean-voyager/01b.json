@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《大海轻轻送来一颗绿宝石》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 星海时刻",
+  "backdrop": "ocean_palace",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "ocean_girl",
+      "label": "椰岛莫娜"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "Ocean, wave, splash!",
+      "tone": "amber"
+    },
+    {
+      "speaker": "椰岛莫娜",
+      "text": "The sunset painted the sea bright tangerine oran!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "当你看见草丛里的小蚂蚁或者迷路的小蜗牛时，你会怎么轻轻保护它呀？",
+  "english_egg": "Kind hands, brave heart, the ocean smiles with you!"
+}

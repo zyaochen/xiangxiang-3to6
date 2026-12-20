@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《失踪的左脚小草莓袜子大营救》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "积木牛仔"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "玩具小分队集合！想想明天早上最想穿的左脚小草莓袜子不见啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "As soon as Xiangxiang drifted into sweet sleep!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "平时你的小袜子、小发卡爱藏在家里哪个神秘角落里呀？",
+  "english_egg": "Teamwork makes the dream work!"
+}

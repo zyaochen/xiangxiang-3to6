@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《爸爸肩膀上的长颈鹿观景台》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语暖心 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哔哔——『爸爸牌长颈鹿高空观景台』准备发车啦！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "Sunday sunshine danced through the tall park tre!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "爸爸最拿手的超能力小游戏是哪一个呀？是当长颈鹿观景台、搭枕头山大堡垒？",
+  "english_egg": "Up so high, safe and strong!"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《高铁小桌板上的奇迹小布袋》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语生活 · 勇敢时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "dad",
+      "label": "想想爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "前方到站啦！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "With zero screens and endless giggles!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "坐火车或者坐汽车时，窗外飞快跑过去的大桥、白云、小山洞和红屋顶？",
+  "english_egg": "Look out the window, laugh and play!"
+}

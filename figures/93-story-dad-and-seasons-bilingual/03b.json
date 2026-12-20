@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《春风纸鸢与池塘白鹅的古诗野餐》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语暖心 · 团圆时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安啦，明天继续一起冒险！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "Crunching on crisp spring rolls beneath flying k!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "听听春天的声音——大白鹅嘎嘎、小燕子叽叽、风筝呼呼，想想最喜欢学哪一个声音呀？",
+  "english_egg": "Spring breeze blows, kites soar high!"
+}

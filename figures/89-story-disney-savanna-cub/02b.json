@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《没关系歌：跌倒拍拍灰继续跑》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 星空时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "lion_cub",
+      "label": "小狮王辛巴宝"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "拍拍灰 + 检查安全 + 唱没关系歌",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小狮王辛巴宝",
+      "text": "With a cheerful \"No worries!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "平时不小心绊倒了、没有摔痛时，我们是不是也可以拍拍小手唱一句哈库那·没关系？",
+  "english_egg": "Brush off the dust, smile at the sky!"
+}

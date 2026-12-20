@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《姐妹俩的极光冰桥》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 暖心时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "吸气闻雪花、呼气吹冰桥",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小雪人棉花",
+      "text": "The three friends shared a cozy hug by the glowi!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "当你画画画歪或者积木搭倒、心里有点慌张的时候，你想先深吸一口气？",
+  "english_egg": "Hold my hand, step by step, we can do it!"
+}

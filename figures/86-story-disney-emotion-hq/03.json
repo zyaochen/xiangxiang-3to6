@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《举着小盾牌的紫色卫士怕怕》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "starlight_bed",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_fox",
+      "label": "情绪小精灵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哎呀呀！万一滑倒摔屁股墩怎么办？快下来快下来！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "情绪小精灵",
+      "text": "At the park stood a colorful wooden balance beam!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "原来害怕并不是胆小鬼，而是提醒我们先看清楚安不安全的小卫士！",
+  "english_egg": "Check it safe, breathe it slow!"
+}

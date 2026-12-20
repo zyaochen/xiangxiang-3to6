@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《冬至九九红梅花与暖暖汤圆夜》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语暖心 · 团圆时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "九九消寒梅花图",
+      "tone": "amber"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "Tucked snug under the quilt!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "今晚窗外虽然有点冷，可是家里有暖暖的汤圆、亮晶晶的故事书和爱你的爸爸妈妈？",
+  "english_egg": "Nine red blossoms, snow falls white!"
+}

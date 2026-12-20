@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《蓝色雨滴精灵忧忧的神奇魔力》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "starlight_bed",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "little_fox",
+      "label": "情绪小精灵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "别哭别哭，咱们快笑一个，假装没看见！",
+      "tone": "coral"
+    },
+    {
+      "speaker": "情绪小精灵",
+      "text": "Inside Xiangxiang's cozy mind sat a colorful Con!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "当你心爱的气球飞走了或者积木倒了，你是更希望大人说不许哭，还是轻轻抱着你让你哭一会儿呀？",
+  "english_egg": "Tears wash clouds away, warm hugs help us heal.（眼泪洗走小乌云!"
+}

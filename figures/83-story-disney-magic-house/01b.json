@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《会眨眼睛的彩绘魔法奇屋》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "我不如某某厉害",
+      "tone": "amber"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "That night, everyone hung a painted heart on Mir!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果好朋友心里有点累、直发抖，我们是催着她快点振作，还是蹲下来抱抱她、先听她说说话呀？",
+  "english_egg": "You are the magic, just as you are!（你本来就是魔法，做你自己就闪闪发光！）"
+}

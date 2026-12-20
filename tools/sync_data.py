@@ -620,8 +620,8 @@ CURRICULUM: list[dict] = [
                 "title": "科学实验收官与好奇心保护",
             },
             {
-                "code": "STAR-85",
-                "slug": "85-ai-copilot-and-evolution-guide",
+                "code": "STAR-97",
+                "slug": "97-ai-copilot-and-evolution-guide",
                 "title": "印制《想想 3–6 岁纪念绘本》",
             },
         ],
@@ -768,12 +768,188 @@ def _series_for_chapter(ch_num: int, h1: str) -> str:
         return "花果山小悟空"
     if 75 <= ch_num <= 78:
         return "中国上古神话"
-    return "中国节日与生肖"
+    if 79 <= ch_num <= 81:
+        return "中国节日与生肖"
+    if ch_num == 82:
+        return "冰雪姐妹与小雪人"
+    if ch_num == 83:
+        return "魔法奇屋"
+    if ch_num == 84:
+        return "椰岛海洋之心"
+    if ch_num == 85:
+        return "高塔星星天灯"
+    if ch_num == 86:
+        return "脑海情绪控制台"
+    if ch_num == 87:
+        return "玫瑰书香城堡"
+    if ch_num == 88:
+        return "玩具悄悄话"
+    if ch_num == 89:
+        return "草原小狮王"
+    if ch_num == 90:
+        return "红熊猫冷静屋"
+    if ch_num == 91:
+        return "大耳朵小飞象"
+    if ch_num == 92:
+        return "双语生活小英雄"
+    return "爸爸与四季古诗"
 
 
-def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[str]:
+def _build_theater_bilingual_lines(
+    title: str, series: str, goodnight_spell: str, body: str
+) -> list[dict]:
+    """Build 4 story-matched Chinese-English mini-theater lines for legacy stories."""
+    series_pairs = {
+        "成长主线经典": [
+            (
+                "晚安啦想想，我们一起翻开今晚的故事书！",
+                "Good night, Xiangxiang! Let's open our storybook together!",
+            ),
+            (
+                "深吸一口气，一步一步慢慢来。",
+                "Take a slow breath—step by step, we can do it!",
+            ),
+            (
+                "谢谢你今天这么勇敢又温柔！",
+                "Thank you for being so brave and kind today!",
+            ),
+        ],
+        "冰雪城堡": [
+            ("欢迎来到亮晶晶的冰雪城堡！", "Welcome to the sparkling Snow Castle!"),
+            (
+                "雪花轻轻落，别怕犯错，再试一次！",
+                "Soft snowflakes fall—mistakes are okay, try again!",
+            ),
+            ("伸出暖暖的小手，我们手拉手！", "Hold my warm hand, let's walk together!"),
+        ],
+        "动物小城": [
+            (
+                "你好呀，动物小城的好朋友们！",
+                "Hello, friendly neighbors of Animal Town!",
+            ),
+            (
+                "请排队轮流来，礼貌小侦探最棒！",
+                "Wait your turn please—kind detectives are the best!",
+            ),
+            (
+                "我们一起合作，问题马上解决啦！",
+                "Let's work as a team and solve it together!",
+            ),
+        ],
+        "海底星空": [
+            (
+                "咕噜噜，海底世界真奇妙！",
+                "Splash and bubble—the ocean world is full of wonder!",
+            ),
+            (
+                "就算唱破音也没关系，勇敢开口就很酷！",
+                "Even a squeaky note is okay—singing bravely is super cool!",
+            ),
+            ("听听海浪轻轻唱晚安歌。", "Listen to the gentle waves singing a lullaby."),
+        ],
+        "星光森林": [
+            (
+                "走进星光森林，看看今晚藏着什么小魔法！",
+                "Step into the Starlight Forest and discover tonight's magic!",
+            ),
+            (
+                "轻轻摸一摸树叶，倾听大自然的声音。",
+                "Touch the green leaves gently and listen to nature.",
+            ),
+            (
+                "好朋友互相分享，快乐变成双倍啦！",
+                "Sharing with a friend makes happiness twice as bright!",
+            ),
+        ],
+        "小哪吒东海": [
+            (
+                "踩上风火轮，一、二、三，勇敢出发！",
+                "Step onto the fire wheels—one, two, three, let's go!",
+            ),
+            (
+                "荷花池边数一数，红莲花真漂亮！",
+                "Count by the lotus pond—look at the bright red blossoms!",
+            ),
+            (
+                "力量大大的小英雄，也要温柔守护伙伴！",
+                "A mighty little hero always protects friends with a kind heart!",
+            ),
+        ],
+        "花果山小悟空": [
+            (
+                "花果山集合啦！眨眨眼睛找规律！",
+                "Gather at Flower-Fruit Mountain! Open your eyes and spot the pattern!",
+            ),
+            (
+                "七十二变真有趣，动动小脑瓜猜一猜！",
+                "Magic transformations are fun—use your clever mind to guess!",
+            ),
+            (
+                "跌倒拍拍灰，像小悟空一样笑着跳起来！",
+                "Brush off the dust and bounce back up with a big smile!",
+            ),
+        ],
+        "中国上古神话": [
+            (
+                "好久好久以前，古老的星空藏着奇妙故事。",
+                "Long, long ago, the starry sky held wonderful legends.",
+            ),
+            (
+                "一点一点坚持下去，小石子也能搭起彩虹岛！",
+                "Keep going bit by bit—tiny stones can build a rainbow island!",
+            ),
+            (
+                "用智慧和善良，把难题变成好玩的魔法！",
+                "Use kindness and wisdom to turn big problems into magic!",
+            ),
+        ],
+        "中国节日与生肖": [
+            (
+                "红灯笼亮起来，全家团圆真开心！",
+                "Red lanterns glow bright—family time is the happiest time!",
+            ),
+            (
+                "十二生肖排排站，每个伙伴都特别棒！",
+                "All twelve zodiac friends stand proud—everyone is special!",
+            ),
+            (
+                "甜甜月饼、暖暖汤圆，祝你今晚做好梦！",
+                "Sweet treats and warm hugs—wishing you the sweetest dreams!",
+            ),
+        ],
+    }
+    base = list(series_pairs.get(series, series_pairs["成长主线经典"]))
+    # Extract any genuine inline English phrase from the story if present
+    en_cands = re.findall(r"\*([A-Za-z][A-Za-z0-9 ,!'?.]{8,64})\*", body)
+    spell_en = ""
+    spell_zh = ""
+    if goodnight_spell:
+        parts = re.split(r"[（(]", goodnight_spell, maxsplit=1)
+        spell_en = parts[0].strip().strip("*")
+        spell_zh = (
+            parts[1].rstrip("）)").strip()
+            if len(parts) > 1
+            else f"《{title}》晚安双语咒语"
+        )
+    elif en_cands:
+        spell_en = en_cands[0].strip()
+        spell_zh = f"《{title}》故事里的魔法英文"
+    else:
+        spell_en = "Sweet dreams, dear Xiangxiang! See you in the morning!"
+        spell_zh = "甜甜好梦，亲爱的想想，明天早上见！"
+
+    out = [{"zh": z, "en": e} for z, e in base[:3]]
+    out.append({"zh": spell_zh, "en": spell_en})
+    return out
+
+
+def _infer_story_moods(
+    title: str, seed: str, series: str, body: str, is_full_bilingual: bool = False
+) -> list[str]:
     blob = f"{title} {seed} {series} {body[:500]}"
     moods: list[str] = []
+    if is_full_bilingual:
+        moods.append("🌍 逐段双语绘本")
     if any(
         k in blob
         for k in (
@@ -787,6 +963,7 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
             "安静",
             "小帐篷",
             "月光",
+            "天灯",
         )
     ):
         moods.append("🌙 睡前安抚")
@@ -807,6 +984,13 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
             "自信",
             "破音",
             "慢热",
+            "入园",
+            "打针",
+            "疫苗",
+            "牙医",
+            "红熊猫",
+            "小飞象",
+            "火山",
         )
     ):
         moods.append("💛 情绪与勇气")
@@ -836,11 +1020,21 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
             "单词",
             "拼读",
             "字母",
-            "冰雪小公主",
+            "冰雪",
+            "雪人",
             "美人鱼",
             "动物小城",
             "兔警官",
             "星光森林",
+            "魔法奇屋",
+            "椰岛",
+            "高塔",
+            "玫瑰",
+            "玩具",
+            "小狮王",
+            "红熊猫",
+            "小飞象",
+            "双语",
         )
     ):
         moods.append("🌈 英语与童话")
@@ -866,6 +1060,9 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
             "马良",
             "嫦娥",
             "九色鹿",
+            "古诗",
+            "冬至",
+            "春分",
         )
     ):
         moods.append("🏮 中国神话")
@@ -874,6 +1071,7 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
         for k in (
             "刷牙",
             "收玩具",
+            "收拾",
             "挑食",
             "蔬菜",
             "排队",
@@ -885,6 +1083,10 @@ def _infer_story_moods(title: str, seed: str, series: str, body: str) -> list[st
             "跑步",
             "礼貌",
             "分享",
+            "高铁",
+            "松饼",
+            "幼儿园",
+            "牙齿",
         )
     ):
         moods.append("🤸 习惯与运动")
@@ -898,7 +1100,7 @@ def extract_stories() -> list[dict]:
     sid = 0
     for md_path in sorted(BOOK_DIR.glob("[0-9][0-9]-*.md")):
         ch_num = int(md_path.name[:2])
-        if not (55 <= ch_num <= 81):
+        if not (55 <= ch_num <= 93):
             continue
         stem = md_path.stem
         text = md_path.read_text(encoding="utf-8")
@@ -913,7 +1115,7 @@ def extract_stories() -> list[dict]:
 
             age_m = re.search(r"适龄[：:]\s*([^｜|\n]+)", st)
             age = age_m.group(1).strip() if age_m else "3–6 岁"
-            seed_m = re.search(r"藏在故事里的小种子[：:]\s*([^\n]+)", st)
+            seed_m = re.search(r"藏在故事里的小种子[：:]\s*([^｜|\n]+)", st)
             seed = seed_m.group(1).strip() if seed_m else series
 
             # Split story paragraphs around the second illustration for dual-act picturebook reading
@@ -922,12 +1124,13 @@ def extract_stories() -> list[dict]:
                 for p in st.split("\n\n")[1:]
                 if p.strip() and p.strip() != "---"
             ]
-            part1: list[str] = []
-            part2: list[str] = []
+            part1: list[dict] = []
+            part2: list[dict] = []
             mom_tip = ""
             goodnight_spell = ""
             seen_img2 = False
             img2 = imgs[1] if len(imgs) >= 2 else None
+            paired_en_count = 0
 
             for para in raw_paras:
                 if para.startswith(("适龄：", "配套成长主线：")):
@@ -942,6 +1145,15 @@ def extract_stories() -> list[dict]:
                     if sp_m:
                         goodnight_spell = (sp_m.group(1) + sp_m.group(2)).strip()
                     continue
+                # Paired English line attached to previous prose paragraph (> 🔤 *...*)
+                m_en = re.match(r"^>\s*🔤\s*\*([^*]+)\*\s*$", para)
+                if m_en:
+                    target_list = part2 if seen_img2 else part1
+                    if target_list and target_list[-1].get("type") == "text":
+                        target_list[-1]["en"] = m_en.group(1).strip()
+                        paired_en_count += 1
+                    continue
+
                 cleaned = re.sub(r"^>\s*", "", para, flags=re.MULTILINE).strip()
                 is_pause = "停下来问想想" in cleaned
                 entry = {"type": "pause" if is_pause else "text", "text": cleaned}
@@ -956,7 +1168,15 @@ def extract_stories() -> list[dict]:
                 part2 = part1[mid:]
                 part1 = part1[:mid]
 
-            moods = _infer_story_moods(title, seed, series, st)
+            is_full_bilingual = paired_en_count >= 4
+            bilingual_lines = (
+                []
+                if is_full_bilingual
+                else _build_theater_bilingual_lines(title, series, goodnight_spell, st)
+            )
+            moods = _infer_story_moods(
+                title, seed, series, st, is_full_bilingual=is_full_bilingual
+            )
             stories.append(
                 {
                     "id": f"S{sid:03d}",
@@ -964,6 +1184,8 @@ def extract_stories() -> list[dict]:
                     "chapter_slug": stem,
                     "title": title,
                     "series": series,
+                    "bilingual_mode": "full" if is_full_bilingual else "theater",
+                    "bilingual_lines": bilingual_lines,
                     "moods": moods,
                     "age": age,
                     "seed": seed,
@@ -985,7 +1207,7 @@ def render_outputs() -> dict[Path, str]:
     hanzi = extract_hanzi()
 
     assert len(vocab) == 600, f"Expected 600 vocab words, got {len(vocab)}"
-    assert len(stories) == 82, f"Expected 82 stories, got {len(stories)}"
+    assert len(stories) == 120, f"Expected 120 stories, got {len(stories)}"
     assert len(hanzi) == 200, f"Expected 200 pictograph Hanzi, got {len(hanzi)}"
     for st in stories:
         assert len(st["illustrations"]) >= 2, (
@@ -1041,7 +1263,8 @@ def render_outputs() -> dict[Path, str]:
     )
     sto_js = (
         "// Auto-generated from data/stories.json via tools/sync_data.py — do not hand-edit.\n"
-        f"window.STORIES_82 = {json.dumps(stories, ensure_ascii=False)};\n"
+        f"window.STORIES_120 = {json.dumps(stories, ensure_ascii=False)};\n"
+        "window.STORIES_82 = window.STORIES_120;\n"
     )
     han_js = (
         "// Auto-generated from data/hanzi_200.json via tools/sync_data.py — do not hand-edit.\n"

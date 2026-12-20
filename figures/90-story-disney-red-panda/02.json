@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《毛茸茸的尾巴也能帮大忙》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语情绪 · 第一幕",
+  "backdrop": "bamboo_garden",
+  "props": [
+    "bubbles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "女孩只能文静乖巧",
+      "tone": "coral"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "At the park, little orange kitten Tangdou climbe!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "小女孩是不是既可以安安静静画画看书，也可以大大方方奔跑、大笑、当勇敢的超级小英雄呀？",
+  "english_egg": "Gentle and bold, warm and bright!"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《把高塔画成彩虹森林的小画师》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 天灯时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "小画师佩佩"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "画笔真神奇，就算外面下雨，心里的太阳也能把世界涂得暖烘烘的！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小画师佩佩",
+      "text": "\"A paintbrush is real magic!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果今天送你一整面可以随便画的魔法墙壁，你最想在上面先画一只小动物？",
+  "english_egg": "Red, yellow, blue and bright!"
+}

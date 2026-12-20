@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《新来的发光小恐龙别紧张》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 守护时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "孩子喜新厌旧/交新朋友醋意",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "Pudding Bear and Gulu smiled together. Love neve!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果玩具箱里来了新玩偶，或者幼儿园班里来了新同学，旧朋友的爱会不会变少呀？",
+  "english_egg": "Old friend, new friend, love grows bright and wide!"
+}

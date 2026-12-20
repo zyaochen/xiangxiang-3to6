@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《藏在魔法羽毛里的真勇气》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 飞翔时刻",
+  "backdrop": "lantern_sky",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "flying_elephant",
+      "label": "小飞象朵朵"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "你靠自己就做得到！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小飞象朵朵",
+      "text": "True courage never lives in a lucky charm—it shi!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "猜猜看，如果那根小羽毛不小心被风吹跑了，小象朵朵还能不能靠自己勇敢飞起来呀？",
+  "english_egg": "You had the magic all along—flap your wings and soar so!"
+}

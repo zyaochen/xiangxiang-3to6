@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《打疫苗的小蚊子骑士勋章》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语生活 · 勇敢时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "dad",
+      "label": "想想爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "勇敢创可贴勋章",
+      "tone": "amber"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "Walking home, Xiangxiang smiled at her starry ba!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "打针害怕或者酸酸的时候，可不可以大声哭出来呀？",
+  "english_egg": "One, two, three, blow the breeze!"
+}

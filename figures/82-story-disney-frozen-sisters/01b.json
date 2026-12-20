@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《小雪人棉花的夏令营草帽》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 暖心时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "原来夏天是温暖的、亮晶晶的，而且有好朋友的拥抱！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小雪人棉花",
+      "text": "Under the soft nightlight!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果小雪人棉花来到咱们家的夏天，你最想带它去吃冰冰凉的西瓜，还是去公园看绿绿的大树呀？",
+  "english_egg": "Warm hugs and sweet dreams, my little snowflake!"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《花朵姐姐的歪脖子小仙人掌》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 魔法时刻",
+  "backdrop": "lantern_festival",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "一滴墨水变魔法",
+      "tone": "amber"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "At bedtime, the chubby cactus closed its yellow!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "你是喜欢全都长得一模一样的小花，还是喜欢红的、黄的、圆的、歪脖子全都开在一起的彩虹花园呀？",
+  "english_egg": "Mistakes make magic! Colorful and free!（小失误也能变魔法，五彩又自由！）"
+}

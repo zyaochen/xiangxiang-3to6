@@ -1,0 +1,39 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《不会融化的冬日睡前摇篮曲》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 暖心时刻",
+  "backdrop": "starlight_bed",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "晚安，爱讲故事的小嘴巴；晚安，看了一整天画册的小眼睛。",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小雪人棉花",
+      "text": "The princess tucked the cozy blanket up to her c!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "现在我们把小手贴在软软的小肚皮上，感受一下呼吸像不像小船在轻轻上下摇晃呀？",
+  "english_egg": "Close your eyes, soft and slow!"
+}

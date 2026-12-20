@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《小熊布丁左手心的亲亲魔法》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语生活 · 第一幕",
+  "backdrop": "animal_town",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "向日葵幼儿园",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "Today was Xiangxiang's very first day at Sunflow!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果想想去幼儿园想妈妈了，除了摸摸左手心的亲亲魔法，还可以看看时钟？",
+  "english_egg": "A kiss in your hand, warm and true!"
+}

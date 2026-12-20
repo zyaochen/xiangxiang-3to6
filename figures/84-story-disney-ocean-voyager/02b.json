@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《举起小手量星星的方向魔法》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 星海时刻",
+  "backdrop": "ocean_palace",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "ocean_girl",
+      "label": "椰岛莫娜"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "小小领航员指路",
+      "tone": "amber"
+    },
+    {
+      "speaker": "椰岛莫娜",
+      "text": "Sipping sweet coconut juice under the starry sky!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "晚上我们出门散步时，怎么知道哪边是回家的路呀？",
+  "english_egg": "Follow the stars, steady and bright!"
+}

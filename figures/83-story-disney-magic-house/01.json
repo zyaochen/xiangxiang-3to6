@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《会眨眼睛的彩绘魔法奇屋》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "彩绘魔法奇屋",
+      "tone": "coral"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "In a sunny valley full of pink flowers stood a l!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "如果好朋友心里有点累、直发抖，我们是催着她快点振作，还是蹲下来抱抱她、先听她说说话呀？",
+  "english_egg": "You are the magic, just as you are!（你本来就是魔法，做你自己就闪闪发光！）"
+}

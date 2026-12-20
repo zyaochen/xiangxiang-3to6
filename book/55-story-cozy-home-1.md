@@ -178,7 +178,7 @@
 
 ## 故事三：《周末早上不起床的云朵被子》
 
-配套成长主线：[家庭工具箱与AI副驾 · STAR-82](82-weekly-rhythm-and-pact.md) ｜ 双幅手绘插画绘本版
+配套成长主线：[家庭工具箱与AI副驾 · STAR-94](94-weekly-rhythm-and-pact.md) ｜ 双幅手绘插画绘本版
 
 ![彩蛋睡前故事：《周末早上不起床的云朵被子》](assets/55-story-cozy-home-1-03.svg)
 

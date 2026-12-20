@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《不会融化的冬日睡前摇篮曲》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "snow_castle",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "冰雪小公主"
+    },
+    {
+      "kind": "snowman",
+      "label": "小雪人棉花"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "我们怎么把玩了一整天的小精力藏进枕头里呢？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "冰雪小公主",
+      "text": "The blue castle clock chimed nine soft times. St!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "现在我们把小手贴在软软的小肚皮上，感受一下呼吸像不像小船在轻轻上下摇晃呀？",
+  "english_egg": "Close your eyes, soft and slow!"
+}

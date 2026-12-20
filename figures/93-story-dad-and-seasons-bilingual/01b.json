@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "stage",
+  "title": "第二幕 · 《爸爸肩膀上的长颈鹿观景台》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语暖心 · 团圆时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "dad",
+      "label": "超级爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "稳稳托举小飞机",
+      "tone": "amber"
+    },
+    {
+      "speaker": "超级爸爸",
+      "text": "The best view in the whole wide world is right o!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "爸爸最拿手的超能力小游戏是哪一个呀？是当长颈鹿观景台、搭枕头山大堡垒？",
+  "english_egg": "Up so high, safe and strong!"
+}

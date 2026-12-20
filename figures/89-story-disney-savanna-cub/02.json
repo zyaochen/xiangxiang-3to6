@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《没关系歌：跌倒拍拍灰继续跑》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "savanna_sunset",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "lion_cub",
+      "label": "小狮王辛巴宝"
+    },
+    {
+      "kind": "dad",
+      "label": "星光爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哈库那·没关系",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小狮王辛巴宝",
+      "text": "Chasing a bright blue butterfly!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "平时不小心绊倒了、没有摔痛时，我们是不是也可以拍拍小手唱一句哈库那·没关系？",
+  "english_egg": "Brush off the dust, smile at the sky!"
+}

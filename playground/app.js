@@ -186,7 +186,11 @@
 
   // ---------- SSOT Data References ----------
   var curriculum = Array.isArray(window.CURRICULUM_DATA) ? window.CURRICULUM_DATA : [];
-  var allStories = Array.isArray(window.STORIES_82) ? window.STORIES_82 : [];
+  var allStories = Array.isArray(window.STORIES_120)
+    ? window.STORIES_120
+    : Array.isArray(window.STORIES_82)
+      ? window.STORIES_82
+      : [];
   var allVocab = Array.isArray(window.VOCAB_600) ? window.VOCAB_600 : [];
   var allHanzi = Array.isArray(window.HANZI_200) ? window.HANZI_200 : [];
 
@@ -224,10 +228,36 @@
   var btnReaderDone = document.getElementById("btn-reader-done");
   var btnReaderAi = document.getElementById("btn-reader-ai");
   var btnReaderTts = document.getElementById("btn-reader-tts");
+  var btnReaderEnTts = document.getElementById("btn-reader-en-tts");
+  var btnReaderPrint = document.getElementById("btn-reader-print");
   var btnFontDec = document.getElementById("btn-reader-font-dec");
   var btnFontInc = document.getElementById("btn-reader-font-inc");
   var ttsPlaying = false;
+  var ttsLang = "zh-CN";
   var ttsQueue = [];
+  var readerLangMode = "bi";
+  try {
+    var savedLang = localStorage.getItem("xiangxiang_reader_lang");
+    if (savedLang === "zh" || savedLang === "bi" || savedLang === "en") readerLangMode = savedLang;
+  } catch (_) {
+    /* ignore */
+  }
+
+  function applyReaderLangMode() {
+    if (!readerBody) return;
+    readerBody.classList.remove("lang-zh", "lang-bi", "lang-en");
+    readerBody.classList.add("lang-" + readerLangMode);
+    document.querySelectorAll(".bi-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.lang === readerLangMode);
+    });
+    try { localStorage.setItem("xiangxiang_reader_lang", readerLangMode); } catch (_) { /* ignore */ }
+  }
+  document.querySelectorAll(".bi-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      readerLangMode = b.dataset.lang || "bi";
+      applyReaderLangMode();
+    });
+  });
 
   function stopStoryTts() {
     ttsPlaying = false;
@@ -235,7 +265,8 @@
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
     }
-    if (btnReaderTts) btnReaderTts.textContent = "🔊 温柔朗读";
+    if (btnReaderTts) btnReaderTts.textContent = "🔊 中文朗读";
+    if (btnReaderEnTts) btnReaderEnTts.textContent = "🔤 英文朗读";
   }
 
   function speakNextStoryChunk() {
@@ -246,9 +277,9 @@
     var chunk = ttsQueue.shift();
     try {
       var u = new SpeechSynthesisUtterance(chunk);
-      u.lang = "zh-CN";
-      u.rate = 0.84;
-      u.pitch = 1.05;
+      u.lang = ttsLang;
+      u.rate = ttsLang === "en-US" ? 0.82 : 0.84;
+      u.pitch = 1.04;
       u.onend = function () {
         if (ttsPlaying) speakNextStoryChunk();
       };
@@ -268,19 +299,69 @@
         showToast("当前浏览器暂不支持中文朗读，请妈妈亲自温柔演读哦");
         return;
       }
-      if (ttsPlaying) {
+      if (ttsPlaying && ttsLang === "zh-CN") {
         stopStoryTts();
         return;
       }
-      window.speechSynthesis.cancel();
+      stopStoryTts();
+      ttsLang = "zh-CN";
       ttsQueue = ["今晚的故事叫，" + activeStory.title + "。"];
       (activeStory.part1 || []).concat(activeStory.part2 || []).forEach(function (entry) {
         var clean = String(entry.text || "").replace(/\*+/g, "").trim();
         if (clean) ttsQueue.push(clean);
       });
       ttsPlaying = true;
-      btnReaderTts.textContent = "⏹️ 停止朗读";
+      btnReaderTts.textContent = "⏹️ 停中文";
       speakNextStoryChunk();
+    });
+  }
+
+  if (btnReaderEnTts) {
+    btnReaderEnTts.addEventListener("click", function () {
+      if (!activeStory) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器暂不支持英文朗读");
+        return;
+      }
+      if (ttsPlaying && ttsLang === "en-US") {
+        stopStoryTts();
+        return;
+      }
+      stopStoryTts();
+      ttsLang = "en-US";
+      ttsQueue = [];
+      (activeStory.part1 || []).concat(activeStory.part2 || []).forEach(function (entry) {
+        if (entry.en) ttsQueue.push(entry.en);
+      });
+      if (!ttsQueue.length && Array.isArray(activeStory.bilingual_lines)) {
+        activeStory.bilingual_lines.forEach(function (ln) {
+          if (ln.en) ttsQueue.push(ln.en);
+        });
+      }
+      if (!ttsQueue.length && activeStory.goodnight_spell) {
+        ttsQueue.push(activeStory.goodnight_spell.split("（")[0].split("(")[0].trim());
+      }
+      if (!ttsQueue.length) {
+        showToast("本篇暂无英文句子可朗读");
+        return;
+      }
+      ttsPlaying = true;
+      btnReaderEnTts.textContent = "⏹️ 停英文";
+      speakNextStoryChunk();
+    });
+  }
+
+  if (btnReaderPrint) {
+    btnReaderPrint.addEventListener("click", function () {
+      if (!activeStory) return;
+      document.body.classList.add("printing-story");
+      window.print();
+      setTimeout(function () {
+        document.body.classList.remove("printing-story");
+      }, 800);
+    });
+    window.addEventListener("afterprint", function () {
+      document.body.classList.remove("printing-story");
     });
   }
   var readerFontRem = 1.08;
@@ -313,15 +394,27 @@
     if (entry.type === "pause") {
       return '<div class="reader-pause">💬 ' + escapeHtml(entry.text) + "</div>";
     }
-    return "<p>" + escapeHtml(entry.text).replace(/\*([^*]+)\*/g, "<em>$1</em>") + "</p>";
+    var zhHtml = '<p class="reader-zh">' + escapeHtml(entry.text).replace(/\*([^*]+)\*/g, "<em>$1</em>") + "</p>";
+    if (entry.en) {
+      return (
+        '<div class="reader-para-wrap">' +
+        zhHtml +
+        '<div class="reader-en-line">' +
+        "<span>🔤 " + escapeHtml(entry.en) + "</span>" +
+        '<button type="button" class="reader-en-speak" data-en="' + escapeHtml(entry.en) + '">🔊 听</button>' +
+        "</div></div>"
+      );
+    }
+    return '<div class="reader-para-wrap">' + zhHtml + "</div>";
   }
 
   function openStoryReader(story) {
     if (!story || !readerModal) return;
     stopStoryTts();
     activeStory = story;
+    var biLabel = story.bilingual_mode === "full" ? "🌍 逐段中英双语" : "🎭 双语亲子小剧场";
     readerMeta.textContent =
-      story.id + " · " + story.series + "（" + story.chapter_code + "）· 适龄 " + story.age + " · 双幅手绘插画";
+      story.id + " · " + story.series + "（" + story.chapter_code + "）· 适龄 " + story.age + " · " + biLabel;
     readerTitle.textContent = "《" + story.title + "》";
 
     var img1 = resolveIllust(story, 0);
@@ -349,6 +442,23 @@
 
     html += (story.part2 || []).map(renderStoryBlock).join("");
 
+    if (story.bilingual_mode !== "full" && Array.isArray(story.bilingual_lines) && story.bilingual_lines.length) {
+      html +=
+        '<div class="reader-theater-box">' +
+        "<h3>🎭 本篇双语亲子小剧场（点 🔊 听慢速地道英文）</h3>" +
+        story.bilingual_lines
+          .map(function (ln) {
+            return (
+              '<div class="theater-item">' +
+              '<div><div class="theater-en">' + escapeHtml(ln.en) + '</div><div class="theater-zh">' + escapeHtml(ln.zh) + "</div></div>" +
+              '<button type="button" class="reader-en-speak" data-en="' + escapeHtml(ln.en) + '">🔊 听英文</button>' +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+
     if (story.mom_tip || story.goodnight_spell) {
       html += '<div class="reader-tip">';
       if (story.mom_tip) {
@@ -370,7 +480,14 @@
       "</p>";
 
     readerBody.innerHTML = html;
+    applyReaderLangMode();
     readerBody.scrollTop = 0;
+
+    readerBody.querySelectorAll(".reader-en-speak").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        speakEnglish(btn.dataset.en || "");
+      });
+    });
 
     var speakSpellBtn = document.getElementById("btn-speak-spell");
     if (speakSpellBtn && story.goodnight_spell) {
@@ -511,7 +628,7 @@
       '<button id="btn-radar-pe" class="radar-link-btn" type="button">🎡 转一个今天的小运动 →</button>' +
       '<a class="radar-link-btn" href="../' + q.pe.slug + '/">📖 体育章</a></div></div>' +
       '<div class="radar-card"><h4>🤖 妈妈 AI 演进副驾</h4><p>白天遇到新鲜事？10 秒定制今晚专属故事或拆解卡壳数学题。</p><div class="radar-links">' +
-      '<a class="radar-link-btn" href="../85-ai-copilot-and-evolution-guide/">✨ 妈妈 AI 副驾手册 →</a></div></div>' +
+      '<a class="radar-link-btn" href="../97-ai-copilot-and-evolution-guide/">✨ 妈妈 AI 副驾手册 →</a></div></div>' +
       "</div>" +
       '<h3 style="margin:0.4rem 0 0.7rem;">🌙 本季主打双图睡前绘本（点卡片直接看双幅手绘插画）</h3>' +
       '<div id="radar-story-list" class="story-grid"></div>';
@@ -551,14 +668,15 @@
     });
   }
 
-  // ---------- 1. 82 Dual-Illustrated Story Library ----------
-  var curStoryCat = "全部 82 篇";
+  // ---------- 1. 120 Dual-Illustrated Bilingual Story Library ----------
+  var curStoryCat = "全部 120 篇";
   var curStoryMood = "全部心情";
   var storyCatsEl = document.getElementById("story-cats");
   var storyMoodsEl = document.getElementById("story-moods");
   var storyListEl = document.getElementById("story-list");
   var STORY_MOODS = [
     "全部心情",
+    "🌍 逐段双语绘本",
     "🌙 睡前安抚",
     "💛 情绪与勇气",
     "🌈 英语与童话",
@@ -572,13 +690,13 @@
     btn.type = "button";
     btn.className = "story-card";
     var played = profile.played_story_ids.indexOf(s.id) !== -1;
-    var moodTag = Array.isArray(s.moods) && s.moods.length ? " · " + s.moods[0] : "";
+    var biBadge = s.bilingual_mode === "full" ? " · 🌍逐段双语" : " · 🎭双语剧场";
     btn.innerHTML =
       '<img class="story-thumb" loading="lazy" src="' + escapeHtml(resolveIllust(s, 0)) +
       '" alt="插画预览：' + escapeHtml(s.title) + '" />' +
-      '<span class="story-tag">' + escapeHtml(s.series) + " · " + escapeHtml(s.id) + (played ? " · ⭐已听" : "") + "</span>" +
+      '<span class="story-tag">' + escapeHtml(s.series) + " · " + escapeHtml(s.id) + biBadge + (played ? " · ⭐已听" : "") + "</span>" +
       '<div class="story-title">《' + escapeHtml(s.title) + "》</div>" +
-      '<div class="story-meta">2 幅手绘插画 · ' + escapeHtml(s.age) + escapeHtml(moodTag) + "</div>";
+      '<div class="story-meta">2 幅手绘插画 · ' + escapeHtml(s.age) + " · 点开双语朗读 / 打印 A4 →</div>";
     btn.addEventListener("click", function () {
       openStoryReader(s);
     });
@@ -586,7 +704,7 @@
   }
 
   function getStoryCats() {
-    var seen = ["全部 82 篇"];
+    var seen = ["全部 120 篇"];
     allStories.forEach(function (s) {
       if (seen.indexOf(s.series) === -1) seen.push(s.series);
     });
@@ -607,7 +725,7 @@
       storyCatsEl.appendChild(b);
     });
     if (storyMoodsEl) {
-      storyMoodsEl.innerHTML = '<span class="mood-label">今晚想听哪种心情：</span>';
+      storyMoodsEl.innerHTML = '<span class="mood-label">今晚想听哪种心情 / 双语：</span>';
       STORY_MOODS.forEach(function (m) {
         var mb = document.createElement("button");
         mb.type = "button";
@@ -621,7 +739,7 @@
       });
     }
     var filtered = allStories.filter(function (s) {
-      var catOk = curStoryCat === "全部 82 篇" || s.series === curStoryCat;
+      var catOk = curStoryCat === "全部 120 篇" || s.series === curStoryCat;
       var moodOk =
         curStoryMood === "全部心情" ||
         (Array.isArray(s.moods) && s.moods.indexOf(curStoryMood) !== -1);
@@ -630,7 +748,7 @@
     storyListEl.innerHTML = "";
     if (!filtered.length) {
       storyListEl.innerHTML =
-        '<div class="sketch-card" style="grid-column:1/-1;text-align:center;">这一组合下暂时没有故事，点「全部 82 篇」或「全部心情」看看别的绘本吧 ✨</div>';
+        '<div class="sketch-card" style="grid-column:1/-1;text-align:center;">这一组合下暂时没有故事，点「全部 120 篇」或「全部心情」看看别的绘本吧 ✨</div>';
       return;
     }
     filtered.forEach(function (s) {
@@ -1603,10 +1721,20 @@
     document.body.style.overflow = "";
   }
   if (btnPrintKit) btnPrintKit.addEventListener("click", openPrintKit);
+  var btnRadarPrintKit = document.getElementById("btn-radar-print-kit");
+  if (btnRadarPrintKit) btnRadarPrintKit.addEventListener("click", openPrintKit);
+  var btnRadarPrintStory = document.getElementById("btn-radar-print-story");
+  if (btnRadarPrintStory) {
+    btnRadarPrintStory.addEventListener("click", function () {
+      switchTab("library");
+      showToast("📖 点开任意一篇双图双语绘本，按右上角「🖨️ 打印本篇 A4」就能印成纸质书！");
+    });
+  }
   if (btnPrintClose) btnPrintClose.addEventListener("click", closePrintKit);
   if (btnPrintRefresh) btnPrintRefresh.addEventListener("click", renderPrintKit);
   if (btnPrintNow) {
     btnPrintNow.addEventListener("click", function () {
+      document.body.classList.remove("printing-story");
       window.print();
     });
   }
@@ -1627,9 +1755,11 @@
   renderPeCard();
   renderStars();
 
-  // Support direct hash links from book chapters (e.g., playground/#words, playground/#hanzi)
+  // Support direct hash links from book chapters (e.g., playground/#words, playground/#hanzi, playground/#print)
   var initialHash = (window.location.hash || "").replace(/^#/, "");
-  if (initialHash && document.getElementById("tab-" + initialHash)) {
+  if (initialHash === "print") {
+    openPrintKit();
+  } else if (initialHash && document.getElementById("tab-" + initialHash)) {
     switchTab(initialHash);
   }
 })();

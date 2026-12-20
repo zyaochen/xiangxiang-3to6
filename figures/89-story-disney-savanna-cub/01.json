@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《奶声奶气的第一声小狮吼》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "savanna_sunset",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "lion_cub",
+      "label": "小狮王辛巴宝"
+    },
+    {
+      "kind": "dad",
+      "label": "星光爸爸"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哎呀，我什么时候才能像爸爸一样，吼出响当当的声音呀？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小狮王辛巴宝",
+      "text": "The sunset painted the wide savanna warm honey g!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "想想现在有哪些事情是以前不会、慢慢练着练着就会啦的小本领呀？",
+  "english_egg": "Little by little, day by day!"
+}

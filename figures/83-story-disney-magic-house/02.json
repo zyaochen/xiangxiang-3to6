@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《力气姐姐偷偷卸下的大石头》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "rainbow_forest",
+  "props": [
+    "flowers"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "snow_princess",
+      "label": "米拉姐姐"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "姐姐，这么重的东西，能不能分我一小块呀？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "米拉姐姐",
+      "text": "Everyone praised the strong sister because she c!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "哪怕是力气最大的超人或者大人，累了的时候可不可以放下重东西、歇五分钟再继续呀？",
+  "english_egg": "Even heroes rest! It is okay to ask for help.（小英雄也要休息!"
+}

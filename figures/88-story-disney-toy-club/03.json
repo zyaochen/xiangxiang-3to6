@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《把玩具送回星星小床的晚安巡逻》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语童话 · 第一幕",
+  "backdrop": "cozy_tent",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    },
+    {
+      "kind": "rabbit_detective",
+      "label": "积木牛仔"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "门后面那个黑黑的长影子，是不是一只大怪兽呀？",
+      "tone": "coral"
+    },
+    {
+      "speaker": "小熊布丁",
+      "text": "Right after the hallway light clicked off!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "今晚关灯前，想想想不想和妈妈一起手拉手，跟房间里的小椅子、小外套和小玩偶都挥挥手说一声G？",
+  "english_egg": "Safe and warm, cozy and tight!"
+}

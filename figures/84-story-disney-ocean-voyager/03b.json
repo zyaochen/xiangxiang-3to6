@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《火山妈妈脱下红披风》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 星海时刻",
+  "backdrop": "ocean_palace",
+  "props": [
+    "sparkles"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "ocean_girl",
+      "label": "椰岛莫娜"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "哎呀，咱们家的小火山是不是也想找回绿宝石啦？",
+      "tone": "amber"
+    },
+    {
+      "speaker": "椰岛莫娜",
+      "text": "A warm breeze drifted over the blooming island a!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "当你心里气鼓鼓、像小火山一样想大喊的时候，其实是不是特别希望爸爸妈妈蹲下来轻轻抱抱你呀？",
+  "english_egg": "Soft song, gentle hug, little volcano cools right down.（!"
+}

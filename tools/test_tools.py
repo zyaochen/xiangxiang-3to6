@@ -145,6 +145,38 @@ class StorySketchTest(unittest.TestCase):
             svg = story_sketch.render_storybook_svg(spec, f"layout/{layout}")
             self.assertEqual(story_sketch.lint_svg(svg), [])
 
+    def test_disney_bilingual_backdrops_and_characters(self) -> None:
+        for backdrop, char_kind in (
+            ("tropical_island", "ocean_girl"),
+            ("rose_castle", "teacup"),
+            ("savanna_sunset", "lion_cub"),
+            ("lantern_sky", "snowman"),
+            ("rainbow_forest", "red_panda"),
+            ("starlight_bed", "flying_elephant"),
+            ("cozy_tent", "dad"),
+        ):
+            spec = {
+                "type": "story_scene",
+                "title": f"双语绘本 · {char_kind}",
+                "subtitle": "迪士尼童话致敬新角色与场景校验",
+                "backdrop": backdrop,
+                "characters": [
+                    {"kind": "xiangxiang", "label": "想想"},
+                    {"kind": char_kind, "label": "新伙伴"},
+                ],
+                "bubbles": [
+                    {
+                        "speaker": "想想",
+                        "text": "Hello! Let's play together!",
+                        "tone": "coral",
+                    }
+                ],
+                "story_prompt": "今晚最想和哪位童话新伙伴去探险呀？",
+                "english_egg": "Sweet dreams, brave little star!",
+            }
+            svg = story_sketch.render_storybook_svg(spec, f"disney/{char_kind}")
+            self.assertEqual(story_sketch.lint_svg(svg), [])
+
 
 if __name__ == "__main__":
     unittest.main()

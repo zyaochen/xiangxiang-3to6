@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "comic_two_panel",
+  "title": "第二幕 · 《通往天花板的黄金绘本图书馆》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语童话 · 书香时刻",
+  "backdrop": "magic_kitchen",
+  "props": [
+    "music_notes"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "teacup",
+      "label": "小茶杯叮叮"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "咱们客厅的书架就是迷你玫瑰图书馆！",
+      "tone": "amber"
+    },
+    {
+      "speaker": "小茶杯叮叮",
+      "text": "Sunlight streamed through the stained-glass wind!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果走进这座一万本书的魔法图书馆，想想最想先坐上滑轮小梯子，去拿一本关于恐龙、小公主？",
+  "english_egg": "Open a book, open a door, a thousand sweet adventures to!"
+}

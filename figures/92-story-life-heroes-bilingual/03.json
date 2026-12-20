@@ -1,0 +1,38 @@
+{
+  "type": "story_scene",
+  "title": "第一幕 · 《亮晶晶小珍珠的牙医探险》",
+  "subtitle": "逐段中英双语绘本 · 指着画面和想想一起认识今晚的童话伙伴",
+  "badge": "双语生活 · 第一幕",
+  "backdrop": "animal_town",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "mom",
+      "label": "想想妈妈"
+    },
+    {
+      "kind": "pudding_bear",
+      "label": "小熊布丁"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "小珍珠牙齿涂氟大冒险",
+      "tone": "coral"
+    },
+    {
+      "speaker": "想想妈妈",
+      "text": "The dental clinic had a cool blue spaceship chai!",
+      "tone": "blue"
+    }
+  ],
+  "story_prompt": "今晚刷牙的时候，我们要不要也用小牙刷像小火车一样咔嚓咔嚓？",
+  "english_egg": "Open wide, sparkle bright, twenty shiny pearls say good!"
+}

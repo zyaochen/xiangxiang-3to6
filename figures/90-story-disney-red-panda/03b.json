@@ -1,0 +1,35 @@
+{
+  "type": "story_scene",
+  "layout": "cozy_closeup",
+  "title": "第二幕 · 《妈妈也曾藏着一只小红熊猫》",
+  "subtitle": "暖心双语尾声 · 读完这幅画，和想想轻声念一遍今晚的英文晚安咒语",
+  "badge": "双语情绪 · 冷静时刻",
+  "backdrop": "cozy_tent",
+  "props": [
+    "hearts"
+  ],
+  "characters": [
+    {
+      "kind": "xiangxiang",
+      "label": "想想"
+    },
+    {
+      "kind": "red_panda",
+      "label": "红熊猫美美"
+    }
+  ],
+  "bubbles": [
+    {
+      "speaker": "想想",
+      "text": "吼完修复剧本",
+      "tone": "amber"
+    },
+    {
+      "speaker": "红熊猫美美",
+      "text": "All three hooked pinky fingers and sealed their!",
+      "tone": "purple"
+    }
+  ],
+  "story_prompt": "如果哪天爸爸妈妈不小心声音变大、像红熊猫一样急躁了，听见爸爸妈妈认真说对不起，我爱你？",
+  "english_egg": "I'm sorry, I love you, we start fresh with a hug!"
+}
