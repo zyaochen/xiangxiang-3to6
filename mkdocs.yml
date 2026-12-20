@@ -8,7 +8,7 @@ repo_name: zyaochen/xiangxiang-3to6
 edit_uri: blob/main/book/
 docs_dir: book
 site_dir: site
-copyright: 献给想想和妈妈 · <a href="https://github.com/zyaochen/xiangxiang-3to6">xiangxiang-3to6</a> · MIT
+copyright: 献给想想和妈妈 · <a href="https://github.com/zyaochen/xiangxiang-3to6">xiangxiang-3to6</a> · <a href="https://zyaochen.github.io/xiangxiang-encyclopedia/">姐妹馆：想想的 3–6 岁自然万物大百科</a> · MIT
 
 theme:
   name: material
