@@ -1,9 +1,17 @@
 (function () {
   "use strict";
 
-  // Register offline PWA Service Worker cleanly (no-op on file://)
+  // Register offline Service Worker cleanly (auto-reload once when a newer SW activates)
   if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
-    navigator.serviceWorker.register("./sw.js").catch(function () {
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (swReloaded) return;
+      swReloaded = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js").then(function (reg) {
+      if (reg && reg.update) reg.update();
+    }).catch(function () {
       /* ignore offline registration errors */
     });
   }

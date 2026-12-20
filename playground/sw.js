@@ -1,5 +1,5 @@
 // Network-first with offline cache fallback Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
-const CACHE_NAME = "xiangxiang-pg-v7";
+const CACHE_NAME = "xiangxiang-pg-v8";
 const SHELL_URLS = [
   "./",
   "./index.html",
