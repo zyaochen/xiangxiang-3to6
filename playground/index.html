@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="想想游乐场" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=600cpa" />
+  <link rel="stylesheet" href="style.css?v=final1" />
 </head>
 <body>
   <div class="paper-shell">
@@ -70,9 +70,13 @@
         <div class="panel-head">
           <div>
             <h2>想想的 120 个双图双语睡前故事馆（共 240 幅手绘插画 · 全部逐段中英对照）</h2>
-            <p>120 篇故事全部配齐逐段中英双语对照与双幅专属插画！支持「纯中文 / 中英对照 / 英语磨耳朵」一键切换、中英慢速点读朗读与单篇 A4 打印。</p>
+            <p>120 篇故事全部配齐逐段中英双语对照与双幅专属插画！支持搜故事、收藏最爱、已讲打卡、逐段高亮朗读与单篇 A4 打印。</p>
           </div>
-          <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <input id="story-search-input" class="word-search" type="search" placeholder="🔍 搜故事（如 哪吒 / 刷牙 / 艾莎）" aria-label="搜索120篇双语故事" />
+            <span id="story-progress-pill" class="progress-pill">✅ 已讲 0/120 · ❤️ 0</span>
+            <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
+          </div>
         </div>
         <div id="story-cats" class="chip-row"></div>
         <div id="story-moods" class="mood-row"></div>
@@ -95,12 +99,17 @@
             </label>
           </div>
         </div>
+        <div id="word-progress-bar" class="mastery-bar"></div>
         <div id="word-tiers" class="chip-row"></div>
         <div id="word-cats" class="chip-row"></div>
         <div id="word-quiz-box" class="sketch-card math-board" hidden>
           <p id="wq-prompt" class="math-question">点一下喇叭听英文，帮想想找出对应的图画词卡吧！</p>
-          <div style="margin-bottom:0.9rem;">
+          <div style="margin-bottom:0.9rem;display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;align-items:center;">
             <button id="btn-wq-replay" class="primary-btn" type="button">🔊 再听一遍发音</button>
+            <label class="slow-toggle" style="cursor:pointer;">
+              <input type="checkbox" id="chk-quiz-unmastered" />
+              <span>只练还没点亮的词</span>
+            </label>
           </div>
           <div id="wq-options" class="math-options wq-grid"></div>
           <div id="wq-feedback" class="feedback-line" aria-live="polite"></div>
@@ -109,19 +118,55 @@
         <div id="word-grid" class="word-grid"></div>
       </section>
 
-      <!-- 2B. 200 象形字卡 & 偏旁魔法拼字台 -->
+      <!-- 2B. 200 象形字卡、田字格手指画板 & 偏旁魔法拼字台 -->
       <section id="tab-hanzi" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>4.5–6 岁 200 象形汉字画意卡 &amp; 偏旁拼字魔法台</h2>
-            <p>同步全书 STAR-44 全部 200 个象形核心字（C001–C200）：不罚抄、不硬背，点卡片听温柔中文朗读、看画意、玩偏旁魔法拼字！</p>
+            <h2>4.5–6 岁 200 象形图画汉字卡 &amp; 田字格描红 / 偏旁魔法台</h2>
+            <p>全部 200 个象形字（C001–C200）配齐手绘象形小图：不罚抄、不硬背，点卡片听温柔中文朗读、在田字格用手指画一画，或玩 30 关偏旁魔法拼字！</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-            <button id="btn-radical-toggle" class="secondary-btn" type="button">🧩 偏旁魔法拼字游戏</button>
-            <a class="ghost-btn" style="text-decoration:none;" href="../44-read-200-pictograph-characters/">📖 读识字指南 →</a>
+            <input id="hanzi-search-input" class="word-search" type="search" placeholder="🔍 搜汉字（如 日 / 山 / 龙）" aria-label="搜索200象形汉字" />
+            <button id="btn-trace-toggle" class="primary-btn" type="button">✍️ 田字格手指画一画</button>
+            <button id="btn-radical-toggle" class="secondary-btn" type="button">🧩 偏旁魔法（30关）</button>
+            <a class="ghost-btn" style="text-decoration:none;" href="../44-read-200-pictograph-characters/">📖 识字指南 →</a>
           </div>
         </div>
+        <div id="hanzi-progress-bar" class="mastery-bar"></div>
         <div id="hanzi-groups" class="chip-row"></div>
+        <div id="hanzi-trace-box" class="sketch-card trace-board" hidden>
+          <div class="trace-head">
+            <div>
+              <strong id="trace-char-title" style="font-size:1.1rem;color:var(--accent);">✍️ 跟着画意描一描：「日」</strong>
+              <p id="trace-char-picto" style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--muted);"></p>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button id="btn-trace-prev" class="pill-btn" type="button">← 上一个字</button>
+              <button id="btn-trace-next" class="pill-btn" type="button">下一个字 →</button>
+              <button id="btn-trace-speak" class="pill-btn" type="button">🔊 听读音</button>
+            </div>
+          </div>
+          <div class="trace-stage">
+            <div class="tianzige-wrap">
+              <div id="trace-ghost" class="tianzige-ghost" aria-hidden="true">日</div>
+              <canvas id="trace-canvas" width="280" height="280" aria-label="田字格手指描红画板"></canvas>
+            </div>
+            <div class="trace-tools">
+              <div class="crayon-row" id="trace-colors">
+                <button type="button" class="crayon-dot active" data-color="#C85A32" style="background:#C85A32" aria-label="砖红蜡笔"></button>
+                <button type="button" class="crayon-dot" data-color="#2563EB" style="background:#2563EB" aria-label="天空蓝蜡笔"></button>
+                <button type="button" class="crayon-dot" data-color="#2E7D5B" style="background:#2E7D5B" aria-label="森林绿蜡笔"></button>
+                <button type="button" class="crayon-dot" data-color="#7C3AED" style="background:#7C3AED" aria-label="魔法紫蜡笔"></button>
+                <button type="button" class="crayon-dot" data-color="#D97706" style="background:#D97706" aria-label="阳光黄蜡笔"></button>
+              </div>
+              <p style="margin:0;font-size:0.84rem;color:var(--muted);">💡 5 岁前不要求笔顺完美，用小手指像画画一样顺着淡影子涂出形状就好！</p>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button id="btn-trace-clear" class="secondary-btn" type="button">🧹 擦干净重画</button>
+                <button id="btn-trace-praise" class="primary-btn" type="button">⭐ 画完啦，夸夸想想！</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div id="radical-game-box" class="sketch-card math-board" hidden>
           <p id="rad-prompt" class="math-question"></p>
           <div id="rad-visual" class="math-visual"></div>
@@ -132,16 +177,42 @@
         <div id="hanzi-grid" class="hanzi-grid"></div>
       </section>
 
-      <!-- 3. 新加坡 CPA 法宝数感屋（11 大互动视觉训练台） -->
+      <!-- 3. 新加坡 CPA 法宝数感屋（12 大互动训练台 + 自由动手沙盒） -->
       <section id="tab-math" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>新加坡 CPA 法宝数感屋（11 大手绘互动训练台）</h2>
-            <p>严格遵循 Concrete 实物动手 → Pictorial 手绘模型 → Abstract 算式：覆盖点数、一眼识数、比大小、数分合树、动手填十格阵、20 以内凑十破十、规律暗号、SVG 天平代换、Bar Model 应用题、小超市找零与认时钟！</p>
+            <h2>新加坡 CPA 法宝数感屋（12 大互动训练台 + 自由动手沙盒）</h2>
+            <p>严格遵循 Concrete 实物动手 → Pictorial 手绘模型 → Abstract 算式：含自由摆豆双十格阵与互动拨针时钟沙盒，以及点数、一眼识数、比大小、数分合树、凑十破十、规律、对称、天平、Bar Model 与超市找零！</p>
           </div>
           <div class="math-header-badges">
+            <button id="btn-math-sandbox-toggle" class="secondary-btn" type="button">🎨 自由动手沙盒（零做题）</button>
             <div class="score-badge">今日已收集法宝：<strong id="math-streak">0</strong></div>
             <div class="math-star-meter" id="math-star-meter" title="每答对 5 题自动存 1 颗星星进数学星星罐">☆☆☆☆☆</div>
+          </div>
+        </div>
+        <div id="math-sandbox-box" class="sketch-card sandbox-board" hidden>
+          <div class="sandbox-grid">
+            <div class="sandbox-panel">
+              <h3>🔴🔵 双十格阵自由摆豆台（点格子放/换/清空红蓝豆）</h3>
+              <p class="sandbox-sub">妈妈边讲故事边点格子：点一下放 🔴，再点换 🔵，第三下清空，下面自动亮出即时算式！</p>
+              <div id="sb-dual-frames" class="dual-frames"></div>
+              <div id="sb-equation" class="cpa-split-pill">🔴 0 + 🔵 0 = 0</div>
+              <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.65rem;">
+                <button id="btn-sb-clear" class="pill-btn" type="button">🧹 清空豆子</button>
+                <button id="btn-sb-demo10" class="pill-btn" type="button">✨ 示范 8 + 5 凑十</button>
+              </div>
+            </div>
+            <div class="sandbox-panel">
+              <h3>🕐 互动拨针大时钟（妈妈拨指针，想想读几点！）</h3>
+              <p class="sandbox-sub">拖动下方滑块拨动时针与分针，直观感受「短红针走一格、长蓝针跑一圈」！</p>
+              <div id="sb-clock-svg" style="display:flex;justify-content:center;margin:0.4rem 0;"></div>
+              <div id="sb-clock-readout" class="cpa-split-pill">当前时间：8:00（8 点整）</div>
+              <div class="sb-sliders">
+                <label>🔴 时针：<input id="sb-hour-range" type="range" min="1" max="12" value="8" /></label>
+                <label>🔵 分针：<input id="sb-min-range" type="range" min="0" max="55" step="5" value="0" /></label>
+              </div>
+              <button id="btn-sb-clock-speak" class="pill-btn" type="button" style="margin-top:0.5rem;">🔊 念出这个时间</button>
+            </div>
           </div>
         </div>
         <div class="chip-row" id="math-modes">
@@ -152,6 +223,7 @@
           <button class="chip" data-mode="tenframe">4–5岁 · 💎 动手填十格阵</button>
           <button class="chip" data-mode="make20">5–6岁 · 🪄 20凑十破十</button>
           <button class="chip" data-mode="pattern">4.5–5.5岁 · 🐒 大圣规律暗号</button>
+          <button class="chip" data-mode="symmetry">4.5–6岁 · 🦋 镜像对称寻宝</button>
           <button class="chip" data-mode="balance">5–6岁 · ⚖️ 天平等量代换</button>
           <button class="chip" data-mode="barmodel">5–6岁 · 📊 Bar Model应用题</button>
           <button class="chip" data-mode="shop">5–6岁 · 🛒 小超市找零</button>
@@ -190,7 +262,8 @@
         <div id="emotion-grid" class="chip-row"></div>
         <div class="pe-layout">
           <div class="sketch-card" id="emotion-card"></div>
-          <div class="sketch-card pe-timer-box">
+          <div class="sketch-card pe-timer-box breath-stage" id="breath-stage">
+            <div class="breath-bubbles" id="breath-bubbles" aria-hidden="true"></div>
             <div class="breath-circle" id="breath-circle">吹泡泡</div>
             <p class="timer-hint" id="breath-hint">点下面按钮，陪想想一起做 3 轮「闻花香 4 秒 → 吹雪花 4 秒」</p>
             <button id="btn-breath-start" class="primary-btn" type="button">🫧 开始吹泡泡深呼吸</button>
@@ -207,6 +280,7 @@
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
             <button id="btn-roll-dice" class="primary-btn" type="button">🎲 摇出今晚新故事</button>
+            <button id="btn-dice-save" class="secondary-btn" type="button">⭐ 存进童言手账</button>
             <button id="btn-dice-ai" class="secondary-btn" type="button">✨ 复制给 AI 扩写全文</button>
           </div>
         </div>
@@ -333,10 +407,10 @@
       <a href="../98-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
     </footer>
   </div>
-  <script src="curriculum.js?v=600cpa"></script>
-  <script src="stories.js?v=600cpa"></script>
-  <script src="vocab.js?v=600cpa"></script>
-  <script src="hanzi.js?v=600cpa"></script>
-  <script src="app.js?v=600cpa"></script>
+  <script src="curriculum.js?v=final1"></script>
+  <script src="stories.js?v=final1"></script>
+  <script src="vocab.js?v=final1"></script>
+  <script src="hanzi.js?v=final1"></script>
+  <script src="app.js?v=final1"></script>
 </body>
 </html>

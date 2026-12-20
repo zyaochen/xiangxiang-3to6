@@ -1381,6 +1381,280 @@ body {
   font-weight: 800;
 }
 
+/* Progress Pills, Local Mastery Bars & Story Read/Fav Flags */
+.progress-pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  white-space: nowrap;
+}
+.mastery-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.mastery-track {
+  flex: 1;
+  min-width: 140px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.2px solid var(--border);
+  overflow: hidden;
+}
+.mastery-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--accent));
+  transition: width 0.25s ease;
+}
+.mastery-btn {
+  margin-top: 0.35rem;
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1.4px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.mastery-btn.done {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+.story-card-flags {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.flag-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1.4px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.flag-btn.active-read {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+.flag-btn.active-fav {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 200 Hanzi Pictograph SVG & Tianzige Finger Tracing Canvas */
+.hanzi-visual-row {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+}
+.hanzi-picture {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px dashed var(--border);
+  background: #fcfbf7;
+}
+.hanzi-picture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72px;
+}
+.trace-board {
+  margin-bottom: 1.15rem;
+}
+.trace-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+.trace-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+}
+.tianzige-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 16px;
+  border: 2.5px solid var(--accent);
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(to right, transparent 49.5%, rgba(200, 90, 50, 0.28) 49.5%, rgba(200, 90, 50, 0.28) 50.5%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, rgba(200, 90, 50, 0.28) 49.5%, rgba(200, 90, 50, 0.28) 50.5%, transparent 50.5%);
+  box-shadow: 3px 4px 0 var(--shadow);
+  overflow: hidden;
+  touch-action: none;
+}
+.tianzige-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 13.5rem;
+  line-height: 1;
+  color: rgba(200, 90, 50, 0.16);
+  user-select: none;
+  pointer-events: none;
+}
+#trace-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.trace-tools {
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.crayon-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.crayon-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+}
+.crayon-dot.active {
+  border-color: var(--ink);
+  transform: scale(1.14);
+}
+
+/* CPA Free Sandbox */
+.sandbox-board {
+  margin-bottom: 1rem;
+}
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.15rem;
+}
+.sandbox-panel {
+  background: var(--surface);
+  border: 1.6px dashed var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+}
+.sandbox-panel h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+  color: var(--accent);
+}
+.sandbox-sub {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.sb-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 280px;
+  margin: 0.65rem auto 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.sb-sliders label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.sb-sliders input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+/* Bedtime TTS Paragraph Active Highlight */
+.reader-para-wrap.tts-active {
+  background: var(--amber-soft);
+  border-radius: 14px;
+  padding: 0.55rem 0.75rem;
+  box-shadow: 0 0 0 2px var(--amber);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Emotion Safe Island Breathing Animation + Floating Soap Bubbles */
+.breath-stage {
+  position: relative;
+  overflow: hidden;
+}
+.breath-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.soap-bubble {
+  position: absolute;
+  bottom: 16px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(147, 197, 253, 0.45) 60%, rgba(244, 114, 182, 0.28));
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  animation: floatBubble 3.4s ease-out forwards;
+}
+@keyframes floatBubble {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0.95; }
+  100% { transform: translateY(-220px) scale(1.25); opacity: 0; }
+}
+.breath-circle {
+  transition: transform 3.8s ease-in-out, background 0.6s ease, border-color 0.6s ease;
+}
+.breath-circle.inhale {
+  transform: scale(1.32);
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.breath-circle.exhale {
+  transform: scale(0.84);
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+
 
 @media print {
   body { background: #ffffff !important; color: #000000 !important; }

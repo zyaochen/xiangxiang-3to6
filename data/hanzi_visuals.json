@@ -1,0 +1,1153 @@
+{
+  "C001": {
+    "kind": "scene",
+    "icon": "☀️",
+    "bg": "sky",
+    "sub": "🌅"
+  },
+  "C002": {
+    "kind": "scene",
+    "icon": "🌙",
+    "bg": "magic",
+    "sub": "⭐"
+  },
+  "C003": {
+    "kind": "scene",
+    "icon": "⛰️",
+    "bg": "meadow",
+    "sub": "☁️"
+  },
+  "C004": {
+    "kind": "scene",
+    "icon": "💧",
+    "bg": "ocean",
+    "sub": "🌊"
+  },
+  "C005": {
+    "kind": "scene",
+    "icon": "🔥",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C006": {
+    "kind": "scene",
+    "icon": "🟫",
+    "bg": "meadow",
+    "sub": "🌱"
+  },
+  "C007": {
+    "kind": "scene",
+    "icon": "🪨",
+    "bg": "meadow",
+    "sub": "💎"
+  },
+  "C008": {
+    "kind": "scene",
+    "icon": "🌾",
+    "bg": "meadow",
+    "sub": "🚜"
+  },
+  "C009": {
+    "kind": "scene",
+    "icon": "☁️",
+    "bg": "sky",
+    "sub": "✨"
+  },
+  "C010": {
+    "kind": "scene",
+    "icon": "🌧️",
+    "bg": "ocean",
+    "sub": "☂️"
+  },
+  "C011": {
+    "kind": "scene",
+    "icon": "🌬️",
+    "bg": "sky",
+    "sub": "🍃"
+  },
+  "C012": {
+    "kind": "scene",
+    "icon": "❄️",
+    "bg": "sky",
+    "sub": "⛄"
+  },
+  "C013": {
+    "kind": "scene",
+    "icon": "🌤️",
+    "bg": "sky",
+    "sub": "🌈"
+  },
+  "C014": {
+    "kind": "scene",
+    "icon": "⭐",
+    "bg": "magic",
+    "sub": "✨"
+  },
+  "C015": {
+    "kind": "scene",
+    "icon": "🌟",
+    "bg": "warm",
+    "sub": "☀️"
+  },
+  "C016": {
+    "kind": "scene",
+    "icon": "⚡",
+    "bg": "sky",
+    "sub": "☁️"
+  },
+  "C017": {
+    "kind": "scene",
+    "icon": "🏞️",
+    "bg": "ocean",
+    "sub": "💧"
+  },
+  "C018": {
+    "kind": "scene",
+    "icon": "🌊",
+    "bg": "ocean",
+    "sub": "🐚"
+  },
+  "C019": {
+    "kind": "scene",
+    "icon": "🌷",
+    "bg": "meadow",
+    "sub": "🦋"
+  },
+  "C020": {
+    "kind": "scene",
+    "icon": "🍉",
+    "bg": "warm",
+    "sub": "☀️"
+  },
+  "C021": {
+    "kind": "scene",
+    "icon": "🍁",
+    "bg": "warm",
+    "sub": "🥮"
+  },
+  "C022": {
+    "kind": "scene",
+    "icon": "⛄",
+    "bg": "sky",
+    "sub": "❄️"
+  },
+  "C023": {
+    "kind": "scene",
+    "icon": "🧊",
+    "bg": "sky",
+    "sub": "❄️"
+  },
+  "C024": {
+    "kind": "scene",
+    "icon": "🎈",
+    "bg": "sky",
+    "sub": "☁️"
+  },
+  "C025": {
+    "kind": "scene",
+    "icon": "💨",
+    "bg": "sky",
+    "sub": "🫧"
+  },
+  "C026": {
+    "kind": "scene",
+    "icon": "🧍",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C027": {
+    "kind": "scene",
+    "icon": "👄",
+    "bg": "warm",
+    "sub": "💬"
+  },
+  "C028": {
+    "kind": "scene",
+    "icon": "👀",
+    "bg": "sky",
+    "sub": "✨"
+  },
+  "C029": {
+    "kind": "scene",
+    "icon": "👂",
+    "bg": "warm",
+    "sub": "🎵"
+  },
+  "C030": {
+    "kind": "scene",
+    "icon": "🖐️",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C031": {
+    "kind": "scene",
+    "icon": "🦶",
+    "bg": "meadow",
+    "sub": "⚽"
+  },
+  "C032": {
+    "kind": "scene",
+    "icon": "❤️",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C033": {
+    "kind": "scene",
+    "icon": "👧",
+    "bg": "warm",
+    "sub": "🎀"
+  },
+  "C034": {
+    "kind": "scene",
+    "icon": "🦷",
+    "bg": "sky",
+    "sub": "🪥"
+  },
+  "C035": {
+    "kind": "scene",
+    "icon": "👅",
+    "bg": "warm",
+    "sub": "🍓"
+  },
+  "C036": {
+    "kind": "scene",
+    "icon": "🧍‍♀️",
+    "bg": "meadow",
+    "sub": "⭐"
+  },
+  "C037": {
+    "kind": "scene",
+    "icon": "🤨",
+    "bg": "warm",
+    "sub": "🌙"
+  },
+  "C038": {
+    "kind": "scene",
+    "icon": "😊",
+    "bg": "warm",
+    "sub": "🌸"
+  },
+  "C039": {
+    "kind": "scene",
+    "icon": "👨",
+    "bg": "sky",
+    "sub": "💙"
+  },
+  "C040": {
+    "kind": "scene",
+    "icon": "👩",
+    "bg": "warm",
+    "sub": "💖"
+  },
+  "C041": {
+    "kind": "scene",
+    "icon": "👧",
+    "bg": "warm",
+    "sub": "🌸"
+  },
+  "C042": {
+    "kind": "scene",
+    "icon": "👶",
+    "bg": "cozy",
+    "sub": "🍼"
+  },
+  "C043": {
+    "kind": "scene",
+    "icon": "🙋‍♀️",
+    "bg": "warm",
+    "sub": "⭐"
+  },
+  "C044": {
+    "kind": "scene",
+    "icon": "👉",
+    "bg": "sky",
+    "sub": "😊"
+  },
+  "C045": {
+    "kind": "scene",
+    "icon": "👦",
+    "bg": "sky",
+    "sub": "🧢"
+  },
+  "C046": {
+    "kind": "scene",
+    "icon": "👧",
+    "bg": "warm",
+    "sub": "🎀"
+  },
+  "C047": {
+    "kind": "scene",
+    "icon": "🏡",
+    "bg": "cozy",
+    "sub": "💛"
+  },
+  "C048": {
+    "kind": "scene",
+    "icon": "👧👦",
+    "bg": "meadow",
+    "sub": "🤝"
+  },
+  "C049": {
+    "kind": "scene",
+    "icon": "💎",
+    "bg": "magic",
+    "sub": "👑"
+  },
+  "C050": {
+    "kind": "scene",
+    "icon": "🥰",
+    "bg": "warm",
+    "sub": "💕"
+  },
+  "C051": {
+    "kind": "scene",
+    "icon": "🐴",
+    "bg": "meadow",
+    "sub": "🌾"
+  },
+  "C052": {
+    "kind": "scene",
+    "icon": "🐄",
+    "bg": "meadow",
+    "sub": "🥛"
+  },
+  "C053": {
+    "kind": "scene",
+    "icon": "🐑",
+    "bg": "meadow",
+    "sub": "☁️"
+  },
+  "C054": {
+    "kind": "scene",
+    "icon": "🐠",
+    "bg": "ocean",
+    "sub": "🫧"
+  },
+  "C055": {
+    "kind": "scene",
+    "icon": "🐦",
+    "bg": "sky",
+    "sub": "🎵"
+  },
+  "C056": {
+    "kind": "scene",
+    "icon": "🐛",
+    "bg": "meadow",
+    "sub": "🍃"
+  },
+  "C057": {
+    "kind": "scene",
+    "icon": "🐰",
+    "bg": "meadow",
+    "sub": "🥕"
+  },
+  "C058": {
+    "kind": "scene",
+    "icon": "🐱",
+    "bg": "cozy",
+    "sub": "🧶"
+  },
+  "C059": {
+    "kind": "scene",
+    "icon": "🐶",
+    "bg": "meadow",
+    "sub": "🦴"
+  },
+  "C060": {
+    "kind": "scene",
+    "icon": "🐻",
+    "bg": "cozy",
+    "sub": "🍯"
+  },
+  "C061": {
+    "kind": "scene",
+    "icon": "🐉",
+    "bg": "warm",
+    "sub": "☁️"
+  },
+  "C062": {
+    "kind": "scene",
+    "icon": "🦌",
+    "bg": "meadow",
+    "sub": "🌈"
+  },
+  "C063": {
+    "kind": "scene",
+    "icon": "🐯",
+    "bg": "warm",
+    "sub": "👑"
+  },
+  "C064": {
+    "kind": "scene",
+    "icon": "🐵",
+    "bg": "meadow",
+    "sub": "🍑"
+  },
+  "C065": {
+    "kind": "scene",
+    "icon": "🐘",
+    "bg": "meadow",
+    "sub": "💦"
+  },
+  "C066": {
+    "kind": "scene",
+    "icon": "🐷",
+    "bg": "meadow",
+    "sub": "🌸"
+  },
+  "C067": {
+    "kind": "scene",
+    "icon": "🐔",
+    "bg": "meadow",
+    "sub": "🥚"
+  },
+  "C068": {
+    "kind": "scene",
+    "icon": "🦆",
+    "bg": "ocean",
+    "sub": "💧"
+  },
+  "C069": {
+    "kind": "scene",
+    "icon": "🦢",
+    "bg": "ocean",
+    "sub": "👑"
+  },
+  "C070": {
+    "kind": "scene",
+    "icon": "🐸",
+    "bg": "meadow",
+    "sub": "🪷"
+  },
+  "C071": {
+    "kind": "scene",
+    "icon": "🐢",
+    "bg": "ocean",
+    "sub": "🌿"
+  },
+  "C072": {
+    "kind": "scene",
+    "icon": "🦋",
+    "bg": "meadow",
+    "sub": "🌸"
+  },
+  "C073": {
+    "kind": "scene",
+    "icon": "🐝",
+    "bg": "meadow",
+    "sub": "🍯"
+  },
+  "C074": {
+    "kind": "scene",
+    "icon": "🐭",
+    "bg": "cozy",
+    "sub": "🧀"
+  },
+  "C075": {
+    "kind": "scene",
+    "icon": "🐚",
+    "bg": "ocean",
+    "sub": "✨"
+  },
+  "C076": {
+    "kind": "scene",
+    "icon": "🪵",
+    "bg": "meadow",
+    "sub": "🧱"
+  },
+  "C077": {
+    "kind": "scene",
+    "icon": "🌳🌳",
+    "bg": "meadow",
+    "sub": "🍃"
+  },
+  "C078": {
+    "kind": "scene",
+    "icon": "🌲",
+    "bg": "meadow",
+    "sub": "🦌"
+  },
+  "C079": {
+    "kind": "scene",
+    "icon": "🌿",
+    "bg": "meadow",
+    "sub": "🐞"
+  },
+  "C080": {
+    "kind": "scene",
+    "icon": "🌸",
+    "bg": "meadow",
+    "sub": "🐝"
+  },
+  "C081": {
+    "kind": "scene",
+    "icon": "🌳",
+    "bg": "meadow",
+    "sub": "🍎"
+  },
+  "C082": {
+    "kind": "scene",
+    "icon": "🍃",
+    "bg": "meadow",
+    "sub": "💧"
+  },
+  "C083": {
+    "kind": "scene",
+    "icon": "🍎",
+    "bg": "kitchen",
+    "sub": "🍇"
+  },
+  "C084": {
+    "kind": "scene",
+    "icon": "🍉",
+    "bg": "kitchen",
+    "sub": "🎃"
+  },
+  "C085": {
+    "kind": "scene",
+    "icon": "🌱",
+    "bg": "meadow",
+    "sub": "💧"
+  },
+  "C086": {
+    "kind": "scene",
+    "icon": "🎋",
+    "bg": "meadow",
+    "sub": "🐼"
+  },
+  "C087": {
+    "kind": "scene",
+    "icon": "🪷",
+    "bg": "ocean",
+    "sub": "✨"
+  },
+  "C088": {
+    "kind": "scene",
+    "icon": "🍑",
+    "bg": "kitchen",
+    "sub": "🌸"
+  },
+  "C089": {
+    "kind": "scene",
+    "icon": "🍚",
+    "bg": "kitchen",
+    "sub": "🌾"
+  },
+  "C090": {
+    "kind": "scene",
+    "icon": "🍱",
+    "bg": "kitchen",
+    "sub": "🥢"
+  },
+  "C091": {
+    "kind": "scene",
+    "icon": "🍜",
+    "bg": "kitchen",
+    "sub": "🍞"
+  },
+  "C092": {
+    "kind": "scene",
+    "icon": "🥬",
+    "bg": "kitchen",
+    "sub": "🥕"
+  },
+  "C093": {
+    "kind": "scene",
+    "icon": "🥚",
+    "bg": "kitchen",
+    "sub": "🎂"
+  },
+  "C094": {
+    "kind": "scene",
+    "icon": "🥛",
+    "bg": "kitchen",
+    "sub": "🐄"
+  },
+  "C095": {
+    "kind": "scene",
+    "icon": "🍵",
+    "bg": "cozy",
+    "sub": "🫖"
+  },
+  "C096": {
+    "kind": "scene",
+    "icon": "🍬",
+    "bg": "warm",
+    "sub": "🍭"
+  },
+  "C097": {
+    "kind": "scene",
+    "icon": "🫘",
+    "bg": "kitchen",
+    "sub": "🌱"
+  },
+  "C098": {
+    "kind": "scene",
+    "icon": "🍗",
+    "bg": "kitchen",
+    "sub": "🍽️"
+  },
+  "C099": {
+    "kind": "scene",
+    "icon": "🍲",
+    "bg": "kitchen",
+    "sub": "♨️"
+  },
+  "C100": {
+    "kind": "scene",
+    "icon": "🍯",
+    "bg": "warm",
+    "sub": "😋"
+  },
+  "C101": {
+    "kind": "scene",
+    "icon": "🚪",
+    "bg": "cozy",
+    "sub": "🔑"
+  },
+  "C102": {
+    "kind": "scene",
+    "icon": "🪟",
+    "bg": "sky",
+    "sub": "☀️"
+  },
+  "C103": {
+    "kind": "scene",
+    "icon": "🛏️",
+    "bg": "cozy",
+    "sub": "🌙"
+  },
+  "C104": {
+    "kind": "scene",
+    "icon": "📖",
+    "bg": "school",
+    "sub": "✨"
+  },
+  "C105": {
+    "kind": "scene",
+    "icon": "🎨",
+    "bg": "warm",
+    "sub": "🖼️"
+  },
+  "C106": {
+    "kind": "scene",
+    "icon": "✏️",
+    "bg": "school",
+    "sub": "🖌️"
+  },
+  "C107": {
+    "kind": "scene",
+    "icon": "📄",
+    "bg": "school",
+    "sub": "🦢"
+  },
+  "C108": {
+    "kind": "scene",
+    "icon": "🏮",
+    "bg": "warm",
+    "sub": "💡"
+  },
+  "C109": {
+    "kind": "scene",
+    "icon": "☂️",
+    "bg": "ocean",
+    "sub": "🌧️"
+  },
+  "C110": {
+    "kind": "scene",
+    "icon": "👗",
+    "bg": "warm",
+    "sub": "👕"
+  },
+  "C111": {
+    "kind": "scene",
+    "icon": "👒",
+    "bg": "warm",
+    "sub": "🎀"
+  },
+  "C112": {
+    "kind": "scene",
+    "icon": "👟",
+    "bg": "meadow",
+    "sub": "🩰"
+  },
+  "C113": {
+    "kind": "scene",
+    "icon": "🚗",
+    "bg": "sky",
+    "sub": "🚲"
+  },
+  "C114": {
+    "kind": "scene",
+    "icon": "⛵",
+    "bg": "ocean",
+    "sub": "🌊"
+  },
+  "C115": {
+    "kind": "scene",
+    "icon": "🌉",
+    "bg": "ocean",
+    "sub": "🌈"
+  },
+  "C116": {
+    "kind": "scene",
+    "icon": "🛣️",
+    "bg": "meadow",
+    "sub": "👣"
+  },
+  "C117": {
+    "kind": "scene",
+    "icon": "🏞️",
+    "bg": "meadow",
+    "sub": "🏫"
+  },
+  "C118": {
+    "kind": "scene",
+    "icon": "🏰",
+    "bg": "magic",
+    "sub": "✨"
+  },
+  "C119": {
+    "kind": "scene",
+    "icon": "🏘️",
+    "bg": "cozy",
+    "sub": "🌳"
+  },
+  "C120": {
+    "kind": "scene",
+    "icon": "🥤",
+    "bg": "kitchen",
+    "sub": "☕"
+  },
+  "C121": {
+    "kind": "scene",
+    "icon": "🥣",
+    "bg": "kitchen",
+    "sub": "🍚"
+  },
+  "C122": {
+    "kind": "scene",
+    "icon": "🥄",
+    "bg": "kitchen",
+    "sub": "🍲"
+  },
+  "C123": {
+    "kind": "scene",
+    "icon": "⚽",
+    "bg": "meadow",
+    "sub": "🎈"
+  },
+  "C124": {
+    "kind": "scene",
+    "icon": "🪢",
+    "bg": "meadow",
+    "sub": "🌈"
+  },
+  "C125": {
+    "kind": "time",
+    "arg": "clock"
+  },
+  "C126": {
+    "kind": "scene",
+    "icon": "👀",
+    "bg": "sky",
+    "sub": "📖"
+  },
+  "C127": {
+    "kind": "scene",
+    "icon": "👂",
+    "bg": "sky",
+    "sub": "🎵"
+  },
+  "C128": {
+    "kind": "scene",
+    "icon": "🗣️",
+    "bg": "warm",
+    "sub": "💬"
+  },
+  "C129": {
+    "kind": "scene",
+    "icon": "😄",
+    "bg": "warm",
+    "sub": "☀️"
+  },
+  "C130": {
+    "kind": "scene",
+    "icon": "😢",
+    "bg": "sky",
+    "sub": "💧"
+  },
+  "C131": {
+    "kind": "scene",
+    "icon": "🚶‍♀️",
+    "bg": "meadow",
+    "sub": "👣"
+  },
+  "C132": {
+    "kind": "scene",
+    "icon": "🏃‍♀️",
+    "bg": "meadow",
+    "sub": "💨"
+  },
+  "C133": {
+    "kind": "scene",
+    "icon": "🦘",
+    "bg": "meadow",
+    "sub": "⬆️"
+  },
+  "C134": {
+    "kind": "scene",
+    "icon": "✈️",
+    "bg": "sky",
+    "sub": "🕊️"
+  },
+  "C135": {
+    "kind": "scene",
+    "icon": "🪑",
+    "bg": "cozy",
+    "sub": "👧"
+  },
+  "C136": {
+    "kind": "scene",
+    "icon": "🧍‍♀️",
+    "bg": "warm",
+    "sub": "⬆️"
+  },
+  "C137": {
+    "kind": "scene",
+    "icon": "😴",
+    "bg": "cozy",
+    "sub": "🌙"
+  },
+  "C138": {
+    "kind": "scene",
+    "icon": "😋",
+    "bg": "kitchen",
+    "sub": "🍚"
+  },
+  "C139": {
+    "kind": "scene",
+    "icon": "🥤",
+    "bg": "ocean",
+    "sub": "💧"
+  },
+  "C140": {
+    "kind": "scene",
+    "icon": "🧸",
+    "bg": "warm",
+    "sub": "🎠"
+  },
+  "C141": {
+    "kind": "scene",
+    "icon": "🫂",
+    "bg": "cozy",
+    "sub": "💛"
+  },
+  "C142": {
+    "kind": "scene",
+    "icon": "🤝",
+    "bg": "warm",
+    "sub": "🪢"
+  },
+  "C143": {
+    "kind": "scene",
+    "icon": "👐",
+    "bg": "meadow",
+    "sub": "🚪"
+  },
+  "C144": {
+    "kind": "scene",
+    "icon": "🔍",
+    "bg": "sky",
+    "sub": "👀"
+  },
+  "C145": {
+    "kind": "scene",
+    "icon": "🤝",
+    "bg": "warm",
+    "sub": "🍓"
+  },
+  "C146": {
+    "kind": "scene",
+    "icon": "🤲",
+    "bg": "warm",
+    "sub": "💖"
+  },
+  "C147": {
+    "kind": "scene",
+    "icon": "🎒",
+    "bg": "school",
+    "sub": "📚"
+  },
+  "C148": {
+    "kind": "scene",
+    "icon": "🎤",
+    "bg": "magic",
+    "sub": "🎶"
+  },
+  "C149": {
+    "kind": "scene",
+    "icon": "🏊‍♀️",
+    "bg": "ocean",
+    "sub": "🌊"
+  },
+  "C150": {
+    "kind": "scene",
+    "icon": "🛋️",
+    "bg": "cozy",
+    "sub": "🌳"
+  },
+  "C151": {
+    "kind": "number",
+    "arg": "1"
+  },
+  "C152": {
+    "kind": "number",
+    "arg": "2"
+  },
+  "C153": {
+    "kind": "number",
+    "arg": "3"
+  },
+  "C154": {
+    "kind": "number",
+    "arg": "4"
+  },
+  "C155": {
+    "kind": "number",
+    "arg": "5"
+  },
+  "C156": {
+    "kind": "number",
+    "arg": "6"
+  },
+  "C157": {
+    "kind": "number",
+    "arg": "7"
+  },
+  "C158": {
+    "kind": "number",
+    "arg": "8"
+  },
+  "C159": {
+    "kind": "number",
+    "arg": "9"
+  },
+  "C160": {
+    "kind": "number",
+    "arg": "10"
+  },
+  "C161": {
+    "kind": "space",
+    "arg": "big"
+  },
+  "C162": {
+    "kind": "space",
+    "arg": "small"
+  },
+  "C163": {
+    "kind": "number",
+    "arg": "more"
+  },
+  "C164": {
+    "kind": "space",
+    "arg": "small"
+  },
+  "C165": {
+    "kind": "space",
+    "arg": "up"
+  },
+  "C166": {
+    "kind": "space",
+    "arg": "down"
+  },
+  "C167": {
+    "kind": "space",
+    "arg": "left"
+  },
+  "C168": {
+    "kind": "space",
+    "arg": "right"
+  },
+  "C169": {
+    "kind": "color",
+    "arg": "#E63946",
+    "sub": "🍓"
+  },
+  "C170": {
+    "kind": "color",
+    "arg": "#F4C430",
+    "sub": "🌻"
+  },
+  "C171": {
+    "kind": "color",
+    "arg": "#2B7DE9",
+    "sub": "🐳"
+  },
+  "C172": {
+    "kind": "color",
+    "arg": "#2F9E44",
+    "sub": "🍃"
+  },
+  "C173": {
+    "kind": "color",
+    "arg": "#FFFFFF",
+    "sub": "☁️"
+  },
+  "C174": {
+    "kind": "color",
+    "arg": "#262626",
+    "sub": "🐼"
+  },
+  "C175": {
+    "kind": "color",
+    "arg": "rainbow",
+    "sub": "🌈"
+  },
+  "C176": {
+    "kind": "scene",
+    "icon": "📖",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C177": {
+    "kind": "scene",
+    "icon": "📕",
+    "bg": "cozy",
+    "sub": "🌙"
+  },
+  "C178": {
+    "kind": "scene",
+    "icon": "🙋‍♀️",
+    "bg": "warm",
+    "sub": "👣"
+  },
+  "C179": {
+    "kind": "scene",
+    "icon": "🚀",
+    "bg": "sky",
+    "sub": "➡️"
+  },
+  "C180": {
+    "kind": "scene",
+    "icon": "👍",
+    "bg": "warm",
+    "sub": "💖"
+  },
+  "C181": {
+    "kind": "scene",
+    "icon": "🙅‍♀️",
+    "bg": "warm",
+    "sub": "✋"
+  },
+  "C182": {
+    "kind": "scene",
+    "icon": "✅",
+    "bg": "meadow",
+    "sub": "😊"
+  },
+  "C183": {
+    "kind": "scene",
+    "icon": "🎁",
+    "bg": "warm",
+    "sub": "🤲"
+  },
+  "C184": {
+    "kind": "scene",
+    "icon": "🤝",
+    "bg": "warm",
+    "sub": "👧👩"
+  },
+  "C185": {
+    "kind": "scene",
+    "icon": "🎵",
+    "bg": "magic",
+    "sub": "😄"
+  },
+  "C186": {
+    "kind": "scene",
+    "icon": "😨",
+    "bg": "magic",
+    "sub": "🫂"
+  },
+  "C187": {
+    "kind": "scene",
+    "icon": "☀️",
+    "bg": "cozy",
+    "sub": "☕"
+  },
+  "C188": {
+    "kind": "scene",
+    "icon": "💡",
+    "bg": "warm",
+    "sub": "✨"
+  },
+  "C189": {
+    "kind": "scene",
+    "icon": "🧜‍♀️",
+    "bg": "magic",
+    "sub": "🌸"
+  },
+  "C190": {
+    "kind": "scene",
+    "icon": "🦸‍♀️",
+    "bg": "warm",
+    "sub": "⭐"
+  },
+  "C191": {
+    "kind": "scene",
+    "icon": "🌠",
+    "bg": "magic",
+    "sub": "🌙"
+  },
+  "C192": {
+    "kind": "time",
+    "arg": "night"
+  },
+  "C193": {
+    "kind": "time",
+    "arg": "morning"
+  },
+  "C194": {
+    "kind": "scene",
+    "icon": "🧐",
+    "bg": "magic",
+    "sub": "✨"
+  },
+  "C195": {
+    "kind": "scene",
+    "icon": "❓",
+    "bg": "sky",
+    "sub": "🙋‍♀️"
+  },
+  "C196": {
+    "kind": "scene",
+    "icon": "💭",
+    "bg": "warm",
+    "sub": "👧"
+  },
+  "C197": {
+    "kind": "scene",
+    "icon": "💬",
+    "bg": "cozy",
+    "sub": "📖"
+  },
+  "C198": {
+    "kind": "scene",
+    "icon": "🏰",
+    "bg": "magic",
+    "sub": "📖"
+  },
+  "C199": {
+    "kind": "scene",
+    "icon": "🌟",
+    "bg": "warm",
+    "sub": "📝"
+  },
+  "C200": {
+    "kind": "scene",
+    "icon": "🏁",
+    "bg": "meadow",
+    "sub": "🎉"
+  }
+}

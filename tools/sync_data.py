@@ -703,34 +703,57 @@ def extract_math_drills() -> list[dict]:
         ("33-math-cpa-logic-bar-model.md", "CPA④ 等量代换与 Bar Model", "5–6 岁"),
     ]
     drills: list[dict] = []
-    row_re = re.compile(r"^\|\s*([A-Z]\d{2,3})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|")
+    seq = 0
     for fname, vol, age in files:
         topic = vol
-        for line in (BOOK_DIR / fname).read_text(encoding="utf-8").splitlines():
+        in_table = False
+        header_seen = False
+        for raw_line in (BOOK_DIR / fname).read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
             if line.startswith(("### ", "## ")):
                 topic = re.sub(r"^#+\s*", "", line).strip()
-            m = row_re.match(line.strip())
-            if m:
-                did, col2, col3 = [g.strip() for g in m.groups()]
-                if did.startswith("W"):
-                    continue
-                drills.append(
-                    {
-                        "id": did,
-                        "chapter": fname[:-3],
-                        "volume": vol,
-                        "age": age,
-                        "topic": topic,
-                        "prompt": col2,
-                        "detail": col3,
-                    }
-                )
+                in_table = False
+                header_seen = False
+                continue
+            if not line.startswith("|") or not line.endswith("|"):
+                in_table = False
+                header_seen = False
+                continue
+            cols = [c.strip() for c in line.strip("|").split("|")]
+            if len(cols) < 3:
+                continue
+            if all(re.match(r"^:?-{2,}:?$", c) for c in cols):
+                header_seen = True
+                in_table = True
+                continue
+            if not header_seen or not in_table:
+                continue
+            seq += 1
+            prompt = f"{cols[0]} · {cols[1]}" if cols[0] else cols[1]
+            detail = " ｜ ".join(c for c in cols[2:] if c)
+            drills.append(
+                {
+                    "id": f"M{seq:03d}",
+                    "chapter": fname[:-3],
+                    "volume": vol,
+                    "age": age,
+                    "topic": topic,
+                    "prompt": prompt,
+                    "detail": detail,
+                }
+            )
     return drills
 
 
 def extract_hanzi() -> list[dict]:
-    """Extract all 200 pictograph Hanzi (C001–C200) from STAR-44."""
+    """Extract all 200 pictograph Hanzi (C001–C200) from STAR-44 + visual specs."""
     hanzi: list[dict] = []
+    visuals_path = DATA_DIR / "hanzi_visuals.json"
+    visuals_map: dict[str, dict] = (
+        json.loads(visuals_path.read_text(encoding="utf-8"))
+        if visuals_path.exists()
+        else {}
+    )
     md_path = BOOK_DIR / "44-read-200-pictograph-characters.md"
     text = md_path.read_text(encoding="utf-8")
     current_group = "自然与四季"
@@ -745,16 +768,17 @@ def extract_hanzi() -> list[dict]:
         cols = [c.strip() for c in line.strip("|").split("|")]
         if len(cols) < 5 or not re.match(r"^C\d{3}$", cols[0]):
             continue
-        hanzi.append(
-            {
-                "id": cols[0],
-                "char": cols[1],
-                "group": current_group,
-                "pictograph": cols[2],
-                "words": cols[3],
-                "play": cols[4],
-            }
-        )
+        item: dict = {
+            "id": cols[0],
+            "char": cols[1],
+            "group": current_group,
+            "pictograph": cols[2],
+            "words": cols[3],
+            "play": cols[4],
+        }
+        if cols[0] in visuals_map:
+            item["visual"] = visuals_map[cols[0]]
+        hanzi.append(item)
     return hanzi
 
 
@@ -1240,6 +1264,12 @@ def render_outputs() -> dict[Path, str]:
         )
     assert len(stories) == 120, f"Expected 120 stories, got {len(stories)}"
     assert len(hanzi) == 200, f"Expected 200 pictograph Hanzi, got {len(hanzi)}"
+    assert len(drills) >= 40, f"Expected >=40 CPA math drills, got {len(drills)}"
+    for h in hanzi:
+        hvis = h.get("visual")
+        assert isinstance(hvis, dict) and hvis.get("kind") in valid_kinds, (
+            f"Hanzi {h['id']} {h['char']} is missing a valid visual pictograph spec!"
+        )
     for st in stories:
         assert len(st["illustrations"]) >= 2, (
             f"Story {st['id']} {st['title']} has <2 illustrations!"
