@@ -24,24 +24,27 @@
         <p class="subtitle">可离线收藏到手机主屏幕 · 120 双图双语绘本 · 600 词 &amp; 200 象形字 · A4 无屏打印</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-offline-pack" class="pill-btn" type="button">📥 下载全书离线包（398 图）</button>
-        <button id="btn-print-kit" class="primary-btn" type="button">🖨️ A4 打印中心（纸卡 / 十格阵）</button>
-        <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效：开</button>
-        <button id="btn-theme" class="pill-btn" type="button">🌙 睡前护眼</button>
+        <button id="btn-offline-pack" class="pill-btn" type="button">📥 离线包（398 图）</button>
+        <button id="btn-print-kit" class="primary-btn" type="button">🖨️ A4 打印中心</button>
+        <button id="btn-font-size" class="pill-btn" type="button" title="切换字号大小">A 字号</button>
+        <button id="btn-theme" class="pill-btn" type="button" title="切换暖纸/暖杏护眼/柔和暗夜">📜 护眼色</button>
+        <button id="btn-sound" class="pill-btn" type="button" aria-pressed="true">🔊 音效</button>
       </div>
     </header>
 
     <nav class="tab-bar" role="tablist" aria-label="九大亲子互动玩法">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月成长雷达</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 120 双图双语故事馆</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 双语词卡</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanzi">🀄 200 象形字卡</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感屋</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="emotion">💚 情绪安全岛</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 故事骰子机</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 运动大转盘</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="stars">⭐ 成长星星墙</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月雷达</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 120 故事馆</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 英语词</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanzi">🀄 200 象形字</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">🔢 CPA 数感</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="emotion">💚 情绪岛</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="story">🎲 故事骰子</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pe">🏃 运动转盘</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="stars">⭐ 星星墙</button>
     </nav>
+
+    <div id="tonight-story-strip" class="tonight-strip"></div>
 
     <main class="stage">
       <!-- 0. 月龄自适应成长雷达 -->

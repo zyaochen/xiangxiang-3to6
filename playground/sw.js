@@ -1,5 +1,5 @@
 // Offline-first media + network-first shell Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
-const CACHE_NAME = "xiangxiang-pg-v11";
+const CACHE_NAME = "xiangxiang-pg-v12";
 const SHELL_URLS = [
   "./",
   "./index.html",
