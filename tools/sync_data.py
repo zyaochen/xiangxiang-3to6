@@ -1325,9 +1325,15 @@ def render_outputs() -> dict[Path, str]:
         + "\n"
     )
 
+    svg_assets = [
+        f"../assets/{p.name}" for p in sorted((BOOK_DIR / "assets").glob("*.svg"))
+    ]
+    assert len(svg_assets) >= 390, f"Expected >=390 SVG assets, got {len(svg_assets)}"
+
     cur_js = (
         "// Auto-generated from data/curriculum.json via tools/sync_data.py — do not hand-edit.\n"
         f"window.CURRICULUM_DATA = {json.dumps(CURRICULUM, ensure_ascii=False)};\n"
+        f"window.BOOK_SVG_ASSETS = {json.dumps(svg_assets, ensure_ascii=False)};\n"
     )
     voc_js = (
         "// Auto-generated from data/vocab_600.json via tools/sync_data.py — do not hand-edit.\n"

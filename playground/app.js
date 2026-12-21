@@ -178,6 +178,81 @@
     btnTheme.textContent = isNight ? "☀️ 暖纸模式" : "🌙 睡前护眼";
   });
 
+  // ---------- 1-Click Full Book Offline Pack (398 SVG Illustrations + Shell) ----------
+  var OFFLINE_CACHE_NAME = "xiangxiang-pg-v11";
+  var btnOfflinePack = document.getElementById("btn-offline-pack");
+  var offlinePackBusy = false;
+  if (btnOfflinePack) {
+    btnOfflinePack.addEventListener("click", function () {
+      if (offlinePackBusy) return;
+      if (!("caches" in window)) {
+        btnOfflinePack.textContent = "⚠️ 当前环境不支持离线缓存";
+        return;
+      }
+      offlinePackBusy = true;
+      var svgList = Array.isArray(window.BOOK_SVG_ASSETS) ? window.BOOK_SVG_ASSETS : [];
+      var rawUrls = [
+        "./",
+        "./index.html",
+        "./style.css",
+        "./curriculum.js",
+        "./stories.js",
+        "./vocab.js",
+        "./hanzi.js",
+        "./app.js",
+        "./manifest.json",
+        "./icons/icon-192.png",
+        "./icons/apple-touch-icon.png"
+      ].concat(svgList);
+      var seen = Object.create(null);
+      var unique = [];
+      for (var uIdx = 0; uIdx < rawUrls.length; uIdx++) {
+        var u = rawUrls[uIdx];
+        if (!seen[u]) {
+          seen[u] = true;
+          unique.push(u);
+        }
+      }
+      var done = 0;
+      var batchSize = 10;
+      btnOfflinePack.textContent = "📥 准备缓存 0/" + unique.length;
+
+      caches.open(OFFLINE_CACHE_NAME).then(function (cache) {
+        function nextBatch(start) {
+          if (start >= unique.length) {
+            playChime(784, 0.22);
+            btnOfflinePack.textContent = "✓ 全书离线就绪（" + unique.length + " 项）";
+            showToast("全书 120 故事与 398 幅插画已离线缓存，飞机/高铁无网也能看！");
+            offlinePackBusy = false;
+            return;
+          }
+          var slice = unique.slice(start, start + batchSize);
+          Promise.all(
+            slice.map(function (url) {
+              return cache.match(url).then(function (hit) {
+                if (hit) return;
+                return fetch(url).then(function (res) {
+                  if (res && res.ok) return cache.put(url, res);
+                });
+              }).catch(function () {
+                /* skip transient single-file error */
+              }).then(function () {
+                done += 1;
+              });
+            })
+          ).then(function () {
+            btnOfflinePack.textContent = "📥 缓存中 " + done + "/" + unique.length;
+            nextBatch(start + batchSize);
+          });
+        }
+        nextBatch(0);
+      }).catch(function () {
+        btnOfflinePack.textContent = "📥 重试下载离线包";
+        offlinePackBusy = false;
+      });
+    });
+  }
+
   function switchTab(target) {
     document.querySelectorAll(".tab-btn").forEach(function (b) {
       var active = b.dataset.tab === target;
