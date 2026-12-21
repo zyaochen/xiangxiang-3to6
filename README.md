@@ -5,7 +5,7 @@
 - **在线电子书（推荐妈妈收藏在手机 / iPad 随时翻阅，任意章节一键 A4 打印）**：<https://zyaochen.github.io/xiangxiang-3to6/>
 - **手绘亲子互动游乐场（本月成长雷达 · 120 双图双语绘本馆 · 600 图画词卡 · 200 象形图画字卡与田字格描红 · 12 合 1 CPA 数感屋与自由沙盒 · A4 打印中心）**：<https://zyaochen.github.io/xiangxiang-3to6/playground/>
 - **从总览开始翻阅**：[`book/README.md`](book/README.md) ｜ **结构化书库数据**：[`data/README.md`](data/README.md) ｜ **妈妈 AI 伴读助手**：[`ai/README.md`](ai/README.md)
-- **姐妹馆（3–6 岁自然大百科）**：[《想想的 3–6 岁自然万物大百科》](https://zyaochen.github.io/xiangxiang-encyclopedia/)（195 个实拍+手绘动植物与自然万物词条 · [想想的自然博物馆](https://zyaochen.github.io/xiangxiang-encyclopedia/playground/)）
+- **姐妹馆（3–6 岁自然大百科）**：[《想想的 3–6 岁自然万物大百科》](https://zyaochen.github.io/xiangxiang-encyclopedia/)（240 个实拍+手绘动植物与自然万物词条 · 34 段真实自然音效 · [想想的自然博物馆](https://zyaochen.github.io/xiangxiang-encyclopedia/playground/)）
 
 ![童话城堡与中国神话伙伴，一起陪想想从 3 岁长到 6 岁](book/assets/00-overview-02.svg)
 
