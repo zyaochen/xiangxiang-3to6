@@ -1,7 +1,7 @@
 {
   "name": "想想的 3–6 岁手绘亲子游乐场",
   "short_name": "想想游乐场",
-  "description": "献给想想妈妈和想想的零广告离线手绘成长伴侣：12 季度月龄雷达 · 82 个双幅手绘插画睡前故事 · 600 英语词卡 · 新加坡 CPA 数感屋 · 情绪安全岛。",
+  "description": "献给想想妈妈和想想的零广告离线手绘成长伴侣：12 季度月龄雷达 · 120 个双幅手绘插画双语睡前故事 · 600 英语词卡 · 200 象形字 · 新加坡 CPA 数感屋 · 情绪安全岛。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,19 @@
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "../assets/00-overview-02.svg",
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
