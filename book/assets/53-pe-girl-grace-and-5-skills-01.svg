@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="593" viewBox="0 0 1040 593" role="img" aria-label="滑步车到两轮自行车与跳绳进阶：无辅助轮的四关跃迁" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 <clipPath id="hc1"><rect x="176.2" y="145.0" width="205.6" height="80.0" rx="22.0"/></clipPath>
 <clipPath id="hc2"><rect x="656.4" y="145.0" width="209.2" height="80.0" rx="22.0"/></clipPath>
 <clipPath id="hc3"><rect x="656.4" y="315.0" width="209.2" height="80.0" rx="22.0"/></clipPath>
@@ -8,6 +10,10 @@
 </defs>
 <rect x="0" y="0" width="1040" height="593" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1020" height="573" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="944" cy="521" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="952" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 982 5)"/>
 <path d="M 31.0 34.4 Q 334.1 31.9, 637.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">滑步车到两轮自行车与跳绳进阶：无辅助轮的四关跃迁</text>
 <rect x="909.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 915.1 18.6 Q 956.6 18.5, 1000.1 17.8 Q 1005.5 17.8, 1006.5 25.1 Q 1006.2 31.1, 1005.5 36.9 Q 1005.7 43.8, 999.0 43.4 Q 956.3 43.4, 915.6 43.6 Q 909.1 44.0, 909.9 38.2 Q 910.4 30.9, 908.7 25.2 Q 908.8 17.9, 916.2 18.5" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 915.0 17.8 Q 957.9 19.1, 1000.3 18.2 Q 1005.1 18.1, 1005.9 24.6 Q 1007.3 31.6, 1005.6 36.6 Q 1005.1 43.9, 999.7 43.6 Q 958.1 44.3, 914.9 43.8 Q 909.6 44.4, 909.8 36.8 Q 909.1 31.6, 909.0 24.7 Q 909.4 18.0, 915.8 17.9" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="776" viewBox="0 0 1040 776" role="img" aria-label="告别掰手指：20 以内加减法从点物数数到心算直觉的四阶跃迁" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="1040" height="776" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1020" height="756" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="944" cy="704" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="952" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 982 5)"/>
 <path d="M 31.0 34.4 Q 376.8 32.7, 722.6 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">告别掰手指：20 以内加减法从点物数数到心算直觉的四阶跃迁</text>
 <rect x="894.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 901.4 18.1 Q 950.3 18.2, 999.8 17.3 Q 1005.4 18.0, 1006.2 25.2 Q 1006.8 31.2, 1006.0 38.2 Q 1006.0 44.3, 1000.1 44.5 Q 950.1 44.4, 900.8 44.2 Q 893.6 44.3, 894.8 37.4 Q 893.3 30.7, 893.9 25.0 Q 894.0 17.5, 900.6 18.3" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 901.1 18.1 Q 950.5 17.1, 999.9 17.7 Q 1006.4 17.1, 1005.9 24.9 Q 1007.2 32.5, 1005.3 36.6 Q 1005.8 44.7, 999.7 44.1 Q 950.4 45.1, 900.3 44.5 Q 893.9 44.2, 894.9 37.1 Q 894.3 30.3, 894.5 24.8 Q 894.1 17.5, 900.7 18.7" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

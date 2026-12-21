@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="542" viewBox="0 0 1120 542" role="img" aria-label="12 大日常场景 3 年滚动节奏：每月挑 1 组，零压力说满 240 句" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1060.0" height="36.0" rx="8.0"/></clipPath>
 </defs>
 <rect x="0" y="0" width="1120" height="542" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1100" height="522" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="1024" cy="470" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="1032" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 1062 5)"/>
 <path d="M 31.0 34.4 Q 381.6 31.6, 732.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">12 大日常场景 3 年滚动节奏：每月挑 1 组，零压力说满 240 句</text>
 <rect x="989.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 996.3 18.0 Q 1037.5 19.2, 1079.0 17.9 Q 1085.8 18.3, 1085.5 24.6 Q 1084.8 30.0, 1085.9 37.9 Q 1086.5 44.4, 1079.5 43.6 Q 1037.8 43.6, 995.0 44.3 Q 989.0 43.6, 989.3 37.6 Q 989.7 30.5, 988.7 24.2 Q 989.9 17.4, 995.9 17.6" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 995.7 18.3 Q 1038.7 17.6, 1078.7 17.9 Q 1086.8 18.8, 1086.1 24.3 Q 1087.1 32.6, 1086.7 37.8 Q 1085.3 44.2, 1079.5 44.5 Q 1038.4 42.6, 996.4 43.9 Q 988.9 43.2, 988.9 37.3 Q 989.0 31.6, 989.7 25.2 Q 989.6 18.0, 995.9 18.5" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

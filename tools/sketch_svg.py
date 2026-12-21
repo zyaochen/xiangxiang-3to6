@@ -304,7 +304,19 @@ class SketchCanvas:
                 '<pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">'
                 f'<circle cx="11" cy="11" r="1.0" fill="{PAPER_DOT}"/>'
                 "</pattern>"
-            )
+            ),
+            (
+                '<radialGradient id="washWarm" cx="50%" cy="50%" r="50%">'
+                '<stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/>'
+                '<stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>'
+                "</radialGradient>"
+            ),
+            (
+                '<radialGradient id="washMint" cx="50%" cy="50%" r="50%">'
+                '<stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/>'
+                '<stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/>'
+                "</radialGradient>"
+            ),
         ] + self.defs
         lines = [
             (
@@ -322,6 +334,16 @@ class SketchCanvas:
             (
                 f'<rect x="10" y="10" width="{w - 20}" height="{h - 20}" rx="8" '
                 f'fill="url(#dotgrid)" opacity="0.7"/>'
+            ),
+            '<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>',
+            f'<circle cx="{w - 96}" cy="{h - 72}" r="120" fill="url(#washMint)"/>',
+            (
+                '<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" '
+                'fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>'
+            ),
+            (
+                f'<rect x="{w - 88}" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" '
+                f'fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 {w - 58} 5)"/>'
             ),
             *self.body,
             "</svg>",

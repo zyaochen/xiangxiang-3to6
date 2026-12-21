@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="593" viewBox="0 0 1040 593" role="img" aria-label="新加坡 Bar Model 四步建模法：把文字应用题变成看得见的积木长条" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 <clipPath id="hc1"><rect x="199.6" y="136.5" width="158.9" height="97.0" rx="22.0"/></clipPath>
 <clipPath id="hc2"><rect x="679.8" y="145.0" width="162.5" height="80.0" rx="22.0"/></clipPath>
 <clipPath id="hc3"><rect x="679.8" y="315.0" width="162.5" height="80.0" rx="22.0"/></clipPath>
@@ -8,6 +10,10 @@
 </defs>
 <rect x="0" y="0" width="1040" height="593" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1020" height="573" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="944" cy="521" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="952" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 982 5)"/>
 <path d="M 31.0 34.4 Q 414.9 32.3, 798.8 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">新加坡 Bar Model 四步建模法：把文字应用题变成看得见的积木长条</text>
 <rect x="877.3" y="18.0" width="128.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 883.3 17.4 Q 942.8 18.1, 999.0 17.5 Q 1006.3 18.5, 1006.0 25.0 Q 1005.0 30.4, 1006.4 37.3 Q 1005.9 43.8, 999.9 44.6 Q 942.8 43.4, 884.3 44.5 Q 877.4 44.2, 877.6 37.1 Q 876.3 31.7, 876.9 24.9 Q 876.9 17.4, 883.2 17.8" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 884.1 17.2 Q 940.5 18.5, 998.8 17.4 Q 1006.3 17.9, 1006.1 24.3 Q 1007.1 30.3, 1005.9 37.0 Q 1006.6 43.4, 998.6 44.7 Q 940.4 43.3, 884.6 44.0 Q 878.2 44.1, 877.9 38.2 Q 876.1 29.5, 876.8 24.6 Q 876.8 17.8, 883.6 18.8" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
