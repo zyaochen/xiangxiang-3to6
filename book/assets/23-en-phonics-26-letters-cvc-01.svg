@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="583" viewBox="0 0 1040 583" role="img" aria-label="4–6 岁自然拼读四阶魔法路线：从耳朵听音到自己读小书" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 <clipPath id="hc1"><rect x="199.6" y="142.5" width="158.9" height="80.0" rx="22.0"/></clipPath>
 <clipPath id="hc2"><rect x="666.5" y="142.5" width="189.1" height="80.0" rx="22.0"/></clipPath>
 <clipPath id="hc3"><rect x="660.3" y="307.5" width="201.3" height="80.0" rx="22.0"/></clipPath>
@@ -8,6 +10,10 @@
 </defs>
 <rect x="0" y="0" width="1040" height="583" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1020" height="563" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="944" cy="511" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="952" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 982 5)"/>
 <path d="M 31.0 34.4 Q 349.5 30.4, 667.9 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">4–6 岁自然拼读四阶魔法路线：从耳朵听音到自己读小书</text>
 <rect x="909.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 915.1 17.4 Q 957.5 17.8, 1000.1 18.3 Q 1005.9 18.3, 1005.9 24.2 Q 1005.2 32.0, 1006.0 37.6 Q 1006.0 43.7, 999.6 44.5 Q 956.9 44.8, 915.4 43.4 Q 908.9 44.0, 908.9 37.9 Q 909.0 32.1, 908.6 24.3 Q 909.5 17.6, 916.2 17.8" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 915.8 17.9 Q 957.0 17.8, 999.4 17.6 Q 1005.7 17.2, 1005.8 24.4 Q 1007.3 31.3, 1006.9 36.8 Q 1005.4 44.5, 1000.0 44.7 Q 956.0 43.5, 916.0 44.0 Q 909.5 43.4, 908.6 36.6 Q 910.6 31.5, 908.6 25.0 Q 909.4 18.3, 915.0 18.2" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="508" viewBox="0 0 1040 508" role="img" aria-label="5.5–6 岁英文分级阅读三阶梯：从指读绘本到用英文讲中国神话" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<radialGradient id="washWarm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="1040" height="508" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1020" height="488" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<circle cx="96" cy="76" r="110" fill="url(#washWarm)"/>
+<circle cx="944" cy="436" r="120" fill="url(#washMint)"/>
+<rect x="26" y="-2" width="60" height="14" rx="3" fill="#FDE68A" fill-opacity="0.82" stroke="#D9B462" stroke-width="0.9" transform="rotate(-4 56 5)"/>
+<rect x="952" y="-2" width="60" height="14" rx="3" fill="#BBF7D0" fill-opacity="0.82" stroke="#6EE7B7" stroke-width="0.9" transform="rotate(3 982 5)"/>
 <path d="M 31.0 34.4 Q 385.4 30.8, 739.8 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">5.5–6 岁英文分级阅读三阶梯：从指读绘本到用英文讲中国神话</text>
 <rect x="924.2" y="18.0" width="81.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 930.1 17.4 Q 963.9 17.9, 999.5 18.4 Q 1006.5 18.5, 1005.5 23.9 Q 1005.5 31.3, 1005.3 37.9 Q 1005.7 44.2, 999.6 44.3 Q 964.4 43.8, 931.0 43.9 Q 923.9 44.0, 923.9 38.0 Q 924.5 31.8, 923.9 24.9 Q 923.7 17.7, 930.7 17.8" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 931.0 18.6 Q 966.0 16.7, 999.2 18.4 Q 1005.9 17.7, 1005.9 23.8 Q 1006.2 30.4, 1006.3 37.5 Q 1006.1 44.5, 998.8 43.9 Q 965.9 44.8, 930.4 43.3 Q 925.1 44.8, 924.9 36.9 Q 923.8 31.2, 925.0 24.0 Q 923.8 17.7, 930.7 18.1" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

@@ -3,9 +3,22 @@
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
 <circle cx="4" cy="4" r="1.15" fill="#E7E1D3"/>
 </pattern>
+<radialGradient id="washPeach" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.32"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.30"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
+<radialGradient id="washSky" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.28"/><stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/></radialGradient>
+<linearGradient id="bgSkyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCEFFF"/><stop offset="65%" stop-color="#F0F9FF"/><stop offset="100%" stop-color="#FEFCE8"/></linearGradient>
+<linearGradient id="bgSkySnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="60%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="bgSkySunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#FED7AA"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient>
+<linearGradient id="bgSkyLantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C7D2FE"/><stop offset="55%" stop-color="#E0E7FF"/><stop offset="100%" stop-color="#FCE7F3"/></linearGradient>
+<linearGradient id="bgMeadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BBF7D0"/><stop offset="100%" stop-color="#86EFAC"/></linearGradient>
+<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="65%" stop-color="#FDE047" stop-opacity="0.72"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient>
+<radialGradient id="skinGrad" cx="42%" cy="35%" r="62%"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="100%" stop-color="#FDE2C8"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="1040" height="580" fill="#FCFBF7"/>
 <rect x="0" y="0" width="1040" height="580" fill="url(#dotGrid)"/>
+<circle cx="110" cy="84" r="120" fill="url(#washPeach)"/>
+<circle cx="930" cy="92" r="130" fill="url(#washMint)"/>
+<circle cx="520" cy="534" r="150" fill="url(#washSky)"/>
 <rect x="12" y="12" width="1016" height="556" rx="18" fill="none" stroke="#DFD8C8" stroke-width="1.6" stroke-dasharray="7,5"/>
 <rect x="34" y="34" width="607.8" height="16" rx="7" fill="#FDE68A" opacity="0.65"/>
 <text x="40" y="48" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#2B2D42">第二幕 · 《借来神奇芭蕉扇，把夏天的烦恼吹成泡泡》</text>
@@ -33,58 +46,97 @@
 <circle cx="720.4" cy="164.0" r="5.5" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.1"/>
 <circle cx="854.0" cy="192.0" r="5.5" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.1"/>
 <path d="M38.0,394.0 Q520.0,374.0 1002.0,394.0 L1002.0,470.0 L38.0,470.0 Z" fill="#BBF7D0" stroke="#15803D" stroke-width="1.6"/>
+<g transform="translate(71.0,455.8)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#F472B6"/><circle cx="3" cy="0" r="2.6" fill="#F472B6"/><circle cx="0" cy="-3" r="2.6" fill="#F472B6"/><circle cx="0" cy="3" r="2.6" fill="#F472B6"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(255.6,442.3)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FDE047"/><circle cx="3" cy="0" r="2.6" fill="#FDE047"/><circle cx="0" cy="-3" r="2.6" fill="#FDE047"/><circle cx="0" cy="3" r="2.6" fill="#FDE047"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(422.6,456.1)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FB7185"/><circle cx="3" cy="0" r="2.6" fill="#FB7185"/><circle cx="0" cy="-3" r="2.6" fill="#FB7185"/><circle cx="0" cy="3" r="2.6" fill="#FB7185"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(610.6,439.7)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#A78BFA"/><circle cx="3" cy="0" r="2.6" fill="#A78BFA"/><circle cx="0" cy="-3" r="2.6" fill="#A78BFA"/><circle cx="0" cy="3" r="2.6" fill="#A78BFA"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(791.5,455.6)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FBBF24"/><circle cx="3" cy="0" r="2.6" fill="#FBBF24"/><circle cx="0" cy="-3" r="2.6" fill="#FBBF24"/><circle cx="0" cy="3" r="2.6" fill="#FBBF24"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(964.3,442.2)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#60A5FA"/><circle cx="3" cy="0" r="2.6" fill="#60A5FA"/><circle cx="0" cy="-3" r="2.6" fill="#60A5FA"/><circle cx="0" cy="3" r="2.6" fill="#60A5FA"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
 <g transform="translate(120.0,90.0) rotate(-4.0)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FEF3C7" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
 <g transform="translate(920.0,90.0) rotate(3.5)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FCE7F3" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
 <g transform="translate(126.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<path d="M-20,-42 L20,-42 L30,-2 L-30,-2 Z" fill="#FDE2E4" stroke="#BE185D" stroke-width="2"/>
-<polygon points="0.0,-30.0 2.1,-24.9 7.6,-24.5 3.4,-20.9 4.7,-15.5 0.0,-18.4 -4.7,-15.5 -3.4,-20.9 -7.6,-24.5 -2.1,-24.9" fill="#FBBF24" stroke="#B45309" stroke-width="1.1"/>
-<circle cx="0" cy="-64" r="22" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
-<circle cx="-21" cy="-78" r="9" fill="#2B2D42"/>
-<circle cx="21" cy="-78" r="9" fill="#2B2D42"/>
-<circle cx="-21" cy="-78" r="3.4" fill="#F59E0B"/>
-<circle cx="21" cy="-78" r="3.4" fill="#F59E0B"/>
-<circle cx="-7" cy="-66" r="2.4" fill="#2B2D42"/>
-<circle cx="7" cy="-66" r="2.4" fill="#2B2D42"/>
-<circle cx="-12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
-<circle cx="12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
-<path d="M-5,-58 Q0,-52 5,-58" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="20" y1="-34" x2="46" y2="-62" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
-<polygon points="48.0,-77.0 50.9,-70.0 58.5,-69.4 52.8,-64.5 54.5,-57.1 48.0,-61.0 41.5,-57.1 43.2,-64.5 37.5,-69.4 45.1,-70.0" fill="#FDE047" stroke="#B45309" stroke-width="1.4"/>
-<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<rect x="-12" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>
+<rect x="4" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>
+<ellipse cx="0" cy="-64" rx="24" ry="22" fill="#3B2F2F"/>
+<path d="M-19,-44 Q0,-48 19,-44 L31,-4 Q0,3 -31,-4 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-14,-43 L14,-43 L19,-18 Q0,-14 -19,-18 Z" fill="#FCE7F3"/>
+<path d="M-9,-44 Q0,-37 9,-44" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.4"/>
+<polygon points="0.0,-33.5 2.2,-28.1 8.1,-27.6 3.6,-23.8 5.0,-18.1 0.0,-21.2 -5.0,-18.1 -3.6,-23.8 -8.1,-27.6 -2.2,-28.1" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+<path d="M-18,-38 Q-31,-30 -27,-20" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M18,-38 Q30,-42 33,-48" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+<circle cx="-21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>
+<circle cx="21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>
+<circle cx="-18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>
+<circle cx="18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>
+<circle cx="0" cy="-65" r="22" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>
+<path d="M-21,-70 Q-12,-90 0,-88 Q13,-90 21,-70 Q10,-77 0,-72 Q-10,-77 -21,-70 Z" fill="#3B2F2F"/>
+<circle cx="-7.5" cy="-64.5" r="3.1" fill="#2B2D42"/>
+<circle cx="-8.5" cy="-65.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="-6.5" cy="-63.5" r="0.6" fill="#FFFFFF"/>
+<circle cx="7.5" cy="-64.5" r="3.1" fill="#2B2D42"/>
+<circle cx="6.5" cy="-65.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="8.5" cy="-63.5" r="0.6" fill="#FFFFFF"/>
+<ellipse cx="-12.7" cy="-59.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<ellipse cx="12.7" cy="-59.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<path d="M-4.8,-58.0 Q0,-53.0 4.8,-58.0" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="32" y1="-48" x2="49" y2="-70" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="51.0,-85.5 54.1,-78.2 61.9,-77.6 55.9,-72.4 57.8,-64.7 51.0,-68.8 44.2,-64.7 46.1,-72.4 40.1,-77.6 47.9,-78.2" fill="#FDE047" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="-28.5" y="13.5" width="60.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-30.0" y="12" width="60.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
 </g>
 <g transform="translate(520.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<ellipse cx="0" cy="-4" rx="34" ry="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
-<circle cx="-18" cy="-8" r="9" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
-<circle cx="18" cy="-8" r="9" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
-<rect x="-18" y="-48" width="36" height="34" rx="9" fill="#FEF08A" stroke="#B45309" stroke-width="2"/>
-<rect x="-18" y="-26" width="36" height="12" rx="4" fill="#FDBA74" stroke="#9A3412" stroke-width="1.6"/>
-<circle cx="0" cy="-68" r="21" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
-<circle cx="-21" cy="-68" r="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.6"/>
-<circle cx="21" cy="-68" r="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.6"/>
-<path d="M-19,-79 Q0,-86 19,-79" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-<circle cx="-7" cy="-70" r="2.4" fill="#2B2D42"/>
-<circle cx="7" cy="-70" r="2.4" fill="#2B2D42"/>
-<path d="M-6,-60 Q0,-54 6,-60" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="24" y1="-84" x2="36" y2="-10" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
-<line x1="24" y1="-84" x2="26" y2="-72" stroke="#DC2626" stroke-width="5"/>
-<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">小悟空</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<ellipse cx="0" cy="-3" rx="36" ry="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+<circle cx="-19" cy="-8" r="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
+<circle cx="19" cy="-8" r="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
+<circle cx="0" cy="-10" r="11" fill="#FFFFFF"/>
+<rect x="-18" y="-48" width="36" height="34" rx="10" fill="#FEF08A" stroke="#B45309" stroke-width="2"/>
+<rect x="-19" y="-26" width="38" height="13" rx="5" fill="#FDBA74" stroke="#9A3412" stroke-width="1.6"/>
+<path d="M-10,-25 L-8,-14 M0,-25 L2,-14 M10,-25 L8,-14" stroke="#7C2D12" stroke-width="2"/>
+<path d="M-18,-38 Q-28,-32 -25,-22" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>
+<path d="M18,-38 Q26,-42 29,-48" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>
+<circle cx="-22" cy="-68" r="7" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
+<circle cx="22" cy="-68" r="7" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
+<circle cx="0" cy="-68" r="21" fill="#F59E0B" stroke="#92400E" stroke-width="1.9"/>
+<path d="M-16,-68 Q-12,-80 0,-74 Q12,-80 16,-68 Q18,-50 0,-49 Q-18,-50 -16,-68 Z" fill="#FFF7ED"/>
+<path d="M-19,-81 Q0,-89 19,-81" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="0" cy="-85" r="3" fill="#EF4444"/>
+<circle cx="-7.0" cy="-67.5" r="3.1" fill="#2B2D42"/>
+<circle cx="-8.0" cy="-68.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="-6.0" cy="-66.5" r="0.6" fill="#FFFFFF"/>
+<circle cx="7.0" cy="-67.5" r="3.1" fill="#2B2D42"/>
+<circle cx="6.0" cy="-68.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="8.0" cy="-66.5" r="0.6" fill="#FFFFFF"/>
+<ellipse cx="-12.2" cy="-62.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<ellipse cx="12.2" cy="-62.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<path d="M-4.8,-61.0 Q0,-56.0 4.8,-61.0" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="25" y1="-88" x2="38" y2="-10" stroke="#EF4444" stroke-width="5.2" stroke-linecap="round"/>
+<line x1="25" y1="-88" x2="27" y2="-74" stroke="#FDE047" stroke-width="5.4" stroke-linecap="round"/>
+<line x1="36" y1="-22" x2="38" y2="-10" stroke="#FDE047" stroke-width="5.4" stroke-linecap="round"/>
+<rect x="-28.5" y="13.5" width="60.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-30.0" y="12" width="60.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">小悟空</text>
 </g>
 <g transform="translate(914.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<path d="M-22,-54 L22,-54 L30,-2 L-30,-2 Z" fill="#FCE7F3" stroke="#BE185D" stroke-width="2"/>
-<circle cx="0" cy="-76" r="21" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
-<path d="M-22,-80 Q0,-104 22,-80 Q26,-56 18,-48 M-22,-80 Q-26,-56 -18,-48" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
-<circle cx="-7" cy="-78" r="2.3" fill="#2B2D42"/>
-<circle cx="7" cy="-78" r="2.3" fill="#2B2D42"/>
-<path d="M-5,-69 Q0,-63 5,-69" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
-<rect x="18" y="-42" width="24" height="18" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
-<line x1="30" y1="-42" x2="30" y2="-24" stroke="#B45309" stroke-width="1.4"/>
-<rect x="-34.0" y="12" width="68.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想妈妈</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<path d="M-24,-80 Q-30,-52 -22,-42 M24,-80 Q30,-52 22,-42" fill="none" stroke="#3B2F2F" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M-22,-54 Q0,-57 22,-54 L31,-2 Q0,4 -31,-2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/>
+<path d="M-11,-54 L11,-54 L14,-2 L-14,-2 Z" fill="#FFF1F2"/>
+<circle cx="0" cy="-76" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>
+<path d="M-21,-80 Q-8,-102 0,-98 Q10,-102 21,-80 Q8,-87 0,-82 Q-8,-87 -21,-80 Z" fill="#3B2F2F"/>
+<circle cx="-7.2" cy="-75.5" r="3.1" fill="#2B2D42"/>
+<circle cx="-8.2" cy="-76.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="-6.2" cy="-74.5" r="0.6" fill="#FFFFFF"/>
+<circle cx="7.2" cy="-75.5" r="3.1" fill="#2B2D42"/>
+<circle cx="6.2" cy="-76.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="8.2" cy="-74.5" r="0.6" fill="#FFFFFF"/>
+<ellipse cx="-12.4" cy="-70.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<ellipse cx="12.4" cy="-70.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<path d="M-4.8,-69.0 Q0,-64.0 4.8,-69.0" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="18" y="-42" width="24" height="19" rx="3.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<line x1="30" y1="-42" x2="30" y2="-23" stroke="#B45309" stroke-width="1.4"/>
+<rect x="-34.5" y="13.5" width="72.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-36.0" y="12" width="72.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想妈妈</text>
 </g>
 <circle cx="448.0" cy="260.0" r="10" fill="#93C5FD" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>
 <circle cx="512.0" cy="244.0" r="13" fill="#FBCFE8" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>

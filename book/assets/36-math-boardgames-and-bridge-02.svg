@@ -3,9 +3,22 @@
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
 <circle cx="4" cy="4" r="1.15" fill="#E7E1D3"/>
 </pattern>
+<radialGradient id="washPeach" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.32"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+<radialGradient id="washMint" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.30"/><stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient>
+<radialGradient id="washSky" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.28"/><stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/></radialGradient>
+<linearGradient id="bgSkyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCEFFF"/><stop offset="65%" stop-color="#F0F9FF"/><stop offset="100%" stop-color="#FEFCE8"/></linearGradient>
+<linearGradient id="bgSkySnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="60%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="bgSkySunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#FED7AA"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient>
+<linearGradient id="bgSkyLantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C7D2FE"/><stop offset="55%" stop-color="#E0E7FF"/><stop offset="100%" stop-color="#FCE7F3"/></linearGradient>
+<linearGradient id="bgMeadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BBF7D0"/><stop offset="100%" stop-color="#86EFAC"/></linearGradient>
+<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="65%" stop-color="#FDE047" stop-opacity="0.72"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient>
+<radialGradient id="skinGrad" cx="42%" cy="35%" r="62%"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="100%" stop-color="#FDE2C8"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="1040" height="580" fill="#FCFBF7"/>
 <rect x="0" y="0" width="1040" height="580" fill="url(#dotGrid)"/>
+<circle cx="110" cy="84" r="120" fill="url(#washPeach)"/>
+<circle cx="930" cy="92" r="130" fill="url(#washMint)"/>
+<circle cx="520" cy="534" r="150" fill="url(#washSky)"/>
 <rect x="12" y="12" width="1016" height="556" rx="18" fill="none" stroke="#DFD8C8" stroke-width="1.6" stroke-dasharray="7,5"/>
 <rect x="34" y="34" width="362.0" height="16" rx="7" fill="#FDE68A" opacity="0.65"/>
 <text x="40" y="48" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24" font-weight="700" fill="#2B2D42">十二生肖集市的周末家庭桌游夜</text>
@@ -29,50 +42,84 @@
 <line x1="756.4" y1="92.0" x2="756.4" y2="122.0" stroke="#B45309" stroke-width="1.4"/><ellipse cx="756.4" cy="136.0" rx="14" ry="11" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.6"/><line x1="756.4" y1="147.0" x2="756.4" y2="156.0" stroke="#F59E0B" stroke-width="2"/>
 <line x1="914.0" y1="92.0" x2="914.0" y2="130.0" stroke="#B45309" stroke-width="1.4"/><ellipse cx="914.0" cy="144.0" rx="14" ry="11" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.6"/><line x1="914.0" y1="155.0" x2="914.0" y2="164.0" stroke="#F59E0B" stroke-width="2"/>
 <rect x="38.0" y="392.0" width="964.0" height="78.0" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<g transform="translate(76.6,455.6)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#F472B6"/><circle cx="3" cy="0" r="2.6" fill="#F472B6"/><circle cx="0" cy="-3" r="2.6" fill="#F472B6"/><circle cx="0" cy="3" r="2.6" fill="#F472B6"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(253.2,440.2)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FDE047"/><circle cx="3" cy="0" r="2.6" fill="#FDE047"/><circle cx="0" cy="-3" r="2.6" fill="#FDE047"/><circle cx="0" cy="3" r="2.6" fill="#FDE047"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(424.6,456.4)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FB7185"/><circle cx="3" cy="0" r="2.6" fill="#FB7185"/><circle cx="0" cy="-3" r="2.6" fill="#FB7185"/><circle cx="0" cy="3" r="2.6" fill="#FB7185"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(614.6,440.4)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#A78BFA"/><circle cx="3" cy="0" r="2.6" fill="#A78BFA"/><circle cx="0" cy="-3" r="2.6" fill="#A78BFA"/><circle cx="0" cy="3" r="2.6" fill="#A78BFA"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(791.2,452.5)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#FBBF24"/><circle cx="3" cy="0" r="2.6" fill="#FBBF24"/><circle cx="0" cy="-3" r="2.6" fill="#FBBF24"/><circle cx="0" cy="3" r="2.6" fill="#FBBF24"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
+<g transform="translate(974.6,440.0)" opacity="0.85"><circle cx="-3" cy="0" r="2.6" fill="#60A5FA"/><circle cx="3" cy="0" r="2.6" fill="#60A5FA"/><circle cx="0" cy="-3" r="2.6" fill="#60A5FA"/><circle cx="0" cy="3" r="2.6" fill="#60A5FA"/><circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>
 <g transform="translate(120.0,90.0) rotate(-4.0)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FEF3C7" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
 <g transform="translate(920.0,90.0) rotate(3.5)"><rect x="-34" y="-9" width="68" height="18" rx="3" fill="#FCE7F3" stroke="#D4B475" stroke-width="1.0" opacity="0.86"/></g>
 <g transform="translate(126.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<path d="M-20,-42 L20,-42 L30,-2 L-30,-2 Z" fill="#FDE2E4" stroke="#BE185D" stroke-width="2"/>
-<polygon points="0.0,-30.0 2.1,-24.9 7.6,-24.5 3.4,-20.9 4.7,-15.5 0.0,-18.4 -4.7,-15.5 -3.4,-20.9 -7.6,-24.5 -2.1,-24.9" fill="#FBBF24" stroke="#B45309" stroke-width="1.1"/>
-<circle cx="0" cy="-64" r="22" fill="#FFF3E0" stroke="#2B2D42" stroke-width="2"/>
-<circle cx="-21" cy="-78" r="9" fill="#2B2D42"/>
-<circle cx="21" cy="-78" r="9" fill="#2B2D42"/>
-<circle cx="-21" cy="-78" r="3.4" fill="#F59E0B"/>
-<circle cx="21" cy="-78" r="3.4" fill="#F59E0B"/>
-<circle cx="-7" cy="-66" r="2.4" fill="#2B2D42"/>
-<circle cx="7" cy="-66" r="2.4" fill="#2B2D42"/>
-<circle cx="-12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
-<circle cx="12" cy="-60" r="3.2" fill="#FDA4AF" opacity="0.7"/>
-<path d="M-5,-58 Q0,-52 5,-58" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="20" y1="-34" x2="46" y2="-62" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
-<polygon points="48.0,-77.0 50.9,-70.0 58.5,-69.4 52.8,-64.5 54.5,-57.1 48.0,-61.0 41.5,-57.1 43.2,-64.5 37.5,-69.4 45.1,-70.0" fill="#FDE047" stroke="#B45309" stroke-width="1.4"/>
-<rect x="-28.0" y="12" width="56.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<rect x="-12" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>
+<rect x="4" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>
+<ellipse cx="0" cy="-64" rx="24" ry="22" fill="#3B2F2F"/>
+<path d="M-19,-44 Q0,-48 19,-44 L31,-4 Q0,3 -31,-4 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-14,-43 L14,-43 L19,-18 Q0,-14 -19,-18 Z" fill="#FCE7F3"/>
+<path d="M-9,-44 Q0,-37 9,-44" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.4"/>
+<polygon points="0.0,-33.5 2.2,-28.1 8.1,-27.6 3.6,-23.8 5.0,-18.1 0.0,-21.2 -5.0,-18.1 -3.6,-23.8 -8.1,-27.6 -2.2,-28.1" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+<path d="M-18,-38 Q-31,-30 -27,-20" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M18,-38 Q30,-42 33,-48" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+<circle cx="-21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>
+<circle cx="21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>
+<circle cx="-18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>
+<circle cx="18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>
+<circle cx="0" cy="-65" r="22" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>
+<path d="M-21,-70 Q-12,-90 0,-88 Q13,-90 21,-70 Q10,-77 0,-72 Q-10,-77 -21,-70 Z" fill="#3B2F2F"/>
+<circle cx="-7.5" cy="-64.5" r="3.1" fill="#2B2D42"/>
+<circle cx="-8.5" cy="-65.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="-6.5" cy="-63.5" r="0.6" fill="#FFFFFF"/>
+<circle cx="7.5" cy="-64.5" r="3.1" fill="#2B2D42"/>
+<circle cx="6.5" cy="-65.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="8.5" cy="-63.5" r="0.6" fill="#FFFFFF"/>
+<ellipse cx="-12.7" cy="-59.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<ellipse cx="12.7" cy="-59.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<path d="M-4.8,-58.0 Q0,-53.0 4.8,-58.0" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="32" y1="-48" x2="49" y2="-70" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="51.0,-85.5 54.1,-78.2 61.9,-77.6 55.9,-72.4 57.8,-64.7 51.0,-68.8 44.2,-64.7 46.1,-72.4 40.1,-77.6 47.9,-78.2" fill="#FDE047" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="-28.5" y="13.5" width="60.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-30.0" y="12" width="60.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">想想</text>
 </g>
 <g transform="translate(520.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<ellipse cx="0" cy="-28" rx="26" ry="26" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
-<circle cx="0" cy="-64" r="20" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
-<circle cx="-17" cy="-80" r="7.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
-<circle cx="17" cy="-80" r="7.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
-<circle cx="-7" cy="-66" r="2.4" fill="#2B2D42"/>
-<circle cx="7" cy="-66" r="2.4" fill="#2B2D42"/>
-<ellipse cx="0" cy="-58" rx="6" ry="4.5" fill="#FEF3C7"/>
-<circle cx="0" cy="-59" r="2.2" fill="#78350F"/>
-<rect x="-18" y="-46" width="36" height="8" rx="4" fill="#F87171" stroke="#991B1B" stroke-width="1.3"/>
-<rect x="-46.5" y="12" width="93.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">十二生肖萌宠</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<ellipse cx="0" cy="-27" rx="26" ry="26" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+<ellipse cx="0" cy="-22" rx="15" ry="16" fill="#FFFBEB"/>
+<circle cx="-17" cy="-81" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
+<circle cx="17" cy="-81" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
+<circle cx="-17" cy="-81" r="4" fill="#FDBA74"/><circle cx="17" cy="-81" r="4" fill="#FDBA74"/>
+<circle cx="0" cy="-64" r="20.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.9"/>
+<ellipse cx="0" cy="-57" rx="7.5" ry="5.5" fill="#FFFBEB"/>
+<circle cx="-7.2" cy="-66.5" r="3.1" fill="#2B2D42"/>
+<circle cx="-8.2" cy="-67.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="-6.2" cy="-65.5" r="0.6" fill="#FFFFFF"/>
+<circle cx="7.2" cy="-66.5" r="3.1" fill="#2B2D42"/>
+<circle cx="6.2" cy="-67.6" r="1.15" fill="#FFFFFF"/>
+<circle cx="8.2" cy="-65.5" r="0.6" fill="#FFFFFF"/>
+<ellipse cx="-12.4" cy="-61.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<ellipse cx="12.4" cy="-61.8" rx="4.0" ry="2.3" fill="#FDA4AF" opacity="0.68"/>
+<path d="M-4.8,-60.0 Q0,-55.0 4.8,-60.0" fill="none" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="0" cy="-59" r="2.6" fill="#78350F"/>
+<rect x="-19" y="-46" width="38" height="9" rx="4.5" fill="#F87171" stroke="#991B1B" stroke-width="1.4"/>
+<rect x="8" y="-41" width="7" height="14" rx="3" fill="#FCA5A5" stroke="#991B1B" stroke-width="1.2"/>
+<rect x="-47.0" y="13.5" width="97.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-48.5" y="12" width="97.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">十二生肖萌宠</text>
 </g>
 <g transform="translate(914.0,420.0)">
-<ellipse cx="0" cy="4" rx="34" ry="8" fill="#CBD5E1" opacity="0.55"/>
-<rect x="-36" y="-48" width="28" height="44" rx="10" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.8"/>
-<circle cx="-22" cy="-68" r="16" fill="#FFF3E0" stroke="#2B2D42" stroke-width="1.8"/>
-<rect x="8" y="-52" width="30" height="48" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
-<circle cx="23" cy="-72" r="16" fill="#FFF3E0" stroke="#2B2D42" stroke-width="1.8"/>
-<path d="M-4,-78 Q0,-86 4,-78 Q8,-86 12,-78 Q4,-68 4,-66 Q-4,-68 -4,-78 Z" fill="#F43F5E" opacity="0.8"/>
-<rect x="-34.0" y="12" width="68.0" height="22" rx="11" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
-<text x="0" y="27.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">爸爸妈妈</text>
+<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>
+<path d="M-38,-48 L-8,-48 L-4,-2 L-42,-2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.8"/>
+<circle cx="-23" cy="-68" r="16.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.7"/>
+<path d="M-39,-72 Q-23,-90 -7,-72" fill="#3B2F2F"/>
+<circle cx="-28" cy="-68" r="2.2" fill="#2B2D42"/><circle cx="-18" cy="-68" r="2.2" fill="#2B2D42"/>
+<path d="M-26,-62 Q-23,-58 -20,-62" fill="none" stroke="#BE185D" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M8,-52 L38,-52 L42,-2 L4,-2 Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.8"/>
+<circle cx="23" cy="-72" r="16.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.7"/>
+<path d="M7,-76 Q23,-94 39,-76 Z" fill="#2B2D42"/>
+<circle cx="18" cy="-72" r="2.2" fill="#2B2D42"/><circle cx="28" cy="-72" r="2.2" fill="#2B2D42"/>
+<path d="M20,-66 Q23,-62 26,-66" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M-4,-82 Q0,-90 4,-82 Q8,-90 12,-82 Q4,-72 4,-70 Q-4,-72 -4,-82 Z" fill="#F43F5E" opacity="0.88"/>
+<rect x="-34.5" y="13.5" width="72.0" height="23" rx="11.5" fill="#CBD5E1" opacity="0.45"/><rect x="-36.0" y="12" width="72.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#DFD8C8" stroke-width="1.4"/>
+<text x="0" y="28" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#2B2D42">爸爸妈妈</text>
 </g>
 <rect x="67.5" y="114.0" width="320.0" height="84.0" rx="14.0" fill="#E4DEC9" opacity="0.72"/>
 <rect x="64.0" y="110.0" width="320.0" height="84.0" rx="14.0" fill="#FEF3C7" stroke="none"/>
