@@ -171,15 +171,74 @@
     if (soundOn) playChime(659, 0.2);
   });
 
+  // ---------- Eye-Care Theme (Day / Sepia / Night) & 3-Level Font Size ----------
+  var UI_PREF_KEY = "xiangxiang_3to6_comfort_v1";
+  var uiPref = { theme: "day", font: "md" };
+  try {
+    var savedUi = JSON.parse(localStorage.getItem(UI_PREF_KEY) || "null");
+    if (savedUi && typeof savedUi === "object") uiPref = Object.assign(uiPref, savedUi);
+  } catch (_) { /* ignore */ }
+  function saveUiPref() {
+    try { localStorage.setItem(UI_PREF_KEY, JSON.stringify(uiPref)); } catch (_) { /* ignore */ }
+  }
+
+  var THEMES = ["day", "sepia", "night"];
+  var THEME_LABELS = { day: "☀️ 暖纸", sepia: "📜 暖杏护眼", night: "🌙 柔和暗夜" };
   var btnTheme = document.getElementById("btn-theme");
-  btnTheme.addEventListener("click", function () {
-    document.body.classList.toggle("night");
-    var isNight = document.body.classList.contains("night");
-    btnTheme.textContent = isNight ? "☀️ 暖纸模式" : "🌙 睡前护眼";
-  });
+  function applyTheme() {
+    var m = THEMES.indexOf(uiPref.theme) >= 0 ? uiPref.theme : "day";
+    document.body.classList.toggle("sepia", m === "sepia");
+    document.body.classList.toggle("night", m === "night");
+    if (btnTheme) btnTheme.textContent = THEME_LABELS[m];
+  }
+  if (btnTheme) {
+    btnTheme.addEventListener("click", function () {
+      var idx = THEMES.indexOf(uiPref.theme);
+      uiPref.theme = THEMES[(idx + 1) % THEMES.length];
+      saveUiPref();
+      applyTheme();
+    });
+  }
+  applyTheme();
+
+  var FONTS = ["md", "lg", "xl"];
+  var FONT_LABELS = { md: "A 标准字", lg: "A+ 大字", xl: "A++ 特大字" };
+  var btnFontSize = document.getElementById("btn-font-size");
+  function applyFontSize() {
+    var sz = FONTS.indexOf(uiPref.font) >= 0 ? uiPref.font : "md";
+    document.body.classList.toggle("font-lg", sz === "lg");
+    document.body.classList.toggle("font-xl", sz === "xl");
+    if (btnFontSize) btnFontSize.textContent = FONT_LABELS[sz];
+  }
+  if (btnFontSize) {
+    btnFontSize.addEventListener("click", function () {
+      var idx = FONTS.indexOf(uiPref.font);
+      uiPref.font = FONTS[(idx + 1) % FONTS.length];
+      saveUiPref();
+      applyFontSize();
+    });
+  }
+  applyFontSize();
+
+  // Gentle 15-min 20-20-20 eye-rest reminder
+  (function scheduleEyeRest() {
+    window.setTimeout(function showRest() {
+      if (document.querySelector(".xx-eye-banner")) return;
+      var el = document.createElement("div");
+      el.className = "xx-eye-banner";
+      el.innerHTML =
+        '<span>🌿 <strong>护眼小提醒</strong>：已经一起玩 15 分钟啦！抱想想看看窗外远处 20 秒，或用「🖨️ A4 打印中心」打出来离屏玩吧。</span>' +
+        '<button type="button" class="pill-btn">休息好了，继续</button>';
+      el.querySelector("button").addEventListener("click", function () {
+        el.remove();
+        scheduleEyeRest();
+      });
+      document.body.appendChild(el);
+    }, 15 * 60 * 1000);
+  })();
 
   // ---------- 1-Click Full Book Offline Pack (398 SVG Illustrations + Shell) ----------
-  var OFFLINE_CACHE_NAME = "xiangxiang-pg-v11";
+  var OFFLINE_CACHE_NAME = "xiangxiang-pg-v12";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
   var offlinePackBusy = false;
   if (btnOfflinePack) {
@@ -280,6 +339,24 @@
       : [];
   var allVocab = Array.isArray(window.VOCAB_600) ? window.VOCAB_600 : [];
   var allHanzi = Array.isArray(window.HANZI_200) ? window.HANZI_200 : [];
+
+  // Tonight 1-tap bedtime story recommendation (zero decision fatigue)
+  (function renderTonightStory() {
+    var box = document.getElementById("tonight-story-strip");
+    if (!box || !allStories.length) return;
+    var daySeed = Math.floor(Date.now() / 86400000);
+    var pick = allStories[daySeed % allStories.length];
+    box.innerHTML =
+      '<span>🌙 <strong>今晚睡前故事</strong>：《' + pick.title + "》（" + pick.series + " · 双图双语）</span>" +
+      '<button id="btn-tonight-story" class="primary-btn" type="button" style="padding:0.34rem 0.82rem;font-size:0.82rem;">立刻共读这一篇 →</button>';
+    var btn = document.getElementById("btn-tonight-story");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        switchTab("library");
+        openStoryReader(pick);
+      });
+    }
+  })();
 
   function speakChinese(text, rate) {
     if (!("speechSynthesis" in window)) {
