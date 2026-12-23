@@ -22,7 +22,6 @@ from xml.sax.saxutils import escape
 PAPER_BG = "#FCFBF7"
 PAPER_BORDER = "#DFD8C8"
 PAPER_DOT = "#E7E1D3"
-SHADOW_COLOR = "#E4DEC9"
 INK = "#2B2D42"
 MUTED = "#5C6378"
 
@@ -163,96 +162,473 @@ def _wrap(text: str, max_w: float, font_size: float, max_lines: int = 4) -> list
     return lines
 
 
-def _wobble_line(
-    x1: float, y1: float, x2: float, y2: float, rng: random.Random, amp: float = 1.4
-) -> str:
-    dx, dy = x2 - x1, y2 - y1
-    dist = math.hypot(dx, dy)
-    if dist < 1e-3:
-        return f"M{_f1(x1)},{_f1(y1)}"
-    steps = max(2, int(dist / 26))
-    nx, ny = -dy / dist, dx / dist
-    pts = []
-    for i in range(steps + 1):
-        t = i / steps
-        jitter = 0.0 if i in (0, steps) else rng.uniform(-amp, amp)
-        px = x1 + dx * t + nx * jitter
-        py = y1 + dy * t + ny * jitter
-        pts.append((px, py))
-    d = [f"M{_f1(pts[0][0])},{_f1(pts[0][1])}"]
-    for i in range(1, len(pts)):
-        mx = (pts[i - 1][0] + pts[i][0]) * 0.5
-        my = (pts[i - 1][1] + pts[i][1]) * 0.5
-        d.append(f"Q{_f1(pts[i - 1][0])},{_f1(pts[i - 1][1])} {_f1(mx)},{_f1(my)}")
-    d.append(f"L{_f1(pts[-1][0])},{_f1(pts[-1][1])}")
-    return " ".join(d)
-
-
-def _sketch_rect(
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    *,
-    fill: str,
-    stroke: str,
-    rng: random.Random,
-    rx: float = 12.0,
-    sw: float = 1.8,
-    shadow: bool = True,
-    dashed: bool = False,
-) -> list[str]:
-    out: list[str] = []
-    if shadow:
-        out.append(
-            f'<rect x="{_f1(x + 3.5)}" y="{_f1(y + 4.0)}" width="{_f1(w)}" height="{_f1(h)}" '
-            f'rx="{_f1(rx)}" fill="{SHADOW_COLOR}" opacity="0.72"/>'
+def _lin_grad(id_: str, a: str, b: str, c: str | None = None) -> str:
+    mid = f'<stop offset="55%" stop-color="{c}"/>' if c else ""
+    if c:
+        return (
+            f'<linearGradient id="{id_}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0%" stop-color="{a}"/>{mid}'
+            f'<stop offset="100%" stop-color="{b}"/></linearGradient>'
         )
-    out.append(
-        f'<rect x="{_f1(x)}" y="{_f1(y)}" width="{_f1(w)}" height="{_f1(h)}" '
-        f'rx="{_f1(rx)}" fill="{fill}" stroke="none"/>'
-    )
-    dash_attr = ' stroke-dasharray="6,4"' if dashed else ""
-    for pass_idx in range(2):
-        amp = 1.1 if pass_idx == 0 else 1.5
-        op = "0.95" if pass_idx == 0 else "0.52"
-        pw = sw if pass_idx == 0 else sw * 0.72
-        ox = rng.uniform(-0.8, 0.8)
-        oy = rng.uniform(-0.8, 0.8)
-        segs = [
-            _wobble_line(x + rx + ox, y + oy, x + w - rx + ox, y + oy, rng, amp),
-            _wobble_line(
-                x + w + ox, y + rx + oy, x + w + ox, y + h - rx + oy, rng, amp
-            ),
-            _wobble_line(
-                x + w - rx + ox, y + h + oy, x + rx + ox, y + h + oy, rng, amp
-            ),
-            _wobble_line(x + ox, y + h - rx + oy, x + ox, y + rx + oy, rng, amp),
-        ]
-        for seg in segs:
-            out.append(
-                f'<path d="{seg}" fill="none" stroke="{stroke}" stroke-width="{_f1(pw)}" '
-                f'stroke-linecap="round" opacity="{op}"{dash_attr}/>'
-            )
-    return out
-
-
-def _tape(cx: float, cy: float, angle: float, color: str = "#FEF3C7") -> str:
     return (
-        f'<g transform="translate({_f1(cx)},{_f1(cy)}) rotate({_f1(angle)})">'
-        f'<rect x="-34" y="-9" width="68" height="18" rx="3" fill="{color}" '
-        f'stroke="#D4B475" stroke-width="1.0" opacity="0.86"/>'
-        f"</g>"
+        f'<linearGradient id="{id_}" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{a}"/>'
+        f'<stop offset="100%" stop-color="{b}"/></linearGradient>'
     )
 
 
-def _star_points(cx: float, cy: float, r_out: float, r_in: float) -> str:
-    pts = []
-    for i in range(10):
-        ang = -math.pi / 2 + i * math.pi / 5
-        r = r_out if i % 2 == 0 else r_in
-        pts.append(f"{_f1(cx + r * math.cos(ang))},{_f1(cy + r * math.sin(ang))}")
-    return " ".join(pts)
+def _rad_grad(
+    id_: str,
+    stops: list[tuple[float, str, float | None]],
+    cx: float = 0.42,
+    cy: float = 0.36,
+    r: float = 0.78,
+) -> str:
+    body = "".join(
+        f'<stop offset="{int(off * 100)}%" stop-color="{col}"'
+        + ("" if op is None else f' stop-opacity="{op}"')
+        + "/>"
+        for off, col, op in stops
+    )
+    return f'<radialGradient id="{id_}" cx="{cx}" cy="{cy}" r="{r}">{body}</radialGradient>'
+
+
+def _build_finer_defs() -> list[str]:
+    """Shared finer-art gradients: one id per gradient, referenced by every layer on the page."""
+    d: list[str] = []
+    # Skies & ground washes
+    d.append(_lin_grad("fx-skyDay", "#CFEAFF", "#FFF8E2", "#EAF7FF"))
+    d.append(_lin_grad("fx-skySnow", "#CBE1FA", "#FFFFFF", "#EDF5FF"))
+    d.append(_lin_grad("fx-skyDawn", "#FFE6C2", "#FFF9EC", "#FFF2D8"))
+    d.append(_lin_grad("fx-skyDusk", "#F6C9A2", "#FFF0DA", "#FBDDB8"))
+    d.append(_lin_grad("fx-skySunset", "#F8BE84", "#FFEFD0", "#FDD9AE"))
+    d.append(_lin_grad("fx-skyTwilight", "#27335C", "#A08FB8", "#5E6096"))
+    d.append(_lin_grad("fx-skyFestival", "#3B3676", "#C08AA0", "#6B5B9E"))
+    d.append(_lin_grad("fx-skyLavender", "#C6CBF7", "#FBE8F1", "#E2E4FB"))
+    d.append(_lin_grad("fx-skyWarm", "#FFF1DA", "#FCE9CE", "#FFF6E6"))
+    d.append(_lin_grad("fx-skyMint", "#E6F6E4", "#C6EBD0", "#D6F1DA"))
+    d.append(_lin_grad("fx-skyAzure", "#CFEAFB", "#F4FBFE", "#E0F3FD"))
+    d.append(_lin_grad("fx-skyOcean", "#8FD2F2", "#E8F8FF", "#BEE7FA"))
+    d.append(_lin_grad("fx-skyRose", "#FBDCEB", "#FFF6EE", "#FDEBF3"))
+    d.append(_lin_grad("fx-hill1", "#D8ECBC", "#BCDD9C"))
+    d.append(_lin_grad("fx-hill2", "#C4E0A2", "#A3CB84"))
+    d.append(_lin_grad("fx-hillBlue", "#D6E6FA", "#B4CCEE"))
+    d.append(_lin_grad("fx-snowHill", "#FFFFFF", "#E2EDF9"))
+    d.append(_lin_grad("fx-peak", "#D2E4F8", "#F2F8FF"))
+    d.append(_lin_grad("fx-water", "#C6E8EC", "#93C9D6"))
+    d.append(_lin_grad("fx-sand", "#FBEBC4", "#EFD394"))
+    d.append(_lin_grad("fx-wood", "#F1D3A8", "#D3A673"))
+    d.append(_lin_grad("fx-bark", "#C08F63", "#8F6646"))
+    d.append(_lin_grad("fx-bamboo", "#B4DE94", "#64A860"))
+    d.append(_lin_grad("fx-cardWarm", "#FFF8E6", "#FCECC6"))
+    d.append(_lin_grad("fx-cardBlue", "#EAF3FF", "#D6E6FF"))
+    d.append(_lin_grad("fx-cardPink", "#FDEFF6", "#F9DAEA"))
+    d.append(_lin_grad("fx-tape", "#FFF7DA", "#F4E0A2"))
+    # Hair & fabrics
+    d.append(_lin_grad("fx-hairgirl", "#7A5442", "#4A3027"))
+    d.append(_lin_grad("fx-hairmum", "#8A6350", "#5A3C30"))
+    d.append(_lin_grad("fx-hairBlack", "#554448", "#2A2024"))
+    d.append(_lin_grad("fx-hairGold", "#FBD970", "#DDA53A", "#F0C356"))
+    d.append(_lin_grad("fx-hairOrange", "#F59A5A", "#CE6326"))
+    d.append(_lin_grad("fx-hairSilver", "#EEF3FA", "#B9C6D8"))
+    d.append(_lin_grad("fx-hairBlue", "#6A8FD8", "#3B5FA8"))
+    d.append(_lin_grad("fx-pyjama", "#FBC4BB", "#F0918A"))
+    d.append(_lin_grad("fx-mumtop", "#B9D8CB", "#8FB4A5"))
+    d.append(_lin_grad("fx-armor", "#FFF0CF", "#E8C486"))
+    d.append(_lin_grad("fx-mint", "#E4F6EE", "#BFE3D2"))
+    d.append(_lin_grad("fx-goldCloth", "#FFEAA6", "#F3C75E"))
+    d.append(_lin_grad("fx-lavenderCloth", "#EFE8FF", "#C9B8F0"))
+    d.append(_lin_grad("fx-iceCloth", "#F4FBFF", "#C9E6F8"))
+    d.append(_lin_grad("fx-roseCloth", "#FFE8F0", "#F5BFD1"))
+    d.append(_lin_grad("fx-tealCloth", "#E4F8F4", "#A9DDD3"))
+    d.append(_lin_grad("fx-dragonCloth", "#F6FBE8", "#CFE8B5"))
+    d.append(_lin_grad("fx-armyCloth", "#FFF4E2", "#EFCFA2"))
+    d.append(_lin_grad("fx-cloakRed", "#F59A8E", "#C85F58"))
+    d.append(_lin_grad("fx-cloakBlue", "#B5C8F0", "#7C99D4"))
+    d.append(_lin_grad("fx-tailTeal", "#B8F0E4", "#58B9AE"))
+    d.append(_lin_grad("fx-tailOrange", "#FFD7A6", "#EE9A4E"))
+    # Ported finalized looks from the little-books repo (same ids, stops and names).
+    d.append(
+        _rad_grad(
+            "xg-iris", [(0, "#7A5230", None), (1, "#2E1C12", None)], 0.5, 0.8, 0.8
+        )
+    )
+    d.append(
+        _rad_grad("xg-blush", [(0, "#F0857C", 0.6), (1, "#F0857C", 0)], 0.5, 0.5, 0.5)
+    )
+    d.append(
+        _rad_grad(
+            "xg-face",
+            [(0, "#FFF0E2", None), (0.65, "#FFE0CA", None), (1, "#F6C6A8", None)],
+            0.42,
+            0.38,
+            0.72,
+        )
+    )
+    d.append(_lin_grad("xg-hairgirl", "#7A5442", "#4A3027"))
+    d.append(_lin_grad("xg-pyjama", "#FBC4BB", "#F0918A"))
+    d.append(_lin_grad("xg-hairmum", "#8A6350", "#5A3C30"))
+    d.append(_lin_grad("xg-mumtop", "#B9D8CB", "#8FB4A5"))
+    d.append(
+        _rad_grad(
+            "xg-bunnyfur",
+            [(0, "#FFFDF9", None), (0.6, "#F7EBDC", None), (1, "#E8D2BC", None)],
+            0.4,
+            0.3,
+            0.8,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "xg-cream", [(0, "#FFFBF2", None), (1, "#F6DDBB", None)], 0.4, 0.3, 0.8
+        )
+    )
+    d.append(
+        _rad_grad(
+            "xg-bearfur",
+            [(0, "#F7D5A0", None), (0.55, "#DFAE72", None), (1, "#BE8A54", None)],
+            0.4,
+            0.3,
+            0.8,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "xg-bearbelly", [(0, "#FFF6E6", None), (1, "#EFD5AC", None)], 0.4, 0.3, 0.8
+        )
+    )
+    d.append(
+        _rad_grad(
+            "xg-fur",
+            [(0, "#FFD39A", None), (0.55, "#F2AE63", None), (1, "#D98B42", None)],
+            0.4,
+            0.3,
+            0.8,
+        )
+    )
+    d.append(
+        _rad_grad("xg-glow", [(0, "#FFE7A8", 0.75), (1, "#FFE7A8", 0)], 0.5, 0.5, 0.5)
+    )
+    # Radial forms
+    d.append(
+        _rad_grad(
+            "fx-skin",
+            [(0, "#FFF3E6", None), (0.62, "#FFE3CD", None), (1, "#F5C4A4", None)],
+        )
+    )
+    d.append(
+        _rad_grad("fx-blush", [(0, "#F0857C", 0.62), (1, "#F0857C", 0)], 0.5, 0.5, 0.5)
+    )
+    d.append(
+        _rad_grad("fx-iris", [(0, "#7A5230", None), (1, "#2E1C12", None)], 0.5, 0.8)
+    )
+    d.append(
+        _rad_grad("fx-glow", [(0, "#FFE7A8", 0.75), (1, "#FFE7A8", 0)], 0.5, 0.5, 0.5)
+    )
+    d.append(
+        _rad_grad("fx-shadow", [(0, "#8A6A4A", 0.30), (1, "#8A6A4A", 0)], 0.5, 0.5, 0.5)
+    )
+    d.append(
+        _rad_grad(
+            "fx-sun",
+            [(0, "#FFF7D2", None), (0.6, "#FFE7A0", None), (1, "#FFD977", None)],
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-moon",
+            [(0, "#FFF9DC", None), (0.55, "#FFEDA8", None), (1, "#F6CE77", None)],
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-white",
+            [(0, "#FFFFFF", None), (0.62, "#FBF7F0", None), (1, "#E8DAC8", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-cloud",
+            [(0, "#FFFFFF", None), (0.68, "#F2F7FC", None), (1, "#DCE8F5", None)],
+            0.4,
+            0.28,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-bunny",
+            [(0, "#FFFDF9", None), (0.6, "#F7EBDC", None), (1, "#E4CDB6", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-bearfur",
+            [(0, "#F9D9A6", None), (0.55, "#E2B175", None), (1, "#BE8A54", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(_rad_grad("fx-bearbelly", [(0, "#FFF6E6", None), (1, "#EFD5AC", None)]))
+    d.append(
+        _rad_grad(
+            "fx-fur",
+            [(0, "#FFD39A", None), (0.55, "#F2AE63", None), (1, "#D98B42", None)],
+            0.4,
+            0.3,
+            0.8,
+        )
+    )
+    d.append(_rad_grad("fx-cream", [(0, "#FFFBF2", None), (1, "#F6DDBB", None)]))
+    d.append(
+        _rad_grad(
+            "fx-foxfur",
+            [(0, "#FFDDB0", None), (0.55, "#F9A95B", None), (1, "#DC8336", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-redpanda",
+            [(0, "#FFD6AE", None), (0.55, "#F29450", None), (1, "#CE7234", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-lion",
+            [(0, "#FFF0C2", None), (0.55, "#F9C862", None), (1, "#DE9A34", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-elephant",
+            [(0, "#F0F5FA", None), (0.6, "#C9D8E7", None), (1, "#A3B8CB", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-mouse",
+            [(0, "#FBFCFE", None), (0.6, "#DEE5EE", None), (1, "#B9C5D3", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-deer",
+            [(0, "#FFF6E2", None), (0.55, "#F5DCAC", None), (1, "#DFBD80", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-dragon",
+            [(0, "#D6F3BE", None), (0.55, "#90D480", None), (1, "#62A956", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-bird",
+            [(0, "#E3F0FF", None), (0.55, "#AECDF6", None), (1, "#7EA9E1", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-owl",
+            [(0, "#DEBD97", None), (0.6, "#B78F68", None), (1, "#8C684A", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(_rad_grad("fx-owlbelly", [(0, "#FFF8E8", None), (1, "#EAD4B4", None)]))
+    d.append(
+        _rad_grad(
+            "fx-frogskin",
+            [(0, "#D5EDB4", None), (0.6, "#9FCB80", None), (1, "#78AA60", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(_rad_grad("fx-frogbelly", [(0, "#F8FCEE", None), (1, "#DCEBC2", None)]))
+    d.append(
+        _rad_grad(
+            "fx-duck",
+            [(0, "#FFF6BE", None), (0.6, "#FFE07A", None), (1, "#EFBE55", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(_rad_grad("fx-duckbelly", [(0, "#FFFBE4", None), (1, "#F7E19A", None)]))
+    d.append(
+        _rad_grad(
+            "fx-gold",
+            [(0, "#FFF4C0", None), (0.55, "#FBD35C", None), (1, "#E7AC32", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-rose",
+            [(0, "#FFE6EE", None), (0.55, "#F8AEC6", None), (1, "#E07E9E", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-blue",
+            [(0, "#E7F2FF", None), (0.55, "#AFD0F7", None), (1, "#7AA6E0", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-green",
+            [(0, "#E8F7DE", None), (0.55, "#AFDB95", None), (1, "#7FBA6A", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-leaf",
+            [(0, "#B5D88F", None), (0.6, "#8FBB78", None), (1, "#6F9E60", None)],
+            0.38,
+            0.28,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-purple",
+            [(0, "#F2ECFF", None), (0.55, "#C7B7F2", None), (1, "#9C86DC", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-teal",
+            [(0, "#E2F7F3", None), (0.55, "#9AD9D1", None), (1, "#68B6AE", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-orange",
+            [(0, "#FFEBD4", None), (0.55, "#FABD76", None), (1, "#E59444", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-red",
+            [(0, "#FFE5DE", None), (0.55, "#F6A192", None), (1, "#DC7666", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-ice",
+            [(0, "#F6FCFF", None), (0.55, "#C9E7FA", None), (1, "#96C8EC", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-dark",
+            [(0, "#6E7794", None), (0.6, "#454E6C", None), (1, "#2E3550", None)],
+            0.4,
+            0.3,
+            0.85,
+        )
+    )
+    return d
+
+
+FINER_DEFS = _build_finer_defs()
+
+# Tone card gradients for activity cards (fill -> a touch deeper, light from top-left).
+TONE_GRADS = (
+    (
+        '<linearGradient id="fx-toneCoral" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#FFF3EE"/><stop offset="100%" stop-color="#FADCD0"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneBlue" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#EEF5FF"/><stop offset="100%" stop-color="#D2E2FB"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneAmber" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#FFF7E0"/><stop offset="100%" stop-color="#FCE6B0"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneGreen" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#EEFCEF"/><stop offset="100%" stop-color="#CFF3D8"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-tonePurple" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#F5F1FF"/><stop offset="100%" stop-color="#DED6FA"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneTeal" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#EDFBF8"/><stop offset="100%" stop-color="#C4F0E8"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneRose" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#FEF0F6"/><stop offset="100%" stop-color="#F9D2E4"/></linearGradient>'
+    ),
+    (
+        '<linearGradient id="fx-toneSlate" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#F6F8FB"/><stop offset="100%" stop-color="#DCE3EC"/></linearGradient>'
+    ),
+)
+FINER_DEFS = FINER_DEFS + list(TONE_GRADS)
 
 
 def _svg_header(
@@ -282,46 +658,7 @@ def _svg_header(
             '<stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.28"/>'
             '<stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/></radialGradient>'
         ),
-        (
-            '<linearGradient id="bgSkyDay" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0%" stop-color="#DCEFFF"/>'
-            '<stop offset="65%" stop-color="#F0F9FF"/>'
-            '<stop offset="100%" stop-color="#FEFCE8"/></linearGradient>'
-        ),
-        (
-            '<linearGradient id="bgSkySnow" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0%" stop-color="#DBEAFE"/>'
-            '<stop offset="60%" stop-color="#EFF6FF"/>'
-            '<stop offset="100%" stop-color="#FFFFFF"/></linearGradient>'
-        ),
-        (
-            '<linearGradient id="bgSkySunset" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0%" stop-color="#FDBA74"/>'
-            '<stop offset="55%" stop-color="#FED7AA"/>'
-            '<stop offset="100%" stop-color="#FEF3C7"/></linearGradient>'
-        ),
-        (
-            '<linearGradient id="bgSkyLantern" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0%" stop-color="#C7D2FE"/>'
-            '<stop offset="55%" stop-color="#E0E7FF"/>'
-            '<stop offset="100%" stop-color="#FCE7F3"/></linearGradient>'
-        ),
-        (
-            '<linearGradient id="bgMeadow" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0%" stop-color="#BBF7D0"/>'
-            '<stop offset="100%" stop-color="#86EFAC"/></linearGradient>'
-        ),
-        (
-            '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">'
-            '<stop offset="0%" stop-color="#FEF08A"/>'
-            '<stop offset="65%" stop-color="#FDE047" stop-opacity="0.72"/>'
-            '<stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient>'
-        ),
-        (
-            '<radialGradient id="skinGrad" cx="42%" cy="35%" r="62%">'
-            '<stop offset="0%" stop-color="#FFF7ED"/>'
-            '<stop offset="100%" stop-color="#FDE2C8"/></radialGradient>'
-        ),
+        *FINER_DEFS,
         "</defs>",
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="{PAPER_BG}"/>',
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="url(#dotGrid)"/>',
@@ -357,7 +694,7 @@ def _svg_header(
                 26,
                 bw,
                 32,
-                fill="#FCEAE3",
+                fill="url(#fx-cardCoral)",
                 stroke="#C85A32",
                 rng=rng,
                 rx=14,
@@ -373,122 +710,318 @@ def _svg_header(
     return out
 
 
+def _sketch_rect(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    *,
+    fill: str,
+    stroke: str,
+    rng: random.Random,
+    rx: float = 12.0,
+    sw: float = 1.8,
+    shadow: bool = True,
+    dashed: bool = False,
+) -> list[str]:
+    """Soft paper card: tinted drop shadow, gradient/plain fill, thin same-hue stroke."""
+    del rng  # kept for signature compatibility; the finer card has no wobble
+    out: list[str] = []
+    if shadow:
+        out.append(
+            f'<rect x="{_f1(x + 3.0)}" y="{_f1(y + 4.0)}" width="{_f1(w)}" height="{_f1(h)}" '
+            f'rx="{_f1(rx)}" fill="#D9CBB2" opacity="0.5"/>'
+        )
+    dash_attr = ' stroke-dasharray="6,4"' if dashed else ""
+    out.append(
+        f'<rect x="{_f1(x)}" y="{_f1(y)}" width="{_f1(w)}" height="{_f1(h)}" '
+        f'rx="{_f1(rx)}" fill="{fill}" stroke="{stroke}" stroke-width="{_f1(sw)}"{dash_attr}/>'
+    )
+    return out
+
+
+def _tape(cx: float, cy: float, angle: float, color: str = "url(#fx-tape)") -> str:
+    return (
+        f'<g transform="translate({_f1(cx)},{_f1(cy)}) rotate({_f1(angle)})">'
+        f'<rect x="-34" y="-9" width="68" height="18" rx="3" fill="{color}" '
+        f'stroke="#D4B475" stroke-width="0.9" opacity="0.88"/>'
+        f'<path d="M-28,-5 H28" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>'
+        f"</g>"
+    )
+
+
+def _star_points(cx: float, cy: float, r_out: float, r_in: float) -> str:
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5
+        r = r_out if i % 2 == 0 else r_in
+        pts.append(f"{_f1(cx + r * math.cos(ang))},{_f1(cy + r * math.sin(ang))}")
+    return " ".join(pts)
+
+
+def _sparkle(
+    cx: float, cy: float, r: float, fill: str = "url(#fx-gold)", stroke: str = "#D9A22B"
+) -> str:
+    """Four-point twinkle star with a soft gold gradient."""
+    q = r * 0.30
+    pts = [
+        (cx, cy - r),
+        (cx + q, cy - q),
+        (cx + r, cy),
+        (cx + q, cy + q),
+        (cx, cy + r),
+        (cx - q, cy + q),
+        (cx - r, cy),
+        (cx - q, cy - q),
+    ]
+    p = " ".join(f"{_f1(px)},{_f1(py)}" for px, py in pts)
+    return f'<polygon points="{p}" fill="{fill}" stroke="{stroke}" stroke-width="0.9" stroke-linejoin="round"/>'
+
+
+def _cloud(cx: float, cy: float, s: float = 1.0, op: float = 0.96) -> str:
+    """Soft layered cloud with a top-left sheen and a thin cool outline."""
+    return (
+        f'<g transform="translate({_f1(cx)},{_f1(cy)}) scale({_f1(s)})" opacity="{op}">'
+        '<path d="M-46,16 Q-56,4 -40,1 Q-38,-16 -18,-15 Q-10,-30 10,-26 Q30,-28 34,-11 '
+        'Q50,-11 47,5 Q46,16 32,16 Z" fill="url(#fx-cloud)" stroke="#C9DDF0" stroke-width="1.3" stroke-linejoin="round"/>'
+        '<path d="M-30,-4 Q-18,-14 -2,-11" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>'
+        '<path d="M-36,10 Q0,14 36,10" fill="none" stroke="#DCE9F6" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>'
+        "</g>"
+    )
+
+
+def _tree(cx: float, base_y: float, s: float = 1.0, fruit: str = "#F472B6") -> str:
+    """Storybook tree: gradient bark trunk, two layered canopy lobes, fruit dots and sheen."""
+    return (
+        f'<g transform="translate({_f1(cx)},{_f1(base_y)}) scale({_f1(s)})">'
+        '<ellipse cx="0" cy="2" rx="36" ry="9" fill="url(#fx-shadow)"/>'
+        '<path d="M-12,0 Q-9,-26 -7,-50 L7,-50 Q9,-26 12,0 Z" fill="url(#fx-bark)" stroke="#7E5A3E" stroke-width="1.3"/>'
+        '<path d="M-5,-30 Q-2,-36 1,-42" fill="none" stroke="#E3BE94" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>'
+        '<circle cx="0" cy="-78" r="40" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.4"/>'
+        '<circle cx="-30" cy="-60" r="27" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.3"/>'
+        '<circle cx="31" cy="-62" r="29" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.3"/>'
+        '<circle cx="-8" cy="-104" r="22" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.3"/>'
+        '<path d="M-20,-100 Q-2,-118 18,-106" fill="none" stroke="#EAF7D8" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>'
+        '<circle cx="-16" cy="-78" r="4.4" fill="url(#fx-gold)"/>'
+        f'<circle cx="14" cy="-64" r="4" fill="{fruit}"/>'
+        '<circle cx="24" cy="-88" r="3.6" fill="url(#fx-gold)"/>'
+        "</g>"
+    )
+
+
+def _bush(cx: float, base_y: float, s: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({_f1(cx)},{_f1(base_y)}) scale({_f1(s)})">'
+        '<ellipse cx="0" cy="2" rx="30" ry="7" fill="url(#fx-shadow)"/>'
+        '<circle cx="0" cy="-14" r="20" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.2"/>'
+        '<circle cx="-17" cy="-8" r="14" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.2"/>'
+        '<circle cx="18" cy="-8" r="15" fill="url(#fx-leaf)" stroke="#5E8C52" stroke-width="1.2"/>'
+        '<path d="M-12,-22 Q-2,-30 9,-24" fill="none" stroke="#EAF7D8" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>'
+        '<circle cx="6" cy="-10" r="2.8" fill="url(#fx-rose)"/>'
+        "</g>"
+    )
+
+
+def _flower(
+    cx: float, cy: float, s: float, petal: str, center: str = "url(#fx-gold)"
+) -> str:
+    out = [f'<g transform="translate({_f1(cx)},{_f1(cy)}) scale({_f1(s)})">']
+    for i in range(5):
+        ang = i * 72.0
+        out.append(
+            f'<ellipse cx="0" cy="-5.4" rx="3.4" ry="5.2" transform="rotate({_f1(ang)})" '
+            f'fill="{petal}" stroke="#D98CA0" stroke-width="0.7" opacity="0.95"/>'
+        )
+    out.append(
+        f'<circle cx="0" cy="0" r="2.8" fill="{center}" stroke="#C98A1E" stroke-width="0.6"/>'
+    )
+    out.append("</g>")
+    return "".join(out)
+
+
+def _lantern(
+    cx: float,
+    cy: float,
+    s: float = 1.0,
+    tone: str = "red",
+    string_top: float | None = None,
+) -> str:
+    """Festive paper lantern: warm halo, ribbed gradient body, gold caps and tassel."""
+    body = "url(#fx-red)" if tone == "red" else "url(#fx-gold)"
+    edge = "#B94A40" if tone == "red" else "#C98F22"
+    out = [f'<g transform="translate({_f1(cx)},{_f1(cy)}) scale({_f1(s)})">']
+    out.append('<circle cx="0" cy="0" r="26" fill="url(#fx-glow)" opacity="0.85"/>')
+    if string_top is not None:
+        out.append(
+            f'<line x1="0" y1="{_f1(string_top)}" x2="0" y2="-13" stroke="#A9855A" stroke-width="1.2"/>'
+        )
+    out.append(
+        f'<rect x="-6" y="-15" width="12" height="4" rx="2" fill="url(#fx-gold)" stroke="{edge}" stroke-width="0.7"/>'
+        f'<ellipse cx="0" cy="0" rx="14" ry="12" fill="{body}" stroke="{edge}" stroke-width="1.2"/>'
+        f'<path d="M-7,-11 Q-10,0 -7,11 M0,-12 V12 M7,-11 Q10,0 7,11" fill="none" stroke="{edge}" stroke-width="0.9" opacity="0.45"/>'
+        f'<ellipse cx="-5" cy="-5" rx="4" ry="3" fill="#FFFFFF" opacity="0.35"/>'
+        f'<rect x="-5" y="11" width="10" height="3.5" rx="1.5" fill="url(#fx-gold)" stroke="{edge}" stroke-width="0.7"/>'
+        f'<line x1="0" y1="14" x2="0" y2="25" stroke="#F5C13F" stroke-width="1.8" stroke-linecap="round"/>'
+        f'<path d="M-3,20 L3,20 M-2.5,23 L2.5,23" stroke="#F5C13F" stroke-width="1.4" stroke-linecap="round"/>'
+    )
+    out.append("</g>")
+    return "".join(out)
+
+
+def _hill(
+    x: float,
+    ground: float,
+    y_off: float,
+    w: float,
+    fill: str,
+    stroke: str,
+    sw: float = 1.3,
+) -> str:
+    """One rolling hill band closing down to the bottom of the scene."""
+    return (
+        f'<path d="M{_f1(x + 2)},{_f1(ground + y_off)} Q{_f1(x + w * 0.26)},{_f1(ground - 22 + y_off)} '
+        f"{_f1(x + w * 0.52)},{_f1(ground + y_off - 2)} Q{_f1(x + w * 0.78)},{_f1(ground - 18 + y_off)} "
+        f"{_f1(x + w - 2)},{_f1(ground + y_off - 6)} L{_f1(x + w - 2)},{_f1(ground + 80)} "
+        f'L{_f1(x + 2)},{_f1(ground + 80)} Z" fill="{fill}" stroke="{stroke}" stroke-width="{_f1(sw)}"/>'
+    )
+
+
 # ---------------- Hand-drawn Storybook Backdrops ---------------- #
 
 
 def _draw_backdrop(
     kind: str, x: float, y: float, w: float, h: float, rng: random.Random
 ) -> list[str]:
+    """Finer-art backdrop: graded sky, soft mid-ground layers, top-left light, quiet foreground."""
     out: list[str] = []
     # Base clipped canvas frame inside the sketchbook page
     out.append(
         f'<rect x="{_f1(x)}" y="{_f1(y)}" width="{_f1(w)}" height="{_f1(h)}" rx="16" '
-        f'fill="#FFFDF8" stroke="{PAPER_BORDER}" stroke-width="1.6"/>'
+        f'fill="url(#fx-cardWarm)" stroke="{PAPER_BORDER}" stroke-width="1.6"/>'
     )
     ground_y = y + h - 78
 
+    def sky(fill: str, bottom: float = 70.0) -> None:
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - bottom)}" '
+            f'rx="14" fill="{fill}"/>'
+        )
+
     if kind == "snow_castle":
+        sky("url(#fx-skySnow)")
+        # Distant snow peaks
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="url(#bgSkySnow)"/>'
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} L{_f1(x + w * 0.24)},{_f1(ground_y - 82)} '
+            f"L{_f1(x + w * 0.46)},{_f1(ground_y - 24)} L{_f1(x + w * 0.72)},{_f1(ground_y - 92)} "
+            f'L{_f1(x + w - 2)},{_f1(ground_y - 18)} L{_f1(x + w - 2)},{_f1(ground_y + 20)} L{_f1(x + 2)},{_f1(ground_y + 20)} Z" '
+            'fill="url(#fx-peak)" stroke="#A9C4E2" stroke-width="1.2"/>'
         )
-        # Distant snow peaks for depth
+        # Soft aurora ribbons
         out.append(
-            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} L{_f1(x + w * 0.24)},{_f1(ground_y - 78)} '
-            f"L{_f1(x + w * 0.46)},{_f1(ground_y - 22)} L{_f1(x + w * 0.72)},{_f1(ground_y - 88)} "
-            f'L{_f1(x + w - 2)},{_f1(ground_y - 16)} L{_f1(x + w - 2)},{_f1(ground_y + 20)} L{_f1(x + 2)},{_f1(ground_y + 20)} Z" '
-            'fill="#DBEAFE" opacity="0.65"/>'
-        )
-        # Aurora ribbon
-        out.append(
-            f'<path d="M{_f1(x + 24)},{_f1(y + 52)} Q{_f1(x + w * 0.3)},{_f1(y + 18)} '
-            f'{_f1(x + w * 0.55)},{_f1(y + 56)} T{_f1(x + w - 24)},{_f1(y + 40)}" '
-            f'fill="none" stroke="#93C5FD" stroke-width="14" stroke-linecap="round" opacity="0.45"/>'
+            f'<path d="M{_f1(x + 24)},{_f1(y + 56)} Q{_f1(x + w * 0.3)},{_f1(y + 20)} '
+            f'{_f1(x + w * 0.55)},{_f1(y + 58)} T{_f1(x + w - 24)},{_f1(y + 42)}" '
+            'fill="none" stroke="#A9DCFF" stroke-width="13" stroke-linecap="round" opacity="0.45"/>'
+            f'<path d="M{_f1(x + 40)},{_f1(y + 78)} Q{_f1(x + w * 0.34)},{_f1(y + 44)} '
+            f'{_f1(x + w * 0.6)},{_f1(y + 78)} T{_f1(x + w - 40)},{_f1(y + 64)}" '
+            'fill="none" stroke="#C9B6FF" stroke-width="9" stroke-linecap="round" opacity="0.35"/>'
         )
         # Snow hills
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y + 6)} Q{_f1(x + w * 0.28)},{_f1(ground_y - 26)} '
             f"{_f1(x + w * 0.56)},{_f1(ground_y)} T{_f1(x + w - 2)},{_f1(ground_y - 8)} "
             f'L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,3"/>'
+            f'fill="url(#fx-snowHill)" stroke="#B7CBE2" stroke-width="1.3"/>'
         )
-        # Hand-drawn castle silhouette in background center-left
-        cx = x + 98
-        cy = ground_y - 122
+        # Ice castle with gradient walls, roofs and warm windows
+        cx = x + 104
+        cy = ground_y - 106
         out.append(
-            f'<g opacity="0.92">'
-            f'<rect x="{_f1(cx)}" y="{_f1(cy + 42)}" width="96" height="80" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>'
-            f'<rect x="{_f1(cx - 28)}" y="{_f1(cy + 58)}" width="30" height="64" rx="3" fill="#E0E7FF" stroke="#2563EB" stroke-width="1.6"/>'
-            f'<rect x="{_f1(cx + 94)}" y="{_f1(cy + 58)}" width="30" height="64" rx="3" fill="#E0E7FF" stroke="#2563EB" stroke-width="1.6"/>'
-            f'<polygon points="{_f1(cx + 10)},{_f1(cy + 42)} {_f1(cx + 48)},{_f1(cy - 8)} {_f1(cx + 86)},{_f1(cy + 42)}" fill="#93C5FD" stroke="#2563EB" stroke-width="1.8"/>'
-            f'<polygon points="{_f1(cx - 32)},{_f1(cy + 58)} {_f1(cx - 13)},{_f1(cy + 26)} {_f1(cx + 6)},{_f1(cy + 58)}" fill="#A5B4FC" stroke="#2563EB" stroke-width="1.6"/>'
-            f'<polygon points="{_f1(cx + 90)},{_f1(cy + 58)} {_f1(cx + 109)},{_f1(cy + 26)} {_f1(cx + 128)},{_f1(cy + 58)}" fill="#A5B4FC" stroke="#2563EB" stroke-width="1.6"/>'
-            f'<rect x="{_f1(cx + 35)}" y="{_f1(cy + 84)}" width="26" height="38" rx="13" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>'
+            f'<g opacity="0.95">'
+            f'<rect x="{_f1(cx)}" y="{_f1(cy + 40)}" width="92" height="76" rx="5" fill="url(#fx-ice)" stroke="#7AA9D4" stroke-width="1.4"/>'
+            f'<rect x="{_f1(cx - 26)}" y="{_f1(cy + 54)}" width="30" height="62" rx="4" fill="url(#fx-ice)" stroke="#7AA9D4" stroke-width="1.3"/>'
+            f'<rect x="{_f1(cx + 90)}" y="{_f1(cy + 54)}" width="30" height="62" rx="4" fill="url(#fx-ice)" stroke="#7AA9D4" stroke-width="1.3"/>'
+            f'<polygon points="{_f1(cx + 12)},{_f1(cy + 40)} {_f1(cx + 46)},{_f1(cy - 4)} {_f1(cx + 80)},{_f1(cy + 40)}" fill="url(#fx-purple)" stroke="#7A6BB5" stroke-width="1.4"/>'
+            f'<polygon points="{_f1(cx - 30)},{_f1(cy + 54)} {_f1(cx - 11)},{_f1(cy + 22)} {_f1(cx + 8)},{_f1(cy + 54)}" fill="url(#fx-purple)" stroke="#7A6BB5" stroke-width="1.3"/>'
+            f'<polygon points="{_f1(cx + 86)},{_f1(cy + 54)} {_f1(cx + 105)},{_f1(cy + 22)} {_f1(cx + 124)},{_f1(cy + 54)}" fill="url(#fx-purple)" stroke="#7A6BB5" stroke-width="1.3"/>'
+            f'<path d="M{_f1(cx + 14)},{_f1(cy + 46)} V{_f1(cy + 112)}" stroke="#FFFFFF" stroke-width="2.4" opacity="0.55" stroke-linecap="round"/>'
+            f'<rect x="{_f1(cx + 34)}" y="{_f1(cy + 80)}" width="24" height="34" rx="12" fill="url(#fx-gold)" stroke="#C9973A" stroke-width="1.2"/>'
+            f'<rect x="{_f1(cx - 119)}" y="{_f1(cy + 70)}" width="18" height="22" rx="6" fill="url(#fx-gold)" stroke="#C9973A" stroke-width="1"/>'
             f"</g>"
         )
-        # Snowflakes
-        for i in range(9):
-            sx = x + 60 + i * (w - 120) / 8 + rng.uniform(-16, 16)
-            sy = y + 30 + (i % 3) * 32 + rng.uniform(-6, 6)
-            r = 6 + (i % 2) * 3
+        # Snow crystals
+        for i in range(8):
+            sx = x + 66 + i * (w - 132) / 7 + rng.uniform(-14, 14)
+            sy = y + 30 + (i % 3) * 30 + rng.uniform(-5, 5)
+            r = 4.6 + (i % 2) * 2.2
             out.append(
-                f'<g transform="translate({_f1(sx)},{_f1(sy)})" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round">'
+                f'<g transform="translate({_f1(sx)},{_f1(sy)})" stroke="#8FBFEA" stroke-width="1.2" stroke-linecap="round" opacity="0.9">'
                 f'<line x1="-{r}" y1="0" x2="{r}" y2="0"/>'
                 f'<line x1="0" y1="-{r}" x2="0" y2="{r}"/>'
-                f'<line x1="-{_f1(r * 0.7)}" y1="-{_f1(r * 0.7)}" x2="{_f1(r * 0.7)}" y2="{_f1(r * 0.7)}"/>'
-                f'<line x1="-{_f1(r * 0.7)}" y1="{_f1(r * 0.7)}" x2="{_f1(r * 0.7)}" y2="-{_f1(r * 0.7)}"/>'
+                f'<line x1="-{_f1(r * 0.68)}" y1="-{_f1(r * 0.68)}" x2="{_f1(r * 0.68)}" y2="{_f1(r * 0.68)}"/>'
+                f'<line x1="-{_f1(r * 0.68)}" y1="{_f1(r * 0.68)}" x2="{_f1(r * 0.68)}" y2="-{_f1(r * 0.68)}"/>'
                 f"</g>"
             )
 
     elif kind == "lotus_pond":
+        sky("url(#fx-skyWarm)", 90.0)
+        # Warm low sun with halo
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 90)}" '
-            f'rx="14" fill="#FFF7ED"/>'
+            f'<circle cx="{_f1(x + w - 110)}" cy="{_f1(y + 64)}" r="46" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w - 110)}" cy="{_f1(y + 64)}" r="26" fill="url(#fx-sun)" stroke="#E2A940" stroke-width="1.3"/>'
         )
-        # Warm sun
+        # Misty far hills
         out.append(
-            f'<circle cx="{_f1(x + w - 95)}" cy="{_f1(y + 62)}" r="28" fill="#FDE68A" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3"/>'
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y - 8)} Q{_f1(x + w * 0.22)},{_f1(ground_y - 48)} '
+            f"{_f1(x + w * 0.48)},{_f1(ground_y - 14)} Q{_f1(x + w * 0.74)},{_f1(ground_y - 44)} "
+            f'{_f1(x + w - 2)},{_f1(ground_y - 12)} L{_f1(x + w - 2)},{_f1(ground_y + 6)} L{_f1(x + 2)},{_f1(ground_y + 6)} Z" '
+            'fill="url(#fx-hill1)" stroke="#A9C892" stroke-width="1.1" opacity="0.9"/>'
         )
-        # Pond water
+        # Pond water with ripples
         out.append(
-            f'<path d="M{_f1(x + 2)},{_f1(ground_y - 10)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 32)} '
-            f'{_f1(x + w - 2)},{_f1(ground_y - 10)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>'
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y - 8)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 26)} '
+            f'{_f1(x + w - 2)},{_f1(ground_y - 8)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            'fill="url(#fx-water)" stroke="#6BA8B6" stroke-width="1.3"/>'
         )
+        for rx_, ry_ in [(0.24, 30), (0.62, 46), (0.84, 24)]:
+            out.append(
+                f'<path d="M{_f1(x + w * rx_ - ry_)},{_f1(ground_y + 30)} q{_f1(ry_)},-4 {_f1(ry_ * 2)},0" '
+                f'fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>'
+            )
         # Lotus pads & pink blooms
         for px, py, sc in [
-            (x + 120, ground_y + 26, 1.0),
-            (x + 260, ground_y + 42, 0.85),
-            (x + w - 160, ground_y + 30, 1.1),
+            (x + 116, ground_y + 28, 1.0),
+            (x + 268, ground_y + 46, 0.82),
+            (x + w - 150, ground_y + 32, 1.08),
         ]:
             out.append(
                 f'<g transform="translate({_f1(px)},{_f1(py)}) scale({_f1(sc)})">'
-                f'<ellipse cx="0" cy="8" rx="34" ry="12" fill="#86EFAC" stroke="#15803D" stroke-width="1.5"/>'
-                f'<path d="M-16,4 Q-12,-14 0,-18 Q12,-14 16,4 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.4"/>'
-                f'<path d="M-24,6 Q-14,-8 -4,4 M24,6 Q14,-8 4,4" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.3"/>'
-                f"</g>"
+                '<ellipse cx="0" cy="10" rx="32" ry="7" fill="#3E7C8A" opacity="0.22"/>'
+                '<path d="M-34,2 A34,12 0 1,0 34,2 L6,4 Z" fill="url(#fx-green)" stroke="#5E9160" stroke-width="1.1"/>'
+                '<path d="M-22,-2 Q-20,-12 -16,-16 M-8,-4 Q-6,-16 -2,-20 M10,-4 Q10,-14 14,-17" fill="none" stroke="#5E9160" stroke-width="1" opacity="0.5"/>'
+                '<path d="M-16,0 Q-12,-16 0,-20 Q12,-16 16,0 Z" fill="url(#fx-rose)" stroke="#CC7C95" stroke-width="1.1"/>'
+                '<path d="M-26,2 Q-16,-12 -6,0 M26,2 Q16,-12 6,0" fill="url(#fx-rose)" stroke="#CC7C95" stroke-width="1"/>'
+                '<circle cx="0" cy="-6" r="3" fill="url(#fx-gold)"/>'
+                "</g>"
             )
 
     elif kind == "cloud_mountain":
+        sky("url(#fx-skyAzure)", 70.0)
+        # Distant peaks
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#F0F9FF"/>'
+            f'<path d="M{_f1(x + 12)},{_f1(ground_y + 10)} L{_f1(x + 150)},{_f1(y + 86)} '
+            f"L{_f1(x + 280)},{_f1(ground_y + 10)} L{_f1(x + 420)},{_f1(y + 100)} "
+            f"L{_f1(x + 560)},{_f1(ground_y + 10)} L{_f1(x + 690)},{_f1(y + 92)} "
+            f'L{_f1(x + w - 30)},{_f1(ground_y + 10)} Z" fill="url(#fx-peak)" stroke="#9FBEDF" stroke-width="1.2" opacity="0.9"/>'
         )
-        # Distant mountain peaks
-        out.append(
-            f'<path d="M{_f1(x + 12)},{_f1(ground_y + 10)} L{_f1(x + 150)},{_f1(y + 84)} '
-            f"L{_f1(x + 280)},{_f1(ground_y + 10)} L{_f1(x + 420)},{_f1(y + 98)} "
-            f'L{_f1(x + 560)},{_f1(ground_y + 10)} Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6" opacity="0.72"/>'
-        )
-        # Rainbow arc
+        # Soft rainbow arc
         for idx, col in enumerate(
-            ["#F87171", "#FBBF24", "#34D399", "#60A5FA", "#A78BFA"]
+            ["#F6A79A", "#FAD58A", "#A8DCB4", "#A6CDF4", "#C7BCF2"]
         ):
             rr = 230 - idx * 9
             out.append(
                 f'<path d="M{_f1(x + w * 0.5 - rr)},{_f1(ground_y + 12)} '
                 f'A{rr},{rr - 65} 0 0,1 {_f1(x + w * 0.5 + rr)},{_f1(ground_y + 12)}" '
-                f'fill="none" stroke="{col}" stroke-width="5" opacity="0.52"/>'
+                f'fill="none" stroke="{col}" stroke-width="5" opacity="0.42"/>'
             )
         # Fluffy cloud floor
         out.append(
@@ -497,342 +1030,472 @@ def _draw_backdrop(
             f"{_f1(x + 450)},{_f1(ground_y + 4)} Q{_f1(x + 610)},{_f1(ground_y - 22)} "
             f"{_f1(x + 760)},{_f1(ground_y + 2)} Q{_f1(x + 880)},{_f1(ground_y - 18)} "
             f"{_f1(x + w - 2)},{_f1(ground_y + 6)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
-            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>'
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="url(#fx-cloud)" stroke="#B7D4F0" stroke-width="1.4"/>'
         )
+        out.append(_cloud(x + w * 0.2, y + 150, 0.8, 0.9))
+        out.append(_cloud(x + w * 0.83, y + 172, 0.7, 0.85))
 
     elif kind == "moon_palace":
+        sky("url(#fx-skyTwilight)", 4.0)
+        # Glowing crescent moon in open sky between bubbles
+        mx, my = x + w * 0.5 - 10, y + 70
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 4)}" '
-            f'rx="14" fill="#EEF2FF"/>'
+            f'<circle cx="{_f1(mx + 14)}" cy="{_f1(my - 4)}" r="58" fill="url(#fx-glow)"/>'
         )
-        # Soft twilight dome
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 86)}" '
-            f'rx="14" fill="#1E293B" opacity="0.88"/>'
-        )
-        # Big glowing crescent moon centered in open sky between bubbles
-        mx, my = x + w * 0.5 - 10, y + 66
         out.append(
             f'<path d="M{_f1(mx)},{_f1(my - 36)} A40,40 0 1,0 {_f1(mx + 44)},{_f1(my + 26)} '
-            f'A31,31 0 1,1 {_f1(mx)},{_f1(my - 36)} Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8"/>'
+            f'A31,31 0 1,1 {_f1(mx)},{_f1(my - 36)} Z" fill="url(#fx-moon)" stroke="#DDA947" stroke-width="1.3"/>'
         )
-        # Twinkling stars
         for i in range(14):
             sx = x + 65 + i * (w - 130) / 13
             sy = y + 32 + (i * 37) % 110
-            sr = 4 + (i % 3) * 2.2
-            out.append(
-                f'<polygon points="{_star_points(sx, sy, sr, sr * 0.44)}" fill="#FEF08A" opacity="0.9"/>'
-            )
+            sr = 3.6 + (i % 3) * 1.8
+            out.append(_sparkle(sx, sy, sr, "#FFF3C4", "#E7C870"))
+        # Distant jade pavilion on the cloud bank
+        px = x + w * 0.18
+        out.append(
+            f'<g opacity="0.92">'
+            f'<rect x="{_f1(px - 40)}" y="{_f1(ground_y - 86)}" width="80" height="56" rx="4" fill="url(#fx-purple)" stroke="#8D7BC0" stroke-width="1.2"/>'
+            f'<path d="M{_f1(px - 58)},{_f1(ground_y - 86)} Q{_f1(px)},{_f1(ground_y - 118)} {_f1(px + 58)},{_f1(ground_y - 86)} Q{_f1(px)},{_f1(ground_y - 92)} {_f1(px - 58)},{_f1(ground_y - 86)} Z" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.2"/>'
+            f'<rect x="{_f1(px - 8)}" y="{_f1(ground_y - 66)}" width="16" height="36" rx="6" fill="url(#fx-glow)"/>'
+            f"</g>"
+        )
         # Starlight cloud meadow
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y - 4)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 26)} '
             f'{_f1(x + w - 2)},{_f1(ground_y - 4)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>'
+            'fill="url(#fx-purple)" stroke="#8E7CC0" stroke-width="1.3" opacity="0.92"/>'
         )
+        out.append(_cloud(x + w * 0.84, y + 146, 0.72, 0.9))
 
     elif kind == "ocean_palace":
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 4)}" '
-            f'rx="14" fill="#E0F2FE"/>'
-        )
-        # Underwater light rays
-        for rx_pos in [x + 160, x + 460, x + 760]:
+        sky("url(#fx-skyOcean)", 4.0)
+        # Light shafts from top-left
+        for rx_pos in [x + 120, x + 420, x + 730]:
             out.append(
-                f'<polygon points="{_f1(rx_pos)},{_f1(y + 4)} {_f1(rx_pos + 70)},{_f1(y + 4)} '
-                f'{_f1(rx_pos + 120)},{_f1(ground_y)} {_f1(rx_pos - 20)},{_f1(ground_y)}" '
-                f'fill="#FFFFFF" opacity="0.35"/>'
+                f'<polygon points="{_f1(rx_pos)},{_f1(y + 4)} {_f1(rx_pos + 64)},{_f1(y + 4)} '
+                f'{_f1(rx_pos + 128)},{_f1(ground_y)} {_f1(rx_pos - 12)},{_f1(ground_y)}" '
+                f'fill="#FFFFFF" opacity="0.22"/>'
             )
-        # Sandy seafloor + coral
+        # Distant coral palace
+        cx0 = x + w * 0.72
+        out.append(
+            f'<g opacity="0.9">'
+            f'<rect x="{_f1(cx0 - 52)}" y="{_f1(ground_y - 76)}" width="104" height="70" rx="10" fill="url(#fx-teal)" stroke="#5A9FA0" stroke-width="1.2"/>'
+            f'<rect x="{_f1(cx0 - 40)}" y="{_f1(ground_y - 96)}" width="18" height="34" rx="8" fill="url(#fx-teal)" stroke="#5A9FA0" stroke-width="1.1"/>'
+            f'<rect x="{_f1(cx0 - 9)}" y="{_f1(ground_y - 102)}" width="18" height="40" rx="8" fill="url(#fx-teal)" stroke="#5A9FA0" stroke-width="1.1"/>'
+            f'<rect x="{_f1(cx0 + 22)}" y="{_f1(ground_y - 96)}" width="18" height="34" rx="8" fill="url(#fx-teal)" stroke="#5A9FA0" stroke-width="1.1"/>'
+            f'<circle cx="{_f1(cx0)}" cy="{_f1(ground_y - 108)}" r="7" fill="url(#fx-gold)"/>'
+            f'<path d="M{_f1(cx0 - 14)},{_f1(ground_y - 46)} q14,-22 28,0 v40 h-28 Z" fill="url(#fx-skyTwilight)" opacity="0.55"/>'
+            f"</g>"
+        )
+        # Sandy seafloor with coral fronds
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.35)},{_f1(ground_y - 18)} '
             f"{_f1(x + w * 0.7)},{_f1(ground_y + 6)} T{_f1(x + w - 2)},{_f1(ground_y - 6)} "
             f'L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>'
+            'fill="url(#fx-sand)" stroke="#CFA865" stroke-width="1.3"/>'
         )
-        # Floating bubbles
-        for i in range(10):
-            bx = x + 70 + i * (w - 140) / 9
-            by = y + 36 + (i * 29) % 130
-            br = 5 + (i % 3) * 3
+        for px, col in [
+            (x + 88, "url(#fx-rose)"),
+            (x + 210, "url(#fx-red)"),
+            (x + w - 96, "url(#fx-rose)"),
+        ]:
             out.append(
-                f'<circle cx="{_f1(bx)}" cy="{_f1(by)}" r="{br}" fill="#FFFFFF" '
-                f'fill-opacity="0.55" stroke="#0284C7" stroke-width="1.2"/>'
+                f'<g transform="translate({_f1(px)},{_f1(ground_y + 10)})">'
+                f'<path d="M0,0 Q-4,-24 -18,-38 M0,0 Q0,-30 4,-46 M0,0 Q6,-22 20,-34" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>'
+                '<path d="M0,0 Q-4,-24 -18,-38 M0,0 Q0,-30 4,-46 M0,0 Q6,-22 20,-34" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>'
+                "</g>"
+            )
+        # Floating bubbles with sheen
+        for i in range(9):
+            bx = x + 70 + i * (w - 140) / 8
+            by = y + 38 + (i * 29) % 128
+            br = 5 + (i % 3) * 2.6
+            out.append(
+                f'<circle cx="{_f1(bx)}" cy="{_f1(by)}" r="{br}" fill="#FFFFFF" fill-opacity="0.35" '
+                f'stroke="#7FB9DC" stroke-width="1"/>'
+                f'<circle cx="{_f1(bx - br * 0.32)}" cy="{_f1(by - br * 0.34)}" r="{_f1(br * 0.26)}" fill="#FFFFFF" opacity="0.85"/>'
             )
 
     elif kind == "cozy_tent":
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FFFBEB"/>'
-        )
+        sky("url(#fx-skyWarm)", 70.0)
         # Fairy string lights along top
         out.append(
             f'<path d="M{_f1(x + 18)},{_f1(y + 26)} Q{_f1(x + w * 0.5)},{_f1(y + 64)} '
-            f'{_f1(x + w - 18)},{_f1(y + 26)}" fill="none" stroke="#92400E" stroke-width="1.5"/>'
+            f'{_f1(x + w - 18)},{_f1(y + 26)}" fill="none" stroke="#B08A5C" stroke-width="1.3"/>'
         )
         for i in range(9):
             t = (i + 1) / 10
             lx = x + 18 + t * (w - 36)
             ly = y + 26 + 4 * t * (1 - t) * 28
-            col = ["#FBBF24", "#F472B6", "#60A5FA", "#34D399"][i % 4]
+            col = ["url(#fx-gold)", "url(#fx-rose)", "url(#fx-blue)", "url(#fx-green)"][
+                i % 4
+            ]
             out.append(
-                f'<circle cx="{_f1(lx)}" cy="{_f1(ly + 5)}" r="5.5" fill="{col}" stroke="{INK}" stroke-width="1"/>'
+                f'<circle cx="{_f1(lx)}" cy="{_f1(ly + 5)}" r="12" fill="url(#fx-glow)" opacity="0.8"/>'
+                f'<circle cx="{_f1(lx)}" cy="{_f1(ly + 5)}" r="5.2" fill="{col}" stroke="#C99B5A" stroke-width="0.9"/>'
+                f'<circle cx="{_f1(lx - 1.6)}" cy="{_f1(ly + 3.4)}" r="1.5" fill="#FFFFFF" opacity="0.75"/>'
             )
         # Warm wooden floor & rug
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
-            f'rx="12" fill="#FDE68A" opacity="0.55"/>'
+            f'rx="12" fill="url(#fx-wood)" stroke="#B58B58" stroke-width="1.2"/>'
+        )
+        for lx in (0.3, 0.58, 0.82):
+            out.append(
+                f'<path d="M{_f1(x + w * lx)},{_f1(ground_y + 6)} V{_f1(y + h - 6)}" stroke="#C49A66" stroke-width="1" opacity="0.5"/>'
+            )
+        out.append(
+            f'<ellipse cx="{_f1(x + w * 0.56)}" cy="{_f1(ground_y + 40)}" rx="120" ry="16" fill="url(#fx-cardPink)" stroke="#D9A7B6" stroke-width="1.1"/>'
         )
         # Play tent on left
         tx = x + 76
-        ty = ground_y - 120
+        ty = ground_y - 122
         out.append(
+            f'<ellipse cx="{_f1(tx + 72)}" cy="{_f1(ty + 128)}" rx="78" ry="11" fill="url(#fx-shadow)"/>'
             f'<polygon points="{_f1(tx)},{_f1(ty + 124)} {_f1(tx + 72)},{_f1(ty)} {_f1(tx + 144)},{_f1(ty + 124)}" '
-            f'fill="#FCE7F3" stroke="#BE185D" stroke-width="2.0"/>'
+            f'fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.5" stroke-linejoin="round"/>'
             f'<polygon points="{_f1(tx + 46)},{_f1(ty + 124)} {_f1(tx + 72)},{_f1(ty + 48)} {_f1(tx + 98)},{_f1(ty + 124)}" '
-            f'fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>'
+            f'fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.2"/>'
+            f'<path d="M{_f1(tx + 72)},{_f1(ty + 6)} L{_f1(tx + 72)},{_f1(ty + 48)}" stroke="#C0708C" stroke-width="1.2" opacity="0.5"/>'
+            f'<circle cx="{_f1(tx + 72)}" cy="{_f1(ty + 2)}" r="5" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="0.9"/>'
+            f'<path d="M{_f1(tx + 14)},{_f1(ty + 110)} L{_f1(tx + 68)},{_f1(ty + 14)}" stroke="#FFFFFF" stroke-width="1.6" opacity="0.4" stroke-linecap="round"/>'
         )
 
     elif kind == "animal_town":
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#EFF6FF"/>'
-        )
-        # Pastel town rooftops
+        sky("url(#fx-skyAzure)", 70.0)
+        # Pastel town houses with graded walls and roofs
         houses = [
-            (x + 56, 76, 86, "#FCE7F3", "#BE185D"),
-            (x + 144, 68, 102, "#FEF3C7", "#B45309"),
-            (x + w - 210, 74, 96, "#DCFCE7", "#15803D"),
-            (x + w - 122, 66, 84, "#EDE9FE", "#6D28D9"),
+            (x + 56, 82, 84, "url(#fx-rose)", "#C0708C", "url(#fx-red)"),
+            (x + 148, 74, 98, "url(#fx-gold)", "#C99B4C", "url(#fx-orange)"),
+            (x + w - 216, 78, 92, "url(#fx-green)", "#6E9E6A", "url(#fx-leaf)"),
+            (x + w - 124, 70, 82, "url(#fx-purple)", "#8D7BC0", "url(#fx-blue)"),
         ]
-        for hx, hw, hh, hfill, hst in houses:
+        for hx, hw, hh, hfill, hst, rfill in houses:
             hy = ground_y - hh + 8
             out.append(
-                f'<rect x="{_f1(hx)}" y="{_f1(hy)}" width="{hw}" height="{hh}" rx="5" '
-                f'fill="{hfill}" stroke="{hst}" stroke-width="1.6"/>'
-                f'<polygon points="{_f1(hx - 6)},{_f1(hy)} {_f1(hx + hw / 2)},{_f1(hy - 26)} '
-                f'{_f1(hx + hw + 6)},{_f1(hy)}" fill="{hfill}" stroke="{hst}" stroke-width="1.6"/>'
+                f'<rect x="{_f1(hx)}" y="{_f1(hy)}" width="{hw}" height="{hh}" rx="6" '
+                f'fill="{hfill}" stroke="{hst}" stroke-width="1.3"/>'
+                f'<polygon points="{_f1(hx - 6)},{_f1(hy + 2)} {_f1(hx + hw / 2)},{_f1(hy - 26)} '
+                f'{_f1(hx + hw + 6)},{_f1(hy + 2)}" fill="{rfill}" stroke="{hst}" stroke-width="1.3" stroke-linejoin="round"/>'
+                f'<rect x="{_f1(hx + hw * 0.30)}" y="{_f1(hy + hh * 0.34)}" width="{_f1(hw * 0.26)}" height="{_f1(hh * 0.28)}" rx="3" fill="url(#fx-gold)" stroke="{hst}" stroke-width="0.9"/>'
+                f'<rect x="{_f1(hx + hw * 0.58)}" y="{_f1(hy + hh * 0.52)}" width="{_f1(hw * 0.22)}" height="{_f1(hh * 0.48)}" rx="5" fill="url(#fx-bark)" stroke="{hst}" stroke-width="0.9"/>'
             )
         # Cobblestone lane
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
-            f'rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>'
+            f'rx="12" fill="url(#fx-hillBlue)" stroke="#9FB4CE" stroke-width="1.2"/>'
         )
+        for i in range(7):
+            out.append(
+                f'<ellipse cx="{_f1(x + 80 + i * (w - 160) / 6)}" cy="{_f1(ground_y + 34 + (i % 2) * 12)}" '
+                'rx="20" ry="6" fill="#EAF1FB" stroke="#B7C8DC" stroke-width="0.9" opacity="0.9"/>'
+            )
 
     elif kind == "zodiac_market":
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FFF7ED"/>'
-        )
+        sky("url(#fx-skyDusk)", 70.0)
         # Red festival lanterns along top
+        out.append(
+            f'<path d="M{_f1(x + 40)},{_f1(y + 22)} Q{_f1(x + w * 0.5)},{_f1(y + 46)} {_f1(x + w - 40)},{_f1(y + 22)}" '
+            'fill="none" stroke="#B08A5C" stroke-width="1.3"/>'
+        )
         for i in range(6):
-            lx = x + 90 + i * (w - 180) / 5
-            ly = y + 34 + (i % 2) * 8
+            lx = x + 100 + i * (w - 200) / 5
+            ly = y + 52 + (i % 2) * 8
             out.append(
-                f'<line x1="{_f1(lx)}" y1="{_f1(y + 4)}" x2="{_f1(lx)}" y2="{_f1(ly)}" stroke="#B45309" stroke-width="1.4"/>'
-                f'<ellipse cx="{_f1(lx)}" cy="{_f1(ly + 14)}" rx="14" ry="11" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.6"/>'
-                f'<line x1="{_f1(lx)}" y1="{_f1(ly + 25)}" x2="{_f1(lx)}" y2="{_f1(ly + 34)}" stroke="#F59E0B" stroke-width="2"/>'
+                _lantern(
+                    lx,
+                    ly,
+                    0.92,
+                    "red" if i % 2 == 0 else "gold",
+                    string_top=y + 28 - ly,
+                )
             )
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
-            f'rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>'
-        )
-
-    elif kind == "starlight_bed":
-        # Warm twilight bedroom with starry window, moon glow & cozy cloud quilt
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FFF7ED"/>'
-        )
-        # Centered starry bedroom window (sits cleanly between top-left & top-right speech bubbles!)
-        wx, wy = x + w * 0.5 - 64, y + 22
-        out.append(
-            f'<rect x="{_f1(wx)}" y="{_f1(wy)}" width="128" height="110" rx="12" fill="#1E293B" stroke="#B45309" stroke-width="2.2"/>'
-            f'<line x1="{_f1(wx + 64)}" y1="{_f1(wy)}" x2="{_f1(wx + 64)}" y2="{_f1(wy + 110)}" stroke="#B45309" stroke-width="1.8"/>'
-            f'<line x1="{_f1(wx)}" y1="{_f1(wy + 55)}" x2="{_f1(wx + 128)}" y2="{_f1(wy + 55)}" stroke="#B45309" stroke-width="1.8"/>'
-            f'<circle cx="{_f1(wx + 32)}" cy="{_f1(wy + 30)}" r="12" fill="#FDE68A"/>'
-            f'<polygon points="{_star_points(wx + 94, wy + 28, 7, 3)}" fill="#FEF08A"/>'
-            f'<polygon points="{_star_points(wx + 88, wy + 80, 5.5, 2.4)}" fill="#FEF08A"/>'
-        )
-        # Glowing warm bedside nightlamp on right
-        out.append(
-            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 38)}" r="26" fill="#FDE68A" opacity="0.45"/>'
-            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 38)}" r="14" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/>'
-            f'<rect x="{_f1(x + w - 98)}" y="{_f1(ground_y - 24)}" width="12" height="22" rx="3" fill="#B45309"/>'
-        )
-        # Soft patchwork quilt ground
-        out.append(
-            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 18)} '
-            f'{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#FCE7F3" stroke="#BE185D" stroke-width="1.6" stroke-dasharray="6,4"/>'
-        )
-
-    elif kind == "lantern_festival":
-        # Festive twilight sky with glowing gold/crimson lanterns & crescent moon
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#312E81" opacity="0.86"/>'
-        )
-        # Warm glowing full moon in center open sky
-        out.append(
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 66)}" r="28" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>'
-        )
-        # Festive curved lantern garland
-        for i in range(5):
-            lx = x + 150 + i * (w - 300) / 4
-            ly = y + 116 + abs(i - 2) * 8
-            col = "#FCA5A5" if i % 2 == 0 else "#FDE68A"
-            st = "#DC2626" if i % 2 == 0 else "#D97706"
+        # Market stall stripes on the sides
+        for sx, col in [(x + 66, "url(#fx-red)"), (x + w - 156, "url(#fx-gold)")]:
             out.append(
-                f'<ellipse cx="{_f1(lx)}" cy="{_f1(ly)}" rx="15" ry="12" fill="{col}" stroke="{st}" stroke-width="1.6"/>'
-                f'<line x1="{_f1(lx)}" y1="{_f1(ly + 12)}" x2="{_f1(lx)}" y2="{_f1(ly + 24)}" stroke="#FBBF24" stroke-width="2"/>'
+                f'<g opacity="0.92"><rect x="{_f1(sx)}" y="{_f1(ground_y - 52)}" width="90" height="56" rx="6" fill="url(#fx-cardWarm)" stroke="#C99B6A" stroke-width="1.2"/>'
+                f'<path d="M{_f1(sx - 8)},{_f1(ground_y - 52)} L{_f1(sx + 45)},{_f1(ground_y - 80)} L{_f1(sx + 98)},{_f1(ground_y - 52)} Z" fill="{col}" stroke="#B7794E" stroke-width="1.2"/></g>'
             )
         # Warm stone courtyard floor
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
-            f'rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>'
+            f'rx="12" fill="url(#fx-sand)" stroke="#C9A468" stroke-width="1.2"/>'
+        )
+        for gx in (0.25, 0.5, 0.75):
+            out.append(
+                f'<path d="M{_f1(x + w * gx)},{_f1(ground_y + 4)} V{_f1(y + h - 4)}" stroke="#D4B680" stroke-width="1" opacity="0.55"/>'
+            )
+
+    elif kind == "starlight_bed":
+        sky("url(#fx-skyWarm)", 70.0)
+        # Starry bedroom window between the bubbles
+        wx, wy = x + w * 0.5 - 64, y + 22
+        out.append(
+            f'<rect x="{_f1(wx - 8)}" y="{_f1(wy - 8)}" width="144" height="126" rx="16" fill="url(#fx-wood)" stroke="#B58B58" stroke-width="1.4"/>'
+            f'<rect x="{_f1(wx)}" y="{_f1(wy)}" width="128" height="110" rx="10" fill="url(#fx-skyTwilight)" stroke="#9A7448" stroke-width="1.2"/>'
+            f'<circle cx="{_f1(wx + 36)}" cy="{_f1(wy + 32)}" r="24" fill="url(#fx-glow)" opacity="0.85"/>'
+            f'<circle cx="{_f1(wx + 36)}" cy="{_f1(wy + 32)}" r="12" fill="url(#fx-moon)"/>'
+            + _sparkle(wx + 92, wy + 30, 6.5, "#FFF3C4", "#E7C870")
+            + _sparkle(wx + 86, wy + 78, 5, "#FFF3C4", "#E7C870")
+            + f'<path d="M{_f1(wx + 64)},{_f1(wy)} V{_f1(wy + 110)} M{_f1(wx)},{_f1(wy + 55)} H{_f1(wx + 128)}" stroke="#C49A66" stroke-width="2.2"/>'
+            # Curtains
+            f'<path d="M{_f1(wx - 12)},{_f1(wy - 10)} Q{_f1(wx + 10)},{_f1(wy + 40)} {_f1(wx - 6)},{_f1(wy + 96)} L{_f1(wx - 26)},{_f1(wy + 96)} Q{_f1(wx - 30)},{_f1(wy + 36)} {_f1(wx - 30)},{_f1(wy - 12)} Z" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.1"/>'
+            f'<path d="M{_f1(wx + 140)},{_f1(wy - 10)} Q{_f1(wx + 118)},{_f1(wy + 40)} {_f1(wx + 134)},{_f1(wy + 96)} L{_f1(wx + 154)},{_f1(wy + 96)} Q{_f1(wx + 158)},{_f1(wy + 36)} {_f1(wx + 158)},{_f1(wy - 12)} Z" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.1"/>'
+        )
+        # Warm bedside nightlamp on the right
+        out.append(
+            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 40)}" r="30" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w - 92)}" cy="{_f1(ground_y - 40)}" r="13" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.1"/>'
+            f'<rect x="{_f1(x + w - 98)}" y="{_f1(ground_y - 27)}" width="12" height="24" rx="4" fill="url(#fx-bark)" stroke="#8F6646" stroke-width="1"/>'
+        )
+        # Soft patchwork quilt
+        out.append(
+            f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 18)} '
+            f'{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            'fill="url(#fx-cardPink)" stroke="#D9A7B6" stroke-width="1.2"/>'
+        )
+        for i in range(6):
+            qx = x + 60 + i * (w - 120) / 5
+            out.append(
+                f'<rect x="{_f1(qx - 18)}" y="{_f1(ground_y + 22 + (i % 2) * 14)}" width="36" height="26" rx="6" '
+                f'fill="{["url(#fx-rose)", "url(#fx-cream)", "url(#fx-blue)"][i % 3]}" stroke="#D9A7B6" stroke-width="0.9" opacity="0.85"/>'
+            )
+
+    elif kind == "lantern_festival":
+        sky("url(#fx-skyFestival)", 70.0)
+        # Glowing full moon in the open center sky
+        out.append(
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 64)}" r="46" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 64)}" r="25" fill="url(#fx-moon)" stroke="#DDA947" stroke-width="1.2"/>'
+        )
+        for i in range(8):
+            out.append(
+                _sparkle(
+                    x + 80 + i * (w - 160) / 7,
+                    y + 30 + (i * 41) % 70,
+                    3.4 + (i % 2),
+                    "#FFF3C4",
+                    "#E7C870",
+                )
+            )
+        # Festive lantern garland
+        out.append(
+            f'<path d="M{_f1(x + 40)},{_f1(y + 20)} Q{_f1(x + w * 0.5)},{_f1(y + 150)} {_f1(x + w - 40)},{_f1(y + 20)}" '
+            'fill="none" stroke="#8A6A52" stroke-width="1.4" opacity="0.8"/>'
+        )
+        for i in range(5):
+            lx = x + 150 + i * (w - 300) / 4
+            ly = y + 116 + abs(i - 2) * 8
+            out.append(_lantern(lx, ly, 1.0, "red" if i % 2 == 0 else "gold"))
+        # Distant rooftops
+        for i in range(4):
+            rx_ = x + 60 + i * (w - 120) / 3
+            out.append(
+                f'<path d="M{_f1(rx_ - 50)},{_f1(ground_y)} L{_f1(rx_)},{_f1(ground_y - 46)} L{_f1(rx_ + 50)},{_f1(ground_y)} Z" '
+                'fill="url(#fx-dark)" opacity="0.35"/>'
+            )
+        # Warm stone courtyard floor
+        out.append(
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
+            f'rx="12" fill="url(#fx-sand)" stroke="#C9A468" stroke-width="1.2"/>'
         )
 
     elif kind == "ancient_sky":
-        # Mythic pastel dawn sky with golden sunbeams & five-color clouds
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FFFBEB"/>'
-        )
-        # Radiant dawn sun in open center
+        sky("url(#fx-skyDawn)", 70.0)
         scx, scy = x + w * 0.5, y + 84
         out.append(
-            f'<circle cx="{_f1(scx)}" cy="{_f1(scy)}" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>'
+            f'<circle cx="{_f1(scx)}" cy="{_f1(scy)}" r="70" fill="url(#fx-glow)"/>'
+        )
+        out.append(
+            f'<circle cx="{_f1(scx)}" cy="{_f1(scy)}" r="30" fill="url(#fx-sun)" stroke="#E2A940" stroke-width="1.4"/>'
         )
         for ang_deg in range(0, 360, 45):
             rad = math.radians(ang_deg)
             out.append(
-                f'<line x1="{_f1(scx + 36 * math.cos(rad))}" y1="{_f1(scy + 36 * math.sin(rad))}" '
-                f'x2="{_f1(scx + 48 * math.cos(rad))}" y2="{_f1(scy + 48 * math.sin(rad))}" '
-                f'stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>'
+                f'<line x1="{_f1(scx + 38 * math.cos(rad))}" y1="{_f1(scy + 38 * math.sin(rad))}" '
+                f'x2="{_f1(scx + 50 * math.cos(rad))}" y2="{_f1(scy + 50 * math.sin(rad))}" '
+                'stroke="#F2B84A" stroke-width="2.2" stroke-linecap="round"/>'
             )
-        # Five-color mythic stones / clouds floating mid-sky
-        for idx, col in enumerate(
-            ["#FCA5A5", "#FDE68A", "#86EFAC", "#93C5FD", "#DDD6FE"]
+        # Five-color auspicious clouds
+        for idx, grad in enumerate(
+            [
+                "url(#fx-rose)",
+                "url(#fx-gold)",
+                "url(#fx-green)",
+                "url(#fx-blue)",
+                "url(#fx-purple)",
+            ]
         ):
             fx = x + 130 + idx * (w - 260) / 4
-            fy = ground_y - 98 + (idx % 2) * 18
+            fy = ground_y - 100 + (idx % 2) * 18
             out.append(
-                f'<ellipse cx="{_f1(fx)}" cy="{_f1(fy)}" rx="24" ry="11" fill="{col}" opacity="0.72"/>'
+                f'<g transform="translate({_f1(fx)},{_f1(fy)})" opacity="0.85">'
+                f'<ellipse cx="0" cy="0" rx="26" ry="10" fill="{grad}" stroke="#E4C8A8" stroke-width="0.9"/>'
+                '<path d="M-18,4 Q0,8 18,4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/></g>'
             )
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.35)},{_f1(ground_y - 22)} '
             f"{_f1(x + w * 0.68)},{_f1(ground_y)} Q{_f1(x + w * 0.85)},{_f1(ground_y + 10)} "
-            f"{_f1(x + w - 2)},{_f1(ground_y - 6)} "
-            f'L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#DCFCE7" stroke="#0F766E" stroke-width="1.6"/>'
+            f'{_f1(x + w - 2)},{_f1(ground_y - 6)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
+            'fill="url(#fx-hill2)" stroke="#7FAE70" stroke-width="1.3"/>'
         )
 
     elif kind == "bamboo_garden":
-        # Serene bamboo grove & blossom garden
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#F0FDF4"/>'
-        )
-        # Bamboo stalks on left & right edges
-        for bx in (x + 56, x + 84, x + w - 84, x + w - 56):
+        sky("url(#fx-skyMint)", 70.0)
+        # Bamboo stalks on the left & right edges
+        for bx, bh_ in [
+            (x + 58, 300),
+            (x + 88, 262),
+            (x + w - 88, 266),
+            (x + w - 58, 306),
+        ]:
             out.append(
-                f'<line x1="{_f1(bx)}" y1="{_f1(y + 18)}" x2="{_f1(bx)}" y2="{_f1(ground_y + 8)}" '
-                f'stroke="#15803D" stroke-width="6" stroke-linecap="round" opacity="0.65"/>'
-                f'<line x1="{_f1(bx - 5)}" y1="{_f1(y + 92)}" x2="{_f1(bx + 5)}" y2="{_f1(y + 92)}" stroke="#14532D" stroke-width="2"/>'
-                f'<line x1="{_f1(bx - 5)}" y1="{_f1(y + 168)}" x2="{_f1(bx + 5)}" y2="{_f1(y + 168)}" stroke="#14532D" stroke-width="2"/>'
+                f'<rect x="{_f1(bx - 5)}" y="{_f1(ground_y + 10 - bh_)}" width="10" height="{bh_}" rx="5" '
+                'fill="url(#fx-bamboo)" stroke="#4E8650" stroke-width="1.1"/>'
+                f'<path d="M{_f1(bx - 5)},{_f1(ground_y - bh_ * 0.72)} h10 M{_f1(bx - 5)},{_f1(ground_y - bh_ * 0.46)} h10 M{_f1(bx - 5)},{_f1(ground_y - bh_ * 0.22)} h10" stroke="#3F6E44" stroke-width="1.4" opacity="0.75"/>'
+                f'<path d="M{_f1(bx + 4)},{_f1(ground_y - bh_ * 0.66)} q16,-10 26,-8 q-8,12 -26,10 M{_f1(bx - 4)},{_f1(ground_y - bh_ * 0.4)} q-16,-8 -24,-4 q8,10 24,6" fill="url(#fx-leaf)" stroke="#4E8650" stroke-width="0.9"/>'
             )
-        # Floating pink peach blossoms
+        # Floating peach blossoms
         for i in range(6):
-            px = x + 150 + i * (w - 300) / 5
-            py = y + 48 + (i % 3) * 28
-            out.append(
-                f'<circle cx="{_f1(px)}" cy="{_f1(py)}" r="5.5" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.1"/>'
-            )
+            px = x + 156 + i * (w - 312) / 5
+            py = y + 50 + (i % 3) * 28
+            out.append(_flower(px, py, 0.85, "url(#fx-rose)"))
+        # Rolled bamboo fence mid-ground
+        out.append(
+            f'<path d="M{_f1(x + w * 0.34)},{_f1(ground_y)} v-44 M{_f1(x + w * 0.38)},{_f1(ground_y)} v-48 M{_f1(x + w * 0.42)},{_f1(ground_y)} v-44 M{_f1(x + w * 0.60)},{_f1(ground_y)} v-46 M{_f1(x + w * 0.64)},{_f1(ground_y)} v-50 M{_f1(x + w * 0.68)},{_f1(ground_y)} v-44" stroke="#7FAE72" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>'
+            f'<path d="M{_f1(x + w * 0.32)},{_f1(ground_y - 30)} H{_f1(x + w * 0.44)} M{_f1(x + w * 0.58)},{_f1(ground_y - 32)} H{_f1(x + w * 0.70)}" stroke="#6E9E66" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>'
+        )
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 20)} '
             f'{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="#BBF7D0" stroke="#15803D" stroke-width="1.6"/>'
+            'fill="url(#fx-hill2)" stroke="#7FAE70" stroke-width="1.3"/>'
         )
 
     elif kind == "magic_kitchen":
-        # Sunny warm kitchen / tea-party dining table backdrop
+        sky("url(#fx-skyWarm)", 70.0)
+        # Checkered bunting in the open middle sky
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FFFBEB"/>'
+            f'<path d="M{_f1(x + w * 0.5 - 140)},{_f1(y + 14)} Q{_f1(x + w * 0.5)},{_f1(y + 30)} {_f1(x + w * 0.5 + 140)},{_f1(y + 14)}" fill="none" stroke="#B08A5C" stroke-width="1.2"/>'
         )
-        # Checkered bunting banner in open middle sky
         for i in range(7):
-            bx = x + w * 0.5 - 105 + i * 35
-            col = ["#FDE68A", "#FBCFE8", "#BAE6FD", "#BBF7D0"][i % 4]
+            bx = x + w * 0.5 - 122 + i * 36
+            grad = [
+                "url(#fx-gold)",
+                "url(#fx-rose)",
+                "url(#fx-blue)",
+                "url(#fx-green)",
+            ][i % 4]
             out.append(
-                f'<polygon points="{_f1(bx)},{_f1(y + 22)} {_f1(bx + 26)},{_f1(y + 22)} {_f1(bx + 13)},{_f1(y + 44)}" '
-                f'fill="{col}" stroke="#B45309" stroke-width="1.2"/>'
+                f'<polygon points="{_f1(bx)},{_f1(y + 21)} {_f1(bx + 28)},{_f1(y + 21)} {_f1(bx + 14)},{_f1(y + 46)}" '
+                f'fill="{grad}" stroke="#C99B6A" stroke-width="1"/>'
             )
+        # Shelf with jars on the right, small window on the left
+        out.append(
+            f'<rect x="{_f1(x + 54)}" y="{_f1(y + 60)}" width="86" height="66" rx="8" fill="url(#fx-skyAzure)" stroke="url(#fx-wood)" stroke-width="4"/>'
+            f'<path d="M{_f1(x + 97)},{_f1(y + 62)} V{_f1(y + 124)} M{_f1(x + 56)},{_f1(y + 93)} H{_f1(x + 138)}" stroke="#D3B38A" stroke-width="2"/>'
+        )
+        out.append(
+            f'<rect x="{_f1(x + w - 160)}" y="{_f1(ground_y - 118)}" width="110" height="8" rx="4" fill="url(#fx-wood)" stroke="#B58B58" stroke-width="1"/>'
+            f'<rect x="{_f1(x + w - 150)}" y="{_f1(ground_y - 140)}" width="22" height="22" rx="5" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1"/>'
+            f'<rect x="{_f1(x + w - 118)}" y="{_f1(ground_y - 146)}" width="20" height="28" rx="5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>'
+            f'<rect x="{_f1(x + w - 88)}" y="{_f1(ground_y - 138)}" width="24" height="20" rx="5" fill="url(#fx-teal)" stroke="#5FA39A" stroke-width="1"/>'
+        )
         # Warm wooden dining floor & tablecloth strip
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 4)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y + 2)}" '
-            f'rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>'
+            f'rx="12" fill="url(#fx-wood)" stroke="#B58B58" stroke-width="1.2"/>'
+        )
+        for lx in (0.22, 0.5, 0.78):
+            out.append(
+                f'<path d="M{_f1(x + w * lx)},{_f1(ground_y + 2)} V{_f1(y + h - 4)}" stroke="#C49A66" stroke-width="1" opacity="0.5"/>'
+            )
+        out.append(
+            f'<path d="M{_f1(x + w * 0.3)},{_f1(ground_y - 2)} H{_f1(x + w * 0.7)} V{_f1(ground_y + 14)} H{_f1(x + w * 0.3)} Z" '
+            'fill="url(#fx-cardPink)" stroke="#D9A7B6" stroke-width="1" opacity="0.85"/>'
         )
 
     elif kind == "tropical_island":
-        # Turquoise ocean bay, golden sandbar & gentle coconut palm
+        sky("url(#fx-skyAzure)", 70.0)
+        # Sun with halo
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#E0F2FE"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 60)}" r="52" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 60)}" r="24" fill="url(#fx-sun)" stroke="#E2A940" stroke-width="1.2"/>'
         )
+        # Sea band with wave lines
         out.append(
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 62)}" r="26" fill="#FDE047" stroke="#F59E0B" stroke-width="1.8"/>'
+            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 38)}" width="{_f1(w - 4)}" height="44" fill="url(#fx-water)"/>'
         )
+        for i in range(5):
+            wx_ = x + 70 + i * (w - 140) / 4
+            out.append(
+                f'<path d="M{_f1(wx_ - 16)},{_f1(ground_y - 20)} q8,-5 16,0 t16,0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>'
+            )
+        # Coconut palm on the left
+        px = x + 86
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 34)}" width="{_f1(w - 4)}" height="40" fill="#7DD3FC" opacity="0.72"/>'
+            f'<g transform="translate({_f1(px)},{_f1(ground_y + 4)})">'
+            '<path d="M0,0 Q-10,-56 -2,-112" fill="none" stroke="#9A7048" stroke-width="9" stroke-linecap="round"/>'
+            '<path d="M0,0 Q-10,-56 -2,-112" fill="none" stroke="url(#fx-bark)" stroke-width="6.4" stroke-linecap="round"/>'
+            '<path d="M-2,-112 Q-46,-130 -70,-104 Q-40,-108 -8,-100 M-2,-112 Q40,-136 72,-116 Q40,-114 4,-102 M-2,-112 Q-16,-152 14,-156 Q6,-134 4,-110 M-2,-112 Q-46,-150 -66,-136 Q-34,-130 -6,-106" fill="url(#fx-leaf)" stroke="#4E8650" stroke-width="1.1"/>'
+            '<circle cx="-8" cy="-102" r="5" fill="url(#fx-bark)"/><circle cx="6" cy="-100" r="5" fill="url(#fx-bark)"/>'
+            "</g>"
         )
+        # Golden sandbar
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y + 2)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 20)} '
             f"{_f1(x + w - 2)},{_f1(ground_y + 2)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
-            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>'
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="url(#fx-sand)" stroke="#D0A75E" stroke-width="1.3"/>'
         )
 
     elif kind == "rose_castle":
-        # Romantic fairytale library & rose garden courtyard
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="#FDF2F8"/>'
-        )
-        # Tall arched golden storybook window
+        sky("url(#fx-skyRose)", 70.0)
+        # Arched golden storybook window
         wx = x + w * 0.5
         out.append(
-            f'<path d="M{_f1(wx - 48)},{_f1(ground_y)} L{_f1(wx - 48)},{_f1(y + 72)} '
-            f'A48,48 0 0,1 {_f1(wx + 48)},{_f1(y + 72)} L{_f1(wx + 48)},{_f1(ground_y)} Z" '
-            f'fill="#FEF9C3" stroke="#D97706" stroke-width="1.8" opacity="0.8"/>'
+            f'<path d="M{_f1(wx - 50)},{_f1(ground_y)} L{_f1(wx - 50)},{_f1(y + 74)} '
+            f'A50,50 0 0,1 {_f1(wx + 50)},{_f1(y + 74)} L{_f1(wx + 50)},{_f1(ground_y)} Z" '
+            'fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.4" opacity="0.75"/>'
+            f'<path d="M{_f1(wx)},{_f1(y + 30)} V{_f1(ground_y)} M{_f1(wx - 48)},{_f1(y + 110)} H{_f1(wx + 48)}" stroke="#E2C07A" stroke-width="2" opacity="0.75"/>'
         )
+        # Rose bushes left & right with gradient blooms
+        for bx, s in [(x + 96, 1.15), (x + w - 96, 1.05)]:
+            out.append(_bush(bx, ground_y + 4, s))
+            for dx, dy in [(-14, -22), (12, -16), (0, -32)]:
+                out.append(
+                    f'<circle cx="{_f1(bx + dx * s)}" cy="{_f1(ground_y + 4 + dy * s)}" r="6.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="0.9"/>'
+                    f'<circle cx="{_f1(bx + dx * s - 1.8)}" cy="{_f1(ground_y + 4 + dy * s - 1.8)}" r="2.2" fill="#FFFFFF" opacity="0.55"/>'
+                )
         out.append(
             f'<rect x="{_f1(x + 2)}" y="{_f1(ground_y - 2)}" width="{_f1(w - 4)}" height="{_f1(y + h - ground_y)}" '
-            f'rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.6"/>'
+            f'rx="12" fill="url(#fx-cardPink)" stroke="#D9A7B6" stroke-width="1.2"/>'
         )
 
     elif kind == "savanna_sunset":
-        # Warm golden-apricot savanna twilight sky & rolling acacia hill
+        sky("url(#fx-skySunset)", 70.0)
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="url(#bgSkySunset)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(ground_y - 42)}" r="92" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(ground_y - 42)}" r="42" fill="url(#fx-sun)" stroke="#DE9E3E" stroke-width="1.4"/>'
         )
+        # Acacia tree silhouette on the right
+        ax = x + w * 0.8
         out.append(
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(ground_y - 42)}" r="72" fill="url(#sunGlow)"/>'
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(ground_y - 42)}" r="42" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8" opacity="0.9"/>'
+            f'<path d="M{_f1(ax)},{_f1(ground_y + 4)} Q{_f1(ax - 8)},{_f1(ground_y - 40)} {_f1(ax - 2)},{_f1(ground_y - 76)} '
+            f"M{_f1(ax - 2)},{_f1(ground_y - 70)} Q{_f1(ax - 34)},{_f1(ground_y - 92)} {_f1(ax - 54)},{_f1(ground_y - 90)} "
+            f'M{_f1(ax - 2)},{_f1(ground_y - 74)} Q{_f1(ax + 30)},{_f1(ground_y - 96)} {_f1(ax + 52)},{_f1(ground_y - 92)}" '
+            'fill="none" stroke="#8A5A3A" stroke-width="5" stroke-linecap="round" opacity="0.85"/>'
+            f'<ellipse cx="{_f1(ax - 26)}" cy="{_f1(ground_y - 96)}" rx="42" ry="13" fill="url(#fx-leaf)" opacity="0.7"/>'
+            f'<ellipse cx="{_f1(ax + 24)}" cy="{_f1(ground_y - 98)}" rx="40" ry="12" fill="url(#fx-leaf)" opacity="0.7"/>'
         )
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 26)} '
             f"{_f1(x + w - 2)},{_f1(ground_y + 4)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
-            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#FED7AA" stroke="#C2410C" stroke-width="1.6"/>'
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="url(#fx-sand)" stroke="#D0A75E" stroke-width="1.3"/>'
         )
 
     elif kind == "lantern_sky":
-        # Dreamy lavender-indigo sky dotted with floating golden wish lanterns
-        out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="url(#bgSkyLantern)"/>'
-        )
+        sky("url(#fx-skyLavender)", 70.0)
         for lx, ly in [
             (w * 0.36, 62),
             (w * 0.5, 42),
@@ -840,76 +1503,47 @@ def _draw_backdrop(
             (w * 0.44, 108),
             (w * 0.57, 112),
         ]:
-            out.append(
-                f'<circle cx="{_f1(x + lx)}" cy="{_f1(y + ly)}" r="22" fill="url(#sunGlow)" opacity="0.65"/>'
-                f'<rect x="{_f1(x + lx - 10)}" y="{_f1(y + ly - 14)}" width="20" height="26" rx="6" '
-                f'fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>'
-                f'<circle cx="{_f1(x + lx)}" cy="{_f1(y + ly + 4)}" r="4" fill="#F59E0B"/>'
-            )
+            out.append(_lantern(x + lx, y + ly + 4, 0.82 if ly < 80 else 0.68, "gold"))
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y)} Q{_f1(x + w * 0.5)},{_f1(ground_y - 16)} '
             f"{_f1(x + w - 2)},{_f1(ground_y)} L{_f1(x + w - 2)},{_f1(y + h - 2)} "
-            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>'
+            f'L{_f1(x + 2)},{_f1(y + h - 2)} Z" fill="url(#fx-hillBlue)" stroke="#9FB4CE" stroke-width="1.3"/>'
         )
+        for i in range(4):
+            out.append(
+                _cloud(x + 110 + i * (w - 220) / 3, y + 150 + (i % 2) * 18, 0.6, 0.75)
+            )
 
-    else:  # rainbow_forest or park_meadow (warm sunny green meadow + layered hills + clouds + magic tree)
+    else:  # rainbow_forest, park_meadow, meadow
+        sky("url(#fx-skyDay)", 70.0)
         out.append(
-            f'<rect x="{_f1(x + 2)}" y="{_f1(y + 2)}" width="{_f1(w - 4)}" height="{_f1(h - 70)}" '
-            f'rx="14" fill="url(#bgSkyDay)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 56)}" r="64" fill="url(#fx-glow)"/>'
+            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 56)}" r="23" fill="url(#fx-sun)" stroke="#E2A940" stroke-width="1.3"/>'
         )
-        # Soft glowing sun + fluffy clouds
-        out.append(
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 56)}" r="46" fill="url(#sunGlow)"/>'
-            f'<circle cx="{_f1(x + w * 0.5)}" cy="{_f1(y + 56)}" r="22" fill="#FDE047" stroke="#F59E0B" stroke-width="1.8"/>'
-            f'<g opacity="0.88"><path d="M{_f1(x + w * 0.30)},{_f1(y + 62)} Q{_f1(x + w * 0.30 - 12)},{_f1(y + 62)} {_f1(x + w * 0.30 - 12)},{_f1(y + 53)} '
-            f"Q{_f1(x + w * 0.30 - 12)},{_f1(y + 44)} {_f1(x + w * 0.30)},{_f1(y + 44)} Q{_f1(x + w * 0.30 + 6)},{_f1(y + 34)} {_f1(x + w * 0.30 + 20)},{_f1(y + 36)} "
-            f'Q{_f1(x + w * 0.30 + 34)},{_f1(y + 38)} {_f1(x + w * 0.30 + 36)},{_f1(y + 48)} Q{_f1(x + w * 0.30 + 46)},{_f1(y + 50)} {_f1(x + w * 0.30 + 42)},{_f1(y + 62)} Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/></g>'
-            f'<g opacity="0.86"><path d="M{_f1(x + w * 0.66)},{_f1(y + 72)} Q{_f1(x + w * 0.66 - 10)},{_f1(y + 72)} {_f1(x + w * 0.66 - 10)},{_f1(y + 64)} '
-            f"Q{_f1(x + w * 0.66 - 10)},{_f1(y + 56)} {_f1(x + w * 0.66 + 2)},{_f1(y + 56)} Q{_f1(x + w * 0.66 + 8)},{_f1(y + 47)} {_f1(x + w * 0.66 + 20)},{_f1(y + 49)} "
-            f'Q{_f1(x + w * 0.66 + 32)},{_f1(y + 52)} {_f1(x + w * 0.66 + 34)},{_f1(y + 62)} Q{_f1(x + w * 0.66 + 42)},{_f1(y + 64)} {_f1(x + w * 0.66 + 38)},{_f1(y + 72)} Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/></g>'
-        )
-        # Distant pastel hills behind meadow
+        out.append(_cloud(x + w * 0.28, y + 56, 0.95))
+        out.append(_cloud(x + w * 0.68, y + 68, 0.8, 0.9))
+        # Distant pastel hills behind the meadow
         out.append(
             f'<path d="M{_f1(x + 2)},{_f1(ground_y - 6)} Q{_f1(x + w * 0.22)},{_f1(ground_y - 66)} '
             f"{_f1(x + w * 0.48)},{_f1(ground_y - 14)} Q{_f1(x + w * 0.76)},{_f1(ground_y - 72)} "
             f'{_f1(x + w - 2)},{_f1(ground_y - 18)} L{_f1(x + w - 2)},{_f1(ground_y + 20)} L{_f1(x + 2)},{_f1(ground_y + 20)} Z" '
-            'fill="#D1FAE5" opacity="0.72"/>'
+            'fill="url(#fx-hill1)" stroke="#B7D2A0" stroke-width="1.1" opacity="0.9"/>'
         )
-        # Rainbow arc if rainbow_forest
         if kind == "rainbow_forest":
             for idx, col in enumerate(
-                ["#F87171", "#FBBF24", "#34D399", "#60A5FA", "#A78BFA"]
+                ["#F6A79A", "#FAD58A", "#A8DCB4", "#A6CDF4", "#C7BCF2"]
             ):
                 rr = 208 - idx * 8
                 out.append(
                     f'<path d="M{_f1(x + w * 0.5 - rr)},{_f1(ground_y + 10)} '
                     f'A{rr},{rr - 55} 0 0,1 {_f1(x + w * 0.5 + rr)},{_f1(ground_y + 10)}" '
-                    f'fill="none" stroke="{col}" stroke-width="5" opacity="0.48"/>'
+                    f'fill="none" stroke="{col}" stroke-width="5" opacity="0.42"/>'
                 )
-        # Layered meadow hills
-        out.append(
-            f'<path d="M{_f1(x + 2)},{_f1(ground_y + 4)} Q{_f1(x + w * 0.25)},{_f1(ground_y - 24)} '
-            f"{_f1(x + w * 0.55)},{_f1(ground_y + 2)} T{_f1(x + w - 2)},{_f1(ground_y - 10)} "
-            f'L{_f1(x + w - 2)},{_f1(y + h - 2)} L{_f1(x + 2)},{_f1(y + h - 2)} Z" '
-            f'fill="url(#bgMeadow)" stroke="#15803D" stroke-width="1.6"/>'
-        )
-        # Big storybook tree on left + smaller bush on right
-        tx, ty = x + 102, ground_y - 24
-        out.append(
-            f'<rect x="{_f1(tx - 10)}" y="{_f1(ty - 48)}" width="20" height="62" rx="6" fill="#B45309" stroke="#78350F" stroke-width="1.6"/>'
-            f'<circle cx="{_f1(tx)}" cy="{_f1(ty - 72)}" r="40" fill="#4ADE80" stroke="#15803D" stroke-width="1.8"/>'
-            f'<circle cx="{_f1(tx - 26)}" cy="{_f1(ty - 58)}" r="26" fill="#86EFAC" stroke="#15803D" stroke-width="1.5"/>'
-            f'<circle cx="{_f1(tx + 28)}" cy="{_f1(ty - 58)}" r="26" fill="#86EFAC" stroke="#15803D" stroke-width="1.5"/>'
-            f'<circle cx="{_f1(tx - 12)}" cy="{_f1(ty - 82)}" r="6" fill="#FEF08A" opacity="0.75"/>'
-            f'<circle cx="{_f1(tx + 14)}" cy="{_f1(ty - 64)}" r="5" fill="#F472B6" opacity="0.8"/>'
-        )
-        bx = x + w - 72
-        out.append(
-            f'<circle cx="{_f1(bx)}" cy="{_f1(ground_y - 8)}" r="22" fill="#86EFAC" stroke="#15803D" stroke-width="1.4" opacity="0.85"/>'
-            f'<circle cx="{_f1(bx - 18)}" cy="{_f1(ground_y - 2)}" r="15" fill="#BBF7D0" stroke="#15803D" stroke-width="1.3" opacity="0.85"/>'
-        )
+        out.append(_hill(x, ground_y, 2, w, "url(#fx-hill2)", "#7FAE70", 1.3))
+        out.append(_tree(x + 104, ground_y - 18, 1.0))
+        out.append(_bush(x + w - 76, ground_y - 4, 1.0))
 
-    # Universal gentle foreground storybook sparkles / tiny flowers along bottom corners
+    # Universal quiet foreground: tiny flowers, snow puffs or night sparkles along the bottom edge
     is_night = kind in (
         "moon_palace",
         "starlight_bed",
@@ -918,500 +1552,918 @@ def _draw_backdrop(
         "ancient_sky",
     )
     is_snow = kind == "snow_castle"
+    petals = [
+        "url(#fx-rose)",
+        "url(#fx-gold)",
+        "url(#fx-red)",
+        "url(#fx-purple)",
+        "url(#fx-orange)",
+        "url(#fx-blue)",
+    ]
     for idx in range(6):
-        fx = x + 36 + idx * (w - 72) / 5 + rng.uniform(-10, 10)
-        fy = y + h - 18 - (idx % 2) * 14 + rng.uniform(-3, 3)
+        fx = x + 40 + idx * (w - 80) / 5 + rng.uniform(-8, 8)
+        fy = y + h - 20 - (idx % 2) * 12 + rng.uniform(-3, 3)
         if is_night:
-            out.append(
-                f'<circle cx="{_f1(fx)}" cy="{_f1(fy - 140)}" r="2.2" fill="#FEF08A" opacity="0.78"/>'
-            )
+            out.append(_sparkle(fx, fy - 140, 3.0 + (idx % 2), "#FFF3C4", "#E7C870"))
         elif is_snow:
             out.append(
-                f'<circle cx="{_f1(fx)}" cy="{_f1(fy)}" r="3.2" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1" opacity="0.85"/>'
+                f'<circle cx="{_f1(fx)}" cy="{_f1(fy)}" r="3.0" fill="url(#fx-white)" stroke="#B7CBE2" stroke-width="0.8"/>'
             )
         else:
-            col = ["#F472B6", "#FDE047", "#FB7185", "#A78BFA", "#FBBF24", "#60A5FA"][
-                idx
-            ]
-            out.append(
-                f'<g transform="translate({_f1(fx)},{_f1(fy)})" opacity="0.85">'
-                f'<circle cx="-3" cy="0" r="2.6" fill="{col}"/><circle cx="3" cy="0" r="2.6" fill="{col}"/>'
-                f'<circle cx="0" cy="-3" r="2.6" fill="{col}"/><circle cx="0" cy="3" r="2.6" fill="{col}"/>'
-                f'<circle cx="0" cy="0" r="2" fill="#FEF08A"/></g>'
-            )
+            out.append(_flower(fx, fy, 0.8 + (idx % 3) * 0.12, petals[idx]))
 
     return out
 
 
 # ---------------- Hand-drawn Cute Storybook Characters ---------------- #
 
+SKIN_LINE = "#DDA283"
+
+
+def _lid_path(x: float, cy: float, rx: float, ry: float) -> str:
+    """Upper lid that hugs the top of the iris (see the finalized animal eye formula)."""
+    m = 1.0 if x >= 0 else -1.0
+
+    def a(k: float) -> str:
+        return _f1(x + m * k * rx / 9.5)
+
+    def b(k: float) -> str:
+        return _f1(cy + k * ry / 11.0)
+
+    return (
+        f"M{a(-9.5)},{b(-4.5)} Q{a(-5)},{b(-13)} {a(1.5)},{b(-12.5)} "
+        f"Q{a(9)},{b(-11.5)} {a(11.5)},{b(-3)}"
+    )
+
+
+def _eye(
+    x: float, y: float, rx: float, ry: float, lid: str, lw: float = 1.6
+) -> list[str]:
+    """Open eye: iris gradient, top-left highlight, small bounce light, lid hugging the iris top."""
+    return [
+        f'<ellipse cx="{_f1(x)}" cy="{_f1(y)}" rx="{_f1(rx)}" ry="{_f1(ry)}" fill="url(#xg-iris)"/>',
+        f'<circle cx="{_f1(x + rx * 0.34)}" cy="{_f1(y - ry * 0.40)}" r="{_f1(max(1.2, rx * 0.34))}" fill="#FFFFFF"/>',
+        f'<circle cx="{_f1(x - rx * 0.30)}" cy="{_f1(y + ry * 0.34)}" r="{_f1(max(0.6, rx * 0.16))}" fill="#FFFFFF" opacity="0.85"/>',
+        f'<path d="{_lid_path(x, y, rx, ry)}" stroke="{lid}" stroke-width="{_f1(lw)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    ]
+
 
 def _cute_face(
     cy: float,
     spread: float = 7.2,
-    mouth_stroke: str = "#BE185D",
-    blush: str = "#FDA4AF",
+    mouth_stroke: str = "#B4544C",
+    blush: str | None = None,
+    *,
+    eye_rx: float = 3.6,
+    eye_ry: float = 4.6,
+    lid: str = "#7A5442",
+    smile: float = 1.0,
+    nose: bool = True,
 ) -> list[str]:
-    """Sparkling storybook eyes with twin white highlights, soft oval blush, and warm smile."""
+    """Storybook face: graded iris eyes with lid on the iris top, soft coral blush, warm smile."""
+    del blush
+    out: list[str] = []
+    out.extend(_eye(-spread, cy - 1.0, eye_rx, eye_ry, lid))
+    out.extend(_eye(spread, cy - 1.0, eye_rx, eye_ry, lid))
+    out.append(
+        f'<circle cx="{_f1(-spread - 5.6)}" cy="{_f1(cy + 4.6)}" r="5.2" fill="url(#xg-blush)"/>'
+    )
+    out.append(
+        f'<circle cx="{_f1(spread + 5.6)}" cy="{_f1(cy + 4.6)}" r="5.2" fill="url(#xg-blush)"/>'
+    )
+    if nose:
+        out.append(
+            f'<path d="M-1.6,{_f1(cy + 3.4)} Q0,{_f1(cy + 5.2)} 1.6,{_f1(cy + 3.4)}" fill="none" '
+            f'stroke="{SKIN_LINE}" stroke-width="1.5" stroke-linecap="round"/>'
+        )
+    out.append(
+        f'<path d="M{_f1(-4.6 * smile)},{_f1(cy + 7.4)} Q0,{_f1(cy + 11.6 + 2.0 * (smile - 1.0))} {_f1(4.6 * smile)},{_f1(cy + 7.4)}" '
+        f'fill="none" stroke="{mouth_stroke}" stroke-width="1.7" stroke-linecap="round"/>'
+    )
+    return out
+
+
+def _person_face(
+    cy: float,
+    spread: float = 8.0,
+    *,
+    eye_k: float = 0.92,
+    lid: str = "#5A3C30",
+    mouth: str = "#B4544C",
+    brow: str = "#7A5442",
+    nose: bool = True,
+) -> list[str]:
+    """Face for the two human leads: iris-size eyes with lid on top, brows, nose tick, open smile."""
+    out: list[str] = []
+    for m in (-1, 1):
+        x = m * spread
+        out.extend(_eye(x, cy, 7.6 * eye_k, 9.2 * eye_k, lid, 1.8))
+        out.append(
+            f'<path d="M{_f1(x - 6.4)},{_f1(cy - 11.2 * eye_k)} Q{_f1(x - 1.8)},{_f1(cy - 15.2 * eye_k)} '
+            f'{_f1(x + 4.0)},{_f1(cy - 13.6 * eye_k)}" fill="none" stroke="{brow}" stroke-width="1.5" '
+            f'stroke-linecap="round" opacity="0.75"/>'
+        )
+    out.append(
+        f'<circle cx="{_f1(-spread - 6.4)}" cy="{_f1(cy + 8.4)}" r="6.4" fill="url(#xg-blush)"/>'
+    )
+    out.append(
+        f'<circle cx="{_f1(spread + 6.4)}" cy="{_f1(cy + 8.4)}" r="6.4" fill="url(#xg-blush)"/>'
+    )
+    if nose:
+        out.append(
+            f'<path d="M-1.8,{_f1(cy + 3.2)} Q0,{_f1(cy + 5.0)} 1.8,{_f1(cy + 3.2)}" fill="none" '
+            f'stroke="{SKIN_LINE}" stroke-width="1.5" stroke-linecap="round"/>'
+        )
+    out.append(
+        f'<path d="M-4.4,{_f1(cy + 8.2)} Q0,{_f1(cy + 11.0)} 4.4,{_f1(cy + 8.2)} Q0,{_f1(cy + 15.2)} -4.4,{_f1(cy + 8.2)} Z" '
+        f'fill="#C9605A" stroke="{mouth}" stroke-width="1.1" stroke-linejoin="round" opacity="0.92"/>'
+    )
+    return out
+
+
+def _furry(
+    cx: float,
+    cy: float,
+    rx: float,
+    ry: float,
+    grad: str,
+    dark: str,
+    light: str,
+    seed: str,
+    n: int = 26,
+) -> str:
+    """Fur tuft: graded ellipse, soft outline, top-left highlights and bottom-right shade strokes."""
+    rng = _rng("porter", seed)
+    hi = []
+    sh = []
+    for i in range(n):
+        t = rng.uniform(0, math.tau)
+        q = math.sqrt(rng.uniform(0.05, 0.92))
+        x = cx + math.cos(t) * rx * q
+        y = cy + math.sin(t) * ry * q
+        dx = ((x - cx) / rx) * 3.2
+        seg = f"M{_f1(x)},{_f1(y)} q{_f1(dx * 0.4)},2 {_f1(dx)},{_f1(2.6 + rng.uniform(0, 2.2))}"
+        lit = (x - cx) / rx * -0.6 + (y - cy) / ry * -0.8 > 0.1
+        (hi if lit else sh).append(seg)
+    return (
+        f'<g><ellipse cx="{_f1(cx)}" cy="{_f1(cy)}" rx="{_f1(rx)}" ry="{_f1(ry)}" fill="url(#{grad})" '
+        f'stroke="{dark}" stroke-width="1.5"/>'
+        f'<g fill="none" stroke-linecap="round" stroke-width="1.1">'
+        f'<path d="{"".join(hi)}" stroke="{light}" opacity="0.6"/>'
+        f'<path d="{"".join(sh)}" stroke="{dark}" opacity="0.35"/></g></g>'
+    )
+
+
+def _label_pill(label: str) -> list[str]:
+    lw = max(60, _text_w(label, 12.5) + 22)
     return [
-        f'<circle cx="{_f1(-spread)}" cy="{_f1(cy - 1.5)}" r="3.1" fill="#2B2D42"/>',
-        f'<circle cx="{_f1(-spread - 1.0)}" cy="{_f1(cy - 2.6)}" r="1.15" fill="#FFFFFF"/>',
-        f'<circle cx="{_f1(-spread + 1.0)}" cy="{_f1(cy - 0.5)}" r="0.6" fill="#FFFFFF"/>',
-        f'<circle cx="{_f1(spread)}" cy="{_f1(cy - 1.5)}" r="3.1" fill="#2B2D42"/>',
-        f'<circle cx="{_f1(spread - 1.0)}" cy="{_f1(cy - 2.6)}" r="1.15" fill="#FFFFFF"/>',
-        f'<circle cx="{_f1(spread + 1.0)}" cy="{_f1(cy - 0.5)}" r="0.6" fill="#FFFFFF"/>',
-        f'<ellipse cx="{_f1(-spread - 5.2)}" cy="{_f1(cy + 3.2)}" rx="4.0" ry="2.3" fill="{blush}" opacity="0.68"/>',
-        f'<ellipse cx="{_f1(spread + 5.2)}" cy="{_f1(cy + 3.2)}" rx="4.0" ry="2.3" fill="{blush}" opacity="0.68"/>',
-        f'<path d="M-4.8,{_f1(cy + 5.0)} Q0,{_f1(cy + 10.0)} 4.8,{_f1(cy + 5.0)}" fill="none" stroke="{mouth_stroke}" stroke-width="1.8" stroke-linecap="round"/>',
+        (
+            f'<rect x="{_f1(-lw / 2 + 1.5)}" y="13.5" width="{_f1(lw)}" height="23" rx="11.5" fill="#BBA98E" opacity="0.35"/>'
+            f'<rect x="{_f1(-lw / 2)}" y="12" width="{_f1(lw)}" height="23" rx="11.5" fill="url(#fx-white)" stroke="{PAPER_BORDER}" stroke-width="1.2"/>'
+        ),
+        (
+            f'<text x="0" y="28" text-anchor="middle" font-family="{FONT_HAND}" font-size="12.5" '
+            f'font-weight="700" fill="{INK}">{escape(label)}</text>'
+        ),
     ]
 
 
-def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[str]:
-    """Draw a rich Q-version watercolor-storybook character centered at cx, standing at cy."""
-    out: list[str] = [f'<g transform="translate({_f1(cx)},{_f1(cy)})">']
-    # Soft warm ground shadow
-    out.append(
-        '<ellipse cx="0" cy="5" rx="34" ry="8.5" fill="#94A3B8" opacity="0.32"/>'
+def _ground_shadow(rx: float = 34, ry: float = 8.5) -> str:
+    return (
+        f'<ellipse cx="0" cy="5" rx="{_f1(rx)}" ry="{_f1(ry)}" fill="url(#fx-shadow)"/>'
     )
 
-    if kind == "xiangxiang":
-        # Q-version Xiangxiang: twin buns with pink bows, bangs, layered star dress, shoes & wand
-        out.extend(
-            [
-                '<rect x="-12" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>',
-                '<rect x="4" y="-7" width="8" height="10" rx="4" fill="#9A3412"/>',
-                # Back hair volume
-                '<ellipse cx="0" cy="-64" rx="24" ry="22" fill="#3B2F2F"/>',
-                # Layered ruffled pink dress
-                '<path d="M-19,-44 Q0,-48 19,-44 L31,-4 Q0,3 -31,-4 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2" stroke-linejoin="round"/>',
-                '<path d="M-14,-43 L14,-43 L19,-18 Q0,-14 -19,-18 Z" fill="#FCE7F3"/>',
-                '<path d="M-9,-44 Q0,-37 9,-44" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.4"/>',
-                '<polygon points="'
-                + _star_points(0, -25, 8.5, 3.8)
-                + '" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>',
-                # Cute arms
-                '<path d="M-18,-38 Q-31,-30 -27,-20" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>',
-                '<path d="M18,-38 Q30,-42 33,-48" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>',
-                # Twin buns & bows
-                '<circle cx="-21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>',
-                '<circle cx="21" cy="-82" r="10" fill="#3B2F2F" stroke="#1E1B1B" stroke-width="1.4"/>',
-                '<circle cx="-18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>',
-                '<circle cx="18" cy="-74" r="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.1"/>',
-                # Head & bangs
-                '<circle cx="0" cy="-65" r="22" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-70 Q-12,-90 0,-88 Q13,-90 21,-70 Q10,-77 0,-72 Q-10,-77 -21,-70 Z" fill="#3B2F2F"/>',
-                *_cute_face(-63, 7.5, "#BE185D"),
-                # Magic star wand
-                '<line x1="32" y1="-48" x2="49" y2="-70" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>',
-                '<polygon points="'
-                + _star_points(51, -74, 11.5, 5.2)
-                + '" fill="#FDE047" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>',
-            ]
-        )
-    elif kind == "snow_princess":
-        out.extend(
-            [
-                # Flowing ice cape behind
-                '<path d="M-24,-46 Q-44,-22 -40,-2 Q0,8 40,-2 Q44,-22 24,-46 Z" fill="#BAE6FD" opacity="0.68" stroke="#38BDF8" stroke-width="1.5"/>',
-                # Braided golden hair behind
-                '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="#FBBF24" stroke-width="9" stroke-linecap="round"/>',
-                '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,4"/>',
-                # Layered snow gown
-                '<path d="M-17,-48 Q0,-51 17,-48 L32,-2 Q0,5 -32,-2 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>',
-                '<path d="M-11,-46 L11,-46 L17,-8 Q0,-4 -17,-8 Z" fill="#EFF6FF"/>',
-                # Arms
-                '<path d="M-17,-41 Q-27,-34 -24,-24" fill="none" stroke="#FDBA74" stroke-width="5.8" stroke-linecap="round"/>',
-                '<path d="M17,-41 Q28,-42 32,-47" fill="none" stroke="#FDBA74" stroke-width="5.8" stroke-linecap="round"/>',
-                # Head, golden bangs & tiara
-                '<circle cx="0" cy="-70" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-74 Q-8,-96 0,-93 Q10,-96 21,-74 Q8,-81 0,-76 Q-9,-81 -21,-74 Z" fill="#FDE047" stroke="#B45309" stroke-width="1.4"/>',
-                '<polygon points="-11,-89 -13,-102 -4,-94 0,-105 4,-94 13,-102 11,-89" fill="#FBBF24" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>',
-                '<circle cx="0" cy="-94" r="2.2" fill="#38BDF8"/>',
-                *_cute_face(-68, 7.2, "#2563EB"),
-                # Magic snowflake orb
-                '<circle cx="35" cy="-50" r="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="3,2"/>',
-                '<path d="M35,-56 L35,-44 M29,-50 L41,-50 M31,-54 L39,-46 M31,-46 L39,-54" stroke="#0284C7" stroke-width="1.4" stroke-linecap="round"/>',
-            ]
-        )
-    elif kind == "nezha":
-        out.extend(
-            [
-                # Flowing Hun-Tian-Ling crimson silk ribbon
-                '<path d="M-42,-48 Q-18,-86 0,-54 Q20,-24 44,-60" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" opacity="0.8"/>',
-                # Glowing Wind-Fire Wheels under shoes
-                '<circle cx="-16" cy="-4" r="12" fill="#FEF08A" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5,3"/>',
-                '<circle cx="16" cy="-4" r="12" fill="#FEF08A" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5,3"/>',
-                '<circle cx="-16" cy="-4" r="4" fill="#F97316"/><circle cx="16" cy="-4" r="4" fill="#F97316"/>',
-                # Lotus tunic + golden Qiankun hoop
-                '<path d="M-19,-46 Q0,-49 19,-46 L25,-14 Q0,-10 -25,-14 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>',
-                '<polygon points="-13,-43 13,-43 0,-21" fill="#EF4444" stroke="#991B1B" stroke-width="1.4"/>',
-                '<path d="M-18,-38 Q-30,-44 -34,-50" fill="none" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>',
-                '<path d="M18,-38 Q30,-44 34,-50" fill="none" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>',
-                '<circle cx="36" cy="-54" r="8" fill="none" stroke="#F59E0B" stroke-width="3"/>',
-                # Head & double buns with crimson ties
-                '<circle cx="-19" cy="-85" r="9.5" fill="#2B2D42"/>',
-                '<circle cx="19" cy="-85" r="9.5" fill="#2B2D42"/>',
-                '<path d="M-26,-84 L-12,-84 M12,-84 L26,-84" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-68" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-20,-74 Q-10,-92 0,-89 Q10,-92 20,-74 Q8,-80 0,-75 Q-8,-80 -20,-74 Z" fill="#2B2D42"/>',
-                '<circle cx="0" cy="-75" r="2.2" fill="#EF4444"/>',
-                *_cute_face(-66, 7.2, "#DC2626"),
-            ]
-        )
-    elif kind == "wukong":
-        out.extend(
-            [
-                # Fluffy glowing Somersault Cloud
-                '<ellipse cx="0" cy="-3" rx="36" ry="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>',
-                '<circle cx="-19" cy="-8" r="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>',
-                '<circle cx="19" cy="-8" r="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>',
-                '<circle cx="0" cy="-10" r="11" fill="#FFFFFF"/>',
-                # Golden tunic & tiger-stripe skirt
-                '<rect x="-18" y="-48" width="36" height="34" rx="10" fill="#FEF08A" stroke="#B45309" stroke-width="2"/>',
-                '<rect x="-19" y="-26" width="38" height="13" rx="5" fill="#FDBA74" stroke="#9A3412" stroke-width="1.6"/>',
-                '<path d="M-10,-25 L-8,-14 M0,-25 L2,-14 M10,-25 L8,-14" stroke="#7C2D12" stroke-width="2"/>',
-                '<path d="M-18,-38 Q-28,-32 -25,-22" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>',
-                '<path d="M18,-38 Q26,-42 29,-48" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>',
-                # Monkey head, peach face mask & golden fillet
-                '<circle cx="-22" cy="-68" r="7" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>',
-                '<circle cx="22" cy="-68" r="7" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>',
-                '<circle cx="0" cy="-68" r="21" fill="#F59E0B" stroke="#92400E" stroke-width="1.9"/>',
-                '<path d="M-16,-68 Q-12,-80 0,-74 Q12,-80 16,-68 Q18,-50 0,-49 Q-18,-50 -16,-68 Z" fill="#FFF7ED"/>',
-                '<path d="M-19,-81 Q0,-89 19,-81" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-85" r="3" fill="#EF4444"/>',
-                *_cute_face(-66, 7.0, "#92400E"),
-                # Ruyi Jingu Bang golden staff
-                '<line x1="25" y1="-88" x2="38" y2="-10" stroke="#EF4444" stroke-width="5.2" stroke-linecap="round"/>',
-                '<line x1="25" y1="-88" x2="27" y2="-74" stroke="#FDE047" stroke-width="5.4" stroke-linecap="round"/>',
-                '<line x1="36" y1="-22" x2="38" y2="-10" stroke="#FDE047" stroke-width="5.4" stroke-linecap="round"/>',
-            ]
-        )
-    elif kind == "nuwa":
-        out.extend(
-            [
-                '<path d="M-40,-44 Q0,-82 40,-44" fill="none" stroke="#2DD4BF" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>',
-                '<path d="M-22,-46 Q0,-49 22,-46 L32,-2 Q0,4 -32,-2 Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>',
-                '<path d="M-12,-46 L12,-46 L16,-2 L-16,-2 Z" fill="#F0FDFA"/>',
-                '<circle cx="0" cy="-91" r="9.5" fill="#2B2D42"/>',
-                '<circle cx="0" cy="-88" r="3.5" fill="#FDE047"/>',
-                '<circle cx="0" cy="-68" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72 Z" fill="#2B2D42"/>',
-                *_cute_face(-66, 7.0, "#0F766E"),
-                '<circle cx="32" cy="-58" r="6" fill="#F87171" stroke="#991B1B" stroke-width="1.2"/>',
-                '<circle cx="43" cy="-46" r="6" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>',
-                '<circle cx="33" cy="-34" r="6" fill="#34D399" stroke="#15803D" stroke-width="1.2"/>',
-                '<circle cx="44" cy="-23" r="5.5" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.2"/>',
-                '<circle cx="34" cy="-13" r="5.5" fill="#C084FC" stroke="#6D28D9" stroke-width="1.2"/>',
-            ]
-        )
-    elif kind == "mulan":
-        out.extend(
-            [
-                '<path d="M-30,-46 Q-40,-18 -26,-2 L26,-2 Q40,-18 30,-46 Z" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2"/>',
-                '<rect x="-15" y="-46" width="30" height="42" rx="7" fill="#FEF3C7" stroke="#92400E" stroke-width="1.8"/>',
-                '<line x1="-15" y1="-26" x2="15" y2="-26" stroke="#B91C1C" stroke-width="4"/>',
-                '<path d="M8,-88 Q28,-96 32,-68" fill="none" stroke="#2B2D42" stroke-width="7.5" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-68" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72 Z" fill="#2B2D42"/>',
-                *_cute_face(-66, 7.2, "#B91C1C"),
-            ]
-        )
-    elif kind == "change":
-        out.extend(
-            [
-                '<path d="M-40,-56 Q0,-22 40,-56" fill="none" stroke="#C4B5FD" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>',
-                '<path d="M-20,-46 Q0,-49 20,-46 L33,-2 Q0,4 -33,-2 Z" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>',
-                '<path d="M-11,-46 L11,-46 L15,-2 L-15,-2 Z" fill="#F5F3FF"/>',
-                '<circle cx="0" cy="-91" r="9" fill="#2B2D42"/>',
-                '<circle cx="0" cy="-68" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72 Z" fill="#2B2D42"/>',
-                *_cute_face(-66, 7.0, "#6D28D9"),
-                # Cute Jade Rabbit beside
-                '<ellipse cx="35" cy="-14" rx="13" ry="11" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6"/>',
-                '<ellipse cx="31" cy="-31" rx="3.8" ry="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.4"/>',
-                '<ellipse cx="39" cy="-31" rx="3.8" ry="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.4"/>',
-                '<ellipse cx="31" cy="-31" rx="1.6" ry="6" fill="#FBCFE8"/><ellipse cx="39" cy="-31" rx="1.6" ry="6" fill="#FBCFE8"/>',
-                '<circle cx="32" cy="-15" r="1.5" fill="#BE185D"/><circle cx="38" cy="-15" r="1.5" fill="#BE185D"/>',
-            ]
-        )
-    elif kind == "rabbit_detective":
-        out.extend(
-            [
-                '<rect x="-12" y="-7" width="8" height="9" rx="4" fill="#1E3A8A"/>',
-                '<rect x="4" y="-7" width="8" height="9" rx="4" fill="#1E3A8A"/>',
-                '<rect x="-19" y="-45" width="38" height="40" rx="13" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2"/>',
-                '<rect x="-19" y="-22" width="38" height="6" fill="#1E3A8A"/>',
-                '<circle cx="0" cy="-19" r="3.5" fill="#FDE047"/>',
-                '<ellipse cx="-10" cy="-96" rx="6.5" ry="18" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" transform="rotate(-6 -10 -96)"/>',
-                '<ellipse cx="10" cy="-96" rx="6.5" ry="18" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" transform="rotate(6 10 -96)"/>',
-                '<ellipse cx="-10" cy="-96" rx="3" ry="12" fill="#FBCFE8" transform="rotate(-6 -10 -96)"/>',
-                '<ellipse cx="10" cy="-96" rx="3" ry="12" fill="#FBCFE8" transform="rotate(6 10 -96)"/>',
-                '<circle cx="0" cy="-64" r="21" fill="#FFFFFF" stroke="#334155" stroke-width="1.9"/>',
-                *_cute_face(-64, 7.2, "#EC4899"),
-                '<polygon points="-3.2,-60 3.2,-60 0,-56.5" fill="#EC4899"/>',
-                '<line x1="22" y1="-26" x2="14" y2="-18" stroke="#78350F" stroke-width="3.6" stroke-linecap="round"/>',
-                '<circle cx="31" cy="-35" r="10.5" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>',
-                '<path d="M27,-39 Q31,-42 35,-38" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>',
-            ]
-        )
-    elif kind == "little_dragon":
-        out.extend(
-            [
-                # Cute dragon wings behind
-                '<path d="M-24,-34 Q-46,-54 -38,-22 Q-28,-18 -20,-24 Z" fill="#86EFAC" stroke="#15803D" stroke-width="1.6"/>',
-                '<path d="M24,-34 Q46,-54 38,-22 Q28,-18 20,-24 Z" fill="#86EFAC" stroke="#15803D" stroke-width="1.6"/>',
-                '<ellipse cx="0" cy="-28" rx="27" ry="26" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>',
-                '<ellipse cx="0" cy="-23" rx="16" ry="16" fill="#FEF3C7"/>',
-                '<path d="M-10,-28 L10,-28 M-11,-21 L11,-21 M-9,-14 L9,-14" stroke="#F59E0B" stroke-width="1.4" opacity="0.6"/>',
-                '<polygon points="-14,-82 -8,-95 -3,-80" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>',
-                '<polygon points="14,-82 8,-95 3,-80" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>',
-                '<circle cx="0" cy="-64" r="21" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>',
-                *_cute_face(-64, 7.5, "#14532D"),
-                '<circle cx="31" cy="-66" r="7.5" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.4" opacity="0.88"/>',
-                '<circle cx="45" cy="-77" r="9.5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" opacity="0.88"/>',
-            ]
-        )
-    elif kind == "mermaid":
-        out.extend(
-            [
-                '<path d="M-16,-44 L16,-44 L14,-14 Q28,-2 38,-14 Q26,6 0,0 Q-20,0 -16,-44 Z" fill="#5EEAD4" stroke="#0F766E" stroke-width="2"/>',
-                '<path d="M-24,-70 Q-30,-38 -20,-24 M24,-70 Q30,-38 20,-24" fill="none" stroke="#EA580C" stroke-width="7.5" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-66" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-70 Q-8,-90 0,-87 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70 Z" fill="#EA580C"/>',
-                '<circle cx="15" cy="-80" r="5" fill="#F472B6" stroke="#BE185D" stroke-width="1.2"/>',
-                *_cute_face(-64, 7.0, "#BE185D"),
-                '<rect x="22" y="-44" width="22" height="18" rx="4" fill="#FEF08A" stroke="#B45309" stroke-width="1.6"/>',
-            ]
-        )
-    elif kind == "maliang":
-        out.extend(
-            [
-                '<path d="M-19,-46 Q0,-49 19,-46 L23,-2 L-23,-2 Z" fill="#C7D2FE" stroke="#4338CA" stroke-width="2"/>',
-                '<line x1="-19" y1="-22" x2="19" y2="-22" stroke="#4338CA" stroke-width="4"/>',
-                '<circle cx="0" cy="-91" r="8" fill="#2B2D42"/>',
-                '<circle cx="0" cy="-68" r="20.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-20,-72 Q-10,-90 0,-87 Q10,-90 20,-72 Q8,-78 0,-73 Q-8,-78 -20,-72 Z" fill="#2B2D42"/>',
-                *_cute_face(-66, 7.0, "#4338CA"),
-                '<line x1="20" y1="-26" x2="47" y2="-78" stroke="#92400E" stroke-width="4.8" stroke-linecap="round"/>',
-                '<polygon points="44,-75 56,-91 53,-71" fill="#F59E0B" stroke="#B45309" stroke-width="1.4"/>',
-            ]
-        )
-    elif kind == "mom_dad":
-        out.extend(
-            [
-                '<path d="M-38,-48 L-8,-48 L-4,-2 L-42,-2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.8"/>',
-                '<circle cx="-23" cy="-68" r="16.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.7"/>',
-                '<path d="M-39,-72 Q-23,-90 -7,-72" fill="#3B2F2F"/>',
-                '<circle cx="-28" cy="-68" r="2.2" fill="#2B2D42"/><circle cx="-18" cy="-68" r="2.2" fill="#2B2D42"/>',
-                '<path d="M-26,-62 Q-23,-58 -20,-62" fill="none" stroke="#BE185D" stroke-width="1.6" stroke-linecap="round"/>',
-                '<path d="M8,-52 L38,-52 L42,-2 L4,-2 Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.8"/>',
-                '<circle cx="23" cy="-72" r="16.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.7"/>',
-                '<path d="M7,-76 Q23,-94 39,-76 Z" fill="#2B2D42"/>',
-                '<circle cx="18" cy="-72" r="2.2" fill="#2B2D42"/><circle cx="28" cy="-72" r="2.2" fill="#2B2D42"/>',
-                '<path d="M20,-66 Q23,-62 26,-66" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>',
-                '<path d="M-4,-82 Q0,-90 4,-82 Q8,-90 12,-82 Q4,-72 4,-70 Q-4,-72 -4,-82 Z" fill="#F43F5E" opacity="0.88"/>',
-            ]
-        )
-    elif kind == "mom":
-        out.extend(
-            [
-                '<path d="M-24,-80 Q-30,-52 -22,-42 M24,-80 Q30,-52 22,-42" fill="none" stroke="#3B2F2F" stroke-width="7.5" stroke-linecap="round"/>',
-                '<path d="M-22,-54 Q0,-57 22,-54 L31,-2 Q0,4 -31,-2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/>',
-                '<path d="M-11,-54 L11,-54 L14,-2 L-14,-2 Z" fill="#FFF1F2"/>',
-                '<circle cx="0" cy="-76" r="21" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-80 Q-8,-102 0,-98 Q10,-102 21,-80 Q8,-87 0,-82 Q-8,-87 -21,-80 Z" fill="#3B2F2F"/>',
-                *_cute_face(-74, 7.2, "#BE185D"),
-                '<rect x="18" y="-42" width="24" height="19" rx="3.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>',
-                '<line x1="30" y1="-42" x2="30" y2="-23" stroke="#B45309" stroke-width="1.4"/>',
-            ]
-        )
-    elif kind == "nine_deer":
-        out.extend(
-            [
-                '<ellipse cx="0" cy="-26" rx="28" ry="18" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>',
-                '<circle cx="-11" cy="-26" r="5.5" fill="#FCA5A5"/><circle cx="3" cy="-22" r="5.5" fill="#93C5FD"/><circle cx="15" cy="-30" r="5" fill="#86EFAC"/>',
-                '<line x1="-14" y1="-10" x2="-14" y2="2" stroke="#B45309" stroke-width="3.4" stroke-linecap="round"/>',
-                '<line x1="14" y1="-10" x2="14" y2="2" stroke="#B45309" stroke-width="3.4" stroke-linecap="round"/>',
-                '<path d="M-8,-76 L-19,-97 M-15,-89 L-6,-95 M8,-76 L19,-97 M15,-89 L6,-95" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-60" r="19" fill="#FFFBEB" stroke="#B45309" stroke-width="1.9"/>',
-                *_cute_face(-60, 6.4, "#B45309"),
-            ]
-        )
-    elif kind == "zodiac_mouse":
-        out.extend(
-            [
-                '<ellipse cx="0" cy="-24" rx="23" ry="22" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>',
-                '<ellipse cx="0" cy="-22" rx="13" ry="13" fill="#FFFFFF"/>',
-                '<circle cx="-18" cy="-71" r="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>',
-                '<circle cx="18" cy="-71" r="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>',
-                '<circle cx="-18" cy="-71" r="5.5" fill="#FBCFE8"/><circle cx="18" cy="-71" r="5.5" fill="#FBCFE8"/>',
-                '<circle cx="0" cy="-56" r="19" fill="#F8FAFC" stroke="#475569" stroke-width="1.9"/>',
-                *_cute_face(-56, 6.5, "#EC4899"),
-                '<circle cx="0" cy="-52" r="2.6" fill="#EC4899"/>',
-                '<polygon points="-10,-40 0,-36 -10,-32 10,-40 0,-36 10,-32" fill="#EF4444" stroke="#991B1B" stroke-width="1.2"/>',
-            ]
-        )
-    elif kind == "pangu_giant":
-        out.extend(
-            [
-                '<rect x="-25" y="-52" width="50" height="48" rx="16" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/>',
-                '<path d="M-25,-34 Q0,-20 25,-34" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>',
-                '<path d="M-18,-94 Q0,-108 18,-94" fill="none" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round"/>',
-                '<circle cx="0" cy="-74" r="22" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.9"/>',
-                '<path d="M-21,-79 Q-10,-96 0,-93 Q10,-96 21,-79 Q8,-84 0,-80 Q-8,-84 -21,-79 Z" fill="#3B2F2F"/>',
-                *_cute_face(-72, 7.2, "#15803D"),
-            ]
-        )
-    elif kind == "jingwei_bird":
-        out.extend(
-            [
-                '<path d="M-26,-34 Q-48,-52 -38,-22 Q-28,-20 -24,-28 Z" fill="#60A5FA" stroke="#1D4ED8" stroke-width="1.6"/>',
-                '<path d="M26,-34 Q48,-52 38,-22 Q28,-20 24,-28 Z" fill="#60A5FA" stroke="#1D4ED8" stroke-width="1.6"/>',
-                '<ellipse cx="0" cy="-32" rx="26" ry="20" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>',
-                '<circle cx="0" cy="-60" r="19" fill="#FEF3C7" stroke="#B45309" stroke-width="1.9"/>',
-                '<polygon points="0,-55 15,-50 0,-46" fill="#F59E0B" stroke="#B45309" stroke-width="1.4"/>',
-                '<circle cx="20" cy="-49" r="5.5" fill="#F472B6" stroke="#BE185D" stroke-width="1.3"/>',
-                *_cute_face(-61, 6.4, "#B45309"),
-            ]
-        )
-    elif kind == "little_fox":
-        out.extend(
-            [
-                '<path d="M16,-14 Q46,-28 42,-8 Q36,4 16,-8 Z" fill="#FB923C" stroke="#C2410C" stroke-width="1.8"/>',
-                '<circle cx="38" cy="-14" r="5.5" fill="#FFF7ED"/>',
-                '<ellipse cx="0" cy="-26" rx="24" ry="24" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>',
-                '<ellipse cx="0" cy="-22" rx="13" ry="15" fill="#FFF7ED"/>',
-                '<polygon points="-16,-74 -21,-96 -3,-78" fill="#FB923C" stroke="#C2410C" stroke-width="1.6"/>',
-                '<polygon points="16,-74 21,-96 3,-78" fill="#FB923C" stroke="#C2410C" stroke-width="1.6"/>',
-                '<circle cx="0" cy="-60" r="20" fill="#FDBA74" stroke="#C2410C" stroke-width="1.9"/>',
-                '<ellipse cx="0" cy="-53" rx="12" ry="7.5" fill="#FFF7ED"/>',
-                *_cute_face(-61, 6.8, "#9A3412"),
-                '<circle cx="0" cy="-55" r="2.7" fill="#2B2D42"/>',
-            ]
-        )
-    elif kind == "snowman":
-        out.extend(
-            [
-                '<circle cx="0" cy="-22" r="25" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>',
-                '<circle cx="0" cy="-59" r="19" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>',
-                '<rect x="-17" y="-44" width="34" height="8" rx="4" fill="#60A5FA" stroke="#2563EB" stroke-width="1.4"/>',
-                '<rect x="7" y="-40" width="7" height="16" rx="3" fill="#93C5FD" stroke="#2563EB" stroke-width="1.2"/>',
-                '<polygon points="0,-59 15,-55 0,-52" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>',
-                *_cute_face(-61, 6.5, "#2563EB"),
-                '<circle cx="0" cy="-26" r="2.8" fill="#2B2D42"/><circle cx="0" cy="-14" r="2.8" fill="#2B2D42"/>',
-            ]
-        )
-    elif kind == "ocean_girl":
-        out.extend(
-            [
-                '<path d="M-24,-66 Q-32,-38 -22,-22 M24,-66 Q32,-38 22,-22" fill="none" stroke="#3B2F2F" stroke-width="8" stroke-linecap="round"/>',
-                '<path d="M-24,-2 L-18,-48 L18,-48 L24,-2 Z" fill="#FED7AA" stroke="#C2410C" stroke-width="2"/>',
-                '<rect x="-19" y="-22" width="38" height="8" rx="3" fill="#FB7185" stroke="#BE185D" stroke-width="1.2"/>',
-                '<circle cx="0" cy="-66" r="20.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.9"/>',
-                '<path d="M-21,-70 Q-10,-90 0,-88 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70 Z" fill="#3B2F2F"/>',
-                '<circle cx="17" cy="-79" r="7.5" fill="#F472B6" stroke="#BE185D" stroke-width="1.3"/>',
-                '<circle cx="17" cy="-79" r="2.5" fill="#FEF08A"/>',
-                *_cute_face(-64, 6.8, "#BE185D"),
-            ]
-        )
-    elif kind == "lion_cub":
-        out.extend(
-            [
-                '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>',
-                '<ellipse cx="0" cy="-22" rx="14" ry="15" fill="#FFFBEB"/>',
-                '<circle cx="0" cy="-62" r="27" fill="#FB923C" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="6,3"/>',
-                '<circle cx="-15" cy="-79" r="7" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>',
-                '<circle cx="15" cy="-79" r="7" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>',
-                '<circle cx="0" cy="-62" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="1.9"/>',
-                *_cute_face(-62, 6.8, "#92400E"),
-                '<polygon points="-4,-57 4,-57 0,-53" fill="#92400E"/>',
-            ]
-        )
-    elif kind == "red_panda":
-        out.extend(
-            [
-                '<ellipse cx="29" cy="-16" rx="19" ry="10" fill="#FB923C" stroke="#9A3412" stroke-width="1.8"/>',
-                '<line x1="22" y1="-25" x2="22" y2="-7" stroke="#9A3412" stroke-width="3"/><line x1="34" y1="-25" x2="34" y2="-7" stroke="#9A3412" stroke-width="3"/>',
-                '<ellipse cx="0" cy="-26" rx="26" ry="25" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>',
-                '<circle cx="-15" cy="-79" r="7.5" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>',
-                '<circle cx="15" cy="-79" r="7.5" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>',
-                '<circle cx="0" cy="-62" r="20.5" fill="#FB923C" stroke="#9A3412" stroke-width="1.9"/>',
-                '<ellipse cx="0" cy="-56" rx="12" ry="7.5" fill="#FFF7ED"/>',
-                *_cute_face(-63, 7.0, "#7C2D12"),
-                '<circle cx="0" cy="-58" r="2.6" fill="#2B2D42"/>',
-            ]
-        )
-    elif kind == "flying_elephant":
-        out.extend(
-            [
-                '<ellipse cx="-27" cy="-58" rx="18" ry="22" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>',
-                '<ellipse cx="27" cy="-58" rx="18" ry="22" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>',
-                '<ellipse cx="-26" cy="-57" rx="11" ry="14" fill="#FBCFE8" opacity="0.65"/>',
-                '<ellipse cx="26" cy="-57" rx="11" ry="14" fill="#FBCFE8" opacity="0.65"/>',
-                '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>',
-                '<circle cx="0" cy="-60" r="20" fill="#CBD5E1" stroke="#475569" stroke-width="1.9"/>',
-                '<polygon points="-11,-78 11,-78 0,-96" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>',
-                '<path d="M0,-54 Q13,-46 7,-35" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>',
-                *_cute_face(-62, 7.2, "#475569"),
-            ]
-        )
-    elif kind == "teacup":
-        out.extend(
-            [
-                '<ellipse cx="0" cy="-4" rx="29" ry="7.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>',
-                '<path d="M-23,-54 L23,-54 L17,-8 L-17,-8 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>',
-                '<path d="M21,-44 Q35,-44 35,-30 Q35,-18 19,-18" fill="none" stroke="#D97706" stroke-width="3.4"/>',
-                '<line x1="-21" y1="-46" x2="21" y2="-46" stroke="#F472B6" stroke-width="3.5"/>',
-                *_cute_face(-31, 7.2, "#BE185D"),
-            ]
-        )
-    elif kind == "dad":
-        out.extend(
-            [
-                '<path d="M-26,-2 L-20,-52 Q0,-55 20,-52 L26,-2 Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>',
-                '<path d="M-8,-52 L0,-40 L8,-52" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>',
-                '<circle cx="0" cy="-70" r="20.5" fill="url(#skinGrad)" stroke="#9A3412" stroke-width="1.8"/>',
-                '<path d="M-21,-74 Q-16,-95 0,-93 Q16,-95 21,-74 Q10,-81 0,-77 Q-10,-81 -21,-74 Z" fill="#2B2D42"/>',
-                '<circle cx="-7.5" cy="-70" r="5.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#2B2D42" stroke-width="1.6"/>',
-                '<circle cx="7.5" cy="-70" r="5.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#2B2D42" stroke-width="1.6"/>',
-                '<line x1="-2" y1="-70" x2="2" y2="-70" stroke="#2B2D42" stroke-width="1.5"/>',
-                *_cute_face(-68, 7.5, "#C85A32"),
-            ]
-        )
-    else:  # bear_pudding or zodiac_trio
-        out.extend(
-            [
-                '<ellipse cx="0" cy="-27" rx="26" ry="26" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>',
-                '<ellipse cx="0" cy="-22" rx="15" ry="16" fill="#FFFBEB"/>',
-                '<circle cx="-17" cy="-81" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>',
-                '<circle cx="17" cy="-81" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>',
-                '<circle cx="-17" cy="-81" r="4" fill="#FDBA74"/><circle cx="17" cy="-81" r="4" fill="#FDBA74"/>',
-                '<circle cx="0" cy="-64" r="20.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.9"/>',
-                '<ellipse cx="0" cy="-57" rx="7.5" ry="5.5" fill="#FFFBEB"/>',
-                *_cute_face(-65, 7.2, "#78350F"),
-                '<circle cx="0" cy="-59" r="2.6" fill="#78350F"/>',
-                '<rect x="-19" y="-46" width="38" height="9" rx="4.5" fill="#F87171" stroke="#991B1B" stroke-width="1.4"/>',
-                '<rect x="8" y="-41" width="7" height="14" rx="3" fill="#FCA5A5" stroke="#991B1B" stroke-width="1.2"/>',
-            ]
+
+def _hair_sheen(d: str, color: str, w: float = 2.8, op: float = 0.55) -> str:
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{_f1(w)}" stroke-linecap="round" opacity="{op}"/>'
+
+
+def _human_head(cy: float = -66, r: float = 21.0, stroke: str = SKIN_LINE) -> str:
+    return f'<circle cx="0" cy="{_f1(cy)}" r="{_f1(r)}" fill="url(#xg-face)" stroke="{stroke}" stroke-width="1.4"/>'
+
+
+def _xiangxiang(out: list[str]) -> None:
+    """Finalized twin-bun Xiangxiang, adapted from the little-books girlFine look."""
+    H, P = "#3F2920", "#DB8580"
+
+    def bun(m: int) -> str:
+        return (
+            f'<g transform="translate({m * 25},-28) scale(0.5)">'
+            f'<circle r="22" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.9"/>'
+            f'<path d="M-13,-6 Q-2,-18 12,-9 M-15,4 Q-2,-9 15,2 M-10,13 Q0,2 12,11" stroke="{H}" '
+            'stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>'
+            '<path d="M-11,-10 Q-5,-16 3,-16" stroke="#B48A74" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.75"/></g>'
         )
 
+    def leg(m: int) -> str:
+        return (
+            f'<path d="M{m * 3 - 5},-15 Q{m * 2 - 5},-4 {m * 8 - 5},-3 H{m * 36 - 5} Q{m * 44 - 5},-7 {m * 40 - 5},-18Z" '
+            f'fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4"/>'
+            f'<ellipse cx="{m * 24 - 6}" cy="-2" rx="10" ry="6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>'
+        )
+
+    def arm(m: int) -> str:
+        return (
+            f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2">'
+            f'<ellipse cx="{m * 29}" cy="-14" rx="5.6" ry="6.6"/></g>'
+            f'<path d="M{m * 13},-39 Q{m * 27},-37 {m * 33},-18 Q{m * 30},-13 {m * 24},-14 Q{m * 20},-23 {m * 17},-27Z" '
+            f'fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4" stroke-linejoin="round"/>'
+        )
+
+    out.extend(
+        [
+            bun(-1),
+            bun(1),
+            f'<ellipse cy="-33" rx="33" ry="31" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.4"/>',
+            leg(-1),
+            leg(1),
+            f'<path d="M-11,-5 Q-20,-1 -21.5,30 Q0,36 21.5,30 Q20,-1 11,-5Z" fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4"/>',
+            arm(-1),
+            arm(1),
+            (
+                '<circle cx="-10" cy="8" r="2.1" fill="#FFF4D2"/><circle cx="8.5" cy="12" r="2.1" fill="#FFF4D2"/>'
+                '<circle cx="-3.5" cy="19" r="2.1" fill="#FFF4D2"/><circle cx="-14" cy="24" r="2.1" fill="#FFF4D2"/>'
+                '<circle cx="13" cy="25" r="2.1" fill="#FFF4D2"/>'
+            ),
+            f'<path d="M0,1 V31" stroke="{P}" stroke-width="1.1" opacity="0.6"/>',
+            f'<path d="M-13,-4 Q-11,5 -2.5,4 L0,0 L2.5,4 Q11,5 13,-4Z" fill="#FFF1E4" stroke="{P}" stroke-width="1.2" stroke-linejoin="round"/>',
+            f'<circle cx="-28.5" cy="-60" r="4.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
+            f'<circle cx="28.5" cy="-60" r="4.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
+            (
+                f'<path d="M-28,-66 Q-28,-87 0,-87 Q28,-87 28,-66 Q28.5,-52 17,-44 Q9,-39 0,-39 Q-9,-39 -17,-44 Q-28.5,-52 -28,-66Z" '
+                f'fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.3"/>'
+            ),
+            (
+                f'<path d="M-30.5,-64 Q-34,-97 0,-99 Q34,-97 30.5,-64 Q26.5,-69 24.5,-77 Q21,-74 16.5,-73.5 '
+                f"Q17,-77 16,-80 Q10,-74 2,-74 Q3.5,-77 3,-80 Q-4,-73 -13,-73 Q-11.5,-76 -12,-79 "
+                f'Q-17,-75 -24,-75.5 Q-26,-69 -30.5,-64Z" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
+            ),
+            _hair_sheen(
+                "M0,-98 Q-1.5,-89 3,-80 M-5,-97 Q-11,-89 -11.5,-80 M6,-97.5 Q14,-90 16,-81 M-12,-94 Q-21,-87 -24,-77 M13,-94 Q22,-87 24.5,-78",
+                H,
+                1.4,
+                0.45,
+            ),
+            _hair_sheen(
+                "M-19,-88 Q-12,-93 -4,-93 M6,-93 Q12,-92 16.5,-89", "#B48A74", 2.4, 0.7
+            ),
+            '<path d="M-12.5,-27 Q-18,-23.5 -26.5,-15.5" stroke="#F0857C" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+            '<path d="M12.5,-27 Q18,-23.5 26.5,-15.5" stroke="#F0857C" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+            *_person_face(
+                -60, 11.5, eye_k=0.72, lid=H, mouth="#A94D48", brow="#7A5442"
+            ),
+        ]
+    )
+
+
+def _mum(out: list[str]) -> None:
+    """Finalized mum, adapted from the little-books mumFine look (side-parted long hair, green top)."""
+    H, T = "#4A3026", "#6E9C8B"
+
+    def lock(m: int) -> str:
+        return (
+            f'<path d="M{m * 23},-74 Q{m * 34},-56 {m * 30},-37 Q{m * 29},-24 {m * 28},-16 '
+            f"Q{m * 26},-10 {m * 20},-8 Q{m * 23},-14 {m * 19},-21 Q{m * 16.5},-29 {m * 20.5},-42 "
+            f'Q{m * 24.5},-58 {m * 23},-74Z" fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
+            f'<path d="M{m * 27},-62 Q{m * 29},-48 {m * 25},-36 Q{m * 23},-28 {m * 26},-20" stroke="{H}" '
+            'stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.45"/>'
+            f'<path d="M{m * 29},-52 Q{m * 29.5},-44 {m * 27.5},-37" stroke="#C09A82" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>'
+        )
+
+    out.extend(
+        [
+            (
+                f'<path d="M-29,-66 Q-31,-100 0,-101 Q31,-100 29,-66 Q32,-40 25,-20 H-25 Q-32,-40 -29,-66Z" '
+                f'fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3"/>'
+            ),
+            # Skirt / lap
+            (
+                '<path d="M22,18 Q44,18 45.5,29 Q45.5,38 33.5,38.5 L-11.5,38.5 Q-16.5,35.5 -10.5,32 L14.5,28.5Z" fill="url(#fx-blue)" stroke="#5F7194" stroke-width="1.3" stroke-linejoin="round"/>'
+                '<path d="M-22,18 Q-44,18 -45.5,29 Q-45.5,38 -33.5,38.5 L10.5,39 Q16.5,35.5 10.5,32 L-14.5,28.5Z" fill="url(#fx-blue)" stroke="#5F7194" stroke-width="1.3" stroke-linejoin="round"/>'
+            ),
+            '<path d="M-37,26 Q-29,23 -23,26 M-29,34 Q-14,32 0,35 M37,26 Q31,23.5 25,26" stroke="#5F7194" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.55"/>',
+            f'<ellipse cx="-16" cy="36.5" rx="6.5" ry="3.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
+            f'<ellipse cx="18" cy="37" rx="6.5" ry="3.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
+            # Torso
+            f'<path d="M-10,-1 Q-22,1 -26,8 Q-23,21 -25,36 Q0,42 25,36 Q23,21 26,8 Q22,1 10,-1Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3"/>',
+            '<path d="M-7,-13 V-1 Q-7,7 0,7.5 Q7,7 7,-1 V-13Z" fill="#F9D3BA"/>',
+            '<path d="M-7,-8 Q0,-2 7,-8 V-11 H-7Z" fill="#E5A98A" opacity="0.45"/>',
+            '<path d="M-10,-1 Q-8.5,9 0,9.5 Q8.5,9 10,-1" stroke="#E4F1EA" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+            # Arms + hands resting on lap
+            f'<path d="M-19,4 Q-34,6 -37,25 Q-38,36 -19,40 L-11,39 Q-9,34 -12,32 Q-22,31 -23,25Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3" stroke-linejoin="round"/>',
+            f'<path d="M19,4 Q34,6 37,25 Q38,36 19,40 L11,39 Q9,34 12,32 Q22,31 23,25Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3" stroke-linejoin="round"/>',
+            (
+                f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"><path d="M13,34 Q5,33 0,36 Q-2,39.5 2,41.5 Q9,42.5 13.5,40.5Z"/>'
+                '<path d="M-13,34 Q-4,32 4,35 Q7,36.5 6,38.5 Q5.5,41 2,41.5 Q-7,43.5 -13.5,40.5Z"/>'
+                '<path d="M6,37 Q2,36.8 -1.5,36.5 M5,39.5 Q1.5,39.3 -1.5,39" fill="none" stroke-width="0.9" stroke-linecap="round"/></g>'
+            ),
+            # Head, side-part hair, face
+            (
+                f'<path d="M-24.5,-62 Q-24,-89 0,-89 Q24,-89 24.5,-62 Q24,-47 13,-36 Q6.5,-30 0,-30 Q-6.5,-30 -13,-36 Q-24,-47 -24.5,-62Z" '
+                f'fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.3"/>'
+            ),
+            lock(-1),
+            lock(1),
+            (
+                f'<path d="M-27.5,-55 Q-33,-96 1,-97.5 Q33,-96 27.5,-55 Q25.5,-69 18.5,-76 Q11.5,-81 7,-88 Q0,-74 -14.5,-70 Q-24,-67 -27.5,-55Z" '
+                f'fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
+            ),
+            _hair_sheen(
+                "M7,-89.5 Q1,-78 -13.5,-73 M4.5,-92.5 Q-5,-82 -20.5,-74 M-1,-94 Q-15.5,-89 -25,-72 M10,-90.5 Q14.5,-83 22,-76 M12.5,-92.5 Q22,-86 26,-71",
+                H,
+                1.3,
+                0.45,
+            ),
+            _hair_sheen(
+                "M-20,-82 Q-13,-88 -5,-89.5 M15.5,-88.5 Q20,-85 22.5,-81",
+                "#C09A82",
+                2.4,
+                0.7,
+            ),
+            *_person_face(
+                -64, 10.2, eye_k=0.68, lid=H, mouth="#B4544C", brow="#7A5442"
+            ),
+        ]
+    )
+
+
+def _dad(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-27,-2 Q-25,-44 -20,-52 Q0,-56 20,-52 Q25,-44 27,-2 Z" fill="url(#fx-blue)" stroke="#5F7FB5" stroke-width="1.4"/>',
+            '<path d="M-8,-52 L0,-40 L8,-52Z" fill="url(#fx-white)" stroke="#5F7FB5" stroke-width="1"/>',
+            '<path d="M-18,-40 Q-30,-33 -30,-18 Q-30,-8 -22,-8" fill="none" stroke="#8FB0E0" stroke-width="8" stroke-linecap="round"/>',
+            '<path d="M18,-40 Q30,-33 30,-18 Q30,-8 22,-8" fill="none" stroke="#8FB0E0" stroke-width="8" stroke-linecap="round"/>',
+            _human_head(-70, 20.5),
+            '<path d="M-21,-74 Q-16,-96 0,-94 Q16,-96 21,-74 Q10,-82 0,-78 Q-10,-82 -21,-74Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.3"/>',
+            '<g fill="none" stroke="#3A3F55" stroke-width="1.6"><circle cx="-8" cy="-70" r="5.4" fill="#FFFFFF" fill-opacity="0.35"/><circle cx="8" cy="-70" r="5.4" fill="#FFFFFF" fill-opacity="0.35"/><path d="M-2.6,-70 H2.6"/></g>',
+            *_cute_face(-66, 8.5, "#B4544C", lid="#3A3F55"),
+        ]
+    )
+
+
+def _mom_dad(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-38,-48 L-8,-48 L-4,-2 L-42,-2 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
+            '<circle cx="-23" cy="-68" r="16.5" fill="url(#xg-face)" stroke="'
+            + SKIN_LINE
+            + '" stroke-width="1.3"/>',
+            '<path d="M-39,-72 Q-23,-91 -7,-72 Q-23,-82 -39,-72Z" fill="url(#xg-hairmum)" stroke="#5A3C30" stroke-width="1.2"/>',
+            '<circle cx="-28" cy="-68" r="2.6" fill="#3E2E28"/><circle cx="-18" cy="-68" r="2.6" fill="#3E2E28"/>',
+            '<circle cx="-28" cy="-68" r="0.9" fill="#FFFFFF"/><circle cx="-18" cy="-68" r="0.9" fill="#FFFFFF"/>',
+            '<circle cx="-31" cy="-62" r="3.4" fill="url(#xg-blush)"/><circle cx="-15" cy="-62" r="3.4" fill="url(#xg-blush)"/>',
+            '<path d="M-26,-62 Q-23,-58.5 -20,-62" fill="none" stroke="#B4544C" stroke-width="1.4" stroke-linecap="round"/>',
+            '<path d="M8,-52 L38,-52 L42,-2 L4,-2 Z" fill="url(#fx-blue)" stroke="#5F7FB5" stroke-width="1.4"/>',
+            '<circle cx="23" cy="-72" r="16.5" fill="url(#xg-face)" stroke="'
+            + SKIN_LINE
+            + '" stroke-width="1.3"/>',
+            '<path d="M7,-76 Q23,-95 39,-76 Q23,-84 7,-76Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            '<circle cx="18" cy="-72" r="2.6" fill="#3E2E28"/><circle cx="28" cy="-72" r="2.6" fill="#3E2E28"/>',
+            '<circle cx="18" cy="-72" r="0.9" fill="#FFFFFF"/><circle cx="28" cy="-72" r="0.9" fill="#FFFFFF"/>',
+            '<circle cx="15" cy="-66" r="3.4" fill="url(#xg-blush)"/><circle cx="31" cy="-66" r="3.4" fill="url(#xg-blush)"/>',
+            '<path d="M20,-66 Q23,-62.5 26,-66" fill="none" stroke="#B4544C" stroke-width="1.4" stroke-linecap="round"/>',
+            '<path d="M-4,-82 Q0,-90 4,-82 Q8,-90 12,-82 Q4,-72 4,-70 Q-4,-72 -4,-82 Z" fill="url(#fx-red)" stroke="#C0605A" stroke-width="1"/>',
+        ]
+    )
+
+
+def _snow_princess(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-24,-46 Q-44,-22 -40,-2 Q0,8 40,-2 Q44,-22 24,-46Z" fill="url(#fx-cloakBlue)" opacity="0.7" stroke="#7F9ED8" stroke-width="1.2"/>',
+            '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="url(#fx-hairGold)" stroke-width="9" stroke-linecap="round"/>',
+            '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="#C99A3C" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.7"/>',
+            '<path d="M-17,-48 Q0,-51 17,-48 L32,-2 Q0,5 -32,-2Z" fill="url(#fx-iceCloth)" stroke="#7FA9D8" stroke-width="1.4" stroke-linejoin="round"/>',
+            '<path d="M-11,-46 L11,-46 L17,-8 Q0,-4 -17,-8Z" fill="url(#fx-white)" opacity="0.75"/>',
+            '<path d="M-26,-10 Q0,-4 26,-10" fill="none" stroke="#B7D4EE" stroke-width="1.6" stroke-dasharray="3,3"/>',
+            '<path d="M-17,-41 Q-27,-34 -24,-24" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
+            '<path d="M17,-41 Q28,-42 32,-47" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
+            _human_head(-70, 21.0),
+            '<path d="M-21,-74 Q-8,-96 0,-93 Q10,-96 21,-74 Q8,-81 0,-76 Q-9,-81 -21,-74Z" fill="url(#fx-hairGold)" stroke="#C99A3C" stroke-width="1.2"/>',
+            _hair_sheen("M-12,-83 Q-5,-90 2,-90", "#FFF1BE", 2.6, 0.75),
+            '<polygon points="-11,-89 -13,-102 -4,-94 0,-105 4,-94 13,-102 11,-89" fill="url(#fx-gold)" stroke="#C99A3C" stroke-width="1.1" stroke-linejoin="round"/>',
+            '<circle cx="0" cy="-94" r="2.2" fill="url(#fx-ice)" stroke="#7FA9D8" stroke-width="0.7"/>',
+            *_cute_face(-68, 7.6, "#5A6B9A", lid="#5A6B9A"),
+            '<circle cx="36" cy="-50" r="12" fill="url(#fx-ice)" fill-opacity="0.75" stroke="#7FA9D8" stroke-width="1.3"/>',
+            '<path d="M36,-57 V-43 M29,-50 H43 M31,-55 L41,-45 M31,-45 L41,-55" stroke="#5E93C4" stroke-width="1.3" stroke-linecap="round"/>',
+        ]
+    )
+
+
+def _nezha(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-42,-48 Q-18,-86 0,-54 Q20,-24 44,-60" fill="none" stroke="url(#fx-red)" stroke-width="6" stroke-linecap="round" opacity="0.85"/>',
+            '<circle cx="-16" cy="-4" r="13" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.6"/>',
+            '<circle cx="16" cy="-4" r="13" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.6"/>',
+            '<circle cx="-16" cy="-4" r="4.4" fill="url(#fx-orange)"/><circle cx="16" cy="-4" r="4.4" fill="url(#fx-orange)"/>',
+            '<path d="M-19,-46 Q0,-49 19,-46 L25,-14 Q0,-10 -25,-14 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
+            '<polygon points="-13,-43 13,-43 0,-21" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1.1"/>',
+            '<path d="M-18,-38 Q-30,-44 -34,-50" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
+            '<path d="M18,-38 Q30,-44 34,-50" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
+            '<circle cx="36" cy="-54" r="8" fill="none" stroke="url(#fx-gold)" stroke-width="3"/>',
+            '<circle cx="-19" cy="-85" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            '<circle cx="19" cy="-85" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            '<path d="M-26,-84 L-12,-84 M12,-84 L26,-84" stroke="#E06A5E" stroke-width="3" stroke-linecap="round"/>',
+            _human_head(-68, 21.0),
+            '<path d="M-20,-74 Q-10,-92 0,-89 Q10,-92 20,-74 Q8,-80 0,-75 Q-8,-80 -20,-74Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            '<circle cx="0" cy="-75" r="2.4" fill="url(#fx-red)"/>',
+            *_cute_face(-66, 7.4, "#B4544C", lid="#3E2E28"),
+        ]
+    )
+
+
+def _wukong(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="0" cy="-3" rx="36" ry="11" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1.4"/>',
+            '<circle cx="-19" cy="-8" r="10" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1"/>',
+            '<circle cx="19" cy="-8" r="10" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1"/>',
+            '<rect x="-18" y="-48" width="36" height="34" rx="10" fill="url(#fx-goldCloth)" stroke="#C99B3C" stroke-width="1.4"/>',
+            '<rect x="-19" y="-26" width="38" height="13" rx="5" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
+            '<path d="M-10,-25 L-8,-14 M0,-25 L2,-14 M10,-25 L8,-14" stroke="#B5652E" stroke-width="1.8" stroke-linecap="round"/>',
+            '<path d="M-18,-38 Q-28,-32 -25,-22" fill="none" stroke="#FBE2A0" stroke-width="6.2" stroke-linecap="round"/>',
+            '<path d="M18,-38 Q26,-42 29,-48" fill="none" stroke="#FBE2A0" stroke-width="6.2" stroke-linecap="round"/>',
+            '<circle cx="-22" cy="-68" r="7" fill="url(#fx-gold)" stroke="#C98A3C" stroke-width="1.1"/>',
+            '<circle cx="22" cy="-68" r="7" fill="url(#fx-gold)" stroke="#C98A3C" stroke-width="1.1"/>',
+            '<circle cx="0" cy="-68" r="21" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.4"/>',
+            '<path d="M-16,-68 Q-12,-80 0,-74 Q12,-80 16,-68 Q18,-50 0,-49 Q-18,-50 -16,-68Z" fill="url(#fx-cream)" stroke="#E3C29C" stroke-width="1"/>',
+            '<path d="M-19,-81 Q0,-89 19,-81" fill="none" stroke="url(#fx-gold)" stroke-width="4.5" stroke-linecap="round"/>',
+            '<circle cx="0" cy="-85" r="3" fill="url(#fx-red)"/>',
+            *_cute_face(-66, 7.2, "#8A5A32", lid="#6A4222"),
+            '<line x1="25" y1="-88" x2="38" y2="-10" stroke="url(#fx-red)" stroke-width="5" stroke-linecap="round"/>',
+            '<line x1="25" y1="-88" x2="27" y2="-74" stroke="url(#fx-gold)" stroke-width="5.4" stroke-linecap="round"/>',
+            '<line x1="36" y1="-22" x2="38" y2="-10" stroke="url(#fx-gold)" stroke-width="5.4" stroke-linecap="round"/>',
+        ]
+    )
+
+
+def _nuwa(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-40,-44 Q0,-82 40,-44" fill="none" stroke="url(#fx-teal)" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>',
+            '<path d="M-22,-46 Q0,-49 22,-46 L32,-2 Q0,4 -32,-2 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
+            '<path d="M-12,-46 L12,-46 L16,-2 L-16,-2 Z" fill="url(#fx-white)" opacity="0.6"/>',
+            '<circle cx="0" cy="-91" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            '<circle cx="0" cy="-88" r="3.5" fill="url(#fx-gold)"/>',
+            _human_head(-68, 21.0),
+            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            *_cute_face(-66, 7.2, "#B4544C", lid="#3E2E28"),
+            '<circle cx="32" cy="-58" r="6" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
+            '<circle cx="43" cy="-46" r="6" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1"/>',
+            '<circle cx="33" cy="-34" r="6" fill="url(#fx-green)" stroke="#6E9E6A" stroke-width="1"/>',
+            '<circle cx="44" cy="-23" r="5.5" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
+            '<circle cx="34" cy="-13" r="5.5" fill="url(#fx-purple)" stroke="#8D7BC0" stroke-width="1"/>',
+        ]
+    )
+
+
+def _mulan(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-30,-46 Q-40,-18 -26,-2 L26,-2 Q40,-18 30,-46 Z" fill="url(#fx-cloakRed)" stroke="#B8554E" stroke-width="1.4"/>',
+            '<rect x="-15" y="-46" width="30" height="42" rx="7" fill="url(#fx-armor)" stroke="#B58B5A" stroke-width="1.3"/>',
+            '<line x1="-15" y1="-26" x2="15" y2="-26" stroke="#C0605A" stroke-width="4"/>',
+            '<path d="M8,-88 Q28,-96 32,-68" fill="none" stroke="url(#fx-hairBlack)" stroke-width="7.5" stroke-linecap="round"/>',
+            _human_head(-68, 21.0),
+            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            *_cute_face(-66, 7.4, "#B4544C", lid="#3E2E28"),
+        ]
+    )
+
+
+def _change(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-40,-56 Q0,-22 40,-56" fill="none" stroke="url(#fx-purple)" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>',
+            '<path d="M-20,-46 Q0,-49 20,-46 L33,-2 Q0,4 -33,-2 Z" fill="url(#fx-lavenderCloth)" stroke="#9A86CC" stroke-width="1.4"/>',
+            '<path d="M-11,-46 L11,-46 L15,-2 L-15,-2 Z" fill="url(#fx-white)" opacity="0.6"/>',
+            '<circle cx="0" cy="-91" r="9" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            _human_head(-68, 21.0),
+            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            *_cute_face(-66, 7.2, "#6A5A9A", lid="#3E2E28"),
+            # Jade Rabbit beside
+            '<ellipse cx="36" cy="-13" rx="13" ry="11" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1.1"/>',
+            '<ellipse cx="32" cy="-30" rx="3.8" ry="10" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
+            '<ellipse cx="40" cy="-30" rx="3.8" ry="10" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
+            '<ellipse cx="32" cy="-30" rx="1.6" ry="6" fill="#FBCFE8"/><ellipse cx="40" cy="-30" rx="1.6" ry="6" fill="#FBCFE8"/>',
+            '<circle cx="33" cy="-14" r="1.5" fill="#5A3C30"/><circle cx="39" cy="-14" r="1.5" fill="#5A3C30"/>',
+        ]
+    )
+
+
+def _rabbit_detective(out: list[str]) -> None:
+    D = "#C9A98D"
+    out.extend(
+        [
+            '<rect x="-12" y="-7" width="8" height="9" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
+            '<rect x="4" y="-7" width="8" height="9" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
+            '<rect x="-19" y="-45" width="38" height="40" rx="13" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.4"/>',
+            '<path d="M-19,-24 H19 M-19,-21 H19" stroke="#5E7FB5" stroke-width="2.4"/>',
+            '<circle cx="0" cy="-19" r="3.5" fill="url(#fx-gold)"/>',
+            f'<ellipse cx="-10" cy="-95" rx="6.5" ry="18" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.3" transform="rotate(-6 -10 -95)"/>',
+            f'<ellipse cx="10" cy="-95" rx="6.5" ry="18" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.3" transform="rotate(6 10 -95)"/>',
+            '<ellipse cx="-10" cy="-95" rx="3" ry="12" fill="#F3B8B0" transform="rotate(-6 -10 -95)"/>',
+            '<ellipse cx="10" cy="-95" rx="3" ry="12" fill="#F3B8B0" transform="rotate(6 10 -95)"/>',
+            f'<circle cx="0" cy="-64" r="21" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.4"/>',
+            '<ellipse cx="-9" cy="-56" rx="8" ry="6" fill="url(#xg-cream)"/><ellipse cx="9" cy="-56" rx="8" ry="6" fill="url(#xg-cream)"/>',
+            *_cute_face(-64, 7.4, "#B4544C", lid="#7A5A3E"),
+            '<path d="M-4,-58 Q0,-61 4,-58 Q2,-53.5 0,-53.5 Q-2,-53.5 -4,-58Z" fill="#EC8F88"/>',
+            '<path d="M0,-53.5 v2.5 M-6,-49.5 q3,3.6 6,0 q3,3.6 6,0" stroke="#8A6A50" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+            '<line x1="22" y1="-26" x2="14" y2="-18" stroke="#9A7048" stroke-width="3.6" stroke-linecap="round"/>',
+            '<circle cx="31" cy="-35" r="10.5" fill="#FFF7E0" fill-opacity="0.7" stroke="#C99B3C" stroke-width="2"/>',
+            '<path d="M27,-39 Q31,-42 35,-38" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>',
+        ]
+    )
+
+
+def _little_dragon(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-24,-34 Q-46,-54 -38,-22 Q-28,-18 -20,-24 Z" fill="url(#fx-green)" stroke="#5E9160" stroke-width="1.2"/>',
+            '<path d="M24,-34 Q46,-54 38,-22 Q28,-18 20,-24 Z" fill="url(#fx-green)" stroke="#5E9160" stroke-width="1.2"/>',
+            '<ellipse cx="0" cy="-28" rx="27" ry="26" fill="url(#fx-dragon)" stroke="#5E9160" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-23" rx="16" ry="16" fill="url(#fx-cream)"/>',
+            '<path d="M-10,-28 L10,-28 M-11,-21 L11,-21 M-9,-14 L9,-14" stroke="#D9A85A" stroke-width="1.2" opacity="0.55"/>',
+            '<polygon points="-14,-82 -8,-95 -3,-80" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
+            '<polygon points="14,-82 8,-95 3,-80" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
+            '<circle cx="0" cy="-64" r="21" fill="url(#fx-dragon)" stroke="#5E9160" stroke-width="1.4"/>',
+            *_cute_face(-64, 7.6, "#4E7A42", lid="#4E7A42"),
+            '<circle cx="31" cy="-66" r="7.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1" opacity="0.9"/>',
+            '<circle cx="45" cy="-77" r="9.5" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1" opacity="0.9"/>',
+        ]
+    )
+
+
+def _mermaid(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-16,-44 L16,-44 L14,-14 Q28,-2 38,-14 Q26,6 0,0 Q-20,0 -16,-44 Z" fill="url(#fx-tailTeal)" stroke="#4E9A90" stroke-width="1.4"/>',
+            '<path d="M-9,-38 Q0,-32 9,-38 M-8,-26 Q0,-20 8,-26" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.5"/>',
+            '<path d="M-24,-70 Q-30,-38 -20,-24 M24,-70 Q30,-38 20,-24" fill="none" stroke="url(#fx-tailOrange)" stroke-width="7.5" stroke-linecap="round"/>',
+            _human_head(-66, 21.0),
+            '<path d="M-21,-70 Q-8,-90 0,-87 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70Z" fill="url(#fx-tailOrange)" stroke="#C97A3A" stroke-width="1.1"/>',
+            '<circle cx="15" cy="-80" r="5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
+            *_cute_face(-64, 7.2, "#B4544C"),
+            '<rect x="22" y="-44" width="22" height="18" rx="4" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.2"/>',
+        ]
+    )
+
+
+def _maliang(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-19,-46 Q0,-49 19,-46 L23,-2 L-23,-2 Z" fill="url(#fx-lavenderCloth)" stroke="#8D7BC0" stroke-width="1.4"/>',
+            '<line x1="-19" y1="-22" x2="19" y2="-22" stroke="#8D7BC0" stroke-width="4"/>',
+            '<circle cx="0" cy="-91" r="8" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            _human_head(-68, 20.5),
+            '<path d="M-20,-72 Q-10,-90 0,-87 Q10,-90 20,-72 Q8,-78 0,-73 Q-8,-78 -20,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
+            *_cute_face(-66, 7.2, "#6A5A9A", lid="#3E2E28"),
+            '<line x1="20" y1="-26" x2="47" y2="-78" stroke="url(#fx-bark)" stroke-width="4.8" stroke-linecap="round"/>',
+            '<polygon points="44,-75 56,-91 53,-71" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
+        ]
+    )
+
+
+def _nine_deer(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="0" cy="-26" rx="28" ry="18" fill="url(#fx-deer)" stroke="#C29A5E" stroke-width="1.4"/>',
+            '<circle cx="-11" cy="-26" r="5.5" fill="url(#fx-red)"/><circle cx="3" cy="-22" r="5.5" fill="url(#fx-blue)"/><circle cx="15" cy="-30" r="5" fill="url(#fx-green)"/>',
+            '<line x1="-14" y1="-10" x2="-14" y2="2" stroke="url(#fx-bark)" stroke-width="3.4" stroke-linecap="round"/>',
+            '<line x1="14" y1="-10" x2="14" y2="2" stroke="url(#fx-bark)" stroke-width="3.4" stroke-linecap="round"/>',
+            '<path d="M-8,-76 L-19,-97 M-15,-89 L-6,-95 M8,-76 L19,-97 M15,-89 L6,-95" stroke="url(#fx-gold)" stroke-width="2.6" stroke-linecap="round"/>',
+            '<circle cx="0" cy="-60" r="19" fill="url(#fx-deer)" stroke="#C29A5E" stroke-width="1.4"/>',
+            *_cute_face(-60, 6.6, "#8A5A32", lid="#7A5230"),
+        ]
+    )
+
+
+def _zodiac_mouse(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="0" cy="-24" rx="23" ry="22" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-22" rx="13" ry="13" fill="url(#fx-cream)"/>',
+            '<circle cx="-18" cy="-71" r="11" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.3"/>',
+            '<circle cx="18" cy="-71" r="11" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.3"/>',
+            '<circle cx="-18" cy="-71" r="5.5" fill="url(#fx-rose)"/><circle cx="18" cy="-71" r="5.5" fill="url(#fx-rose)"/>',
+            '<circle cx="0" cy="-56" r="19" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.4"/>',
+            *_cute_face(-56, 6.6, "#B4544C", lid="#7A6A5A"),
+            '<circle cx="0" cy="-51" r="2.6" fill="#E3736D"/>',
+            '<polygon points="-10,-40 0,-36 -10,-32 10,-40 0,-36 10,-32" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
+        ]
+    )
+
+
+def _pangu_giant(out: list[str]) -> None:
+    out.extend(
+        [
+            '<rect x="-25" y="-52" width="50" height="48" rx="16" fill="url(#fx-green)" stroke="#6E9E6A" stroke-width="1.4"/>',
+            '<path d="M-25,-34 Q0,-20 25,-34" fill="none" stroke="url(#fx-gold)" stroke-width="5" stroke-linecap="round"/>',
+            '<path d="M-18,-94 Q0,-108 18,-94" fill="none" stroke="url(#fx-blue)" stroke-width="4.5" stroke-linecap="round"/>',
+            _human_head(-74, 22.0),
+            '<path d="M-21,-79 Q-10,-96 0,-93 Q10,-96 21,-79 Q8,-84 0,-80 Q-8,-84 -21,-79Z" fill="url(#fx-hairSilver)" stroke="#9AAEC6" stroke-width="1.2"/>',
+            *_cute_face(-72, 7.4, "#B4544C", lid="#7A6A5A"),
+        ]
+    )
+
+
+def _jingwei_bird(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-26,-34 Q-48,-52 -38,-22 Q-28,-20 -24,-28 Z" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.2"/>',
+            '<path d="M26,-34 Q48,-52 38,-22 Q28,-20 24,-28 Z" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.2"/>',
+            '<ellipse cx="0" cy="-32" rx="26" ry="20" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-30" rx="15" ry="12" fill="url(#fx-cream)"/>',
+            '<circle cx="0" cy="-60" r="19" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.3"/>',
+            '<polygon points="0,-55 15,-50 0,-46" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
+            '<circle cx="20" cy="-49" r="5.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
+            *_cute_face(-61, 6.6, "#8A5A32", lid="#7A5230"),
+        ]
+    )
+
+
+def _little_fox(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M16,-14 Q46,-28 42,-8 Q36,4 16,-8 Z" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.3"/>',
+            '<circle cx="38" cy="-14" r="5.5" fill="url(#fx-cream)"/>',
+            '<ellipse cx="0" cy="-26" rx="24" ry="24" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-22" rx="13" ry="15" fill="url(#fx-cream)"/>',
+            '<polygon points="-16,-74 -21,-96 -3,-78" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.2"/>',
+            '<polygon points="16,-74 21,-96 3,-78" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.2"/>',
+            '<polygon points="-14,-78 -17,-90 -7,-79" fill="url(#fx-rose)" opacity="0.8"/>',
+            '<polygon points="14,-78 17,-90 7,-79" fill="url(#fx-rose)" opacity="0.8"/>',
+            '<circle cx="0" cy="-60" r="20" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-53" rx="12" ry="7.5" fill="url(#fx-cream)"/>',
+            *_cute_face(-61, 7.0, "#8A5A32", lid="#7A5230"),
+            '<ellipse cx="0" cy="-56" rx="2.8" ry="2.2" fill="#4E3626"/>',
+        ]
+    )
+
+
+def _snowman(out: list[str]) -> None:
+    out.extend(
+        [
+            '<circle cx="0" cy="-22" r="25" fill="url(#fx-white)" stroke="#A9C6E8" stroke-width="1.4"/>',
+            '<circle cx="0" cy="-59" r="19" fill="url(#fx-white)" stroke="#A9C6E8" stroke-width="1.4"/>',
+            '<rect x="-17" y="-44" width="34" height="8" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
+            '<rect x="7" y="-40" width="7" height="16" rx="3" fill="url(#fx-ice)" stroke="#5E8AC4" stroke-width="0.9"/>',
+            '<polygon points="0,-59 15,-55 0,-52" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="0.9"/>',
+            *_cute_face(-61, 6.8, "#8A5A32", lid="#5E8AC4"),
+            '<circle cx="0" cy="-26" r="2.8" fill="url(#fx-dark)"/><circle cx="0" cy="-14" r="2.8" fill="url(#fx-dark)"/>',
+        ]
+    )
+
+
+def _ocean_girl(out: list[str]) -> None:
+    out.extend(
+        [
+            '<path d="M-24,-66 Q-32,-38 -22,-22 M24,-66 Q32,-38 22,-22" fill="none" stroke="url(#fx-hairBlack)" stroke-width="8" stroke-linecap="round"/>',
+            '<path d="M-24,-2 L-18,-48 L18,-48 L24,-2 Z" fill="url(#fx-sand)" stroke="#C9A468" stroke-width="1.4"/>',
+            '<rect x="-19" y="-22" width="38" height="8" rx="3" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="0.9"/>',
+            '<circle cx="0" cy="-66" r="20.5" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.3"/>',
+            '<path d="M-21,-70 Q-10,-90 0,-88 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.1"/>',
+            '<circle cx="17" cy="-79" r="7.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
+            '<circle cx="17" cy="-79" r="2.5" fill="url(#fx-gold)"/>',
+            *_cute_face(-64, 6.8, "#B4544C", lid="#3E2E28"),
+        ]
+    )
+
+
+def _lion_cub(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="url(#fx-lion)" stroke="#C99B4C" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-22" rx="14" ry="15" fill="url(#fx-cream)"/>',
+            '<circle cx="0" cy="-62" r="27" fill="url(#fx-orange)" stroke="#C97A3A" stroke-width="1.3" stroke-dasharray="6,3"/>',
+            '<circle cx="-15" cy="-79" r="7" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.1"/>',
+            '<circle cx="15" cy="-79" r="7" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.1"/>',
+            '<circle cx="0" cy="-62" r="20" fill="url(#fx-lion)" stroke="#C99B4C" stroke-width="1.4"/>',
+            *_cute_face(-62, 7.0, "#8A5A32", lid="#7A5230"),
+            '<polygon points="-4,-57 4,-57 0,-53" fill="#8A5A32"/>',
+        ]
+    )
+
+
+def _red_panda(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="29" cy="-16" rx="19" ry="10" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.2"/>',
+            (
+                '<line x1="22" y1="-25" x2="22" y2="-7" stroke="#B5652E" stroke-width="3" stroke-linecap="round"/>'
+                '<line x1="34" y1="-25" x2="34" y2="-7" stroke="#B5652E" stroke-width="3" stroke-linecap="round"/>'
+            ),
+            '<ellipse cx="0" cy="-26" rx="26" ry="25" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.4"/>',
+            '<circle cx="-15" cy="-79" r="7.5" fill="url(#fx-cream)" stroke="#B5652E" stroke-width="1.1"/>',
+            '<circle cx="15" cy="-79" r="7.5" fill="url(#fx-cream)" stroke="#B5652E" stroke-width="1.1"/>',
+            '<circle cx="0" cy="-62" r="20.5" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-56" rx="12" ry="7.5" fill="url(#fx-cream)"/>',
+            *_cute_face(-63, 7.2, "#8A5A32", lid="#7A5230"),
+            '<ellipse cx="0" cy="-59" rx="2.8" ry="2.2" fill="#4E3626"/>',
+        ]
+    )
+
+
+def _flying_elephant(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="-27" cy="-58" rx="18" ry="22" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.3"/>',
+            '<ellipse cx="27" cy="-58" rx="18" ry="22" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.3"/>',
+            '<ellipse cx="-26" cy="-57" rx="11" ry="14" fill="url(#fx-rose)" opacity="0.6"/>',
+            '<ellipse cx="26" cy="-57" rx="11" ry="14" fill="url(#fx-rose)" opacity="0.6"/>',
+            '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.4"/>',
+            '<circle cx="0" cy="-60" r="20" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.4"/>',
+            '<polygon points="-11,-78 11,-78 0,-96" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
+            '<path d="M0,-54 Q13,-46 7,-35" fill="none" stroke="#9FB4C8" stroke-width="6" stroke-linecap="round"/>',
+            *_cute_face(-62, 7.4, "#4E5E70", lid="#4E5E70"),
+        ]
+    )
+
+
+def _teacup(out: list[str]) -> None:
+    out.extend(
+        [
+            '<ellipse cx="0" cy="-4" rx="29" ry="7.5" fill="url(#fx-cream)" stroke="#C99B4C" stroke-width="1.3"/>',
+            '<path d="M-23,-54 L23,-54 L17,-8 L-17,-8 Z" fill="url(#fx-white)" stroke="#C99B4C" stroke-width="1.4"/>',
+            '<path d="M21,-44 Q35,-44 35,-30 Q35,-18 19,-18" fill="none" stroke="#C99B4C" stroke-width="3.4" stroke-linecap="round"/>',
+            '<line x1="-21" y1="-46" x2="21" y2="-46" stroke="url(#fx-rose)" stroke-width="3.5"/>',
+            '<path d="M-18,-34 Q-8,-28 2,-34 Q12,-40 18,-34" fill="none" stroke="#D9A7B6" stroke-width="1.4" opacity="0.7"/>',
+            *_cute_face(-31, 7.4, "#B4544C"),
+        ]
+    )
+
+
+def _bear(out: list[str]) -> None:
+    """Finalized bear look (bearFine), same palette and eye language."""
+    D = "#AD7E4E"
+    out.extend(
+        [
+            _furry(0, -30, 26, 26, "xg-bearfur", D, "#FFEBC8", "bearBody", 16),
+            '<ellipse cx="0" cy="-20" rx="16" ry="18" fill="url(#xg-bearbelly)"/>',
+            '<circle cx="-17" cy="-82" r="8" fill="url(#xg-bearfur)" stroke="'
+            + D
+            + '" stroke-width="1.3"/>',
+            '<circle cx="17" cy="-82" r="8" fill="url(#xg-bearfur)" stroke="'
+            + D
+            + '" stroke-width="1.3"/>',
+            '<circle cx="-17" cy="-82" r="4.2" fill="url(#xg-bearbelly)"/><circle cx="17" cy="-82" r="4.2" fill="url(#xg-bearbelly)"/>',
+            _furry(0, -64, 21, 20, "xg-bearfur", D, "#FFEBC8", "bearHead", 16),
+            '<ellipse cx="0" cy="-57" rx="11" ry="8.5" fill="url(#xg-bearbelly)"/>',
+            *_cute_face(-65, 7.2, "#8A5A32", lid="#7A5230", nose=False),
+            '<path d="M-3.6,-59 Q0,-62 3.6,-59 Q3,-54 0,-52.5 Q-3,-54 -3.6,-59Z" fill="#6B4630"/>',
+            '<path d="M0,-52.5 v2.4 M-5.5,-48 q2.75,3.4 5.5,0 q2.75,3.4 5.5,0" stroke="#7A5230" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+            '<rect x="-19" y="-46" width="38" height="9" rx="4.5" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
+            '<rect x="8" y="-41" width="7" height="14" rx="3" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="0.9"/>',
+        ]
+    )
+
+
+def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[str]:
+    """Draw a Q-version watercolor-storybook character centered at cx, standing at cy."""
+    out: list[str] = [
+        f'<g transform="translate({_f1(cx)},{_f1(cy)})">',
+        _ground_shadow(),
+    ]
+    if kind == "xiangxiang":
+        _xiangxiang(out)
+    elif kind == "mom":
+        _mum(out)
+    elif kind == "dad":
+        _dad(out)
+    elif kind == "mom_dad":
+        _mom_dad(out)
+    elif kind == "snow_princess":
+        _snow_princess(out)
+    elif kind == "nezha":
+        _nezha(out)
+    elif kind == "wukong":
+        _wukong(out)
+    elif kind == "nuwa":
+        _nuwa(out)
+    elif kind == "mulan":
+        _mulan(out)
+    elif kind == "change":
+        _change(out)
+    elif kind == "rabbit_detective":
+        _rabbit_detective(out)
+    elif kind == "little_dragon":
+        _little_dragon(out)
+    elif kind == "mermaid":
+        _mermaid(out)
+    elif kind == "maliang":
+        _maliang(out)
+    elif kind == "nine_deer":
+        _nine_deer(out)
+    elif kind == "zodiac_mouse":
+        _zodiac_mouse(out)
+    elif kind == "pangu_giant":
+        _pangu_giant(out)
+    elif kind == "jingwei_bird":
+        _jingwei_bird(out)
+    elif kind == "little_fox":
+        _little_fox(out)
+    elif kind == "snowman":
+        _snowman(out)
+    elif kind == "ocean_girl":
+        _ocean_girl(out)
+    elif kind == "lion_cub":
+        _lion_cub(out)
+    elif kind == "red_panda":
+        _red_panda(out)
+    elif kind == "flying_elephant":
+        _flying_elephant(out)
+    elif kind == "teacup":
+        _teacup(out)
+    else:  # bear_pudding / pudding_bear / zodiac_trio / rabbit
+        _bear(out)
+
     if label:
-        lw = max(60, _text_w(label, 12.5) + 22)
-        out.append(
-            f'<rect x="{_f1(-lw / 2 + 1.5)}" y="13.5" width="{_f1(lw)}" height="23" rx="11.5" '
-            'fill="#CBD5E1" opacity="0.45"/>'
-            f'<rect x="{_f1(-lw / 2)}" y="12" width="{_f1(lw)}" height="23" rx="11.5" '
-            f'fill="#FFFFFF" stroke="{PAPER_BORDER}" stroke-width="1.4"/>'
-        )
-        out.append(
-            f'<text x="0" y="28" text-anchor="middle" font-family="{FONT_HAND}" '
-            f'font-size="12.5" font-weight="700" fill="{INK}">{escape(label)}</text>'
-        )
+        out.extend(_label_pill(label))
     out.append("</g>")
     return out
 
 
 # ---------------- Renderers ---------------- #
+
+TONE_GRAD = {
+    "coral": "url(#fx-toneCoral)",
+    "blue": "url(#fx-toneBlue)",
+    "amber": "url(#fx-toneAmber)",
+    "green": "url(#fx-toneGreen)",
+    "purple": "url(#fx-tonePurple)",
+    "teal": "url(#fx-toneTeal)",
+    "rose": "url(#fx-toneRose)",
+    "slate": "url(#fx-toneSlate)",
+}
+
+
+def _tone_fill(name: str | None, default: str) -> str:
+    key = name if name in TONES else default
+    return TONE_GRAD[key]
+
+
+def _prop_hearts(px: float, py: float) -> list[str]:
+    out = []
+    for dx, dy, sc in [(-64, 4, 1.0), (0, -10, 1.2), (64, 4, 0.95)]:
+        out.append(
+            f'<g transform="translate({_f1(px + dx)},{_f1(py + dy)}) scale({_f1(sc)})">'
+            '<path d="M0,4 C-10,-6 -12,-14 -5,-14 C-1,-14 0,-9 0,-9 C0,-9 1,-14 5,-14 C12,-14 10,-6 0,4 Z" '
+            'fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.2" stroke-linejoin="round" opacity="0.92"/>'
+            '<path d="M-6,-10 Q-4,-12 -2,-11" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>'
+            "</g>"
+        )
+    return out
+
+
+def _prop_sparkles(px: float, py: float) -> list[str]:
+    return [
+        f'<circle cx="{_f1(px)}" cy="{_f1(py - 4)}" r="30" fill="url(#fx-glow)" opacity="0.6"/>',
+        _sparkle(px - 76, py, 9.5, "url(#fx-gold)", "#D9A22B"),
+        _sparkle(px, py - 12, 12.5, "url(#fx-gold)", "#D9A22B"),
+        _sparkle(px + 76, py, 9.5, "url(#fx-gold)", "#D9A22B"),
+        (
+            f'<circle cx="{_f1(px - 44)}" cy="{_f1(py - 14)}" r="2.2" fill="#FFFFFF" opacity="0.9"/>'
+            f'<circle cx="{_f1(px + 46)}" cy="{_f1(py - 8)}" r="1.8" fill="#FFFFFF" opacity="0.9"/>'
+        ),
+    ]
+
+
+def _prop_bubbles(px: float, py: float) -> list[str]:
+    out = []
+    for dx, dy, r, g in [
+        (-72, 4, 10, "fx-blue"),
+        (-8, -12, 13, "fx-rose"),
+        (64, -2, 9, "fx-green"),
+    ]:
+        out.append(
+            f'<circle cx="{_f1(px + dx)}" cy="{_f1(py + dy)}" r="{r}" fill="url(#{g})" fill-opacity="0.72" '
+            'stroke="#8FB0D8" stroke-width="1.2"/>'
+            f'<circle cx="{_f1(px + dx - r * 0.34)}" cy="{_f1(py + dy - r * 0.36)}" r="{_f1(r * 0.28)}" fill="#FFFFFF" opacity="0.85"/>'
+        )
+    return out
+
+
+def _prop_flowers(px: float, py: float) -> list[str]:
+    petals = ["url(#fx-rose)", "url(#fx-gold)", "url(#fx-purple)"]
+    return [
+        _flower(px + dx, py + dy, 1.6, petals[i])
+        for i, (dx, dy) in enumerate([(-78, 6), (0, -6), (78, 6)])
+    ]
+
+
+def _prop_lotus_lamps(px: float, py: float) -> list[str]:
+    out = []
+    for dx, dy in [(-78, 8), (0, -4), (78, 8)]:
+        out.append(
+            f'<g transform="translate({_f1(px + dx)},{_f1(py + dy)})">'
+            '<circle cx="0" cy="-4" r="20" fill="url(#fx-glow)" opacity="0.85"/>'
+            '<ellipse cx="0" cy="4" rx="16" ry="6" fill="url(#fx-green)" stroke="#5E8C52" stroke-width="1.1"/>'
+            '<path d="M-10,2 Q0,-14 10,2 Z" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.1"/>'
+            '<circle cx="0" cy="-4" r="3.5" fill="url(#fx-gold)" stroke="#D9A22B" stroke-width="0.6"/></g>'
+        )
+    return out
 
 
 def render_story_scene(spec: dict, seed: str) -> str:
@@ -1438,35 +2490,32 @@ def render_story_scene(spec: dict, seed: str) -> str:
         # Warm storybook spotlight medallion on the left + stacked handwritten dialogue cards on the right
         out.append(
             f'<rect x="{_f1(sx)}" y="{_f1(sy)}" width="{_f1(sw)}" height="{_f1(sh)}" rx="16" '
-            f'fill="#FFFDF8" stroke="{PAPER_BORDER}" stroke-width="1.6"/>'
+            f'fill="url(#fx-cardWarm)" stroke="{PAPER_BORDER}" stroke-width="1.6"/>'
         )
-        out.append(_tape(sx + 84, sy + 2, -4.0, "#FEF3C7"))
-        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "#FCE7F3"))
+        out.append(_tape(sx + 84, sy + 2, -4.0))
+        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "url(#fx-cardPink)"))
 
         # Soft circular storybook vignette on left
         mcx, mcy, mr = sx + 240.0, sy + 192.0, 162.0
         wash = {
-            "starlight_bed": "#FEF3C7",
-            "lantern_festival": "#E0E7FF",
-            "moon_palace": "#EDE9FE",
-            "ocean_palace": "#E0F2FE",
-            "bamboo_garden": "#DCFCE7",
-            "ancient_sky": "#FFF7ED",
-        }.get(backdrop, "#FCE7F3")
+            "starlight_bed": "url(#fx-skyDawn)",
+            "lantern_festival": "url(#fx-skyLavender)",
+            "moon_palace": "url(#fx-skyTwilight)",
+            "ocean_palace": "url(#fx-skyOcean)",
+            "bamboo_garden": "url(#fx-skyMint)",
+            "ancient_sky": "url(#fx-skyDawn)",
+        }.get(backdrop, "url(#fx-skyRose)")
         out.append(
             f'<circle cx="{_f1(mcx)}" cy="{_f1(mcy)}" r="{_f1(mr + 10)}" fill="{wash}" opacity="0.45"/>'
-            f'<circle cx="{_f1(mcx)}" cy="{_f1(mcy)}" r="{_f1(mr)}" fill="#FFFDF9" '
+            f'<circle cx="{_f1(mcx)}" cy="{_f1(mcy)}" r="{_f1(mr)}" fill="url(#fx-white)" '
             f'stroke="#D4B475" stroke-width="2.2" stroke-dasharray="7,4"/>'
             f'<path d="M{_f1(mcx - 134)},{_f1(mcy + 66)} Q{_f1(mcx)},{_f1(mcy + 40)} '
             f'{_f1(mcx + 134)},{_f1(mcy + 66)} A{_f1(mr)},{_f1(mr)} 0 0,1 {_f1(mcx - 134)},{_f1(mcy + 66)} Z" '
             f'fill="{wash}" opacity="0.72"/>'
         )
-        # Cute corner stars around the medallion
-        for dx, dy, sr in [(-148, -112, 8.5), (144, -104, 7.5), (0, -142, 9.5)]:
-            out.append(
-                f'<polygon points="{_star_points(mcx + dx, mcy + dy, sr, sr * 0.44)}" '
-                f'fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>'
-            )
+        # Cute corner sparkles around the medallion
+        for dx, dy, sr in [(-148, -112, 9.0), (144, -104, 8.0), (0, -142, 10.0)]:
+            out.append(_sparkle(mcx + dx, mcy + dy, sr))
         # Draw 2 close-up characters standing warm & close inside the medallion
         pair = characters[:2] if len(characters) >= 2 else characters
         if len(pair) == 1:
@@ -1501,7 +2550,8 @@ def render_story_scene(spec: dict, seed: str) -> str:
         rw_col = sw - 480.0
         cur_card_y = sy + 36.0
         for i, bub in enumerate(bubbles[:2]):
-            tone = _tone(bub.get("tone"), "coral" if i == 0 else "purple")
+            default_tone = "coral" if i == 0 else "purple"
+            tone = _tone(bub.get("tone"), default_tone)
             speaker = bub.get("speaker", "")
             lines = _wrap(bub.get("text", ""), rw_col - 34, 14.5, max_lines=3)
             bh = max(92.0, 34.0 + len(lines) * 23.0 + (22.0 if speaker else 0.0))
@@ -1511,7 +2561,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
                     cur_card_y,
                     rw_col,
                     bh,
-                    fill=tone["fill"],
+                    fill=_tone_fill(bub.get("tone"), default_tone),
                     stroke=tone["stroke"],
                     rng=_rng(seed, f"closeup_bub_{i}"),
                     rx=16,
@@ -1540,8 +2590,8 @@ def render_story_scene(spec: dict, seed: str) -> str:
         pw = (sw - gap) * 0.5
         p1x, p2x = sx, sx + pw + gap
         panel_tags = ["① 魔法转折", "② 暖心晚安"]
-        panel_bgs = ["#EFF6FF", "#FFF7ED"]
-        panel_grounds = ["#DCFCE7", "#FCE7F3"]
+        panel_bgs = ["url(#fx-cardBlue)", "url(#fx-cardWarm)"]
+        panel_grounds = ["url(#fx-hill1)", "url(#fx-roseCloth)"]
         panel_strokes = ["#2563EB", "#BE185D"]
 
         for p_idx, px in enumerate((p1x, p2x)):
@@ -1570,7 +2620,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
             # Mini panel header pill
             out.append(
                 f'<rect x="{_f1(px + 14)}" y="{_f1(sy + 12)}" width="96" height="24" rx="12" '
-                f'fill="#FFFFFF" stroke="{panel_strokes[p_idx]}" stroke-width="1.3"/>'
+                f'fill="url(#fx-white)" stroke="{panel_strokes[p_idx]}" stroke-width="1.3"/>'
                 f'<text x="{_f1(px + 62)}" y="{_f1(sy + 28.5)}" text-anchor="middle" '
                 f'font-family="{FONT_HAND}" font-size="12" font-weight="700" fill="{panel_strokes[p_idx]}">'
                 f"{panel_tags[p_idx]}</text>"
@@ -1578,7 +2628,8 @@ def render_story_scene(spec: dict, seed: str) -> str:
             # Speech bubble inside each panel
             if p_idx < len(bubbles):
                 bub = bubbles[p_idx]
-                tone = _tone(bub.get("tone"), "blue" if p_idx == 0 else "coral")
+                default_tone = "blue" if p_idx == 0 else "coral"
+                tone = _tone(bub.get("tone"), default_tone)
                 bw_in = pw - 32
                 lines = _wrap(bub.get("text", ""), bw_in - 26, 13.5, max_lines=3)
                 bh_in = max(
@@ -1591,7 +2642,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
                         sy + 46,
                         bw_in,
                         bh_in,
-                        fill=tone["fill"],
+                        fill=_tone_fill(bub.get("tone"), default_tone),
                         stroke=tone["stroke"],
                         rng=_rng(seed, f"cbub_{p_idx}"),
                         rx=12,
@@ -1660,8 +2711,8 @@ def render_story_scene(spec: dict, seed: str) -> str:
 
     else:
         out.extend(_draw_backdrop(backdrop, sx, sy, sw, sh, rng))
-        out.append(_tape(sx + 84, sy + 2, -4.0, "#FEF3C7"))
-        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "#FCE7F3"))
+        out.append(_tape(sx + 84, sy + 2, -4.0))
+        out.append(_tape(sx + sw - 84, sy + 2, 3.5, "url(#fx-cardPink)"))
 
         # Place 2-4 characters evenly along ground line
         char_y = sy + sh - 52
@@ -1682,18 +2733,9 @@ def render_story_scene(spec: dict, seed: str) -> str:
             px_mid = sx + sw * 0.5
             py_mid = sy + 168
             if prop == "hearts":
-                for dx, dy, sc in [(-64, 4, 1.0), (0, -10, 1.2), (64, 4, 0.95)]:
-                    out.append(
-                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)}) scale({_f1(sc)})">'
-                        f'<path d="M0,4 C-10,-6 -12,-14 -5,-14 C-1,-14 0,-9 0,-9 C0,-9 1,-14 5,-14 C12,-14 10,-6 0,4 Z" '
-                        f'fill="#FDA4AF" stroke="#BE185D" stroke-width="1.3" opacity="0.88"/></g>'
-                    )
+                out.extend(_prop_hearts(px_mid, py_mid))
             elif prop == "sparkles":
-                for dx, dy, r in [(-76, 0, 8.5), (0, -12, 11), (76, 0, 8.5)]:
-                    out.append(
-                        f'<polygon points="{_star_points(px_mid + dx, py_mid + dy, r, r * 0.42)}" '
-                        f'fill="#FDE047" stroke="#B45309" stroke-width="1.2" opacity="0.9"/>'
-                    )
+                out.extend(_prop_sparkles(px_mid, py_mid))
             elif prop == "music_notes":
                 for dx, dy, col in [
                     (-72, 4, "#6D28D9"),
@@ -1702,42 +2744,19 @@ def render_story_scene(spec: dict, seed: str) -> str:
                 ]:
                     out.append(_mini_doodle("music", px_mid + dx, py_mid + dy, col))
             elif prop == "bubbles":
-                for dx, dy, r, col in [
-                    (-72, 4, 10, "#93C5FD"),
-                    (-8, -12, 13, "#FBCFE8"),
-                    (64, -2, 9, "#86EFAC"),
-                ]:
-                    out.append(
-                        f'<circle cx="{_f1(px_mid + dx)}" cy="{_f1(py_mid + dy)}" r="{r}" '
-                        f'fill="{col}" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.4"/>'
-                    )
+                out.extend(_prop_bubbles(px_mid, py_mid))
             elif prop == "flowers":
-                for dx, dy, col in [
-                    (-78, 6, "#FBCFE8"),
-                    (0, -6, "#FDE68A"),
-                    (78, 6, "#DDD6FE"),
-                ]:
-                    out.append(
-                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
-                        f'<circle cx="-6" cy="0" r="5" fill="{col}"/><circle cx="6" cy="0" r="5" fill="{col}"/>'
-                        f'<circle cx="0" cy="-6" r="5" fill="{col}"/><circle cx="0" cy="6" r="5" fill="{col}"/>'
-                        f'<circle cx="0" cy="0" r="3.5" fill="#F59E0B"/></g>'
-                    )
+                out.extend(_prop_flowers(px_mid, py_mid))
             elif prop == "lotus_lamps":
-                for dx, dy in [(-78, 8), (0, -4), (78, 8)]:
-                    out.append(
-                        f'<g transform="translate({_f1(px_mid + dx)},{_f1(py_mid + dy)})">'
-                        f'<ellipse cx="0" cy="4" rx="16" ry="6" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>'
-                        f'<path d="M-10,2 Q0,-14 10,2 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.2"/>'
-                        f'<circle cx="0" cy="-4" r="3.5" fill="#FDE047"/></g>'
-                    )
+                out.extend(_prop_lotus_lamps(px_mid, py_mid))
 
         # Place 1-2 speech bubbles cleanly in upper scene zone (non-overlapping)
         bubble_slots = [(sx + 28, sy + 22), (sx + sw - 348, sy + 22)]
         for i, bub in enumerate(bubbles[:2]):
             bx, by = bubble_slots[i]
             bw = 320.0
-            tone = _tone(bub.get("tone"), "amber" if i == 0 else "blue")
+            default_tone = "amber" if i == 0 else "blue"
+            tone = _tone(bub.get("tone"), default_tone)
             text = bub.get("text", "")
             speaker = bub.get("speaker", "")
             lines = _wrap(text, bw - 30, 13.5, max_lines=3)
@@ -1748,7 +2767,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
                     by,
                     bw,
                     bh,
-                    fill=tone["fill"],
+                    fill=_tone_fill(bub.get("tone"), default_tone),
                     stroke=tone["stroke"],
                     rng=_rng(seed, f"bub_{i}"),
                     rx=14,
@@ -1780,7 +2799,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
             foot_y,
             left_w,
             66,
-            fill="#FEF3C7",
+            fill="url(#fx-cardWarm)",
             stroke="#B45309",
             rng=_rng(seed, "prompt_box"),
             rx=12,
@@ -1806,7 +2825,7 @@ def render_story_scene(spec: dict, seed: str) -> str:
             foot_y,
             right_w,
             66,
-            fill="#DBEAFE",
+            fill="url(#fx-cardBlue)",
             stroke="#2563EB",
             rng=_rng(seed, "egg_box"),
             rx=12,
@@ -1831,41 +2850,47 @@ def render_story_scene(spec: dict, seed: str) -> str:
 
 def _mini_doodle(icon: str, cx: float, cy: float, stroke: str) -> str:
     if icon == "star":
-        return f'<polygon points="{_star_points(cx, cy, 13, 6)}" fill="#FDE047" stroke="{stroke}" stroke-width="1.5"/>'
+        return (
+            f'<polygon points="{_star_points(cx, cy, 13, 6)}" fill="url(#fx-gold)" '
+            f'stroke="{stroke}" stroke-width="1.4" stroke-linejoin="round"/>'
+        )
     if icon == "book":
         return (
             f'<g transform="translate({_f1(cx)},{_f1(cy)})">'
-            f'<rect x="-13" y="-10" width="13" height="20" rx="2" fill="#FFFFFF" stroke="{stroke}" stroke-width="1.5"/>'
-            f'<rect x="0" y="-10" width="13" height="20" rx="2" fill="#FFFFFF" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<rect x="-13" y="-10" width="13" height="20" rx="2" fill="url(#fx-white)" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<rect x="0" y="-10" width="13" height="20" rx="2" fill="url(#fx-cream)" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<path d="M-10,-5 H-3 M-10,-1 H-3 M3,-5 H10 M3,-1 H10" stroke="{stroke}" stroke-width="1" opacity="0.45" stroke-linecap="round"/>'
             f"</g>"
         )
     if icon == "ball":
         return (
             f'<g transform="translate({_f1(cx)},{_f1(cy)})">'
-            f'<circle r="12" fill="#FFFFFF" stroke="{stroke}" stroke-width="1.6"/>'
-            f'<path d="M-10,-5 Q0,4 10,-5 M-8,8 Q0,-2 8,8" fill="none" stroke="{stroke}" stroke-width="1.3"/>'
+            f'<circle r="12" fill="url(#fx-blue)" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<path d="M-10,-5 Q0,4 10,-5 M-8,8 Q0,-2 8,8" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.75"/>'
+            f'<circle cx="-4" cy="-5" r="2.4" fill="#FFFFFF" opacity="0.7"/>'
             f"</g>"
         )
     if icon == "music":
         return (
             f'<g transform="translate({_f1(cx)},{_f1(cy)})" stroke="{stroke}" stroke-width="1.8" fill="none">'
             f'<path d="M-4,8 L-4,-8 L10,-11 L10,5"/>'
-            f'<circle cx="-7" cy="8" r="3.5" fill="{stroke}"/>'
-            f'<circle cx="7" cy="5" r="3.5" fill="{stroke}"/>'
+            f'<circle cx="-7" cy="8" r="3.5" fill="url(#fx-purple)" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<circle cx="7" cy="5" r="3.5" fill="url(#fx-purple)" stroke="{stroke}" stroke-width="1.4"/>'
             f"</g>"
         )
     if icon == "clock":
         return (
             f'<g transform="translate({_f1(cx)},{_f1(cy)})">'
-            f'<circle r="12" fill="#FFFFFF" stroke="{stroke}" stroke-width="1.6"/>'
+            f'<circle r="12" fill="url(#fx-white)" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<circle cx="-4" cy="-4" r="3" fill="#FFFFFF" opacity="0.75"/>'
             f'<line x1="0" y1="0" x2="0" y2="-7" stroke="{stroke}" stroke-width="1.8" stroke-linecap="round"/>'
             f'<line x1="0" y1="0" x2="6" y2="2" stroke="{stroke}" stroke-width="1.6" stroke-linecap="round"/>'
             f"</g>"
         )
     return (
         f'<g transform="translate({_f1(cx)},{_f1(cy)})">'
-        f'<circle r="11" fill="#FFFFFF" stroke="{stroke}" stroke-width="1.6" stroke-dasharray="4,2"/>'
-        f'<circle r="4.5" fill="{stroke}"/>'
+        f'<circle r="11" fill="url(#fx-white)" stroke="{stroke}" stroke-width="1.5" stroke-dasharray="4,2"/>'
+        f'<circle r="4.5" fill="url(#fx-gold)" stroke="{stroke}" stroke-width="1"/>'
         f"</g>"
     )
 
@@ -1893,7 +2918,8 @@ def render_activity_cards(spec: dict, seed: str) -> str:
 
     for idx, card in enumerate(cards):
         cx = margin + idx * (card_w + gap)
-        tone = _tone(card.get("tone"), default_tones[idx % len(default_tones)])
+        default_tone = default_tones[idx % len(default_tones)]
+        tone = _tone(card.get("tone"), default_tone)
         crng = _rng(seed, f"card_{idx}")
         out.extend(
             _sketch_rect(
@@ -1901,7 +2927,7 @@ def render_activity_cards(spec: dict, seed: str) -> str:
                 card_y,
                 card_w,
                 card_h,
-                fill=tone["fill"],
+                fill=_tone_fill(card.get("tone"), default_tone),
                 stroke=tone["stroke"],
                 rng=crng,
                 rx=16,
@@ -1924,7 +2950,7 @@ def render_activity_cards(spec: dict, seed: str) -> str:
         aw = max(56, _text_w(age_tag, 11.5) + 18)
         out.append(
             f'<rect x="{_f1(cx + card_w - aw - 16)}" y="{_f1(card_y + 26)}" width="{_f1(aw)}" height="24" '
-            f'rx="12" fill="#FFFFFF" stroke="{tone["stroke"]}" stroke-width="1.3"/>'
+            f'rx="12" fill="url(#fx-white)" stroke="{tone["stroke"]}" stroke-width="1.3"/>'
         )
         out.append(
             f'<text x="{_f1(cx + card_w - aw / 2 - 16)}" y="{_f1(card_y + 42)}" text-anchor="middle" '
@@ -1977,7 +3003,7 @@ def render_activity_cards(spec: dict, seed: str) -> str:
             ry = card_y + card_h - 48
             out.append(
                 f'<rect x="{_f1(cx + 14)}" y="{_f1(ry)}" width="{_f1(card_w - 28)}" height="34" '
-                f'rx="9" fill="#FFFFFF" fill-opacity="0.88" stroke="{tone["stroke"]}" stroke-width="1.2"/>'
+                f'rx="9" fill="url(#fx-white)" fill-opacity="0.9" stroke="{tone["stroke"]}" stroke-width="1.2"/>'
             )
             r_lines = _wrap(relay, card_w - 44, 11.8, max_lines=1)
             out.append(
@@ -1993,7 +3019,7 @@ def render_activity_cards(spec: dict, seed: str) -> str:
             bar_y,
             width - 2 * margin,
             56,
-            fill="#FEF3C7",
+            fill="url(#fx-cardWarm)",
             stroke="#B45309",
             rng=_rng(seed, "pocket"),
             rx=14,
