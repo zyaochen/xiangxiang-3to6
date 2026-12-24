@@ -317,6 +317,24 @@ def _build_finer_defs() -> list[str]:
         )
     )
     d.append(
+        _rad_grad(
+            "fx-skinWarm",
+            [(0, "#FFE8CF", None), (0.62, "#F2C39B", None), (1, "#D99C6E", None)],
+            0.42,
+            0.38,
+            0.78,
+        )
+    )
+    d.append(
+        _rad_grad(
+            "fx-mane",
+            [(0, "#F8BE6B", None), (0.6, "#DF8B3B", None), (1, "#B86624", None)],
+            0.4,
+            0.32,
+            0.82,
+        )
+    )
+    d.append(
         _rad_grad("fx-blush", [(0, "#F0857C", 0.62), (1, "#F0857C", 0)], 0.5, 0.5, 0.5)
     )
     d.append(
@@ -945,7 +963,7 @@ def _draw_backdrop(
             f'<polygon points="{_f1(cx + 86)},{_f1(cy + 54)} {_f1(cx + 105)},{_f1(cy + 22)} {_f1(cx + 124)},{_f1(cy + 54)}" fill="url(#fx-purple)" stroke="#7A6BB5" stroke-width="1.3"/>'
             f'<path d="M{_f1(cx + 14)},{_f1(cy + 46)} V{_f1(cy + 112)}" stroke="#FFFFFF" stroke-width="2.4" opacity="0.55" stroke-linecap="round"/>'
             f'<rect x="{_f1(cx + 34)}" y="{_f1(cy + 80)}" width="24" height="34" rx="12" fill="url(#fx-gold)" stroke="#C9973A" stroke-width="1.2"/>'
-            f'<rect x="{_f1(cx - 119)}" y="{_f1(cy + 70)}" width="18" height="22" rx="6" fill="url(#fx-gold)" stroke="#C9973A" stroke-width="1"/>'
+            f'<rect x="{_f1(cx - 20)}" y="{_f1(cy + 70)}" width="18" height="22" rx="6" fill="url(#fx-gold)" stroke="#C9973A" stroke-width="1"/>'
             f"</g>"
         )
         # Snow crystals
@@ -1344,13 +1362,15 @@ def _draw_backdrop(
 
     elif kind == "bamboo_garden":
         sky("url(#fx-skyMint)", 70.0)
-        # Bamboo stalks on the left & right edges
-        for bx, bh_ in [
+        # Bamboo stalks on the left & right edges (clamped inside frame top)
+        max_bh = max(140.0, ground_y - y + 4.0)
+        for bx, bh_raw in [
             (x + 58, 300),
             (x + 88, 262),
             (x + w - 88, 266),
             (x + w - 58, 306),
         ]:
+            bh_ = min(bh_raw, max_bh)
             out.append(
                 f'<rect x="{_f1(bx - 5)}" y="{_f1(ground_y + 10 - bh_)}" width="10" height="{bh_}" rx="5" '
                 'fill="url(#fx-bamboo)" stroke="#4E8650" stroke-width="1.1"/>'
@@ -1608,79 +1628,6 @@ def _eye(
     ]
 
 
-def _cute_face(
-    cy: float,
-    spread: float = 7.2,
-    mouth_stroke: str = "#B4544C",
-    blush: str | None = None,
-    *,
-    eye_rx: float = 3.6,
-    eye_ry: float = 4.6,
-    lid: str = "#7A5442",
-    smile: float = 1.0,
-    nose: bool = True,
-) -> list[str]:
-    """Storybook face: graded iris eyes with lid on the iris top, soft coral blush, warm smile."""
-    del blush
-    out: list[str] = []
-    out.extend(_eye(-spread, cy - 1.0, eye_rx, eye_ry, lid))
-    out.extend(_eye(spread, cy - 1.0, eye_rx, eye_ry, lid))
-    out.append(
-        f'<circle cx="{_f1(-spread - 5.6)}" cy="{_f1(cy + 4.6)}" r="5.2" fill="url(#xg-blush)"/>'
-    )
-    out.append(
-        f'<circle cx="{_f1(spread + 5.6)}" cy="{_f1(cy + 4.6)}" r="5.2" fill="url(#xg-blush)"/>'
-    )
-    if nose:
-        out.append(
-            f'<path d="M-1.6,{_f1(cy + 3.4)} Q0,{_f1(cy + 5.2)} 1.6,{_f1(cy + 3.4)}" fill="none" '
-            f'stroke="{SKIN_LINE}" stroke-width="1.5" stroke-linecap="round"/>'
-        )
-    out.append(
-        f'<path d="M{_f1(-4.6 * smile)},{_f1(cy + 7.4)} Q0,{_f1(cy + 11.6 + 2.0 * (smile - 1.0))} {_f1(4.6 * smile)},{_f1(cy + 7.4)}" '
-        f'fill="none" stroke="{mouth_stroke}" stroke-width="1.7" stroke-linecap="round"/>'
-    )
-    return out
-
-
-def _person_face(
-    cy: float,
-    spread: float = 8.0,
-    *,
-    eye_k: float = 0.92,
-    lid: str = "#5A3C30",
-    mouth: str = "#B4544C",
-    brow: str = "#7A5442",
-    nose: bool = True,
-) -> list[str]:
-    """Face for the two human leads: iris-size eyes with lid on top, brows, nose tick, open smile."""
-    out: list[str] = []
-    for m in (-1, 1):
-        x = m * spread
-        out.extend(_eye(x, cy, 7.6 * eye_k, 9.2 * eye_k, lid, 1.8))
-        out.append(
-            f'<path d="M{_f1(x - 6.4)},{_f1(cy - 11.2 * eye_k)} Q{_f1(x - 1.8)},{_f1(cy - 15.2 * eye_k)} '
-            f'{_f1(x + 4.0)},{_f1(cy - 13.6 * eye_k)}" fill="none" stroke="{brow}" stroke-width="1.5" '
-            f'stroke-linecap="round" opacity="0.75"/>'
-        )
-    out.append(
-        f'<circle cx="{_f1(-spread - 6.4)}" cy="{_f1(cy + 8.4)}" r="6.4" fill="url(#xg-blush)"/>'
-    )
-    out.append(
-        f'<circle cx="{_f1(spread + 6.4)}" cy="{_f1(cy + 8.4)}" r="6.4" fill="url(#xg-blush)"/>'
-    )
-    if nose:
-        out.append(
-            f'<path d="M-1.8,{_f1(cy + 3.2)} Q0,{_f1(cy + 5.0)} 1.8,{_f1(cy + 3.2)}" fill="none" '
-            f'stroke="{SKIN_LINE}" stroke-width="1.5" stroke-linecap="round"/>'
-        )
-    out.append(
-        f'<path d="M-4.4,{_f1(cy + 8.2)} Q0,{_f1(cy + 11.0)} 4.4,{_f1(cy + 8.2)} Q0,{_f1(cy + 15.2)} -4.4,{_f1(cy + 8.2)} Z" '
-        f'fill="#C9605A" stroke="{mouth}" stroke-width="1.1" stroke-linejoin="round" opacity="0.92"/>'
-    )
-    return out
-
-
 def _furry(
     cx: float,
     cy: float,
@@ -1738,586 +1685,1389 @@ def _hair_sheen(d: str, color: str, w: float = 2.8, op: float = 0.55) -> str:
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{_f1(w)}" stroke-linecap="round" opacity="{op}"/>'
 
 
-def _human_head(cy: float = -66, r: float = 21.0, stroke: str = SKIN_LINE) -> str:
-    return f'<circle cx="0" cy="{_f1(cy)}" r="{_f1(r)}" fill="url(#xg-face)" stroke="{stroke}" stroke-width="1.4"/>'
+def _furry_fine(
+    cx: float,
+    cy: float,
+    rx: float,
+    ry: float,
+    grad: str,
+    dark: str,
+    light: str,
+    seed: str,
+    hairs: int = 90,
+    rot: float = 0.0,
+) -> str:
+    """Fine-scale furry body part ported from little/fine.js (edge tufts + inner hairs)."""
+    rng = _rng("finefur", seed)
+    steps = max(14, round((rx + ry) * 0.5))
+    edge = []
+    for i in range(steps):
+        t = (i / steps) * math.tau + rng.uniform(0, 0.04)
+        c, s = math.cos(t), math.sin(t)
+        k = 2.6 + rng.uniform(0, 3.2)
+        edge.append(
+            f"M{_f1(cx + c * (rx - 2.5))},{_f1(cy + s * (ry - 2.5))}"
+            f"q{_f1(c * k)},{_f1(s * k)} {_f1(c * k + 1.3 * s)},{_f1(s * k + 2.1)}"
+        )
+    dark_s: list[str] = []
+    light_s: list[str] = []
+    for _ in range(hairs):
+        t = rng.uniform(0, math.tau)
+        q = math.sqrt(rng.uniform(0.02, 1.0)) * 0.92
+        x = cx + math.cos(t) * rx * q
+        y = cy + math.sin(t) * ry * q
+        dx = ((x - cx) / rx) * 4.5
+        seg = f"M{_f1(x)},{_f1(y)}q{_f1(dx * 0.4)},3.6 {_f1(dx)},{_f1(6.2 + rng.uniform(0, 3.6))}"
+        if y > cy + ry * 0.15 or rng.random() < 0.35:
+            dark_s.append(seg)
+        else:
+            light_s.append(seg)
+    tf = f' transform="rotate({_f1(rot)} {_f1(cx)} {_f1(cy)})"' if rot else ""
+    return (
+        f"<g{tf}>"
+        f'<path d="{"".join(edge)}" stroke="{dark}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.72"/>'
+        f'<ellipse cx="{_f1(cx)}" cy="{_f1(cy)}" rx="{_f1(rx)}" ry="{_f1(ry)}" fill="url(#{grad})"/>'
+        f'<g fill="none" stroke-linecap="round" stroke-width="1.4">'
+        f'<path d="{"".join(dark_s)}" stroke="{dark}" opacity="0.35"/>'
+        f'<path d="{"".join(light_s)}" stroke="{light}" opacity="0.58"/></g></g>'
+    )
+
+
+def _person_eyes_fine(dx: float, y: float, k: float, line: str) -> str:
+    """Open eyes ported verbatim from little/fine.js personEyes (lid hugs top of iris)."""
+    parts = []
+    for m in (-1, 1):
+        parts.append(
+            f'<g transform="translate({_f1(m * dx)},{_f1(y)}) scale({_f1(k)})">'
+            '<ellipse rx="8" ry="9.6" fill="url(#xg-iris)"/>'
+            f'<path d="M{_f1(m * -8.6)},-3.5 Q{_f1(m * -5)},-11.8 {_f1(m * 1.5)},-11 '
+            f'Q{_f1(m * 7.5)},-10 {_f1(m * 9.4)},-3.4" stroke="{line}" stroke-width="2.4" '
+            'fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<circle cx="2.6" cy="-3.8" r="3.1" fill="#FFFFFF"/>'
+            '<circle cx="-2.8" cy="3.4" r="1.5" fill="#FFFFFF" opacity="0.85"/></g>'
+        )
+    return "".join(parts)
+
+
+def _soft_head(
+    cy: float = -69.0,
+    rx: float = 19.5,
+    ry: float = 20.5,
+    *,
+    fill: str = "url(#xg-face)",
+    stroke: str = SKIN_LINE,
+    neck_top: float | None = None,
+    neck_bot: float | None = None,
+    ears: bool = True,
+) -> list[str]:
+    """Soft storybook oval-cheek head (not a compass circle), with subtle ears and tucked neck."""
+    top = cy - ry
+    bot = cy + ry
+    mid = cy - ry * 0.1
+    cheek_y = cy + ry * 0.45
+    chin_x = rx * 0.62
+    out: list[str] = []
+    if neck_bot is not None:
+        nt = neck_top if neck_top is not None else bot - 5.0
+        nw = min(6.2, rx * 0.30)
+        out.append(
+            f'<path d="M{_f1(-nw)},{_f1(nt)} V{_f1(neck_bot)} '
+            f'Q0,{_f1(neck_bot + 4.5)} {_f1(nw)},{_f1(neck_bot)} V{_f1(nt)}Z" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.05"/>'
+            f'<path d="M{_f1(-nw + 0.5)},{_f1(nt + 3.5)} Q0,{_f1(nt + 7.5)} {_f1(nw - 0.5)},{_f1(nt + 3.5)} '
+            f'V{_f1(nt)} H{_f1(-nw + 0.5)}Z" fill="#DF9E7E" opacity="0.38"/>'
+        )
+    if ears:
+        er = max(3.2, rx * 0.18)
+        ey = cy + ry * 0.14
+        out.append(
+            f'<ellipse cx="{_f1(-rx + 0.5)}" cy="{_f1(ey)}" rx="{_f1(er * 0.85)}" ry="{_f1(er)}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.15"/>'
+            f'<ellipse cx="{_f1(rx - 0.5)}" cy="{_f1(ey)}" rx="{_f1(er * 0.85)}" ry="{_f1(er)}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.15"/>'
+        )
+    # Tapered soft cheeks and gentle chin curve matching little-books people style
+    out.append(
+        f'<path d="M{_f1(-rx)},{_f1(mid)} '
+        f"Q{_f1(-rx)},{_f1(top)} 0,{_f1(top)} "
+        f"Q{_f1(rx)},{_f1(top)} {_f1(rx)},{_f1(mid)} "
+        f"Q{_f1(rx * 1.02)},{_f1(cheek_y)} {_f1(chin_x)},{_f1(bot - 2.6)} "
+        f"Q{_f1(rx * 0.28)},{_f1(bot + 0.8)} 0,{_f1(bot + 0.8)} "
+        f"Q{_f1(-rx * 0.28)},{_f1(bot + 0.8)} {_f1(-chin_x)},{_f1(bot - 2.6)} "
+        f'Q{_f1(-rx * 1.02)},{_f1(cheek_y)} {_f1(-rx)},{_f1(mid)}Z" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="1.25"/>'
+    )
+    return out
+
+
+def _soft_bangs(
+    cy: float,
+    rx: float,
+    ry: float,
+    fill: str,
+    stroke: str,
+    sheen: str = "#B48A74",
+    *,
+    part: str = "center",
+) -> list[str]:
+    """Layered storybook fringe with natural wisps and top-left highlight."""
+    top = cy - ry - 3.0
+    side = cy - ry * 0.05
+    w = rx + 2.2
+    if part == "side":
+        d = (
+            f"M{_f1(-w)},{_f1(side + 3)} Q{_f1(-w - 3)},{_f1(top)} 0,{_f1(top - 1.5)} "
+            f"Q{_f1(w + 3)},{_f1(top)} {_f1(w)},{_f1(side + 3)} "
+            f"Q{_f1(w * 0.82)},{_f1(cy - ry * 0.48)} {_f1(rx * 0.35)},{_f1(cy - ry * 0.80)} "
+            f"Q{_f1(rx * 0.05)},{_f1(cy - ry * 0.38)} {_f1(-rx * 0.55)},{_f1(cy - ry * 0.26)} "
+            f"Q{_f1(-w * 0.85)},{_f1(cy - ry * 0.16)} {_f1(-w)},{_f1(side + 3)}Z"
+        )
+    elif part == "short":
+        d = (
+            f"M{_f1(-w + 1)},{_f1(side - 2)} Q{_f1(-w - 1)},{_f1(top)} 0,{_f1(top - 1)} "
+            f"Q{_f1(w + 1)},{_f1(top)} {_f1(w - 1)},{_f1(side - 2)} "
+            f"Q{_f1(rx * 0.72)},{_f1(cy - ry * 0.42)} {_f1(rx * 0.34)},{_f1(cy - ry * 0.36)} "
+            f"Q{_f1(rx * 0.20)},{_f1(cy - ry * 0.56)} {_f1(rx * 0.08)},{_f1(cy - ry * 0.34)} "
+            f"Q{_f1(-rx * 0.22)},{_f1(cy - ry * 0.30)} {_f1(-rx * 0.46)},{_f1(cy - ry * 0.46)} "
+            f"Q{_f1(-rx * 0.78)},{_f1(cy - ry * 0.36)} {_f1(-w + 1)},{_f1(side - 2)}Z"
+        )
+    else:
+        d = (
+            f"M{_f1(-w)},{_f1(side + 2)} Q{_f1(-w - 2.5)},{_f1(top)} 0,{_f1(top - 1.5)} "
+            f"Q{_f1(w + 2.5)},{_f1(top)} {_f1(w)},{_f1(side + 2)} "
+            f"Q{_f1(rx * 0.82)},{_f1(cy - ry * 0.42)} {_f1(rx * 0.52)},{_f1(cy - ry * 0.34)} "
+            f"Q{_f1(rx * 0.46)},{_f1(cy - ry * 0.54)} {_f1(rx * 0.30)},{_f1(cy - ry * 0.34)} "
+            f"Q0,{_f1(cy - ry * 0.30)} {_f1(-rx * 0.22)},{_f1(cy - ry * 0.52)} "
+            f"Q{_f1(-rx * 0.38)},{_f1(cy - ry * 0.32)} {_f1(-rx * 0.76)},{_f1(cy - ry * 0.38)} "
+            f"Q{_f1(-w * 0.90)},{_f1(cy - ry * 0.14)} {_f1(-w)},{_f1(side + 2)}Z"
+        )
+    return [
+        f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="1.2" stroke-linejoin="round"/>',
+        _hair_sheen(
+            f"M{_f1(-rx * 0.62)},{_f1(cy - ry * 0.66)} Q{_f1(-rx * 0.28)},{_f1(cy - ry * 0.86)} {_f1(rx * 0.08)},{_f1(cy - ry * 0.84)}",
+            sheen,
+            2.0,
+            0.55,
+        ),
+    ]
+
+
+def _story_face(
+    cy: float,
+    spread: float = 7.4,
+    *,
+    eye_rx: float = 3.2,
+    eye_ry: float = 4.0,
+    lid: str = "#5A3C30",
+    brow: str = "#7A5442",
+    mouth: str = "#B4544C",
+    blush_r: float = 4.4,
+    open_smile: bool = False,
+    brows: bool = True,
+) -> list[str]:
+    """Gentle storybook human face with expressive eyes, soft brows, blush and warm smile."""
+    out: list[str] = []
+    if brows:
+        for m in (-1, 1):
+            bx = m * spread
+            out.append(
+                f'<path d="M{_f1(bx - m * 3.8)},{_f1(cy - eye_ry - 3.0)} '
+                f'Q{_f1(bx)},{_f1(cy - eye_ry - 4.8)} {_f1(bx + m * 3.2)},{_f1(cy - eye_ry - 2.8)}" '
+                f'fill="none" stroke="{brow}" stroke-width="1.15" stroke-linecap="round" opacity="0.72"/>'
+            )
+    out.extend(_eye(-spread, cy, eye_rx, eye_ry, lid, 1.45))
+    out.extend(_eye(spread, cy, eye_rx, eye_ry, lid, 1.45))
+    out.append(
+        f'<circle cx="{_f1(-spread - 4.8)}" cy="{_f1(cy + 5.2)}" r="{_f1(blush_r)}" fill="url(#xg-blush)"/>'
+        f'<circle cx="{_f1(spread + 4.8)}" cy="{_f1(cy + 5.2)}" r="{_f1(blush_r)}" fill="url(#xg-blush)"/>'
+    )
+    out.append(
+        f'<path d="M-1.2,{_f1(cy + 3.6)} Q0,{_f1(cy + 4.9)} 1.2,{_f1(cy + 3.6)}" '
+        f'fill="none" stroke="{SKIN_LINE}" stroke-width="1.15" stroke-linecap="round"/>'
+    )
+    if open_smile:
+        out.append(
+            f'<path d="M-3.8,{_f1(cy + 7.2)} Q0,{_f1(cy + 9.2)} 3.8,{_f1(cy + 7.2)} '
+            f'Q2.6,{_f1(cy + 12.2)} 0,{_f1(cy + 12.2)} Q-2.6,{_f1(cy + 12.2)} -3.8,{_f1(cy + 7.2)}Z" '
+            f'fill="#C9605A" stroke="{mouth}" stroke-width="1.0" stroke-linejoin="round"/>'
+        )
+    else:
+        out.append(
+            f'<path d="M-4.2,{_f1(cy + 7.8)} Q0,{_f1(cy + 11.6)} 4.2,{_f1(cy + 7.8)}" '
+            f'fill="none" stroke="{mouth}" stroke-width="1.5" stroke-linecap="round"/>'
+        )
+    return out
 
 
 def _xiangxiang(out: list[str]) -> None:
-    """Finalized twin-bun Xiangxiang, adapted from the little-books girlFine look."""
+    """Finalized twin-bun Xiangxiang ported verbatim from little/fine.js girlFine('happy')."""
     H, P = "#3F2920", "#DB8580"
 
     def bun(m: int) -> str:
         return (
-            f'<g transform="translate({m * 25},-28) scale(0.5)">'
-            f'<circle r="22" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.9"/>'
+            f'<g transform="translate({m * 47},-53)">'
+            f'<circle r="22" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.8"/>'
             f'<path d="M-13,-6 Q-2,-18 12,-9 M-15,4 Q-2,-9 15,2 M-10,13 Q0,2 12,11" stroke="{H}" '
-            'stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>'
-            '<path d="M-11,-10 Q-5,-16 3,-16" stroke="#B48A74" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.75"/></g>'
+            'stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>'
+            '<path d="M-11,-10 Q-5,-16 3,-16" stroke="#B48A74" stroke-width="3.2" '
+            'fill="none" stroke-linecap="round" opacity="0.75"/></g>'
+        )
+
+    def tie(m: int) -> str:
+        return (
+            f'<path d="M{m * 25},-54 Q{m * 36},-47 {m * 53},-31" '
+            'stroke="#F0857C" stroke-width="6" fill="none" stroke-linecap="round"/>'
         )
 
     def leg(m: int) -> str:
         return (
-            f'<path d="M{m * 3 - 5},-15 Q{m * 2 - 5},-4 {m * 8 - 5},-3 H{m * 36 - 5} Q{m * 44 - 5},-7 {m * 40 - 5},-18Z" '
-            f'fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4"/>'
-            f'<ellipse cx="{m * 24 - 6}" cy="-2" rx="10" ry="6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>'
+            f'<path d="M{m * 3},126 Q{m * 2},146 {m * 8},149 H{m * 36} Q{m * 44},142 {m * 40},122Z" '
+            f'fill="url(#xg-pyjama)" stroke="{P}" stroke-width="2"/>'
+            f'<ellipse cx="{m * 24}" cy="152" rx="17" ry="10.5" fill="url(#xg-face)" '
+            f'stroke="{SKIN_LINE}" stroke-width="1.8"/>'
+            f'<path d="M{m * 14},155 q{m * 3},-5 {m * 7},-1" stroke="{SKIN_LINE}" '
+            'stroke-width="1.5" fill="none" stroke-linecap="round"/>'
         )
 
     def arm(m: int) -> str:
         return (
-            f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2">'
-            f'<ellipse cx="{m * 29}" cy="-14" rx="5.6" ry="6.6"/></g>'
-            f'<path d="M{m * 13},-39 Q{m * 27},-37 {m * 33},-18 Q{m * 30},-13 {m * 24},-14 Q{m * 20},-23 {m * 17},-27Z" '
-            f'fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8">'
+            f'<ellipse cx="{m * 58}" cy="114" rx="9.5" ry="11"/>'
+            f'<ellipse cx="{m * 49}" cy="113" rx="4" ry="6.5" transform="rotate({m * 24} {m * 49} 113)"/></g>'
+            f'<path d="M{m * 26},62 Q{m * 54},66 {m * 67},102 Q{m * 60},111 {m * 47},109 '
+            f'Q{m * 40},96 {m * 33},88Z" fill="url(#xg-pyjama)" stroke="{P}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M{m * 66},99 Q{m * 58},107 {m * 47},105" stroke="#FFF1E4" stroke-width="4" fill="none" stroke-linecap="round"/>'
         )
 
+    dots = "".join(
+        f'<circle cx="{x}" cy="{y}" r="4" fill="#FFF4D2"/>'
+        for x, y in [
+            (-20, 84),
+            (17, 92),
+            (-7, 106),
+            (-28, 116),
+            (26, 118),
+            (-52, 86),
+            (52, 84),
+        ]
+    )
+    out.append('<g transform="translate(0,-66) scale(0.42)">')
     out.extend(
         [
             bun(-1),
             bun(1),
-            f'<ellipse cy="-33" rx="33" ry="31" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.4"/>',
+            f'<ellipse cy="-2" rx="65" ry="62" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.8"/>',
             leg(-1),
             leg(1),
-            f'<path d="M-11,-5 Q-20,-1 -21.5,30 Q0,36 21.5,30 Q20,-1 11,-5Z" fill="url(#xg-pyjama)" stroke="{P}" stroke-width="1.4"/>',
+            f'<path d="M-22,56 Q-40,64 -43,128 Q0,140 43,128 Q40,64 22,56Z" fill="url(#xg-pyjama)" stroke="{P}" stroke-width="2"/>',
             arm(-1),
             arm(1),
+            dots,
+            f'<path d="M0,70 V131" stroke="{P}" stroke-width="1.6" opacity="0.6"/>',
             (
-                '<circle cx="-10" cy="8" r="2.1" fill="#FFF4D2"/><circle cx="8.5" cy="12" r="2.1" fill="#FFF4D2"/>'
-                '<circle cx="-3.5" cy="19" r="2.1" fill="#FFF4D2"/><circle cx="-14" cy="24" r="2.1" fill="#FFF4D2"/>'
-                '<circle cx="13" cy="25" r="2.1" fill="#FFF4D2"/>'
+                f'<g fill="#FFF8EC" stroke="{P}" stroke-width="1.2">'
+                '<circle cx="4" cy="84" r="2.6"/><circle cx="4" cy="101" r="2.6"/><circle cx="4" cy="118" r="2.6"/></g>'
             ),
-            f'<path d="M0,1 V31" stroke="{P}" stroke-width="1.1" opacity="0.6"/>',
-            f'<path d="M-13,-4 Q-11,5 -2.5,4 L0,0 L2.5,4 Q11,5 13,-4Z" fill="#FFF1E4" stroke="{P}" stroke-width="1.2" stroke-linejoin="round"/>',
-            f'<circle cx="-28.5" cy="-60" r="4.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
-            f'<circle cx="28.5" cy="-60" r="4.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
+            f'<path d="M-26,58 Q-22,76 -5,74 L0,66 L5,74 Q22,76 26,58Z" fill="#FFF1E4" stroke="{P}" stroke-width="1.8" stroke-linejoin="round"/>',
             (
-                f'<path d="M-28,-66 Q-28,-87 0,-87 Q28,-87 28,-66 Q28.5,-52 17,-44 Q9,-39 0,-39 Q-9,-39 -17,-44 Q-28.5,-52 -28,-66Z" '
-                f'fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.3"/>'
+                f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8">'
+                '<circle cx="-57" cy="16" r="9"/><circle cx="57" cy="16" r="9"/></g>'
             ),
             (
-                f'<path d="M-30.5,-64 Q-34,-97 0,-99 Q34,-97 30.5,-64 Q26.5,-69 24.5,-77 Q21,-74 16.5,-73.5 '
-                f"Q17,-77 16,-80 Q10,-74 2,-74 Q3.5,-77 3,-80 Q-4,-73 -13,-73 Q-11.5,-76 -12,-79 "
-                f'Q-17,-75 -24,-75.5 Q-26,-69 -30.5,-64Z" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
+                f'<path d="M-56,4 Q-56,-46 0,-46 Q56,-46 56,4 Q57,34 34,50 Q18,60 0,60 '
+                f'Q-18,60 -34,50 Q-57,34 -56,4Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8"/>'
             ),
-            _hair_sheen(
-                "M0,-98 Q-1.5,-89 3,-80 M-5,-97 Q-11,-89 -11.5,-80 M6,-97.5 Q14,-90 16,-81 M-12,-94 Q-21,-87 -24,-77 M13,-94 Q22,-87 24.5,-78",
-                H,
-                1.4,
-                0.45,
+            (
+                f'<path d="M-61,8 Q-68,-60 0,-63 Q68,-60 61,8 Q53,-2 49,-19 Q42,-13 33,-12 '
+                f"Q34,-18 32,-24 Q20,-12 4,-12 Q7,-18 6,-24 Q-8,-11 -26,-11 Q-23,-17 -24,-23 "
+                f'Q-34,-15 -48,-16 Q-52,-3 -61,8Z" fill="url(#xg-hairgirl)" stroke="{H}" stroke-width="1.8" stroke-linejoin="round"/>'
             ),
-            _hair_sheen(
-                "M-19,-88 Q-12,-93 -4,-93 M6,-93 Q12,-92 16.5,-89", "#B48A74", 2.4, 0.7
+            (
+                f'<path d="M0,-61 Q-3,-44 6,-26 M-10,-59 Q-22,-44 -23,-26 M12,-60 Q28,-46 32,-27 '
+                f'M-24,-54 Q-42,-40 -48,-20 M26,-54 Q44,-40 49,-22" stroke="{H}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>'
             ),
-            '<path d="M-12.5,-27 Q-18,-23.5 -26.5,-15.5" stroke="#F0857C" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
-            '<path d="M12.5,-27 Q18,-23.5 26.5,-15.5" stroke="#F0857C" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
-            *_person_face(
-                -60, 11.5, eye_k=0.72, lid=H, mouth="#A94D48", brow="#7A5442"
-            ),
+            '<path d="M-38,-41 Q-24,-51 -8,-51 M12,-51 Q24,-49 33,-43" stroke="#B48A74" stroke-width="3.6" fill="none" stroke-linecap="round" opacity="0.7"/>',
+            tie(-1),
+            tie(1),
+            '<path d="M-30,-6 Q-24,-11 -17,-9 M30,-6 Q24,-11 17,-9" stroke="#7A5442" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.7"/>',
+            _person_eyes_fine(23, 11, 1.0, H),
+            '<circle cx="-37" cy="28" r="13" fill="url(#xg-blush)"/><circle cx="37" cy="28" r="13" fill="url(#xg-blush)"/>',
+            '<path d="M-3,22 Q0,25 3,22" stroke="#D98F72" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+            '<path d="M-9,29 Q0,33 9,29 Q7,40 0,40 Q-7,40 -9,29Z" fill="#C9605A" stroke="#A94D48" stroke-width="1.6" stroke-linejoin="round"/>',
+            '<path d="M-4.5,37.5 Q0,34 4.5,37.5 Q0,41 -4.5,37.5Z" fill="#F29C93"/>',
         ]
     )
+    out.append("</g>")
 
 
 def _mum(out: list[str]) -> None:
-    """Finalized mum, adapted from the little-books mumFine look (side-parted long hair, green top)."""
+    """Finalized Mum ported verbatim from little/fine.js mumFine(false) — unified coordinates, zero gap."""
     H, T = "#4A3026", "#6E9C8B"
+
+    def arm(m: int) -> str:
+        return (
+            f'<path d="M{m * 40},84 Q{m * 70},88 {m * 76},128 Q{m * 78},150 {m * 40},158 '
+            f'L{m * 24},156 Q{m * 20},146 {m * 26},142 Q{m * 46},140 {m * 48},128Z" '
+            f'fill="url(#xg-mumtop)" stroke="{T}" stroke-width="2" stroke-linejoin="round"/>'
+        )
 
     def lock(m: int) -> str:
         return (
-            f'<path d="M{m * 23},-74 Q{m * 34},-56 {m * 30},-37 Q{m * 29},-24 {m * 28},-16 '
-            f"Q{m * 26},-10 {m * 20},-8 Q{m * 23},-14 {m * 19},-21 Q{m * 16.5},-29 {m * 20.5},-42 "
-            f'Q{m * 24.5},-58 {m * 23},-74Z" fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
-            f'<path d="M{m * 27},-62 Q{m * 29},-48 {m * 25},-36 Q{m * 23},-28 {m * 26},-20" stroke="{H}" '
-            'stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.45"/>'
-            f'<path d="M{m * 29},-52 Q{m * 29.5},-44 {m * 27.5},-37" stroke="#C09A82" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>'
+            f'<path d="M{m * 47},-14 Q{m * 70},24 {m * 62},62 Q{m * 60},88 {m * 58},106 '
+            f"Q{m * 54},118 {m * 42},122 Q{m * 47},110 {m * 40},96 Q{m * 34},78 {m * 42},52 "
+            f'Q{m * 50},22 {m * 47},-14Z" fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<path d="M{m * 56},16 Q{m * 60},44 {m * 51},68 Q{m * 47},84 {m * 54},100 '
+            f'M{m * 50},30 Q{m * 52},50 {m * 44},70 Q{m * 40},84 {m * 45},96" stroke="{H}" '
+            'stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>'
+            f'<path d="M{m * 60},34 Q{m * 61},50 {m * 57},64" stroke="#C09A82" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>'
         )
 
+    out.append('<g transform="translate(0,-72) scale(0.405)">')
     out.extend(
         [
+            f'<path d="M-60,-6 Q-64,-70 0,-72 Q64,-70 60,-6 Q66,50 52,92 H-52 Q-66,50 -60,-6Z" fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.8"/>',
             (
-                f'<path d="M-29,-66 Q-31,-100 0,-101 Q31,-100 29,-66 Q32,-40 25,-20 H-25 Q-32,-40 -29,-66Z" '
-                f'fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3"/>'
+                '<g stroke="#5F7194" stroke-width="2" stroke-linejoin="round">'
+                '<path d="M46,136 Q92,136 95,158 Q95,176 70,177 L-24,177 Q-34,170 -22,163 L30,156Z" fill="#7185A8"/>'
+                f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8">'
+                '<ellipse cx="-34" cy="172" rx="14" ry="7"/><ellipse cx="38" cy="173" rx="14" ry="7"/></g>'
+                '<path d="M-46,136 Q-92,136 -95,158 Q-95,176 -70,177 L22,178 Q34,171 22,163 L-30,156Z" fill="#7C8FB0"/></g>'
             ),
-            # Skirt / lap
+            '<path d="M-78,152 Q-62,146 -48,152 M-60,168 Q-30,164 2,170 M78,152 Q64,147 52,152" stroke="#5F7194" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>',
+            f'<path d="M-20,74 Q-46,78 -54,92 Q-48,120 -52,150 Q0,162 52,150 Q48,120 54,92 Q46,78 20,74Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="2"/>',
+            '<path d="M-14,50 V74 Q-14,90 0,91 Q14,90 14,74 V50Z" fill="#F9D3BA"/>',
+            '<path d="M-14,60 Q0,72 14,60 V54 H-14Z" fill="#E5A98A" opacity="0.45"/>',
+            '<path d="M-20,74 Q-17,94 0,95 Q17,94 20,74" stroke="#E4F1EA" stroke-width="5" fill="none" stroke-linecap="round"/>',
+            arm(-1),
+            arm(1),
             (
-                '<path d="M22,18 Q44,18 45.5,29 Q45.5,38 33.5,38.5 L-11.5,38.5 Q-16.5,35.5 -10.5,32 L14.5,28.5Z" fill="url(#fx-blue)" stroke="#5F7194" stroke-width="1.3" stroke-linejoin="round"/>'
-                '<path d="M-22,18 Q-44,18 -45.5,29 Q-45.5,38 -33.5,38.5 L10.5,39 Q16.5,35.5 10.5,32 L-14.5,28.5Z" fill="url(#fx-blue)" stroke="#5F7194" stroke-width="1.3" stroke-linejoin="round"/>'
+                f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8">'
+                '<path d="M27,142 Q10,140 0,147 Q-4,154 4,158 Q18,160 28,156Z"/>'
+                '<path d="M-27,142 Q-8,138 8,144 Q15,147 13,151 Q12,156 4,157 Q-14,161 -28,156Z"/>'
+                '<path d="M12,148.5 Q4,148 -3,147 M10,153.5 Q3,153 -3,152" fill="none" stroke-width="1.4" stroke-linecap="round"/></g>'
             ),
-            '<path d="M-37,26 Q-29,23 -23,26 M-29,34 Q-14,32 0,35 M37,26 Q31,23.5 25,26" stroke="#5F7194" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.55"/>',
-            f'<ellipse cx="-16" cy="36.5" rx="6.5" ry="3.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
-            f'<ellipse cx="18" cy="37" rx="6.5" ry="3.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"/>',
-            # Torso
-            f'<path d="M-10,-1 Q-22,1 -26,8 Q-23,21 -25,36 Q0,42 25,36 Q23,21 26,8 Q22,1 10,-1Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3"/>',
-            '<path d="M-7,-13 V-1 Q-7,7 0,7.5 Q7,7 7,-1 V-13Z" fill="#F9D3BA"/>',
-            '<path d="M-7,-8 Q0,-2 7,-8 V-11 H-7Z" fill="#E5A98A" opacity="0.45"/>',
-            '<path d="M-10,-1 Q-8.5,9 0,9.5 Q8.5,9 10,-1" stroke="#E4F1EA" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
-            # Arms + hands resting on lap
-            f'<path d="M-19,4 Q-34,6 -37,25 Q-38,36 -19,40 L-11,39 Q-9,34 -12,32 Q-22,31 -23,25Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3" stroke-linejoin="round"/>',
-            f'<path d="M19,4 Q34,6 37,25 Q38,36 19,40 L11,39 Q9,34 12,32 Q22,31 23,25Z" fill="url(#xg-mumtop)" stroke="{T}" stroke-width="1.3" stroke-linejoin="round"/>',
-            (
-                f'<g fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.2"><path d="M13,34 Q5,33 0,36 Q-2,39.5 2,41.5 Q9,42.5 13.5,40.5Z"/>'
-                '<path d="M-13,34 Q-4,32 4,35 Q7,36.5 6,38.5 Q5.5,41 2,41.5 Q-7,43.5 -13.5,40.5Z"/>'
-                '<path d="M6,37 Q2,36.8 -1.5,36.5 M5,39.5 Q1.5,39.3 -1.5,39" fill="none" stroke-width="0.9" stroke-linecap="round"/></g>'
-            ),
-            # Head, side-part hair, face
-            (
-                f'<path d="M-24.5,-62 Q-24,-89 0,-89 Q24,-89 24.5,-62 Q24,-47 13,-36 Q6.5,-30 0,-30 Q-6.5,-30 -13,-36 Q-24,-47 -24.5,-62Z" '
-                f'fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.3"/>'
-            ),
+            f'<path d="M-51,0 Q-50,-54 0,-54 Q50,-54 51,0 Q50,30 27,53 Q13,65 0,65 Q-13,65 -27,53 Q-50,30 -51,0Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.8"/>',
             lock(-1),
             lock(1),
-            (
-                f'<path d="M-27.5,-55 Q-33,-96 1,-97.5 Q33,-96 27.5,-55 Q25.5,-69 18.5,-76 Q11.5,-81 7,-88 Q0,-74 -14.5,-70 Q-24,-67 -27.5,-55Z" '
-                f'fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.3" stroke-linejoin="round"/>'
-            ),
-            _hair_sheen(
-                "M7,-89.5 Q1,-78 -13.5,-73 M4.5,-92.5 Q-5,-82 -20.5,-74 M-1,-94 Q-15.5,-89 -25,-72 M10,-90.5 Q14.5,-83 22,-76 M12.5,-92.5 Q22,-86 26,-71",
-                H,
-                1.3,
-                0.45,
-            ),
-            _hair_sheen(
-                "M-20,-82 Q-13,-88 -5,-89.5 M15.5,-88.5 Q20,-85 22.5,-81",
-                "#C09A82",
-                2.4,
-                0.7,
-            ),
-            *_person_face(
-                -64, 10.2, eye_k=0.68, lid=H, mouth="#B4544C", brow="#7A5442"
-            ),
+            f'<path d="M-57,14 Q-68,-68 2,-71 Q68,-68 57,14 Q53,-14 38,-28 Q24,-38 14,-52 Q0,-24 -30,-16 Q-50,-10 -57,14Z" fill="url(#xg-hairmum)" stroke="{H}" stroke-width="1.8" stroke-linejoin="round"/>',
+            f'<path d="M14,-55 Q2,-32 -28,-22 M9,-61 Q-10,-40 -42,-24 M-2,-66 Q-32,-54 -52,-20 M20,-58 Q30,-42 46,-28 M26,-62 Q46,-48 54,-18" stroke="{H}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>',
+            '<path d="M-42,-42 Q-28,-55 -10,-58 M32,-54 Q42,-47 47,-38" stroke="#C09A82" stroke-width="3.6" fill="none" stroke-linecap="round" opacity="0.7"/>',
+            '<path d="M-29,-9 Q-22,-14 -13,-11 M29,-9 Q22,-14 13,-11" stroke="#7A5442" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.75"/>',
+            _person_eyes_fine(21, 7, 0.88, H),
+            '<circle cx="-33" cy="25" r="12" fill="url(#xg-blush)"/><circle cx="33" cy="25" r="12" fill="url(#xg-blush)"/>',
+            '<path d="M-3.5,20 Q0,23.5 3.5,20" stroke="#D98F72" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+            '<path d="M-12,34 Q0,45 12,34" stroke="#B4544C" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
         ]
     )
+    out.append("</g>")
 
 
 def _dad(out: list[str]) -> None:
+    """Warm storybook Dad: soft sloped-shoulder cardigan, collared shirt, oval face, thin glasses."""
+    H = "#3B2D2A"
     out.extend(
         [
-            '<path d="M-27,-2 Q-25,-44 -20,-52 Q0,-56 20,-52 Q25,-44 27,-2 Z" fill="url(#fx-blue)" stroke="#5F7FB5" stroke-width="1.4"/>',
-            '<path d="M-8,-52 L0,-40 L8,-52Z" fill="url(#fx-white)" stroke="#5F7FB5" stroke-width="1"/>',
-            '<path d="M-18,-40 Q-30,-33 -30,-18 Q-30,-8 -22,-8" fill="none" stroke="#8FB0E0" stroke-width="8" stroke-linecap="round"/>',
-            '<path d="M18,-40 Q30,-33 30,-18 Q30,-8 22,-8" fill="none" stroke="#8FB0E0" stroke-width="8" stroke-linecap="round"/>',
-            _human_head(-70, 20.5),
-            '<path d="M-21,-74 Q-16,-96 0,-94 Q16,-96 21,-74 Q10,-82 0,-78 Q-10,-82 -21,-74Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.3"/>',
-            '<g fill="none" stroke="#3A3F55" stroke-width="1.6"><circle cx="-8" cy="-70" r="5.4" fill="#FFFFFF" fill-opacity="0.35"/><circle cx="8" cy="-70" r="5.4" fill="#FFFFFF" fill-opacity="0.35"/><path d="M-2.6,-70 H2.6"/></g>',
-            *_cute_face(-66, 8.5, "#B4544C", lid="#3A3F55"),
+            # Soft shoes & trousers peeking at bottom
+            '<ellipse cx="-9.5" cy="-1.5" rx="7" ry="4" fill="#8D7A68" stroke="#6E5D4E" stroke-width="1.1"/>',
+            '<ellipse cx="9.5" cy="-1.5" rx="7" ry="4" fill="#8D7A68" stroke="#6E5D4E" stroke-width="1.1"/>',
+            '<path d="M-16,-14 L-15,-3 Q-9.5,-1 -4,-3 L-3,-14Z M3,-14 L4,-3 Q9.5,-1 15,-3 L16,-14Z" fill="#7D8FA8" stroke="#5A6C86" stroke-width="1.1"/>',
+            # Soft sloped-shoulder sweater torso
+            '<path d="M-11,-50 Q-23,-48 -26,-36 Q-28,-22 -24,-10 Q0,-6 24,-10 Q28,-22 26,-36 Q23,-48 11,-50Z" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.3" stroke-linejoin="round"/>',
+            # Shirt collar & cardigan V-line + buttons
+            '<path d="M-9,-50 L0,-37 L9,-50Z" fill="url(#fx-white)" stroke="#8AA4C8" stroke-width="1.05" stroke-linejoin="round"/>',
+            '<path d="M0,-37 V-10" stroke="#5E7FB3" stroke-width="1.1" opacity="0.6"/>',
+            '<circle cx="3" cy="-29" r="1.4" fill="#FFF8EC" stroke="#5E7FB3" stroke-width="0.7"/>',
+            '<circle cx="3" cy="-20" r="1.4" fill="#FFF8EC" stroke="#5E7FB3" stroke-width="0.7"/>',
+            # Curved soft sleeves + hands
+            '<path d="M-21,-45 Q-32,-38 -31,-20 Q-30,-14 -24,-14 Q-21,-22 -20,-32Z" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.25" stroke-linejoin="round"/>',
+            '<path d="M21,-45 Q32,-38 31,-20 Q30,-14 24,-14 Q21,-22 20,-32Z" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.25" stroke-linejoin="round"/>',
+            f'<circle cx="-27" cy="-12" r="4.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.1"/>',
+            f'<circle cx="27" cy="-12" r="4.2" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.1"/>',
+            # Back hair + soft oval head + tucked neck
+            f'<path d="M-20,-74 Q-21,-96 0,-97 Q21,-96 20,-74 Q20,-64 16,-60 H-16 Q-20,-64 -20,-74Z" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            *_soft_head(-72, 18.8, 20.5, neck_top=-55, neck_bot=-47),
+            *_soft_bangs(
+                -72, 18.8, 20.5, "url(#fx-hairBlack)", H, "#7D6A68", part="short"
+            ),
+            *_story_face(
+                -70,
+                7.6,
+                eye_rx=2.8,
+                eye_ry=3.4,
+                lid=H,
+                brow=H,
+                mouth="#B4544C",
+                blush_r=4.0,
+            ),
+            # Delicate thin round glasses framed around (not crossing) the eyes
+            (
+                '<g fill="#FFFFFF" fill-opacity="0.16" stroke="#6E584B" stroke-width="1.25">'
+                '<circle cx="-7.6" cy="-70" r="5.9"/><circle cx="7.6" cy="-70" r="5.9"/>'
+                '<path d="M-1.7,-70 Q0,-71.5 1.7,-70" fill="none"/></g>'
+            ),
         ]
     )
 
 
 def _mom_dad(out: list[str]) -> None:
+    """Warm Mom & Dad standing close together — soft ovals, layered hair, sloped shoulders."""
+    HM, HD = "#4A3026", "#3B2D2A"
     out.extend(
         [
-            '<path d="M-38,-48 L-8,-48 L-4,-2 L-42,-2 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
-            '<circle cx="-23" cy="-68" r="16.5" fill="url(#xg-face)" stroke="'
-            + SKIN_LINE
-            + '" stroke-width="1.3"/>',
-            '<path d="M-39,-72 Q-23,-91 -7,-72 Q-23,-82 -39,-72Z" fill="url(#xg-hairmum)" stroke="#5A3C30" stroke-width="1.2"/>',
-            '<circle cx="-28" cy="-68" r="2.6" fill="#3E2E28"/><circle cx="-18" cy="-68" r="2.6" fill="#3E2E28"/>',
-            '<circle cx="-28" cy="-68" r="0.9" fill="#FFFFFF"/><circle cx="-18" cy="-68" r="0.9" fill="#FFFFFF"/>',
-            '<circle cx="-31" cy="-62" r="3.4" fill="url(#xg-blush)"/><circle cx="-15" cy="-62" r="3.4" fill="url(#xg-blush)"/>',
-            '<path d="M-26,-62 Q-23,-58.5 -20,-62" fill="none" stroke="#B4544C" stroke-width="1.4" stroke-linecap="round"/>',
-            '<path d="M8,-52 L38,-52 L42,-2 L4,-2 Z" fill="url(#fx-blue)" stroke="#5F7FB5" stroke-width="1.4"/>',
-            '<circle cx="23" cy="-72" r="16.5" fill="url(#xg-face)" stroke="'
-            + SKIN_LINE
-            + '" stroke-width="1.3"/>',
-            '<path d="M7,-76 Q23,-95 39,-76 Q23,-84 7,-76Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            '<circle cx="18" cy="-72" r="2.6" fill="#3E2E28"/><circle cx="28" cy="-72" r="2.6" fill="#3E2E28"/>',
-            '<circle cx="18" cy="-72" r="0.9" fill="#FFFFFF"/><circle cx="28" cy="-72" r="0.9" fill="#FFFFFF"/>',
-            '<circle cx="15" cy="-66" r="3.4" fill="url(#xg-blush)"/><circle cx="31" cy="-66" r="3.4" fill="url(#xg-blush)"/>',
-            '<path d="M20,-66 Q23,-62.5 26,-66" fill="none" stroke="#B4544C" stroke-width="1.4" stroke-linecap="round"/>',
-            '<path d="M-4,-82 Q0,-90 4,-82 Q8,-90 12,-82 Q4,-72 4,-70 Q-4,-72 -4,-82 Z" fill="url(#fx-red)" stroke="#C0605A" stroke-width="1"/>',
+            # Left: Mini Mum (shifted x = -19)
+            '<g transform="translate(-19,0)">',
+            f'<path d="M-16,-68 Q-18,-89 0,-90 Q18,-89 16,-68 Q19,-46 14,-34 H-14 Q-19,-46 -16,-68Z" fill="url(#xg-hairmum)" stroke="{HM}" stroke-width="1.2"/>',
+            '<path d="M-8,-44 Q-17,-42 -20,-28 Q-21,-14 -19,-2 Q0,2 19,-2 Q21,-14 20,-28 Q17,-42 8,-44Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.25"/>',
+            '<path d="M-7,-44 Q0,-38 7,-44" fill="none" stroke="#FFF4F0" stroke-width="2.2" stroke-linecap="round"/>',
+            '<path d="M-16,-38 Q-23,-30 -21,-16 Q-18,-13 -15,-16" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.15"/>',
+            '<path d="M16,-38 Q22,-30 20,-16 Q17,-13 14,-16" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.15"/>',
+            *_soft_head(-66, 14.5, 16.0, neck_top=-53, neck_bot=-42),
+            *_soft_bangs(
+                -66, 14.5, 16.0, "url(#xg-hairmum)", HM, "#C09A82", part="side"
+            ),
+            *_story_face(
+                -64.5,
+                5.6,
+                eye_rx=2.3,
+                eye_ry=2.9,
+                lid=HM,
+                brow="#7A5442",
+                blush_r=3.3,
+                brows=False,
+            ),
+            "</g>",
+            # Right: Mini Dad (shifted x = +19)
+            '<g transform="translate(19,0)">',
+            '<path d="M-9,-47 Q-18,-45 -21,-30 Q-22,-15 -20,-2 Q0,2 20,-2 Q22,-15 21,-30 Q18,-45 9,-47Z" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.25"/>',
+            '<path d="M-7,-47 L0,-37 L7,-47Z" fill="url(#fx-white)" stroke="#8AA4C8" stroke-width="0.9"/>',
+            '<path d="M-17,-41 Q-23,-32 -21,-16 Q-18,-13 -15,-16" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.15"/>',
+            '<path d="M17,-41 Q24,-32 22,-16 Q19,-13 16,-16" fill="url(#fx-blue)" stroke="#5E7FB3" stroke-width="1.15"/>',
+            f'<path d="M-15.5,-71 Q-16,-91 0,-92 Q16,-91 15.5,-71 Q15,-63 12,-60 H-12 Q-15,-63 -15.5,-71Z" fill="url(#fx-hairBlack)" stroke="{HD}" stroke-width="1.15"/>',
+            *_soft_head(-69, 14.8, 16.2, neck_top=-56, neck_bot=-45),
+            *_soft_bangs(
+                -69, 14.8, 16.2, "url(#fx-hairBlack)", HD, "#7D6A68", part="short"
+            ),
+            *_story_face(
+                -67.5,
+                5.8,
+                eye_rx=2.3,
+                eye_ry=2.8,
+                lid=HD,
+                brow=HD,
+                blush_r=3.3,
+                brows=False,
+            ),
+            '<g fill="none" stroke="#6E584B" stroke-width="1.05"><circle cx="-5.8" cy="-67.5" r="4.4"/><circle cx="5.8" cy="-67.5" r="4.4"/><path d="M-1.4,-67.5 H1.4"/></g>',
+            "</g>",
+            # Floating warm heart between them
+            '<path d="M0,-88 C-2,-95 -10,-94 -10,-87 C-10,-81 0,-75 0,-75 C0,-75 10,-81 10,-87 C10,-94 2,-95 0,-88Z" fill="url(#fx-rose)" stroke="#C96F82" stroke-width="1.1"/>',
         ]
     )
 
 
 def _snow_princess(out: list[str]) -> None:
+    """Graceful Snow Princess: braided golden hair, flowing ice-blue gown, snowflake wand."""
+    G = "#B88930"
     out.extend(
         [
-            '<path d="M-24,-46 Q-44,-22 -40,-2 Q0,8 40,-2 Q44,-22 24,-46Z" fill="url(#fx-cloakBlue)" opacity="0.7" stroke="#7F9ED8" stroke-width="1.2"/>',
-            '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="url(#fx-hairGold)" stroke-width="9" stroke-linecap="round"/>',
-            '<path d="M-14,-62 Q-26,-42 -20,-18" fill="none" stroke="#C99A3C" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.7"/>',
-            '<path d="M-17,-48 Q0,-51 17,-48 L32,-2 Q0,5 -32,-2Z" fill="url(#fx-iceCloth)" stroke="#7FA9D8" stroke-width="1.4" stroke-linejoin="round"/>',
-            '<path d="M-11,-46 L11,-46 L17,-8 Q0,-4 -17,-8Z" fill="url(#fx-white)" opacity="0.75"/>',
-            '<path d="M-26,-10 Q0,-4 26,-10" fill="none" stroke="#B7D4EE" stroke-width="1.6" stroke-dasharray="3,3"/>',
-            '<path d="M-17,-41 Q-27,-34 -24,-24" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
-            '<path d="M17,-41 Q28,-42 32,-47" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
-            _human_head(-70, 21.0),
-            '<path d="M-21,-74 Q-8,-96 0,-93 Q10,-96 21,-74 Q8,-81 0,-76 Q-9,-81 -21,-74Z" fill="url(#fx-hairGold)" stroke="#C99A3C" stroke-width="1.2"/>',
-            _hair_sheen("M-12,-83 Q-5,-90 2,-90", "#FFF1BE", 2.6, 0.75),
-            '<polygon points="-11,-89 -13,-102 -4,-94 0,-105 4,-94 13,-102 11,-89" fill="url(#fx-gold)" stroke="#C99A3C" stroke-width="1.1" stroke-linejoin="round"/>',
+            # Soft translucent cloak flowing behind
+            '<path d="M-18,-48 Q-39,-26 -37,-1 Q0,8 37,-1 Q39,-26 18,-48Z" fill="url(#fx-cloakBlue)" opacity="0.68" stroke="#7F9ED8" stroke-width="1.15"/>',
+            # Side-swept golden braid over left shoulder
+            '<path d="M-15,-64 Q-26,-48 -24,-30 Q-22,-18 -18,-10" fill="none" stroke="url(#fx-hairGold)" stroke-width="7.5" stroke-linecap="round"/>',
+            f'<path d="M-21,-52 Q-25,-48 -22,-44 M-23,-40 Q-26,-36 -22,-32 M-21,-28 Q-24,-24 -20,-20" fill="none" stroke="{G}" stroke-width="1.1" opacity="0.65" stroke-linecap="round"/>',
+            # Fitted ice-blue gown with waist curve & sheer skirt sheen
+            '<path d="M-11,-50 Q-18,-48 -17,-34 Q-26,-16 -30,-2 Q0,6 30,-2 Q26,-16 17,-34 Q18,-48 11,-50Z" fill="url(#fx-iceCloth)" stroke="#7FA9D8" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-10,-48 Q0,-44 10,-48 L15,-6 Q0,-1 -15,-6Z" fill="url(#fx-white)" opacity="0.65"/>',
+            '<path d="M-15,-33 Q0,-29 15,-33" fill="none" stroke="#9FC2E8" stroke-width="1.6" stroke-linecap="round"/>',
+            '<path d="M-25,-8 Q0,-1 25,-8" fill="none" stroke="#B7D4EE" stroke-width="1.4" stroke-dasharray="3,3"/>',
+            # Soft sleeves & hands (right hand raising snowflake crystal)
+            '<path d="M-15,-45 Q-26,-38 -25,-22 Q-21,-20 -18,-24 Q-18,-33 -14,-37Z" fill="url(#fx-iceCloth)" stroke="#7FA9D8" stroke-width="1.15"/>',
+            f'<circle cx="-22" cy="-21" r="3.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            '<path d="M15,-45 Q27,-42 32,-48 Q33,-43 29,-39 Q22,-36 15,-37Z" fill="url(#fx-iceCloth)" stroke="#7FA9D8" stroke-width="1.15"/>',
+            f'<circle cx="32.5" cy="-46.5" r="3.7" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            # Back golden hair + oval head + neck + bangs
+            f'<path d="M-20,-70 Q-22,-95 0,-96 Q22,-95 20,-70 Q19,-56 14,-52 H-14 Q-19,-56 -20,-70Z" fill="url(#fx-hairGold)" stroke="{G}" stroke-width="1.2"/>',
+            *_soft_head(-70, 18.8, 20.0, neck_top=-54, neck_bot=-47),
+            *_soft_bangs(
+                -70, 18.8, 20.0, "url(#fx-hairGold)", G, "#FFF5C8", part="side"
+            ),
+            # Delicate ice crown
+            f'<polygon points="-10,-89 -12,-101 -4,-94 0,-105 4,-94 12,-101 10,-89" fill="url(#fx-gold)" stroke="{G}" stroke-width="1.1" stroke-linejoin="round"/>',
             '<circle cx="0" cy="-94" r="2.2" fill="url(#fx-ice)" stroke="#7FA9D8" stroke-width="0.7"/>',
-            *_cute_face(-68, 7.6, "#5A6B9A", lid="#5A6B9A"),
-            '<circle cx="36" cy="-50" r="12" fill="url(#fx-ice)" fill-opacity="0.75" stroke="#7FA9D8" stroke-width="1.3"/>',
-            '<path d="M36,-57 V-43 M29,-50 H43 M31,-55 L41,-45 M31,-45 L41,-55" stroke="#5E93C4" stroke-width="1.3" stroke-linecap="round"/>',
+            *_story_face(
+                -68,
+                7.2,
+                eye_rx=3.0,
+                eye_ry=3.8,
+                lid="#5A6B9A",
+                brow="#A88240",
+                mouth="#B85C72",
+            ),
+            # Snowflake wand crystal
+            '<circle cx="38" cy="-54" r="11.5" fill="url(#fx-ice)" fill-opacity="0.78" stroke="#7FA9D8" stroke-width="1.25"/>',
+            '<path d="M38,-61 V-47 M31,-54 H45 M33,-59 L43,-49 M33,-49 L43,-59" stroke="#5E93C4" stroke-width="1.3" stroke-linecap="round"/>',
         ]
     )
 
 
 def _nezha(out: list[str]) -> None:
+    """Spirited little Nezha: flowing red silk ribbon, lotus vest, wind-fire wheels, twin buns."""
+    H = "#2E2226"
     out.extend(
         [
-            '<path d="M-42,-48 Q-18,-86 0,-54 Q20,-24 44,-60" fill="none" stroke="url(#fx-red)" stroke-width="6" stroke-linecap="round" opacity="0.85"/>',
-            '<circle cx="-16" cy="-4" r="13" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.6"/>',
-            '<circle cx="16" cy="-4" r="13" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.6"/>',
-            '<circle cx="-16" cy="-4" r="4.4" fill="url(#fx-orange)"/><circle cx="16" cy="-4" r="4.4" fill="url(#fx-orange)"/>',
-            '<path d="M-19,-46 Q0,-49 19,-46 L25,-14 Q0,-10 -25,-14 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
-            '<polygon points="-13,-43 13,-43 0,-21" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1.1"/>',
-            '<path d="M-18,-38 Q-30,-44 -34,-50" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
-            '<path d="M18,-38 Q30,-44 34,-50" fill="none" stroke="#FFE4CC" stroke-width="6.2" stroke-linecap="round"/>',
-            '<circle cx="36" cy="-54" r="8" fill="none" stroke="url(#fx-gold)" stroke-width="3"/>',
-            '<circle cx="-19" cy="-85" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            '<circle cx="19" cy="-85" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            '<path d="M-26,-84 L-12,-84 M12,-84 L26,-84" stroke="#E06A5E" stroke-width="3" stroke-linecap="round"/>',
-            _human_head(-68, 21.0),
-            '<path d="M-20,-74 Q-10,-92 0,-89 Q10,-92 20,-74 Q8,-80 0,-75 Q-8,-80 -20,-74Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            '<circle cx="0" cy="-75" r="2.4" fill="url(#fx-red)"/>',
-            *_cute_face(-66, 7.4, "#B4544C", lid="#3E2E28"),
+            # Flowing red silk ribbon arching behind shoulders
+            '<path d="M-42,-44 Q-22,-84 0,-56 Q22,-28 43,-60" fill="none" stroke="url(#fx-red)" stroke-width="5.2" stroke-linecap="round" opacity="0.86"/>',
+            '<path d="M-42,-44 Q-22,-84 0,-56 Q22,-28 43,-60" fill="none" stroke="#FFE2D6" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>',
+            # Wind-fire wheels with stylized flame wisps
+            (
+                '<g><ellipse cx="-14" cy="-3.5" rx="12" ry="9.5" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.4"/>'
+                '<circle cx="-14" cy="-3.5" r="4.2" fill="url(#fx-orange)"/>'
+                '<path d="M-26,-4 Q-32,-9 -27,-13 M-24,2 Q-30,1 -28,-3" stroke="#E87246" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+                '<ellipse cx="14" cy="-3.5" rx="12" ry="9.5" fill="url(#fx-gold)" stroke="#D06A3E" stroke-width="1.4"/>'
+                '<circle cx="14" cy="-3.5" r="4.2" fill="url(#fx-orange)"/>'
+                '<path d="M26,-4 Q32,-9 27,-13 M24,2 Q30,1 28,-3" stroke="#E87246" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>'
+            ),
+            # Soft pleated tunic & lotus-petal apron
+            '<path d="M-11,-48 Q-18,-45 -20,-30 L-23,-11 Q0,-7 23,-11 L20,-30 Q18,-45 11,-48Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-13,-44 Q0,-41 13,-44 Q11,-27 0,-18 Q-11,-27 -13,-44Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1.15" stroke-linejoin="round"/>',
+            '<path d="M-15,-14 Q-9,-21 -3,-14 Q3,-21 9,-14 Q15,-21 20,-14" fill="none" stroke="#F0A5B8" stroke-width="1.4" stroke-linecap="round"/>',
+            # Soft curved arms & little hands
+            '<path d="M-17,-42 Q-29,-45 -33,-52 Q-29,-55 -25,-51 Q-21,-47 -16,-45Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.1"/>',
+            f'<circle cx="-33" cy="-52" r="3.8" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.05"/>',
+            '<path d="M17,-42 Q29,-45 33,-52 Q29,-55 25,-51 Q21,-47 16,-45Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.1"/>',
+            f'<circle cx="33" cy="-52" r="3.8" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.05"/>',
+            # Universe ring held in right hand
+            '<circle cx="37" cy="-56" r="8" fill="none" stroke="url(#fx-gold)" stroke-width="3"/>',
+            '<circle cx="37" cy="-56" r="8" fill="none" stroke="#C88B2E" stroke-width="0.9"/>',
+            # Twin buns + red ribbon ties
+            f'<circle cx="-18" cy="-86" r="8.5" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            f'<circle cx="18" cy="-86" r="8.5" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            '<path d="M-25,-83 Q-18,-80 -11,-83 M11,-83 Q18,-80 25,-83" stroke="#E05C52" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+            # Soft child oval head + neck + layered bangs + cinnabar dot
+            *_soft_head(-68, 19.2, 19.5, neck_top=-52, neck_bot=-46),
+            *_soft_bangs(-68, 19.2, 19.5, "url(#fx-hairBlack)", H, "#7D6A68"),
+            '<path d="M0,-76 L2.2,-73 L0,-70 L-2.2,-73Z" fill="url(#fx-red)"/>',
+            *_story_face(
+                -65.5, 7.2, eye_rx=3.1, eye_ry=3.8, lid=H, brow=H, open_smile=True
+            ),
         ]
     )
 
 
 def _wukong(out: list[str]) -> None:
+    """Playful Little Wukong: fluffy somersault cloud, tiger-skin kilt, peach-heart monkey face, staff."""
+    M = "#B57830"
     out.extend(
         [
-            '<ellipse cx="0" cy="-3" rx="36" ry="11" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1.4"/>',
-            '<circle cx="-19" cy="-8" r="10" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1"/>',
-            '<circle cx="19" cy="-8" r="10" fill="url(#fx-cloud)" stroke="#A9C6E8" stroke-width="1"/>',
-            '<rect x="-18" y="-48" width="36" height="34" rx="10" fill="url(#fx-goldCloth)" stroke="#C99B3C" stroke-width="1.4"/>',
-            '<rect x="-19" y="-26" width="38" height="13" rx="5" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
-            '<path d="M-10,-25 L-8,-14 M0,-25 L2,-14 M10,-25 L8,-14" stroke="#B5652E" stroke-width="1.8" stroke-linecap="round"/>',
-            '<path d="M-18,-38 Q-28,-32 -25,-22" fill="none" stroke="#FBE2A0" stroke-width="6.2" stroke-linecap="round"/>',
-            '<path d="M18,-38 Q26,-42 29,-48" fill="none" stroke="#FBE2A0" stroke-width="6.2" stroke-linecap="round"/>',
-            '<circle cx="-22" cy="-68" r="7" fill="url(#fx-gold)" stroke="#C98A3C" stroke-width="1.1"/>',
-            '<circle cx="22" cy="-68" r="7" fill="url(#fx-gold)" stroke="#C98A3C" stroke-width="1.1"/>',
-            '<circle cx="0" cy="-68" r="21" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.4"/>',
-            '<path d="M-16,-68 Q-12,-80 0,-74 Q12,-80 16,-68 Q18,-50 0,-49 Q-18,-50 -16,-68Z" fill="url(#fx-cream)" stroke="#E3C29C" stroke-width="1"/>',
-            '<path d="M-19,-81 Q0,-89 19,-81" fill="none" stroke="url(#fx-gold)" stroke-width="4.5" stroke-linecap="round"/>',
-            '<circle cx="0" cy="-85" r="3" fill="url(#fx-red)"/>',
-            *_cute_face(-66, 7.2, "#8A5A32", lid="#6A4222"),
-            '<line x1="25" y1="-88" x2="38" y2="-10" stroke="url(#fx-red)" stroke-width="5" stroke-linecap="round"/>',
-            '<line x1="25" y1="-88" x2="27" y2="-74" stroke="url(#fx-gold)" stroke-width="5.4" stroke-linecap="round"/>',
-            '<line x1="36" y1="-22" x2="38" y2="-10" stroke="url(#fx-gold)" stroke-width="5.4" stroke-linecap="round"/>',
+            # Fluffy multi-puff somersault cloud
+            '<path d="M-34,-2 Q-38,-14 -24,-15 Q-18,-24 -4,-20 Q8,-26 20,-17 Q36,-16 34,-2 Q20,6 0,5 Q-20,6 -34,-2Z" fill="url(#fx-cloud)" stroke="#A3C0E2" stroke-width="1.3"/>',
+            # Curled monkey tail peeking on left
+            '<path d="M-16,-18 Q-36,-22 -34,-38 Q-32,-46 -26,-42" fill="none" stroke="#DF9844" stroke-width="4" stroke-linecap="round"/>',
+            # Golden tunic + wavy tiger-skin skirt
+            '<path d="M-11,-48 Q-19,-45 -20,-30 L-19,-14 Q0,-10 19,-14 L20,-30 Q19,-45 11,-48Z" fill="url(#fx-goldCloth)" stroke="#C69436" stroke-width="1.3"/>',
+            '<path d="M-20,-26 Q0,-23 20,-26 L21,-13 Q10,-9 0,-12 Q-10,-9 -21,-13Z" fill="url(#fx-orange)" stroke="#B87634" stroke-width="1.15"/>',
+            '<path d="M-12,-24 Q-10,-18 -13,-14 M0,-24 Q2,-18 -1,-13 M12,-24 Q10,-18 13,-14" stroke="#8C4E22" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+            # Curved arms + monkey hands
+            '<path d="M-18,-42 Q-28,-35 -26,-23 Q-22,-21 -19,-25 Q-19,-32 -16,-36Z" fill="url(#fx-goldCloth)" stroke="#C69436" stroke-width="1.15"/>',
+            f'<circle cx="-24" cy="-22" r="3.8" fill="url(#fx-cream)" stroke="{M}" stroke-width="1"/>',
+            '<path d="M18,-42 Q26,-44 30,-50 Q31,-45 27,-40 Q22,-36 17,-36Z" fill="url(#fx-goldCloth)" stroke="#C69436" stroke-width="1.15"/>',
+            f'<circle cx="29.5" cy="-49" r="3.9" fill="url(#fx-cream)" stroke="{M}" stroke-width="1"/>',
+            # Monkey ears + soft wide oval monkey head
+            f'<ellipse cx="-21.5" cy="-68" rx="5.5" ry="6.5" fill="url(#fx-orange)" stroke="{M}" stroke-width="1.15"/>',
+            f'<ellipse cx="21.5" cy="-68" rx="5.5" ry="6.5" fill="url(#fx-orange)" stroke="{M}" stroke-width="1.15"/>',
+            '<ellipse cx="-21.5" cy="-68" rx="2.8" ry="3.6" fill="#F6C8A0"/><ellipse cx="21.5" cy="-68" rx="2.8" ry="3.6" fill="#F6C8A0"/>',
+            f'<ellipse cx="0" cy="-68" rx="20.5" ry="18.8" fill="url(#fx-orange)" stroke="{M}" stroke-width="1.3"/>',
+            # Classic peach-heart cream face mask
+            '<path d="M-16.5,-67 Q-14,-79 -4,-76 Q0,-72 0,-70 Q0,-72 4,-76 Q14,-79 16.5,-67 Q17,-51 0,-50 Q-17,-51 -16.5,-67Z" fill="url(#fx-cream)" stroke="#DFBA92" stroke-width="1"/>',
+            # Golden headband
+            '<path d="M-18,-80 Q0,-87 18,-80" fill="none" stroke="url(#fx-gold)" stroke-width="4.2" stroke-linecap="round"/>',
+            '<path d="M-18,-80 Q0,-87 18,-80" fill="none" stroke="#C88B2E" stroke-width="0.9" stroke-linecap="round"/>',
+            '<circle cx="0" cy="-84" r="2.8" fill="url(#fx-red)"/>',
+            *_story_face(
+                -65.5,
+                6.8,
+                eye_rx=3.0,
+                eye_ry=3.6,
+                lid="#6A4222",
+                brow="#8A5A32",
+                mouth="#8A5A32",
+                open_smile=True,
+            ),
+            # Golden cudgel staff
+            '<line x1="25" y1="-90" x2="36" y2="-10" stroke="url(#fx-red)" stroke-width="4.6" stroke-linecap="round"/>',
+            '<line x1="25" y1="-90" x2="26.8" y2="-76" stroke="url(#fx-gold)" stroke-width="5.2" stroke-linecap="round"/>',
+            '<line x1="34.2" y1="-22" x2="36" y2="-10" stroke="url(#fx-gold)" stroke-width="5.2" stroke-linecap="round"/>',
         ]
     )
 
 
 def _nuwa(out: list[str]) -> None:
+    """Gentle Nuwa: flowing Hanfu wide sleeves, jade ribbon, five-color sky stones."""
+    H = "#2E2226"
     out.extend(
         [
-            '<path d="M-40,-44 Q0,-82 40,-44" fill="none" stroke="url(#fx-teal)" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>',
-            '<path d="M-22,-46 Q0,-49 22,-46 L32,-2 Q0,4 -32,-2 Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.4"/>',
-            '<path d="M-12,-46 L12,-46 L16,-2 L-16,-2 Z" fill="url(#fx-white)" opacity="0.6"/>',
-            '<circle cx="0" cy="-91" r="9.5" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            '<circle cx="0" cy="-88" r="3.5" fill="url(#fx-gold)"/>',
-            _human_head(-68, 21.0),
-            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            *_cute_face(-66, 7.2, "#B4544C", lid="#3E2E28"),
-            '<circle cx="32" cy="-58" r="6" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
-            '<circle cx="43" cy="-46" r="6" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1"/>',
-            '<circle cx="33" cy="-34" r="6" fill="url(#fx-green)" stroke="#6E9E6A" stroke-width="1"/>',
-            '<circle cx="44" cy="-23" r="5.5" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
-            '<circle cx="34" cy="-13" r="5.5" fill="url(#fx-purple)" stroke="#8D7BC0" stroke-width="1"/>',
+            '<path d="M-40,-44 Q0,-80 40,-44" fill="none" stroke="url(#fx-teal)" stroke-width="4.8" stroke-linecap="round" opacity="0.82"/>',
+            # Long dark back hair
+            f'<path d="M-19,-68 Q-22,-94 0,-95 Q22,-94 19,-68 Q23,-44 17,-26 H-17 Q-23,-44 -19,-68Z" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            # Flowing Hanfu dress with cross-collar and sash
+            '<path d="M-11,-49 Q-19,-46 -22,-30 L-30,-2 Q0,5 30,-2 L22,-30 Q19,-46 11,-49Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-11,-49 L2,-34 L11,-49" fill="none" stroke="#FFF6F0" stroke-width="2.4" stroke-linecap="round"/>',
+            '<path d="M-11,-44 L11,-44 L15,-2 L-15,-2Z" fill="url(#fx-white)" opacity="0.58"/>',
+            '<path d="M-17,-31 Q0,-27 17,-31" fill="none" stroke="url(#fx-teal)" stroke-width="3.2" stroke-linecap="round"/>',
+            # Wide flowing sleeves + hands
+            '<path d="M-17,-44 Q-29,-38 -31,-20 Q-23,-17 -18,-23Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.15"/>',
+            '<path d="M17,-44 Q29,-38 30,-24 Q24,-20 18,-25Z" fill="url(#fx-roseCloth)" stroke="#C0708C" stroke-width="1.15"/>',
+            # High bun + golden hairpin
+            f'<circle cx="0" cy="-93" r="8.5" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            '<path d="M-12,-93 H12" stroke="url(#fx-gold)" stroke-width="2.2" stroke-linecap="round"/>',
+            '<circle cx="0" cy="-90" r="2.8" fill="url(#fx-gold)"/>',
+            *_soft_head(-68, 18.6, 19.8, neck_top=-52, neck_bot=-46),
+            *_soft_bangs(-68, 18.6, 19.8, "url(#fx-hairBlack)", H, "#7D6A68"),
+            *_story_face(-66, 7.0, eye_rx=3.0, eye_ry=3.7, lid=H, brow=H),
+            # Floating five-color sky-mending gems
+            '<circle cx="32" cy="-58" r="5.6" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
+            '<circle cx="42" cy="-46" r="5.6" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1"/>',
+            '<circle cx="33" cy="-34" r="5.6" fill="url(#fx-green)" stroke="#6E9E6A" stroke-width="1"/>',
+            '<circle cx="43" cy="-23" r="5.2" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
+            '<circle cx="34" cy="-13" r="5.2" fill="url(#fx-purple)" stroke="#8D7BC0" stroke-width="1"/>',
         ]
     )
 
 
 def _mulan(out: list[str]) -> None:
+    """Brave Hua Mulan: flowing red cloak, fitted tunic armor, high ponytail, gentle confident smile."""
+    H = "#2E2226"
     out.extend(
         [
-            '<path d="M-30,-46 Q-40,-18 -26,-2 L26,-2 Q40,-18 30,-46 Z" fill="url(#fx-cloakRed)" stroke="#B8554E" stroke-width="1.4"/>',
-            '<rect x="-15" y="-46" width="30" height="42" rx="7" fill="url(#fx-armor)" stroke="#B58B5A" stroke-width="1.3"/>',
-            '<line x1="-15" y1="-26" x2="15" y2="-26" stroke="#C0605A" stroke-width="4"/>',
-            '<path d="M8,-88 Q28,-96 32,-68" fill="none" stroke="url(#fx-hairBlack)" stroke-width="7.5" stroke-linecap="round"/>',
-            _human_head(-68, 21.0),
-            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            *_cute_face(-66, 7.4, "#B4544C", lid="#3E2E28"),
+            # Wind-swept red cloak
+            '<path d="M-16,-48 Q-37,-30 -32,-2 Q0,6 32,-2 Q37,-30 16,-48Z" fill="url(#fx-cloakRed)" stroke="#B8554E" stroke-width="1.3" stroke-linejoin="round"/>',
+            # Soft boots
+            '<ellipse cx="-8" cy="-1.5" rx="6" ry="3.6" fill="#6E5042" stroke="#4D362B" stroke-width="1"/>',
+            '<ellipse cx="8" cy="-1.5" rx="6" ry="3.6" fill="#6E5042" stroke="#4D362B" stroke-width="1"/>',
+            # Fitted armor tunic + waist sash
+            '<path d="M-11,-48 Q-18,-45 -18,-28 L-20,-6 Q0,-2 20,-6 L18,-28 Q18,-45 11,-48Z" fill="url(#fx-armor)" stroke="#B58B5A" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-18,-26 Q0,-23 18,-26" stroke="#C8554E" stroke-width="4.2" fill="none" stroke-linecap="round"/>',
+            '<path d="M-10,-46 L0,-36 L10,-46" fill="none" stroke="#C8554E" stroke-width="1.6" stroke-linecap="round"/>',
+            # Curved arms + hands
+            '<path d="M-17,-43 Q-27,-36 -25,-20 Q-21,-18 -18,-22 Q-18,-31 -15,-35Z" fill="url(#fx-armor)" stroke="#B58B5A" stroke-width="1.15"/>',
+            f'<circle cx="-22.5" cy="-19" r="3.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            '<path d="M17,-43 Q27,-36 25,-20 Q21,-18 18,-22 Q18,-31 15,-35Z" fill="url(#fx-armor)" stroke="#B58B5A" stroke-width="1.15"/>',
+            f'<circle cx="22.5" cy="-19" r="3.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            # High dynamic ponytail with red tie
+            f'<path d="M6,-88 Q26,-96 32,-68 Q28,-60 22,-66 Q20,-80 6,-82Z" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            '<circle cx="8" cy="-86" r="3.4" fill="url(#fx-red)"/>',
+            *_soft_head(-68, 18.6, 19.6, neck_top=-52, neck_bot=-46),
+            *_soft_bangs(
+                -68, 18.6, 19.6, "url(#fx-hairBlack)", H, "#7D6A68", part="side"
+            ),
+            *_story_face(-66, 7.0, eye_rx=3.0, eye_ry=3.6, lid=H, brow=H),
         ]
     )
 
 
 def _change(out: list[str]) -> None:
+    """Graceful Chang'e in lavender silk gown with flowing ribbon and fluffy Jade Rabbit."""
+    H = "#2E2226"
     out.extend(
         [
-            '<path d="M-40,-56 Q0,-22 40,-56" fill="none" stroke="url(#fx-purple)" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>',
-            '<path d="M-20,-46 Q0,-49 20,-46 L33,-2 Q0,4 -33,-2 Z" fill="url(#fx-lavenderCloth)" stroke="#9A86CC" stroke-width="1.4"/>',
-            '<path d="M-11,-46 L11,-46 L15,-2 L-15,-2 Z" fill="url(#fx-white)" opacity="0.6"/>',
-            '<circle cx="0" cy="-91" r="9" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            _human_head(-68, 21.0),
-            '<path d="M-21,-72 Q-10,-91 0,-88 Q10,-91 21,-72 Q8,-79 0,-74 Q-8,-79 -21,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            *_cute_face(-66, 7.2, "#6A5A9A", lid="#3E2E28"),
-            # Jade Rabbit beside
-            '<ellipse cx="36" cy="-13" rx="13" ry="11" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1.1"/>',
-            '<ellipse cx="32" cy="-30" rx="3.8" ry="10" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
-            '<ellipse cx="40" cy="-30" rx="3.8" ry="10" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
-            '<ellipse cx="32" cy="-30" rx="1.6" ry="6" fill="#FBCFE8"/><ellipse cx="40" cy="-30" rx="1.6" ry="6" fill="#FBCFE8"/>',
-            '<circle cx="33" cy="-14" r="1.5" fill="#5A3C30"/><circle cx="39" cy="-14" r="1.5" fill="#5A3C30"/>',
+            '<path d="M-40,-54 Q0,-22 40,-54" fill="none" stroke="url(#fx-purple)" stroke-width="4.8" stroke-linecap="round" opacity="0.82"/>',
+            f'<path d="M-19,-68 Q-22,-93 0,-94 Q22,-93 19,-68 Q22,-44 16,-28 H-16 Q-22,-44 -19,-68Z" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            '<path d="M-11,-49 Q-19,-46 -21,-30 L-31,-2 Q0,5 31,-2 L21,-30 Q19,-46 11,-49Z" fill="url(#fx-lavenderCloth)" stroke="#9A86CC" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-11,-44 L11,-44 L14,-2 L-14,-2Z" fill="url(#fx-white)" opacity="0.58"/>',
+            '<path d="M-17,-32 Q0,-28 17,-32" fill="none" stroke="#B6A3E4" stroke-width="2.4" stroke-linecap="round"/>',
+            '<path d="M-17,-44 Q-28,-36 -28,-20 Q-22,-18 -18,-23Z" fill="url(#fx-lavenderCloth)" stroke="#9A86CC" stroke-width="1.15"/>',
+            '<path d="M17,-44 Q28,-36 28,-20 Q22,-18 18,-23Z" fill="url(#fx-lavenderCloth)" stroke="#9A86CC" stroke-width="1.15"/>',
+            f'<circle cx="0" cy="-93" r="8.2" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.2"/>',
+            '<circle cx="0" cy="-90" r="2.6" fill="url(#fx-gold)"/>',
+            *_soft_head(-68, 18.6, 19.6, neck_top=-52, neck_bot=-46),
+            *_soft_bangs(-68, 18.6, 19.6, "url(#fx-hairBlack)", H, "#7D6A68"),
+            *_story_face(
+                -66, 7.0, eye_rx=3.0, eye_ry=3.7, lid=H, brow=H, mouth="#8A64A8"
+            ),
+            # Fluffy Jade Rabbit beside her
+            '<ellipse cx="34" cy="-12" rx="12" ry="10.5" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1.1"/>',
+            '<ellipse cx="30" cy="-29" rx="3.4" ry="9.5" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
+            '<ellipse cx="38" cy="-29" rx="3.4" ry="9.5" fill="url(#xg-bunnyfur)" stroke="#B9A8C8" stroke-width="1"/>',
+            '<ellipse cx="30" cy="-29" rx="1.5" ry="5.8" fill="#FBCFE8"/><ellipse cx="38" cy="-29" rx="1.5" ry="5.8" fill="#FBCFE8"/>',
+            '<circle cx="31" cy="-14" r="1.5" fill="#5A3C30"/><circle cx="37" cy="-14" r="1.5" fill="#5A3C30"/>',
+            '<circle cx="34" cy="-11.5" r="1.2" fill="#EC8F88"/>',
         ]
     )
 
 
+def _rabbit(out: list[str]) -> None:
+    """Finalized soft Bunny ported from little/fine.js bunnyFine()."""
+    D, L = "#C9A98D", "#FFFFFF"
+
+    def ear(m: int) -> str:
+        return (
+            f'<g transform="scale({m},1)">'
+            f'<path d="M-34,-48 Q-46,-118 -26,-148 Q-6,-120 -12,-50Z" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="2.2" stroke-linejoin="round"/>'
+            '<path d="M-28,-58 Q-36,-112 -25,-136 Q-12,-112 -17,-56Z" fill="#F3B8B0"/></g>'
+        )
+
+    def eye(x: float) -> str:
+        m = 1 if x >= 0 else -1
+        return (
+            f'<ellipse cx="{_f1(x)}" cy="-3" rx="9.5" ry="11" fill="url(#xg-iris)"/>'
+            f'<circle cx="{_f1(x + 3)}" cy="-7.5" r="3.6" fill="#FFFFFF"/>'
+            f'<circle cx="{_f1(x - 3)}" cy="1.5" r="1.7" fill="#FFFFFF" opacity="0.85"/>'
+            f'<path d="M{_f1(x - m * 9.5)},-7.5 Q{_f1(x - m * 5)},-16 {_f1(x + m * 1.5)},-15.5 '
+            f'Q{_f1(x + m * 9)},-14.5 {_f1(x + m * 11.5)},-6" stroke="#8A6A50" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+        )
+
+    out.append('<g transform="translate(0,-58) scale(0.37)">')
+    out.extend(
+        [
+            _furry_fine(0, 100, 50, 55, "xg-bunnyfur", D, L, "rbBody", 46),
+            '<ellipse cy="108" rx="30" ry="36" fill="url(#xg-cream)"/>',
+            _furry_fine(-46, 92, 13, 28, "xg-bunnyfur", D, L, "rbArmL", 14, 20),
+            _furry_fine(46, 92, 13, 28, "xg-bunnyfur", D, L, "rbArmR", 14, -20),
+            f'<ellipse cx="-32" cy="150" rx="24" ry="15" fill="url(#xg-cream)" stroke="{D}" stroke-width="1.8"/>',
+            f'<ellipse cx="32" cy="150" rx="24" ry="15" fill="url(#xg-cream)" stroke="{D}" stroke-width="1.8"/>',
+            ear(-1),
+            ear(1),
+            _furry_fine(0, 0, 62, 55, "xg-bunnyfur", D, L, "rbHead", 76),
+            '<ellipse cx="-12" cy="20" rx="17" ry="13" fill="url(#xg-cream)"/>',
+            '<ellipse cx="12" cy="20" rx="17" ry="13" fill="url(#xg-cream)"/>',
+            eye(-24),
+            eye(24),
+            '<circle cx="-40" cy="14" r="15" fill="url(#xg-blush)"/>',
+            '<circle cx="40" cy="14" r="15" fill="url(#xg-blush)"/>',
+            '<path d="M-6,8 Q0,4 6,8 Q4,15 0,15 Q-4,15 -6,8Z" fill="#EC8F88"/>',
+            '<path d="M0,15 v4 M-11,22 q5,7 11,0 q6,7 11,0" stroke="#9A6B4B" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+        ]
+    )
+    out.append("</g>")
+
+
 def _rabbit_detective(out: list[str]) -> None:
+    """Detective Bunny: soft furry bunny head with capelet coat, curved arms and magnifying glass."""
     D = "#C9A98D"
     out.extend(
         [
-            '<rect x="-12" y="-7" width="8" height="9" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
-            '<rect x="4" y="-7" width="8" height="9" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
-            '<rect x="-19" y="-45" width="38" height="40" rx="13" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.4"/>',
-            '<path d="M-19,-24 H19 M-19,-21 H19" stroke="#5E7FB5" stroke-width="2.4"/>',
-            '<circle cx="0" cy="-19" r="3.5" fill="url(#fx-gold)"/>',
-            f'<ellipse cx="-10" cy="-95" rx="6.5" ry="18" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.3" transform="rotate(-6 -10 -95)"/>',
-            f'<ellipse cx="10" cy="-95" rx="6.5" ry="18" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.3" transform="rotate(6 10 -95)"/>',
-            '<ellipse cx="-10" cy="-95" rx="3" ry="12" fill="#F3B8B0" transform="rotate(-6 -10 -95)"/>',
-            '<ellipse cx="10" cy="-95" rx="3" ry="12" fill="#F3B8B0" transform="rotate(6 10 -95)"/>',
-            f'<circle cx="0" cy="-64" r="21" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.4"/>',
-            '<ellipse cx="-9" cy="-56" rx="8" ry="6" fill="url(#xg-cream)"/><ellipse cx="9" cy="-56" rx="8" ry="6" fill="url(#xg-cream)"/>',
-            *_cute_face(-64, 7.4, "#B4544C", lid="#7A5A3E"),
-            '<path d="M-4,-58 Q0,-61 4,-58 Q2,-53.5 0,-53.5 Q-2,-53.5 -4,-58Z" fill="#EC8F88"/>',
-            '<path d="M0,-53.5 v2.5 M-6,-49.5 q3,3.6 6,0 q3,3.6 6,0" stroke="#8A6A50" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
-            '<line x1="22" y1="-26" x2="14" y2="-18" stroke="#9A7048" stroke-width="3.6" stroke-linecap="round"/>',
-            '<circle cx="31" cy="-35" r="10.5" fill="#FFF7E0" fill-opacity="0.7" stroke="#C99B3C" stroke-width="2"/>',
-            '<path d="M27,-39 Q31,-42 35,-38" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>',
+            # Soft bunny shoes
+            f'<ellipse cx="-9.5" cy="-1.5" rx="7.5" ry="4.2" fill="url(#xg-cream)" stroke="{D}" stroke-width="1.15"/>',
+            f'<ellipse cx="9.5" cy="-1.5" rx="7.5" ry="4.2" fill="url(#xg-cream)" stroke="{D}" stroke-width="1.15"/>',
+            # Soft A-line detective trench coat + capelet
+            '<path d="M-12,-46 Q-20,-42 -22,-24 L-23,-5 Q0,-1 23,-5 L22,-24 Q20,-42 12,-46Z" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-18,-42 Q0,-33 18,-42 L22,-28 Q0,-22 -22,-28Z" fill="url(#fx-cloakBlue)" stroke="#5E8AC4" stroke-width="1.15" stroke-linejoin="round"/>',
+            '<path d="M-20,-21 Q0,-18 20,-21" stroke="#5376A8" stroke-width="2.2" fill="none"/>',
+            '<circle cx="0" cy="-20" r="3" fill="url(#fx-gold)" stroke="#B88830" stroke-width="0.8"/>',
+            # Soft coat sleeves + paws
+            '<path d="M-18,-38 Q-28,-30 -25,-18 Q-21,-17 -19,-21Z" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.15"/>',
+            f'<circle cx="-23" cy="-18" r="3.6" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1"/>',
+            '<path d="M18,-38 Q27,-34 29,-24 Q25,-21 21,-24Z" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.15"/>',
+            f'<circle cx="26" cy="-24" r="3.6" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1"/>',
+            # Soft long bunny ears (organic tapered path, not rigid ovals)
+            f'<path d="M-12,-76 Q-18,-102 -10,-112 Q-2,-102 -4,-76Z" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.25" stroke-linejoin="round"/>',
+            '<path d="M-10,-80 Q-14,-99 -9.5,-106 Q-5,-99 -6.5,-80Z" fill="#F3B8B0"/>',
+            f'<path d="M12,-76 Q18,-102 10,-112 Q2,-102 4,-76Z" fill="url(#xg-bunnyfur)" stroke="{D}" stroke-width="1.25" stroke-linejoin="round"/>',
+            '<path d="M10,-80 Q14,-99 9.5,-106 Q5,-99 6.5,-80Z" fill="#F3B8B0"/>',
+            # Wide soft bunny cheeks head (rx > ry like bunnyFine)
+            _furry(0, -64, 21.5, 19.0, "xg-bunnyfur", D, "#FFFFFF", "detHead", 18),
+            '<ellipse cx="-6.5" cy="-57" rx="7.2" ry="5.5" fill="url(#xg-cream)"/>',
+            '<ellipse cx="6.5" cy="-57" rx="7.2" ry="5.5" fill="url(#xg-cream)"/>',
+            *_eye(-8.0, -65, 3.2, 3.9, "#7A5A3E", 1.45),
+            *_eye(8.0, -65, 3.2, 3.9, "#7A5A3E", 1.45),
+            '<circle cx="-13.5" cy="-59" r="4.6" fill="url(#xg-blush)"/>',
+            '<circle cx="13.5" cy="-59" r="4.6" fill="url(#xg-blush)"/>',
+            '<path d="M-3.5,-59 Q0,-61.5 3.5,-59 Q2,-54.8 0,-54.8 Q-2,-54.8 -3.5,-59Z" fill="#EC8F88"/>',
+            '<path d="M0,-54.8 v2.2 M-5.5,-51 q2.75,3.4 5.5,0 q2.75,3.4 5.5,0" stroke="#8A6A50" stroke-width="1.35" fill="none" stroke-linecap="round"/>',
+            # Magnifying glass held in paw
+            '<line x1="25" y1="-26" x2="18" y2="-18" stroke="#9A7048" stroke-width="3.2" stroke-linecap="round"/>',
+            '<circle cx="33" cy="-35" r="9.8" fill="#FFF7E0" fill-opacity="0.72" stroke="#C99B3C" stroke-width="1.9"/>',
+            '<path d="M29,-39 Q33,-42 36.5,-38" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>',
         ]
     )
 
 
 def _little_dragon(out: list[str]) -> None:
+    """Friendly Little Dragon: curved tail, scalloped wings, soft wide snout, feet & bubbles."""
+    G = "#5A8E5C"
     out.extend(
         [
-            '<path d="M-24,-34 Q-46,-54 -38,-22 Q-28,-18 -20,-24 Z" fill="url(#fx-green)" stroke="#5E9160" stroke-width="1.2"/>',
-            '<path d="M24,-34 Q46,-54 38,-22 Q28,-18 20,-24 Z" fill="url(#fx-green)" stroke="#5E9160" stroke-width="1.2"/>',
-            '<ellipse cx="0" cy="-28" rx="27" ry="26" fill="url(#fx-dragon)" stroke="#5E9160" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-23" rx="16" ry="16" fill="url(#fx-cream)"/>',
-            '<path d="M-10,-28 L10,-28 M-11,-21 L11,-21 M-9,-14 L9,-14" stroke="#D9A85A" stroke-width="1.2" opacity="0.55"/>',
-            '<polygon points="-14,-82 -8,-95 -3,-80" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
-            '<polygon points="14,-82 8,-95 3,-80" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
-            '<circle cx="0" cy="-64" r="21" fill="url(#fx-dragon)" stroke="#5E9160" stroke-width="1.4"/>',
-            *_cute_face(-64, 7.6, "#4E7A42", lid="#4E7A42"),
-            '<circle cx="31" cy="-66" r="7.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1" opacity="0.9"/>',
-            '<circle cx="45" cy="-77" r="9.5" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1" opacity="0.9"/>',
+            # Curled dragon tail with cream spine ridges
+            f'<path d="M-18,-14 Q-40,-10 -38,-28 Q-36,-36 -29,-32 Q-28,-22 -16,-20Z" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.25" stroke-linejoin="round"/>',
+            # Soft scalloped little wings
+            f'<path d="M-18,-36 Q-40,-56 -34,-26 Q-26,-23 -18,-28Z" fill="url(#fx-green)" stroke="{G}" stroke-width="1.2" stroke-linejoin="round"/>',
+            f'<path d="M18,-36 Q40,-56 34,-26 Q26,-23 18,-28Z" fill="url(#fx-green)" stroke="{G}" stroke-width="1.2" stroke-linejoin="round"/>',
+            # Soft pear-shaped body + cream belly + feet + little paws
+            f'<path d="M-16,-48 Q-26,-32 -24,-10 Q-16,1 0,1 Q16,1 24,-10 Q26,-32 16,-48Z" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-21" rx="14.5" ry="15.5" fill="url(#fx-cream)"/>',
+            '<path d="M-9,-27 H9 M-10,-20 H10 M-8,-13 H8" stroke="#D9A85A" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>',
+            f'<ellipse cx="-13" cy="-1" rx="7.5" ry="4.5" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.15"/>',
+            f'<ellipse cx="13" cy="-1" rx="7.5" ry="4.5" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.15"/>',
+            f'<ellipse cx="-20" cy="-31" rx="5" ry="6.5" transform="rotate(24 -20 -31)" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.1"/>',
+            f'<ellipse cx="20" cy="-31" rx="5" ry="6.5" transform="rotate(-24 20 -31)" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.1"/>',
+            # Curved golden horns & soft wide dragon head
+            '<path d="M-12,-80 Q-14,-93 -6,-94 Q-4,-86 -5,-78Z" fill="url(#fx-gold)" stroke="#C69436" stroke-width="1.1" stroke-linejoin="round"/>',
+            '<path d="M12,-80 Q14,-93 6,-94 Q4,-86 5,-78Z" fill="url(#fx-gold)" stroke="#C69436" stroke-width="1.1" stroke-linejoin="round"/>',
+            f'<ellipse cx="0" cy="-64" rx="22" ry="18.5" fill="url(#fx-dragon)" stroke="{G}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-58" rx="13" ry="7.5" fill="#DFF2CC" opacity="0.65"/>',
+            *_story_face(
+                -65,
+                7.6,
+                eye_rx=3.1,
+                eye_ry=3.8,
+                lid="#4A7442",
+                brow="#4A7442",
+                mouth="#4A7442",
+                brows=False,
+            ),
+            # Floating pastel bubbles
+            '<circle cx="32" cy="-66" r="7" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1" opacity="0.9"/>',
+            '<circle cx="30" cy="-68.5" r="2" fill="#FFFFFF" opacity="0.7"/>',
+            '<circle cx="44" cy="-78" r="9" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1" opacity="0.9"/>',
+            '<circle cx="41.5" cy="-81" r="2.5" fill="#FFFFFF" opacity="0.7"/>',
         ]
     )
 
 
 def _mermaid(out: list[str]) -> None:
+    """Gentle Little Mermaid: wavy coral-orange hair, S-curved teal tail with twin fins, golden shell."""
+    H = "#BA6A2E"
     out.extend(
         [
-            '<path d="M-16,-44 L16,-44 L14,-14 Q28,-2 38,-14 Q26,6 0,0 Q-20,0 -16,-44 Z" fill="url(#fx-tailTeal)" stroke="#4E9A90" stroke-width="1.4"/>',
-            '<path d="M-9,-38 Q0,-32 9,-38 M-8,-26 Q0,-20 8,-26" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.5"/>',
-            '<path d="M-24,-70 Q-30,-38 -20,-24 M24,-70 Q30,-38 20,-24" fill="none" stroke="url(#fx-tailOrange)" stroke-width="7.5" stroke-linecap="round"/>',
-            _human_head(-66, 21.0),
-            '<path d="M-21,-70 Q-8,-90 0,-87 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70Z" fill="url(#fx-tailOrange)" stroke="#C97A3A" stroke-width="1.1"/>',
+            # Flowing wavy back hair
+            f'<path d="M-21,-68 Q-31,-46 -26,-22 Q-20,-16 -15,-24 Q-16,-44 -14,-56 H14 Q16,-44 15,-24 Q20,-16 26,-22 Q31,-46 21,-68 Q22,-92 0,-93 Q-22,-92 -21,-68Z" fill="url(#fx-tailOrange)" stroke="{H}" stroke-width="1.25"/>',
+            # S-curved mermaid tail + twin tail fins
+            '<path d="M-13,-31 Q-16,-14 -8,-4 Q6,4 22,-4 Q32,-10 38,-22 Q29,-16 21,-13 Q14,-16 13,-31Z" fill="url(#fx-tailTeal)" stroke="#4E9A90" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M22,-13 Q34,-24 41,-15 Q34,-6 24,-9 Q34,-1 30,6 Q20,4 16,-4Z" fill="url(#fx-teal)" stroke="#4E9A90" stroke-width="1.15" stroke-linejoin="round"/>',
+            '<path d="M-8,-24 Q0,-19 8,-24 M-6,-15 Q2,-10 10,-15" fill="none" stroke="#FFFFFF" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>',
+            # Soft waist & shell top + curved arms
+            f'<path d="M-11,-48 Q-14,-40 -13,-31 Q0,-28 13,-31 Q14,-40 11,-48Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.15"/>',
+            '<path d="M-13,-39 Q-6,-44 0,-38 Q6,-44 13,-39 Q10,-32 0,-34 Q-10,-32 -13,-39Z" fill="url(#fx-purple)" stroke="#8D7BC0" stroke-width="1.05"/>',
+            # Soft curved arms with delicate skin outline
+            f'<path d="M-12,-46 Q-24,-40 -23,-26 Q-19,-24 -17,-28 Q-17,-35 -11,-40Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.05" stroke-linejoin="round"/>',
+            f'<path d="M12,-46 Q23,-43 27,-35 Q25,-31 21,-33 Q17,-37 11,-40Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.05" stroke-linejoin="round"/>',
+            # Soft oval head + bangs + flower hair clip
+            *_soft_head(-67, 18.6, 19.6, neck_top=-51, neck_bot=-46),
+            *_soft_bangs(
+                -67, 18.6, 19.6, "url(#fx-tailOrange)", H, "#FFF0D4", part="side"
+            ),
             '<circle cx="15" cy="-80" r="5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
-            *_cute_face(-64, 7.2, "#B4544C"),
-            '<rect x="22" y="-44" width="22" height="18" rx="4" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.2"/>',
+            '<circle cx="15" cy="-80" r="1.8" fill="url(#fx-gold)"/>',
+            *_story_face(
+                -65, 7.0, eye_rx=3.0, eye_ry=3.7, lid="#6E4424", brow="#9A5C30"
+            ),
+            # Golden scallop treasure shell held on right
+            '<path d="M22,-34 Q22,-46 33,-46 Q44,-46 44,-34 Q40,-27 33,-27 Q26,-27 22,-34Z" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.15"/>',
+            '<path d="M33,-28 L27,-43 M33,-28 V-45 M33,-28 L39,-43" stroke="#C99B3C" stroke-width="0.9" opacity="0.6"/>',
         ]
     )
 
 
 def _maliang(out: list[str]) -> None:
+    """Young artist Ma Liang: ancient cross-collar robe, curved sleeves, magic paintbrush."""
+    H = "#2E2226"
     out.extend(
         [
-            '<path d="M-19,-46 Q0,-49 19,-46 L23,-2 L-23,-2 Z" fill="url(#fx-lavenderCloth)" stroke="#8D7BC0" stroke-width="1.4"/>',
-            '<line x1="-19" y1="-22" x2="19" y2="-22" stroke="#8D7BC0" stroke-width="4"/>',
-            '<circle cx="0" cy="-91" r="8" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            _human_head(-68, 20.5),
-            '<path d="M-20,-72 Q-10,-90 0,-87 Q10,-90 20,-72 Q8,-78 0,-73 Q-8,-78 -20,-72Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.2"/>',
-            *_cute_face(-66, 7.2, "#6A5A9A", lid="#3E2E28"),
-            '<line x1="20" y1="-26" x2="47" y2="-78" stroke="url(#fx-bark)" stroke-width="4.8" stroke-linecap="round"/>',
-            '<polygon points="44,-75 56,-91 53,-71" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
+            '<ellipse cx="-8" cy="-1.5" rx="6" ry="3.5" fill="#706684" stroke="#534A66" stroke-width="1"/>',
+            '<ellipse cx="8" cy="-1.5" rx="6" ry="3.5" fill="#706684" stroke="#534A66" stroke-width="1"/>',
+            # Soft ancient robe with sash
+            '<path d="M-11,-48 Q-19,-45 -21,-28 L-23,-3 Q0,2 23,-3 L21,-28 Q19,-45 11,-48Z" fill="url(#fx-lavenderCloth)" stroke="#8D7BC0" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-10,-48 L4,-32 L10,-48" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>',
+            '<path d="M-20,-24 Q0,-20 20,-24" stroke="#7A68AE" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+            # Curved arms holding magic brush
+            '<path d="M-17,-43 Q-26,-35 -24,-20 Q-20,-18 -18,-22Z" fill="url(#fx-lavenderCloth)" stroke="#8D7BC0" stroke-width="1.15"/>',
+            f'<circle cx="-22" cy="-19" r="3.5" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            '<path d="M17,-43 Q27,-38 28,-28 Q24,-24 19,-28Z" fill="url(#fx-lavenderCloth)" stroke="#8D7BC0" stroke-width="1.15"/>',
+            f'<circle cx="26" cy="-29" r="3.6" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1"/>',
+            # Topknot bun + cloth band
+            f'<circle cx="0" cy="-92" r="7.5" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.15"/>',
+            '<path d="M-7,-88 Q0,-86 7,-88" stroke="url(#fx-blue)" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+            *_soft_head(-68, 18.4, 19.4, neck_top=-52, neck_bot=-46),
+            *_soft_bangs(-68, 18.4, 19.4, "url(#fx-hairBlack)", H, "#7D6A68"),
+            *_story_face(
+                -66, 6.9, eye_rx=3.0, eye_ry=3.6, lid=H, brow=H, open_smile=True
+            ),
+            # Magic paintbrush with glowing tip
+            '<line x1="21" y1="-22" x2="45" y2="-76" stroke="url(#fx-bark)" stroke-width="4.4" stroke-linecap="round"/>',
+            '<path d="M42,-73 Q48,-87 53,-92 Q54,-82 50,-70Z" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1" stroke-linejoin="round"/>',
+            _sparkle(53, -95, 4.5, "#FFF3C4", "#E2A940"),
         ]
     )
 
 
 def _nine_deer(out: list[str]) -> None:
+    """Graceful Nine-Color Deer: gentle curved neck, slender legs, colorful cloud spots & branching antlers."""
+    D = "#BC9358"
     out.extend(
         [
-            '<ellipse cx="0" cy="-26" rx="28" ry="18" fill="url(#fx-deer)" stroke="#C29A5E" stroke-width="1.4"/>',
-            '<circle cx="-11" cy="-26" r="5.5" fill="url(#fx-red)"/><circle cx="3" cy="-22" r="5.5" fill="url(#fx-blue)"/><circle cx="15" cy="-30" r="5" fill="url(#fx-green)"/>',
-            '<line x1="-14" y1="-10" x2="-14" y2="2" stroke="url(#fx-bark)" stroke-width="3.4" stroke-linecap="round"/>',
-            '<line x1="14" y1="-10" x2="14" y2="2" stroke="url(#fx-bark)" stroke-width="3.4" stroke-linecap="round"/>',
-            '<path d="M-8,-76 L-19,-97 M-15,-89 L-6,-95 M8,-76 L19,-97 M15,-89 L6,-95" stroke="url(#fx-gold)" stroke-width="2.6" stroke-linecap="round"/>',
-            '<circle cx="0" cy="-60" r="19" fill="url(#fx-deer)" stroke="#C29A5E" stroke-width="1.4"/>',
-            *_cute_face(-60, 6.6, "#8A5A32", lid="#7A5230"),
+            # Soft fluffy tail on left
+            f'<path d="M-24,-30 Q-34,-36 -31,-26 Q-28,-22 -23,-24Z" fill="url(#fx-cream)" stroke="{D}" stroke-width="1.1"/>',
+            # Slender back legs
+            f'<path d="M-16,-18 L-18,0 Q-16,2 -13,0 L-12,-16Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            f'<path d="M10,-18 L12,0 Q15,2 17,0 L15,-16Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            # Graceful oval deer body + curved neck flowing into chest
+            f'<path d="M-24,-26 Q-26,-39 -8,-40 Q8,-41 18,-36 Q26,-31 24,-20 Q22,-11 0,-11 Q-22,-11 -24,-26Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.3"/>',
+            # Slender front legs
+            f'<path d="M-10,-16 L-9,1 Q-6,3 -4,1 L-5,-15Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            f'<path d="M14,-16 L16,1 Q19,3 21,1 L19,-15Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            # Graceful neck connecting body to head
+            f'<path d="M4,-36 Q5,-50 8,-58 L20,-54 Q18,-42 18,-32Z" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.2"/>',
+            # Nine-color auspicious cloud spots on body
+            '<circle cx="-11" cy="-27" r="4.6" fill="url(#fx-rose)" opacity="0.9"/>',
+            '<circle cx="-1" cy="-22" r="4.8" fill="url(#fx-blue)" opacity="0.9"/>',
+            '<circle cx="9" cy="-28" r="4.4" fill="url(#fx-green)" opacity="0.9"/>',
+            '<circle cx="-16" cy="-20" r="3.4" fill="url(#fx-gold)" opacity="0.9"/>',
+            # Branching golden antlers + gentle deer ears
+            '<path d="M6,-80 Q0,-93 -7,-98 M2,-88 L-6,-86 M18,-80 Q24,-93 31,-98 M22,-88 L30,-86" stroke="url(#fx-gold)" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+            f'<ellipse cx="-4" cy="-76" rx="7.5" ry="4" transform="rotate(-24 -4 -76)" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            f'<ellipse cx="28" cy="-76" rx="7.5" ry="4" transform="rotate(24 28 -76)" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.1"/>',
+            # Soft deer head (gentle wide oval with cream muzzle)
+            f'<ellipse cx="12" cy="-66" rx="16.5" ry="14.5" fill="url(#fx-deer)" stroke="{D}" stroke-width="1.3"/>',
+            '<ellipse cx="12" cy="-60" rx="8.5" ry="5.5" fill="url(#fx-cream)"/>',
+            '<g transform="translate(12,0)">',
+            *_eye(-5.8, -67, 2.7, 3.4, "#7A5230", 1.3),
+            *_eye(5.8, -67, 2.7, 3.4, "#7A5230", 1.3),
+            '<circle cx="-10.5" cy="-62" r="3.5" fill="url(#xg-blush)"/>',
+            '<circle cx="10.5" cy="-62" r="3.5" fill="url(#xg-blush)"/>',
+            '<ellipse cx="0" cy="-61.5" rx="2.6" ry="2" fill="#6E482A"/>',
+            '<path d="M-3.5,-58 Q0,-55.5 3.5,-58" fill="none" stroke="#8A5A32" stroke-width="1.3" stroke-linecap="round"/>',
+            "</g>",
         ]
     )
 
 
 def _zodiac_mouse(out: list[str]) -> None:
+    """Sweet Zodiac Mouse: curled tail, soft paws, big rounded ears, whiskers & red bow."""
+    M = "#93A3B6"
     out.extend(
         [
-            '<ellipse cx="0" cy="-24" rx="23" ry="22" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-22" rx="13" ry="13" fill="url(#fx-cream)"/>',
-            '<circle cx="-18" cy="-71" r="11" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.3"/>',
-            '<circle cx="18" cy="-71" r="11" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.3"/>',
-            '<circle cx="-18" cy="-71" r="5.5" fill="url(#fx-rose)"/><circle cx="18" cy="-71" r="5.5" fill="url(#fx-rose)"/>',
-            '<circle cx="0" cy="-56" r="19" fill="url(#fx-mouse)" stroke="#9AA8BA" stroke-width="1.4"/>',
-            *_cute_face(-56, 6.6, "#B4544C", lid="#7A6A5A"),
-            '<circle cx="0" cy="-51" r="2.6" fill="#E3736D"/>',
-            '<polygon points="-10,-40 0,-36 -10,-32 10,-40 0,-36 10,-32" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
+            '<path d="M18,-10 Q38,-12 36,-28 Q34,-34 29,-30" fill="none" stroke="#D9A0A8" stroke-width="2.6" stroke-linecap="round"/>',
+            f'<path d="M-15,-42 Q-23,-28 -21,-8 Q-12,2 0,2 Q12,2 21,-8 Q23,-28 15,-42Z" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.3"/>',
+            '<ellipse cx="0" cy="-18" rx="12.5" ry="14" fill="url(#fx-cream)"/>',
+            f'<ellipse cx="-11" cy="-1" rx="6.5" ry="4" fill="url(#fx-cream)" stroke="{M}" stroke-width="1"/>',
+            f'<ellipse cx="11" cy="-1" rx="6.5" ry="4" fill="url(#fx-cream)" stroke="{M}" stroke-width="1"/>',
+            f'<ellipse cx="-18" cy="-26" rx="4.5" ry="6.5" transform="rotate(22 -18 -26)" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.05"/>',
+            f'<ellipse cx="18" cy="-26" rx="4.5" ry="6.5" transform="rotate(-22 18 -26)" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.05"/>',
+            f'<circle cx="-17" cy="-73" r="10.5" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.25"/>',
+            f'<circle cx="17" cy="-73" r="10.5" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.25"/>',
+            '<circle cx="-17" cy="-73" r="5.6" fill="url(#fx-rose)" opacity="0.8"/>',
+            '<circle cx="17" cy="-73" r="5.6" fill="url(#fx-rose)" opacity="0.8"/>',
+            # Wide soft cheek mouse face
+            f'<ellipse cx="0" cy="-58" rx="20.5" ry="17.5" fill="url(#fx-mouse)" stroke="{M}" stroke-width="1.3"/>',
+            '<ellipse cx="0" cy="-52" rx="11" ry="6.5" fill="url(#fx-cream)"/>',
+            *_eye(-6.8, -60, 2.9, 3.6, "#6A5C52", 1.35),
+            *_eye(6.8, -60, 2.9, 3.6, "#6A5C52", 1.35),
+            '<circle cx="-12.5" cy="-55" r="4.2" fill="url(#xg-blush)"/>',
+            '<circle cx="12.5" cy="-55" r="4.2" fill="url(#xg-blush)"/>',
+            '<ellipse cx="0" cy="-54.5" rx="2.8" ry="2.2" fill="#E3736D"/>',
+            '<path d="M-4,-50 Q0,-47 4,-50" fill="none" stroke="#8A6A5A" stroke-width="1.35" stroke-linecap="round"/>',
+            '<path d="M-12,-55 L-23,-57 M-12,-52 L-22,-51 M12,-55 L23,-57 M12,-52 L22,-51" stroke="#9AA8BA" stroke-width="1" stroke-linecap="round"/>',
+            # Cute red festive bow tie
+            '<path d="M-9,-41 Q-4,-39 0,-37 Q-4,-35 -9,-33Z M9,-41 Q4,-39 0,-37 Q4,-35 9,-33Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1" stroke-linejoin="round"/>',
+            '<circle cx="0" cy="-37" r="2.2" fill="url(#fx-gold)"/>',
+        ]
+    )
+
+
+def _zodiac_trio(out: list[str]) -> None:
+    """Three cuddly Zodiac friends together: Little Tiger (left), Little Bunny (center), Little Dragon (right)."""
+    # Left mini tiger
+    out.extend(
+        [
+            '<g transform="translate(-25,0) scale(0.76)">',
+            '<ellipse cx="0" cy="-22" rx="18" ry="20" fill="url(#xg-fur)" stroke="#B96F2D" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-19" rx="10" ry="11" fill="url(#xg-cream)"/>',
+            '<circle cx="-13" cy="-64" r="6.5" fill="url(#xg-fur)" stroke="#B96F2D" stroke-width="1.3"/>',
+            '<circle cx="13" cy="-64" r="6.5" fill="url(#xg-fur)" stroke="#B96F2D" stroke-width="1.3"/>',
+            '<circle cx="-13" cy="-64" r="3" fill="#F3B8B0"/><circle cx="13" cy="-64" r="3" fill="#F3B8B0"/>',
+            '<ellipse cx="0" cy="-52" rx="18" ry="15.5" fill="url(#xg-fur)" stroke="#B96F2D" stroke-width="1.4"/>',
+            '<path d="M-5,-64 H5 M-4,-60 H4 M0,-65 V-58" stroke="#8C4E22" stroke-width="1.6" stroke-linecap="round"/>',
+            '<ellipse cx="0" cy="-47" rx="9" ry="5.5" fill="url(#xg-cream)"/>',
+            *_eye(-6.2, -53, 2.5, 3.1, "#5A371F", 1.3),
+            *_eye(6.2, -53, 2.5, 3.1, "#5A371F", 1.3),
+            '<circle cx="-11" cy="-48" r="3.6" fill="url(#xg-blush)"/><circle cx="11" cy="-48" r="3.6" fill="url(#xg-blush)"/>',
+            '<ellipse cx="0" cy="-49" rx="2.4" ry="1.8" fill="#6E4026"/>',
+            '<path d="M-3.5,-45.5 Q0,-43 3.5,-45.5" fill="none" stroke="#7A4526" stroke-width="1.3" stroke-linecap="round"/>',
+            "</g>",
+            # Right mini dragon
+            '<g transform="translate(25,0) scale(0.76)">',
+            '<ellipse cx="0" cy="-22" rx="18" ry="20" fill="url(#fx-dragon)" stroke="#5A8E5C" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-19" rx="10" ry="11" fill="url(#fx-cream)"/>',
+            '<path d="M-10,-65 Q-12,-76 -5,-76 Q-3,-70 -4,-64Z M10,-65 Q12,-76 5,-76 Q3,-70 4,-64Z" fill="url(#fx-gold)" stroke="#C69436" stroke-width="1.1"/>',
+            '<ellipse cx="0" cy="-52" rx="18" ry="15.5" fill="url(#fx-dragon)" stroke="#5A8E5C" stroke-width="1.4"/>',
+            *_eye(-6.2, -53, 2.5, 3.1, "#4A7442", 1.3),
+            *_eye(6.2, -53, 2.5, 3.1, "#4A7442", 1.3),
+            '<circle cx="-11" cy="-48" r="3.6" fill="url(#xg-blush)"/><circle cx="11" cy="-48" r="3.6" fill="url(#xg-blush)"/>',
+            '<path d="M-3.8,-46.5 Q0,-43.5 3.8,-46.5" fill="none" stroke="#4A7442" stroke-width="1.4" stroke-linecap="round"/>',
+            "</g>",
+            # Center mini bunny slightly in front
+            '<g transform="translate(0,2) scale(0.84)">',
+            '<ellipse cx="0" cy="-21" rx="17" ry="19" fill="url(#xg-bunnyfur)" stroke="#C9A98D" stroke-width="1.4"/>',
+            '<ellipse cx="0" cy="-18" rx="9.5" ry="11" fill="url(#xg-cream)"/>',
+            '<path d="M-9,-63 Q-14,-86 -7,-94 Q-1,-86 -3,-63Z" fill="url(#xg-bunnyfur)" stroke="#C9A98D" stroke-width="1.2"/>',
+            '<path d="M9,-63 Q14,-86 7,-94 Q1,-86 3,-63Z" fill="url(#xg-bunnyfur)" stroke="#C9A98D" stroke-width="1.2"/>',
+            '<path d="M-7.5,-66 Q-10,-82 -6.5,-88 Q-3.5,-82 -4.5,-66Z" fill="#F3B8B0"/>',
+            '<path d="M7.5,-66 Q10,-82 6.5,-88 Q3.5,-82 4.5,-66Z" fill="#F3B8B0"/>',
+            '<ellipse cx="0" cy="-51" rx="18" ry="15.5" fill="url(#xg-bunnyfur)" stroke="#C9A98D" stroke-width="1.4"/>',
+            *_eye(-6.2, -52, 2.5, 3.1, "#7A5A3E", 1.3),
+            *_eye(6.2, -52, 2.5, 3.1, "#7A5A3E", 1.3),
+            '<circle cx="-11" cy="-47" r="3.6" fill="url(#xg-blush)"/><circle cx="11" cy="-47" r="3.6" fill="url(#xg-blush)"/>',
+            '<path d="M-2.6,-48 Q0,-50 2.6,-48 Q1.4,-45 0,-45 Q-1.4,-45 -2.6,-48Z" fill="#EC8F88"/>',
+            '<path d="M-3.5,-43.5 Q0,-41 3.5,-43.5" fill="none" stroke="#8A6A50" stroke-width="1.3" stroke-linecap="round"/>',
+            "</g>",
         ]
     )
 
 
 def _pangu_giant(out: list[str]) -> None:
+    """Kind Grandpa Pangu: warm beard, silver hair, leaf-draped robe, arms lifting the sky arc."""
+    S = "#8DA2BA"
     out.extend(
         [
-            '<rect x="-25" y="-52" width="50" height="48" rx="16" fill="url(#fx-green)" stroke="#6E9E6A" stroke-width="1.4"/>',
-            '<path d="M-25,-34 Q0,-20 25,-34" fill="none" stroke="url(#fx-gold)" stroke-width="5" stroke-linecap="round"/>',
-            '<path d="M-18,-94 Q0,-108 18,-94" fill="none" stroke="url(#fx-blue)" stroke-width="4.5" stroke-linecap="round"/>',
-            _human_head(-74, 22.0),
-            '<path d="M-21,-79 Q-10,-96 0,-93 Q10,-96 21,-79 Q8,-84 0,-80 Q-8,-84 -21,-79Z" fill="url(#fx-hairSilver)" stroke="#9AAEC6" stroke-width="1.2"/>',
-            *_cute_face(-72, 7.4, "#B4544C", lid="#7A6A5A"),
+            # Rainbow sky arc gently held aloft
+            '<path d="M-28,-96 Q0,-112 28,-96" fill="none" stroke="url(#fx-blue)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>',
+            '<path d="M-24,-93 Q0,-106 24,-93" fill="none" stroke="url(#fx-gold)" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>',
+            # Flowing silver back hair
+            f'<path d="M-23,-74 Q-25,-98 0,-99 Q25,-98 23,-74 Q26,-52 20,-42 H-20 Q-26,-52 -23,-74Z" fill="url(#fx-hairSilver)" stroke="{S}" stroke-width="1.2"/>',
+            # Soft boots + broad gentle leaf-trimmed tunic
+            '<ellipse cx="-10" cy="-1.5" rx="7" ry="4" fill="#8C6E4E" stroke="#6B5238" stroke-width="1.1"/>',
+            '<ellipse cx="10" cy="-1.5" rx="7" ry="4" fill="#8C6E4E" stroke="#6B5238" stroke-width="1.1"/>',
+            '<path d="M-14,-52 Q-26,-48 -28,-32 Q-29,-16 -24,-3 Q0,2 24,-3 Q29,-16 28,-32 Q26,-48 14,-52Z" fill="url(#fx-green)" stroke="#5E8F5C" stroke-width="1.35" stroke-linejoin="round"/>',
+            '<path d="M-26,-31 Q0,-20 26,-31" fill="none" stroke="url(#fx-gold)" stroke-width="4.2" stroke-linecap="round"/>',
+            '<path d="M-20,-9 Q-12,-15 -6,-9 Q0,-15 6,-9 Q12,-15 20,-9" fill="none" stroke="#4D7E4C" stroke-width="1.4" stroke-linecap="round"/>',
+            # Arms gently raised toward the sky
+            f'<path d="M-22,-46 Q-34,-54 -34,-70 Q-28,-72 -25,-66 Q-25,-56 -19,-50Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.15"/>',
+            f'<path d="M22,-46 Q34,-54 34,-70 Q28,-72 25,-66 Q25,-56 19,-50Z" fill="url(#xg-face)" stroke="{SKIN_LINE}" stroke-width="1.15"/>',
+            # Warm face + silver bangs + soft fluffy beard
+            *_soft_head(-73, 20.0, 20.5, neck_top=-56, neck_bot=-50),
+            *_soft_bangs(-73, 20.0, 20.5, "url(#fx-hairSilver)", S, "#FFFFFF"),
+            f'<path d="M-14,-61 Q-12,-48 0,-45 Q12,-48 14,-61 Q6,-56 0,-57 Q-6,-56 -14,-61Z" fill="url(#fx-hairSilver)" stroke="{S}" stroke-width="1.05" opacity="0.92"/>',
+            *_story_face(
+                -72,
+                7.2,
+                eye_rx=3.0,
+                eye_ry=3.6,
+                lid="#5A6674",
+                brow="#8C99A8",
+                mouth="#B4544C",
+            ),
         ]
     )
 
 
 def _jingwei_bird(out: list[str]) -> None:
+    """Brave little Jingwei bird: streamlined plump body, feathered wings, tiny feet, pink pebble."""
+    B = "#6E8EBA"
     out.extend(
         [
-            '<path d="M-26,-34 Q-48,-52 -38,-22 Q-28,-20 -24,-28 Z" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.2"/>',
-            '<path d="M26,-34 Q48,-52 38,-22 Q28,-20 24,-28 Z" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.2"/>',
-            '<ellipse cx="0" cy="-32" rx="26" ry="20" fill="url(#fx-bird)" stroke="#7E9AC4" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-30" rx="15" ry="12" fill="url(#fx-cream)"/>',
-            '<circle cx="0" cy="-60" r="19" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.3"/>',
-            '<polygon points="0,-55 15,-50 0,-46" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="1.1"/>',
-            '<circle cx="20" cy="-49" r="5.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
-            *_cute_face(-61, 6.6, "#8A5A32", lid="#7A5230"),
+            # Tiny bird legs & feet
+            '<path d="M-7,-10 L-8,0 M-11,0 L-5,0 M7,-10 L8,0 M5,0 L11,0" stroke="#D0843E" stroke-width="2" stroke-linecap="round"/>',
+            # Little tail feathers
+            f'<path d="M-20,-24 Q-34,-28 -36,-18 Q-28,-14 -18,-18Z" fill="url(#fx-bird)" stroke="{B}" stroke-width="1.15"/>',
+            # Raised feathered wings
+            f'<path d="M-18,-36 Q-42,-58 -36,-28 Q-28,-22 -18,-26Z" fill="url(#fx-bird)" stroke="{B}" stroke-width="1.25" stroke-linejoin="round"/>',
+            f'<path d="M18,-36 Q42,-58 36,-28 Q28,-22 18,-26Z" fill="url(#fx-bird)" stroke="{B}" stroke-width="1.25" stroke-linejoin="round"/>',
+            # Plump teardrop bird body + cream chest
+            f'<ellipse cx="0" cy="-29" rx="23" ry="19" fill="url(#fx-bird)" stroke="{B}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-26" rx="14" ry="12.5" fill="url(#fx-cream)"/>',
+            # Head crest + golden bird head
+            '<path d="M-3,-75 Q-6,-86 1,-84 Q6,-86 4,-74Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1"/>',
+            '<ellipse cx="0" cy="-58" rx="18.5" ry="16.5" fill="url(#fx-gold)" stroke="#C69436" stroke-width="1.3"/>',
+            *_eye(-6.6, -60, 2.9, 3.5, "#6E4A24", 1.35),
+            *_eye(6.6, -60, 2.9, 3.5, "#6E4A24", 1.35),
+            '<circle cx="-12" cy="-55" r="3.8" fill="url(#xg-blush)"/><circle cx="12" cy="-55" r="3.8" fill="url(#xg-blush)"/>',
+            # Cute beak holding a bright pink pebble
+            '<path d="M-1,-54 Q8,-55 15,-51 Q8,-47 -1,-49Z" fill="url(#fx-orange)" stroke="#C67C32" stroke-width="1.1" stroke-linejoin="round"/>',
+            '<ellipse cx="19" cy="-50.5" rx="5.2" ry="4.4" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
+            '<circle cx="17.5" cy="-52" r="1.4" fill="#FFFFFF" opacity="0.7"/>',
         ]
     )
 
 
 def _little_fox(out: list[str]) -> None:
+    """Sweet sitting Little Fox: fluffy white-tipped tail, furry ears, soft wide fox cheeks & neat paws."""
+    F = "#C26E28"
     out.extend(
         [
-            '<path d="M16,-14 Q46,-28 42,-8 Q36,4 16,-8 Z" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.3"/>',
-            '<circle cx="38" cy="-14" r="5.5" fill="url(#fx-cream)"/>',
-            '<ellipse cx="0" cy="-26" rx="24" ry="24" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-22" rx="13" ry="15" fill="url(#fx-cream)"/>',
-            '<polygon points="-16,-74 -21,-96 -3,-78" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.2"/>',
-            '<polygon points="16,-74 21,-96 3,-78" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.2"/>',
-            '<polygon points="-14,-78 -17,-90 -7,-79" fill="url(#fx-rose)" opacity="0.8"/>',
-            '<polygon points="14,-78 17,-90 7,-79" fill="url(#fx-rose)" opacity="0.8"/>',
-            '<circle cx="0" cy="-60" r="20" fill="url(#fx-foxfur)" stroke="#C9762E" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-53" rx="12" ry="7.5" fill="url(#fx-cream)"/>',
-            *_cute_face(-61, 7.0, "#8A5A32", lid="#7A5230"),
-            '<ellipse cx="0" cy="-56" rx="2.8" ry="2.2" fill="#4E3626"/>',
+            # Big fluffy curled tail with cream tip
+            f'<path d="M12,-10 Q46,-30 42,-8 Q38,5 14,-4Z" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M32,-18 Q43,-18 41,-8 Q36,-3 30,-7Z" fill="url(#fx-cream)"/>',
+            # Sitting pear-shaped body + cream bib + neat paws
+            f'<path d="M-14,-44 Q-24,-28 -22,-8 Q-14,2 0,2 Q14,2 22,-8 Q24,-28 14,-44Z" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-21" rx="12" ry="15" fill="url(#fx-cream)"/>',
+            f'<ellipse cx="-9.5" cy="-1.5" rx="6.2" ry="4" fill="#5A3E30" stroke="{F}" stroke-width="0.9"/>',
+            f'<ellipse cx="9.5" cy="-1.5" rx="6.2" ry="4" fill="#5A3E30" stroke="{F}" stroke-width="0.9"/>',
+            f'<ellipse cx="-16" cy="-24" rx="4.5" ry="7" transform="rotate(14 -16 -24)" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.05"/>',
+            f'<ellipse cx="16" cy="-24" rx="4.5" ry="7" transform="rotate(-14 16 -24)" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.05"/>',
+            # Tapered fox ears
+            f'<path d="M-17,-70 Q-23,-92 -14,-96 Q-5,-86 -4,-74Z" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.25" stroke-linejoin="round"/>',
+            f'<path d="M17,-70 Q23,-92 14,-96 Q5,-86 4,-74Z" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.25" stroke-linejoin="round"/>',
+            '<path d="M-14,-74 Q-17,-87 -13,-90 Q-8,-84 -7,-75Z" fill="#F5C0B4"/>',
+            '<path d="M14,-74 Q17,-87 13,-90 Q8,-84 7,-75Z" fill="#F5C0B4"/>',
+            # Wide soft fox face with cream lower cheeks
+            f'<path d="M-22,-60 Q-21,-79 0,-79 Q21,-79 22,-60 Q21,-45 0,-43 Q-21,-45 -22,-60Z" fill="url(#fx-foxfur)" stroke="{F}" stroke-width="1.35"/>',
+            '<path d="M-20,-57 Q-10,-62 0,-56 Q10,-62 20,-57 Q18,-45 0,-43.5 Q-18,-45 -20,-57Z" fill="url(#fx-cream)"/>',
+            *_eye(-7.4, -63, 3.0, 3.6, "#6E4222", 1.35),
+            *_eye(7.4, -63, 3.0, 3.6, "#6E4222", 1.35),
+            '<circle cx="-13.5" cy="-57" r="4.2" fill="url(#xg-blush)"/><circle cx="13.5" cy="-57" r="4.2" fill="url(#xg-blush)"/>',
+            '<ellipse cx="0" cy="-56.5" rx="3" ry="2.2" fill="#4E3626"/>',
+            '<path d="M0,-54.3 v1.8 M-4.5,-50.5 q2.25,2.8 4.5,0 q2.25,2.8 4.5,0" stroke="#7A4C2C" stroke-width="1.35" fill="none" stroke-linecap="round"/>',
         ]
     )
 
 
 def _snowman(out: list[str]) -> None:
+    """Cozy Snowman: soft slightly-squashed snowballs, knit beanie, twig arms, cozy scarf."""
+    S = "#9BBAD8"
     out.extend(
         [
-            '<circle cx="0" cy="-22" r="25" fill="url(#fx-white)" stroke="#A9C6E8" stroke-width="1.4"/>',
-            '<circle cx="0" cy="-59" r="19" fill="url(#fx-white)" stroke="#A9C6E8" stroke-width="1.4"/>',
-            '<rect x="-17" y="-44" width="34" height="8" rx="4" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1"/>',
-            '<rect x="7" y="-40" width="7" height="16" rx="3" fill="url(#fx-ice)" stroke="#5E8AC4" stroke-width="0.9"/>',
-            '<polygon points="0,-59 15,-55 0,-52" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="0.9"/>',
-            *_cute_face(-61, 6.8, "#8A5A32", lid="#5E8AC4"),
-            '<circle cx="0" cy="-26" r="2.8" fill="url(#fx-dark)"/><circle cx="0" cy="-14" r="2.8" fill="url(#fx-dark)"/>',
+            # Friendly twig arms
+            '<path d="M-21,-32 Q-32,-38 -36,-46 M-31,-41 L-37,-38" stroke="#9A7048" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+            '<path d="M21,-32 Q32,-38 36,-46 M31,-41 L37,-38" stroke="#9A7048" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+            # Soft squashed snowballs (not sterile geometry)
+            f'<ellipse cx="0" cy="-21" rx="25" ry="22" fill="url(#fx-white)" stroke="{S}" stroke-width="1.35"/>',
+            f'<ellipse cx="0" cy="-56" rx="19.5" ry="17.5" fill="url(#fx-white)" stroke="{S}" stroke-width="1.35"/>',
+            # Knit beanie cap + pom-pom
+            '<path d="M-16,-68 Q-12,-86 0,-86 Q12,-86 16,-68 Q0,-64 -16,-68Z" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1.2"/>',
+            '<rect x="-17.5" y="-71" width="35" height="6.5" rx="3.2" fill="url(#fx-white)" stroke="#C0708C" stroke-width="1"/>',
+            '<circle cx="0" cy="-88" r="4.5" fill="url(#fx-white)" stroke="#C0708C" stroke-width="1"/>',
+            # Cozy blue scarf
+            '<path d="M-17,-43 Q0,-37 17,-43 Q18,-36 16,-35 Q0,-31 -16,-35 Q-18,-36 -17,-43Z" fill="url(#fx-blue)" stroke="#5E8AC4" stroke-width="1.1"/>',
+            '<path d="M6,-37 Q14,-30 12,-17 L5,-19 Q7,-28 2,-36Z" fill="url(#fx-ice)" stroke="#5E8AC4" stroke-width="1"/>',
+            *_eye(-6.6, -58, 2.8, 3.4, "#5E7EA4", 1.35),
+            *_eye(6.6, -58, 2.8, 3.4, "#5E7EA4", 1.35),
+            '<circle cx="-12" cy="-53" r="3.8" fill="url(#xg-blush)"/><circle cx="12" cy="-53" r="3.8" fill="url(#xg-blush)"/>',
+            '<path d="M0,-57 Q8,-55 15,-53 Q8,-50 0,-52Z" fill="url(#fx-orange)" stroke="#C98A4C" stroke-width="0.95" stroke-linejoin="round"/>',
+            '<path d="M-5,-49 Q0,-45.5 5,-49" fill="none" stroke="#6E5A4C" stroke-width="1.4" stroke-linecap="round"/>',
+            '<circle cx="0" cy="-24" r="2.6" fill="#5A6674"/><circle cx="0" cy="-13" r="2.6" fill="#5A6674"/>',
         ]
     )
 
 
 def _ocean_girl(out: list[str]) -> None:
+    """Sunny Ocean Girl: wavy dark curls, hibiscus blossom, warm sun-kissed skin, woven island dress."""
+    H = "#2E2226"
+    SL = "#BD845A"
     out.extend(
         [
-            '<path d="M-24,-66 Q-32,-38 -22,-22 M24,-66 Q32,-38 22,-22" fill="none" stroke="url(#fx-hairBlack)" stroke-width="8" stroke-linecap="round"/>',
-            '<path d="M-24,-2 L-18,-48 L18,-48 L24,-2 Z" fill="url(#fx-sand)" stroke="#C9A468" stroke-width="1.4"/>',
-            '<rect x="-19" y="-22" width="38" height="8" rx="3" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="0.9"/>',
-            '<circle cx="0" cy="-66" r="20.5" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.3"/>',
-            '<path d="M-21,-70 Q-10,-90 0,-88 Q10,-90 21,-70 Q8,-77 0,-72 Q-8,-77 -21,-70Z" fill="url(#fx-hairBlack)" stroke="#2A2024" stroke-width="1.1"/>',
-            '<circle cx="17" cy="-79" r="7.5" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
-            '<circle cx="17" cy="-79" r="2.5" fill="url(#fx-gold)"/>',
-            *_cute_face(-64, 6.8, "#B4544C", lid="#3E2E28"),
+            # Lush wavy island hair flowing behind
+            f'<path d="M-22,-68 Q-33,-48 -26,-26 Q-22,-18 -14,-22 Q-18,-42 -15,-54 H15 Q18,-42 14,-22 Q22,-18 26,-26 Q33,-48 22,-68 Q23,-94 0,-95 Q-23,-94 -22,-68Z" fill="url(#fx-hairBlack)" stroke="{H}" stroke-width="1.25"/>',
+            # Little bare feet
+            f'<ellipse cx="-8" cy="-1" rx="5.5" ry="3.2" fill="url(#fx-skinWarm)" stroke="{SL}" stroke-width="1"/>',
+            f'<ellipse cx="8" cy="-1" rx="5.5" ry="3.2" fill="url(#fx-skinWarm)" stroke="{SL}" stroke-width="1"/>',
+            # Island woven dress + coral sash
+            '<path d="M-11,-48 Q-18,-45 -18,-30 L-23,-4 Q0,2 23,-4 L18,-30 Q18,-45 11,-48Z" fill="url(#fx-sand)" stroke="#C69D5E" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-19,-24 Q0,-20 19,-24 L20,-16 Q0,-12 -20,-16Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1"/>',
+            '<path d="M-18,-8 Q-9,-12 0,-8 Q9,-12 18,-8" fill="none" stroke="#C69D5E" stroke-width="1.2" opacity="0.7"/>',
+            # Warm sun-kissed curved arms with delicate outline
+            f'<path d="M-15,-45 Q-27,-38 -26,-23 Q-22,-20 -19,-24 Q-19,-32 -14,-38Z" fill="url(#fx-skinWarm)" stroke="{SL}" stroke-width="1.05" stroke-linejoin="round"/>',
+            f'<path d="M15,-45 Q27,-45 32,-54 Q30,-58 26,-55 Q22,-48 14,-39Z" fill="url(#fx-skinWarm)" stroke="{SL}" stroke-width="1.05" stroke-linejoin="round"/>',
+            f'<circle cx="30.5" cy="-54.5" r="3.4" fill="url(#fx-skinWarm)" stroke="{SL}" stroke-width="0.95"/>',
+            # Soft warm-tan oval head + neck + bangs + hibiscus flower
+            *_soft_head(
+                -68,
+                18.6,
+                19.6,
+                fill="url(#fx-skinWarm)",
+                stroke=SL,
+                neck_top=-52,
+                neck_bot=-46,
+            ),
+            *_soft_bangs(
+                -68, 18.6, 19.6, "url(#fx-hairBlack)", H, "#7D6A68", part="side"
+            ),
+            '<circle cx="17" cy="-80" r="6.8" fill="url(#fx-rose)" stroke="#C0708C" stroke-width="1"/>',
+            '<circle cx="17" cy="-80" r="2.4" fill="url(#fx-gold)"/>',
+            *_story_face(
+                -66, 7.0, eye_rx=3.0, eye_ry=3.7, lid=H, brow=H, open_smile=True
+            ),
         ]
     )
 
 
 def _lion_cub(out: list[str]) -> None:
+    """Fluffy Lion Cub: scalloped petal mane (no dashed circle!), soft sitting body, tail tuft."""
+    L = "#BD893A"
+    # 12-lobe organic scalloped fluffy mane
+    pts = []
+    for i in range(12):
+        a0 = i * math.tau / 12
+        a1 = (i + 0.5) * math.tau / 12
+        a2 = (i + 1) * math.tau / 12
+        x0, y0 = 23.0 * math.cos(a0), -63 + 22.0 * math.sin(a0)
+        xm, ym = 31.5 * math.cos(a1), -63 + 30.0 * math.sin(a1)
+        x2, y2 = 23.0 * math.cos(a2), -63 + 22.0 * math.sin(a2)
+        if i == 0:
+            pts.append(f"M{_f1(x0)},{_f1(y0)}")
+        pts.append(f"Q{_f1(xm)},{_f1(ym)} {_f1(x2)},{_f1(y2)}")
+    mane_d = " ".join(pts) + " Z"
     out.extend(
         [
-            '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="url(#fx-lion)" stroke="#C99B4C" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-22" rx="14" ry="15" fill="url(#fx-cream)"/>',
-            '<circle cx="0" cy="-62" r="27" fill="url(#fx-orange)" stroke="#C97A3A" stroke-width="1.3" stroke-dasharray="6,3"/>',
-            '<circle cx="-15" cy="-79" r="7" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.1"/>',
-            '<circle cx="15" cy="-79" r="7" fill="url(#fx-gold)" stroke="#C99B4C" stroke-width="1.1"/>',
-            '<circle cx="0" cy="-62" r="20" fill="url(#fx-lion)" stroke="#C99B4C" stroke-width="1.4"/>',
-            *_cute_face(-62, 7.0, "#8A5A32", lid="#7A5230"),
-            '<polygon points="-4,-57 4,-57 0,-53" fill="#8A5A32"/>',
+            # Curled lion tail with caramel tuft
+            '<path d="M18,-14 Q36,-14 34,-30" fill="none" stroke="#E0A546" stroke-width="3.6" stroke-linecap="round"/>',
+            '<ellipse cx="34" cy="-34" rx="5" ry="6.5" fill="url(#fx-mane)" stroke="#A65E22" stroke-width="1"/>',
+            # Soft sitting cub body + cream tummy + paws
+            f'<path d="M-15,-43 Q-24,-28 -22,-8 Q-14,2 0,2 Q14,2 22,-8 Q24,-28 15,-43Z" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-20" rx="13" ry="14.5" fill="url(#fx-cream)"/>',
+            f'<ellipse cx="-11" cy="-1.5" rx="6.8" ry="4.2" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.1"/>',
+            f'<ellipse cx="11" cy="-1.5" rx="6.8" ry="4.2" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.1"/>',
+            # Organic scalloped fluffy mane
+            f'<path d="{mane_d}" fill="url(#fx-mane)" stroke="#B06626" stroke-width="1.25" stroke-linejoin="round"/>',
+            # Soft round ears + wide cub face
+            f'<circle cx="-15" cy="-80" r="6.8" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.15"/>',
+            f'<circle cx="15" cy="-80" r="6.8" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.15"/>',
+            '<circle cx="-15" cy="-80" r="3.4" fill="url(#fx-cream)"/><circle cx="15" cy="-80" r="3.4" fill="url(#fx-cream)"/>',
+            f'<ellipse cx="0" cy="-63" rx="20.5" ry="18.2" fill="url(#fx-lion)" stroke="{L}" stroke-width="1.35"/>',
+            '<ellipse cx="-6.5" cy="-56" rx="7" ry="5.5" fill="url(#fx-cream)"/>',
+            '<ellipse cx="6.5" cy="-56" rx="7" ry="5.5" fill="url(#fx-cream)"/>',
+            *_eye(-7.2, -64, 3.0, 3.6, "#6E4222", 1.35),
+            *_eye(7.2, -64, 3.0, 3.6, "#6E4222", 1.35),
+            '<circle cx="-13" cy="-58.5" r="4.2" fill="url(#xg-blush)"/><circle cx="13" cy="-58.5" r="4.2" fill="url(#xg-blush)"/>',
+            '<path d="M-3.6,-58.5 Q0,-60.5 3.6,-58.5 Q2,-54.2 0,-54.2 Q-2,-54.2 -3.6,-58.5Z" fill="#7A4828"/>',
+            '<path d="M0,-54.2 v2.0 M-5,-50.5 q2.5,3 5,0 q2.5,3 5,0" stroke="#7A4828" stroke-width="1.35" fill="none" stroke-linecap="round"/>',
         ]
     )
 
 
 def _red_panda(out: list[str]) -> None:
+    """Cute Red Panda: ringed fluffy tail, white ear rims, cream brows & cheek markings, neat paws."""
+    R = "#AA5C28"
     out.extend(
         [
-            '<ellipse cx="29" cy="-16" rx="19" ry="10" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.2"/>',
-            (
-                '<line x1="22" y1="-25" x2="22" y2="-7" stroke="#B5652E" stroke-width="3" stroke-linecap="round"/>'
-                '<line x1="34" y1="-25" x2="34" y2="-7" stroke="#B5652E" stroke-width="3" stroke-linecap="round"/>'
-            ),
-            '<ellipse cx="0" cy="-26" rx="26" ry="25" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.4"/>',
-            '<circle cx="-15" cy="-79" r="7.5" fill="url(#fx-cream)" stroke="#B5652E" stroke-width="1.1"/>',
-            '<circle cx="15" cy="-79" r="7.5" fill="url(#fx-cream)" stroke="#B5652E" stroke-width="1.1"/>',
-            '<circle cx="0" cy="-62" r="20.5" fill="url(#fx-redpanda)" stroke="#B5652E" stroke-width="1.4"/>',
-            '<ellipse cx="0" cy="-56" rx="12" ry="7.5" fill="url(#fx-cream)"/>',
-            *_cute_face(-63, 7.2, "#8A5A32", lid="#7A5230"),
-            '<ellipse cx="0" cy="-59" rx="2.8" ry="2.2" fill="#4E3626"/>',
+            # Fluffy ringed tail curving up
+            f'<path d="M14,-14 Q46,-28 45,-10 Q42,4 16,-4Z" fill="url(#fx-redpanda)" stroke="{R}" stroke-width="1.25" stroke-linejoin="round"/>',
+            '<path d="M24,-18 Q26,-11 23,-5 M33,-20 Q35,-12 32,-4 M40,-17 Q42,-10 39,-6" stroke="#8C421C" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.72"/>',
+            # Sitting body + dark brown belly/legs + front paws
+            f'<path d="M-15,-43 Q-25,-28 -23,-8 Q-14,2 0,2 Q14,2 23,-8 Q25,-28 15,-43Z" fill="url(#fx-redpanda)" stroke="{R}" stroke-width="1.35"/>',
+            '<ellipse cx="0" cy="-16" rx="13" ry="13" fill="#6E4432" opacity="0.82"/>',
+            f'<ellipse cx="-11" cy="-1.5" rx="6.8" ry="4.2" fill="#5C382A" stroke="{R}" stroke-width="0.9"/>',
+            f'<ellipse cx="11" cy="-1.5" rx="6.8" ry="4.2" fill="#5C382A" stroke="{R}" stroke-width="0.9"/>',
+            f'<ellipse cx="-17" cy="-24" rx="4.5" ry="7" transform="rotate(18 -17 -24)" fill="#5C382A" stroke="{R}" stroke-width="0.9"/>',
+            f'<ellipse cx="17" cy="-24" rx="4.5" ry="7" transform="rotate(-18 17 -24)" fill="#5C382A" stroke="{R}" stroke-width="0.9"/>',
+            # White-rimmed rounded ears
+            f'<circle cx="-15.5" cy="-78" r="7.5" fill="url(#fx-cream)" stroke="{R}" stroke-width="1.2"/>',
+            f'<circle cx="15.5" cy="-78" r="7.5" fill="url(#fx-cream)" stroke="{R}" stroke-width="1.2"/>',
+            '<circle cx="-15.5" cy="-78" r="3.8" fill="url(#fx-redpanda)"/><circle cx="15.5" cy="-78" r="3.8" fill="url(#fx-redpanda)"/>',
+            # Wide fluffy face + signature cream eyebrows & cheeks
+            f'<ellipse cx="0" cy="-62" rx="21.5" ry="18.2" fill="url(#fx-redpanda)" stroke="{R}" stroke-width="1.35"/>',
+            '<ellipse cx="-7.5" cy="-71" rx="4.2" ry="2.4" fill="url(#fx-cream)"/>',
+            '<ellipse cx="7.5" cy="-71" rx="4.2" ry="2.4" fill="url(#fx-cream)"/>',
+            '<ellipse cx="0" cy="-54.5" rx="13.5" ry="8" fill="url(#fx-cream)"/>',
+            *_eye(-7.5, -63, 3.0, 3.6, "#5C3622", 1.35),
+            *_eye(7.5, -63, 3.0, 3.6, "#5C3622", 1.35),
+            '<circle cx="-13.5" cy="-58" r="4.0" fill="url(#xg-blush)"/><circle cx="13.5" cy="-58" r="4.0" fill="url(#xg-blush)"/>',
+            '<ellipse cx="0" cy="-57" rx="2.8" ry="2.1" fill="#4E3224"/>',
+            '<path d="M0,-54.8 v1.8 M-4.5,-51 q2.25,2.8 4.5,0 q2.25,2.8 4.5,0" stroke="#6E4228" stroke-width="1.35" fill="none" stroke-linecap="round"/>',
         ]
     )
 
 
 def _flying_elephant(out: list[str]) -> None:
+    """Sweet Flying Elephant: soft fan-shaped flapping ears, gentle curled trunk, little feet & cap."""
+    E = "#869FB6"
     out.extend(
         [
-            '<ellipse cx="-27" cy="-58" rx="18" ry="22" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.3"/>',
-            '<ellipse cx="27" cy="-58" rx="18" ry="22" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.3"/>',
-            '<ellipse cx="-26" cy="-57" rx="11" ry="14" fill="url(#fx-rose)" opacity="0.6"/>',
-            '<ellipse cx="26" cy="-57" rx="11" ry="14" fill="url(#fx-rose)" opacity="0.6"/>',
-            '<ellipse cx="0" cy="-26" rx="25" ry="24" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.4"/>',
-            '<circle cx="0" cy="-60" r="20" fill="url(#fx-elephant)" stroke="#8FA6BC" stroke-width="1.4"/>',
-            '<polygon points="-11,-78 11,-78 0,-96" fill="url(#fx-gold)" stroke="#C99B3C" stroke-width="1.1"/>',
-            '<path d="M0,-54 Q13,-46 7,-35" fill="none" stroke="#9FB4C8" stroke-width="6" stroke-linecap="round"/>',
-            *_cute_face(-62, 7.4, "#4E5E70", lid="#4E5E70"),
+            # Organic fan-shaped elephant ears (not rigid ovals)
+            f'<path d="M-15,-74 Q-46,-82 -48,-58 Q-46,-36 -26,-38 Q-16,-44 -14,-56Z" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M-19,-68 Q-38,-72 -39,-57 Q-38,-43 -25,-45 Q-19,-49 -17,-58Z" fill="url(#fx-rose)" opacity="0.52"/>',
+            f'<path d="M15,-74 Q46,-82 48,-58 Q46,-36 26,-38 Q16,-44 14,-56Z" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.3" stroke-linejoin="round"/>',
+            '<path d="M19,-68 Q38,-72 39,-57 Q38,-43 25,-45 Q19,-49 17,-58Z" fill="url(#fx-rose)" opacity="0.52"/>',
+            # Soft plump body + feet + cute ruffled collar
+            f'<path d="M-16,-43 Q-25,-28 -23,-8 Q-14,2 0,2 Q14,2 23,-8 Q25,-28 16,-43Z" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.35"/>',
+            f'<ellipse cx="-11" cy="-1.5" rx="7" ry="4.5" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.1"/>',
+            f'<ellipse cx="11" cy="-1.5" rx="7" ry="4.5" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.1"/>',
+            '<path d="M-16,-42 Q-8,-36 0,-40 Q8,-36 16,-42 L18,-34 Q8,-29 0,-33 Q-8,-29 -18,-34Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1"/>',
+            # Soft wide elephant head + circus cap
+            f'<ellipse cx="0" cy="-61" rx="20.5" ry="18.2" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.35"/>',
+            '<path d="M-10,-78 Q0,-96 10,-78 Q0,-75 -10,-78Z" fill="url(#fx-gold)" stroke="#C69436" stroke-width="1.1" stroke-linejoin="round"/>',
+            *_eye(-7.5, -63, 3.0, 3.7, "#4E5E70", 1.35),
+            *_eye(7.5, -63, 3.0, 3.7, "#4E5E70", 1.35),
+            '<circle cx="-13.5" cy="-57" r="4.0" fill="url(#xg-blush)"/><circle cx="13.5" cy="-57" r="4.0" fill="url(#xg-blush)"/>',
+            # Curled playful trunk (filled tapered path, not a stiff line)
+            f'<path d="M-3.5,-57 Q5,-54 11,-48 Q15,-41 8,-36 Q3,-35 2,-39 Q6,-41 5,-45 Q1,-49 -4,-51Z" fill="url(#fx-elephant)" stroke="{E}" stroke-width="1.2" stroke-linejoin="round"/>',
         ]
     )
 
 
 def _teacup(out: list[str]) -> None:
+    """Storybook porcelain Teacup: graceful curved silhouette, saucer, scalloped gold rim & warm steam."""
+    G = "#C49546"
     out.extend(
         [
-            '<ellipse cx="0" cy="-4" rx="29" ry="7.5" fill="url(#fx-cream)" stroke="#C99B4C" stroke-width="1.3"/>',
-            '<path d="M-23,-54 L23,-54 L17,-8 L-17,-8 Z" fill="url(#fx-white)" stroke="#C99B4C" stroke-width="1.4"/>',
-            '<path d="M21,-44 Q35,-44 35,-30 Q35,-18 19,-18" fill="none" stroke="#C99B4C" stroke-width="3.4" stroke-linecap="round"/>',
-            '<line x1="-21" y1="-46" x2="21" y2="-46" stroke="url(#fx-rose)" stroke-width="3.5"/>',
-            '<path d="M-18,-34 Q-8,-28 2,-34 Q12,-40 18,-34" fill="none" stroke="#D9A7B6" stroke-width="1.4" opacity="0.7"/>',
-            *_cute_face(-31, 7.4, "#B4544C"),
+            # Soft steam curls above rim
+            '<path d="M-7,-62 Q-11,-70 -6,-76 M6,-64 Q10,-72 5,-78" fill="none" stroke="#DFC7A8" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>',
+            # Graceful saucer
+            f'<ellipse cx="0" cy="-3.5" rx="30" ry="7" fill="url(#fx-cream)" stroke="{G}" stroke-width="1.25"/>',
+            '<ellipse cx="0" cy="-4.5" rx="18" ry="3.4" fill="#EFE0C6" opacity="0.6"/>',
+            # Curved porcelain handle
+            f'<path d="M19,-45 Q35,-46 35,-30 Q35,-16 17,-18" fill="none" stroke="{G}" stroke-width="3.4" stroke-linecap="round"/>',
+            '<path d="M19,-45 Q33,-45 33,-30 Q33,-18 17,-18" fill="none" stroke="#FFFBF2" stroke-width="1.4" stroke-linecap="round"/>',
+            # Soft curved porcelain cup body (bell-shaped, not a rigid trapezoid)
+            f'<path d="M-23,-53 Q-23,-20 -15,-8 Q0,-3 15,-8 Q23,-20 23,-53 Q0,-49 -23,-53Z" fill="url(#fx-white)" stroke="{G}" stroke-width="1.35" stroke-linejoin="round"/>',
+            '<ellipse cx="0" cy="-53" rx="23" ry="4.5" fill="url(#fx-cream)" stroke="'
+            + G
+            + '" stroke-width="1.15"/>',
+            '<path d="M-20,-45 Q0,-41 20,-45" fill="none" stroke="url(#fx-rose)" stroke-width="3.2" stroke-linecap="round"/>',
+            '<path d="M-16,-15 Q0,-10 16,-15" fill="none" stroke="#E0B6C2" stroke-width="1.3" opacity="0.7" stroke-linecap="round"/>',
+            *_story_face(
+                -30,
+                7.2,
+                eye_rx=3.0,
+                eye_ry=3.7,
+                lid="#7A5442",
+                brow="#9A7058",
+                brows=False,
+            ),
         ]
     )
 
 
 def _bear(out: list[str]) -> None:
-    """Finalized bear look (bearFine), same palette and eye language."""
-    D = "#AD7E4E"
+    """Finalized Pudding Bear ported from little/fine.js bearFine() with warm coral scarf."""
+    D, L = "#AD7E4E", "#FFEBC8"
+
+    def ear(m: int) -> str:
+        return (
+            f'<g transform="scale({m},1)">'
+            f'<circle cx="-50" cy="-44" r="21" fill="url(#xg-bearfur)" stroke="{D}" stroke-width="2.2"/>'
+            '<circle cx="-50" cy="-44" r="11.5" fill="url(#xg-bearbelly)"/>'
+            '<path d="M-58,-51 q4,-5 9,-6" stroke="#FFF4DE" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.85"/></g>'
+        )
+
+    def eye(x: float) -> str:
+        return (
+            f'<ellipse cx="{_f1(x)}" cy="-4" rx="10" ry="11.5" fill="url(#xg-iris)"/>'
+            f'<circle cx="{_f1(x + 3.6)}" cy="-8.5" r="3.7" fill="#FFFFFF"/>'
+            f'<circle cx="{_f1(x - 3.6)}" cy="1.4" r="1.7" fill="#FFFFFF" opacity="0.8"/>'
+            f'<path d="{_lid_path(x, -4, 10, 11.5)}" stroke="#7A5230" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+        )
+
+    out.append('<g transform="translate(0,-62) scale(0.39)">')
     out.extend(
         [
-            _furry(0, -30, 26, 26, "xg-bearfur", D, "#FFEBC8", "bearBody", 16),
-            '<ellipse cx="0" cy="-20" rx="16" ry="18" fill="url(#xg-bearbelly)"/>',
-            '<circle cx="-17" cy="-82" r="8" fill="url(#xg-bearfur)" stroke="'
-            + D
-            + '" stroke-width="1.3"/>',
-            '<circle cx="17" cy="-82" r="8" fill="url(#xg-bearfur)" stroke="'
-            + D
-            + '" stroke-width="1.3"/>',
-            '<circle cx="-17" cy="-82" r="4.2" fill="url(#xg-bearbelly)"/><circle cx="17" cy="-82" r="4.2" fill="url(#xg-bearbelly)"/>',
-            _furry(0, -64, 21, 20, "xg-bearfur", D, "#FFEBC8", "bearHead", 16),
-            '<ellipse cx="0" cy="-57" rx="11" ry="8.5" fill="url(#xg-bearbelly)"/>',
-            *_cute_face(-65, 7.2, "#8A5A32", lid="#7A5230", nose=False),
-            '<path d="M-3.6,-59 Q0,-62 3.6,-59 Q3,-54 0,-52.5 Q-3,-54 -3.6,-59Z" fill="#6B4630"/>',
-            '<path d="M0,-52.5 v2.4 M-5.5,-48 q2.75,3.4 5.5,0 q2.75,3.4 5.5,0" stroke="#7A5230" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
-            '<rect x="-19" y="-46" width="38" height="9" rx="4.5" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="1"/>',
-            '<rect x="8" y="-41" width="7" height="14" rx="3" fill="url(#fx-red)" stroke="#B76A5E" stroke-width="0.9"/>',
+            _furry_fine(0, 100, 53, 56, "xg-bearfur", D, L, "brBody", 46),
+            '<ellipse cy="110" rx="33" ry="39" fill="url(#xg-bearbelly)"/>',
+            '<path d="M-14,84 q3,7 7,8 M3,80 q2,8 7,9 M-8,100 q3,7 7,8 M12,98 q2,7 5,8" stroke="#D8B282" stroke-width="2" fill="none" stroke-linecap="round"/>',
+            _furry_fine(-48, 92, 14, 28, "xg-bearfur", D, L, "brArmL", 14, 18),
+            _furry_fine(48, 92, 14, 28, "xg-bearfur", D, L, "brArmR", 14, -18),
+            *(
+                f'<ellipse cx="{x}" cy="150" rx="25" ry="16" fill="url(#xg-bearfur)" stroke="{D}" stroke-width="2.2"/>'
+                f'<g fill="#C98A5E"><ellipse cx="{x}" cy="154" rx="8.5" ry="6"/>'
+                f'<circle cx="{x - 12}" cy="145.5" r="3.2"/><circle cx="{x}" cy="142.5" r="3.2"/><circle cx="{x + 12}" cy="145.5" r="3.2"/></g>'
+                for x in (-34, 34)
+            ),
+            # Cozy coral scarf tucked at neck
+            '<path d="M-46,48 Q0,64 46,48 Q50,64 44,68 Q0,80 -44,68 Q-50,64 -46,48Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="2"/>',
+            '<path d="M18,62 Q32,78 28,102 L12,98 Q14,80 6,66Z" fill="url(#fx-red)" stroke="#B75E54" stroke-width="1.8"/>',
+            ear(-1),
+            ear(1),
+            _furry_fine(0, 0, 68, 58, "xg-bearfur", D, L, "brHead", 76),
+            '<ellipse cy="24" rx="32" ry="24" fill="url(#xg-bearbelly)"/>',
+            eye(-26),
+            eye(26),
+            '<circle cx="-44" cy="18" r="15" fill="url(#xg-blush)"/>',
+            '<circle cx="44" cy="18" r="15" fill="url(#xg-blush)"/>',
+            '<path d="M-10,10 Q0,6 10,10 Q9,19 0,21 Q-9,19 -10,10Z" fill="#6B4630"/>',
+            '<path d="M-5,11 q4,-2 7,0" stroke="#FFFFFF" stroke-width="2" opacity="0.55" fill="none" stroke-linecap="round"/>',
+            '<path d="M0,21 v5 M-13,28 q6.5,8 13,0 q6.5,8 13,0" stroke="#7A5230" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
         ]
     )
+    out.append("</g>")
 
 
 def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[str]:
@@ -2348,6 +3098,10 @@ def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[st
         _change(out)
     elif kind == "rabbit_detective":
         _rabbit_detective(out)
+    elif kind == "rabbit":
+        _rabbit(out)
+    elif kind == "zodiac_trio":
+        _zodiac_trio(out)
     elif kind == "little_dragon":
         _little_dragon(out)
     elif kind == "mermaid":
@@ -2376,7 +3130,7 @@ def _draw_character(kind: str, cx: float, cy: float, label: str = "") -> list[st
         _flying_elephant(out)
     elif kind == "teacup":
         _teacup(out)
-    else:  # bear_pudding / pudding_bear / zodiac_trio / rabbit
+    else:  # bear_pudding / pudding_bear
         _bear(out)
 
     if label:

@@ -177,6 +177,79 @@ class StorySketchTest(unittest.TestCase):
             svg = story_sketch.render_storybook_svg(spec, f"disney/{char_kind}")
             self.assertEqual(story_sketch.lint_svg(svg), [])
 
+    def test_all_character_kinds_distinct_and_anatomy_intact(self) -> None:
+        all_kinds = [
+            "xiangxiang",
+            "mom",
+            "dad",
+            "mom_dad",
+            "snow_princess",
+            "nezha",
+            "wukong",
+            "nuwa",
+            "mulan",
+            "change",
+            "rabbit_detective",
+            "rabbit",
+            "zodiac_trio",
+            "little_dragon",
+            "mermaid",
+            "maliang",
+            "nine_deer",
+            "zodiac_mouse",
+            "pangu_giant",
+            "jingwei_bird",
+            "little_fox",
+            "snowman",
+            "ocean_girl",
+            "lion_cub",
+            "red_panda",
+            "flying_elephant",
+            "teacup",
+            "bear_pudding",
+            "pudding_bear",
+        ]
+        rendered: dict[str, str] = {}
+        for kind in all_kinds:
+            rendered[kind] = "\n".join(
+                story_sketch._draw_character(kind, 200, 300, kind)
+            )
+            spec = {
+                "type": "story_scene",
+                "title": f"角色验收 · {kind}",
+                "subtitle": "全角色回归校验",
+                "backdrop": "snow_castle",
+                "characters": [{"kind": kind, "label": kind}],
+                "bubbles": [{"speaker": kind, "text": "晚安好梦！", "tone": "coral"}],
+                "story_prompt": "今晚最喜欢哪位伙伴呀？",
+                "english_egg": "Good night!",
+            }
+            svg = story_sketch.render_storybook_svg(spec, f"char/{kind}")
+            self.assertEqual(story_sketch.lint_svg(svg), [])
+
+        # Rabbit and zodiac_trio must not fall back to bear
+        self.assertNotEqual(
+            rendered["rabbit"].replace("rabbit", "X"),
+            rendered["bear_pudding"].replace("bear_pudding", "X"),
+        )
+        self.assertNotEqual(
+            rendered["zodiac_trio"].replace("zodiac_trio", "X"),
+            rendered["bear_pudding"].replace("bear_pudding", "X"),
+        )
+        # Xiangxiang and Mom must keep unified little-books coordinate transforms
+        self.assertIn(
+            'transform="translate(0,-66) scale(0.42)"', rendered["xiangxiang"]
+        )
+        self.assertIn('transform="translate(0,-72) scale(0.405)"', rendered["mom"])
+        # Snow castle left tower window must stay inside frame (x > 20)
+        bg = "\n".join(
+            story_sketch._draw_backdrop(
+                "snow_castle", 36, 98, 1028, 356, story_sketch._rng("t", "bg")
+            )
+        )
+        self.assertNotIn('x="21.0"', bg)
+        self.assertIn('x="120.0"', bg)
+
 
 if __name__ == "__main__":
     unittest.main()
