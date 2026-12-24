@@ -812,10 +812,27 @@
     var img2 = resolveIllust(story, 1);
 
     var html = "";
-    if (story.assets && story.assets.audio_url) {
-      html +=
-        '<div class="reader-audio-box"><strong>🎙️ 爸妈睡前有声版：</strong>' +
-        '<audio controls preload="none" src="' + escapeHtml(story.assets.audio_url) + '"></audio></div>';
+    var zhAudio = storyAudioUrl(story, "zh");
+    var enAudio = storyAudioUrl(story, "en");
+    if (zhAudio || enAudio) {
+      html += '<div class="reader-audio-box">';
+      if (zhAudio) {
+        html +=
+          '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+          "<strong>🎙️ 温柔妈妈有声版（晓晓中文）：</strong>" +
+          '<audio controls preload="none" style="flex:1;min-width:220px;height:36px;" src="' +
+          escapeHtml(zhAudio) +
+          '"></audio></div>';
+      }
+      if (enAudio) {
+        html +=
+          '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;">' +
+          "<strong>🎧 温柔英文有声版（Jenny）：</strong>" +
+          '<audio controls preload="none" style="flex:1;min-width:220px;height:36px;" src="' +
+          escapeHtml(enAudio) +
+          '"></audio></div>';
+      }
+      html += "</div>";
     }
     html +=
       '<figure class="reader-fig-wrap">' +
