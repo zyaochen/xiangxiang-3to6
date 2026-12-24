@@ -10,6 +10,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import build_audio
 import story_sketch
 
 
@@ -249,6 +250,26 @@ class StorySketchTest(unittest.TestCase):
         )
         self.assertNotIn('x="21.0"', bg)
         self.assertIn('x="120.0"', bg)
+
+
+class BuildAudioTest(unittest.TestCase):
+    def test_audio_jobs_counts_and_voices(self) -> None:
+        v_jobs = build_audio.build_vocab_jobs()
+        h_jobs = build_audio.build_hanzi_jobs()
+        p_jobs = build_audio.build_phrase_jobs()
+        self.assertEqual(len(v_jobs), 1200)
+        self.assertEqual(len(h_jobs), 200)
+        self.assertEqual(len(p_jobs), 4)
+        self.assertTrue(all(j.voice == build_audio.EN_VOICE for j in v_jobs))
+        self.assertTrue(all(j.voice == build_audio.ZH_VOICE for j in h_jobs))
+        self.assertTrue(all(j.voice == build_audio.ZH_VOICE for j in p_jobs))
+        self.assertEqual(build_audio.clean_en_text("Hello!（你好）"), "Hello!")
+
+    def test_story_script_extraction_nonempty(self) -> None:
+        s_jobs = build_audio.build_story_jobs(Path("/tmp/nonexistent"), "both", limit=3)
+        self.assertEqual(len(s_jobs), 6)
+        for job in s_jobs:
+            self.assertGreater(len(job.text), 20)
 
 
 if __name__ == "__main__":

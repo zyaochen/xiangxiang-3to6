@@ -1,5 +1,5 @@
 // Offline-first media + network-first shell Service Worker for Xiangxiang's 3-6 Family Storybook Playground.
-const CACHE_NAME = "xiangxiang-pg-v12";
+const CACHE_NAME = "xiangxiang-pg-v13";
 const SHELL_URLS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const SHELL_URLS = [
   "./stories.js",
   "./vocab.js",
   "./hanzi.js",
+  "./audio-manifest.js",
   "./app.js",
   "./manifest.json",
   "./icons/icon-192.png",
@@ -35,8 +36,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for immutable SVG storybook illustrations & PWA icons so offline reading is instant.
-  if (url.pathname.includes("/assets/") || url.pathname.includes("/playground/icons/")) {
+  // Cache-first for immutable SVG storybook illustrations, neural MP3 audio & PWA icons so offline reading is instant.
+  if (
+    url.pathname.includes("/assets/") ||
+    url.pathname.includes("/playground/icons/") ||
+    url.pathname.includes("/playground/audio/")
+  ) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;

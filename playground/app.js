@@ -81,19 +81,189 @@
     }
   }
 
-  function speakEnglish(text) {
+  // ---------- Gentle Neural TTS (Xiaoxiao ZH + Jenny EN) with Smart Voice Fallback ----------
+  var audioManifest = window.XX_AUDIO_MANIFEST || {};
+  function toLookupSet(arr) {
+    var map = Object.create(null);
+    if (Array.isArray(arr)) {
+      arr.forEach(function (k) { map[k] = true; });
+    }
+    return map;
+  }
+  var audioBase = audioManifest.base || "./audio/";
+  var storyAudioBase = audioManifest.storyBase || "";
+  var vocabAudioSet = toLookupSet(audioManifest.vocab);
+  var vocabWordAudioSet = toLookupSet(audioManifest.vocabWord);
+  var hanziAudioSet = toLookupSet(audioManifest.hanzi);
+  var phraseAudioSet = toLookupSet(audioManifest.phrases);
+  var storyZhAudioSet = toLookupSet(audioManifest.storyZh);
+  var storyEnAudioSet = toLookupSet(audioManifest.storyEn);
+
+  function vocabAudioUrl(id, wordOnly) {
+    if (!id) return "";
+    if (wordOnly && vocabWordAudioSet[id]) return audioBase + "vocab/" + id + "_w.mp3";
+    if (!wordOnly && vocabAudioSet[id]) return audioBase + "vocab/" + id + ".mp3";
+    return "";
+  }
+  function hanziAudioUrl(id) {
+    return id && hanziAudioSet[id] ? audioBase + "hanzi/" + id + ".mp3" : "";
+  }
+  function phraseAudioUrl(key) {
+    return key && phraseAudioSet[key] ? audioBase + "phrases/" + key + ".mp3" : "";
+  }
+  function storyAudioUrl(story, lang) {
+    if (!story) return "";
+    if (lang === "zh" && story.assets && story.assets.audio_url) return story.assets.audio_url;
+    if (!storyAudioBase) return "";
+    var base = storyAudioBase.replace(/\/+$/, "") + "/";
+    if (lang === "zh" && storyZhAudioSet[story.id]) return base + story.id + "_zh.mp3";
+    if (lang === "en" && storyEnAudioSet[story.id]) return base + story.id + "_en.mp3";
+    return "";
+  }
+
+  var cachedVoices = [];
+  function refreshVoices() {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      var list = window.speechSynthesis.getVoices();
+      if (list && list.length) cachedVoices = list;
+    } catch (_) {
+      /* ignore */
+    }
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    try {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } catch (_) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickBestVoice(langPrefix) {
+    refreshVoices();
+    if (!cachedVoices.length) return null;
+    var isZh = langPrefix.toLowerCase().indexOf("zh") === 0;
+    var preferred = isZh
+      ? [
+          "xiaoxiao",
+          "xiaoyi",
+          "tingting (premium)",
+          "tingting (enhanced)",
+          "meijia (premium)",
+          "meijia (enhanced)",
+          "google 普通话",
+          "ting-ting",
+          "tingting",
+          "meijia",
+          "sinji",
+        ]
+      : [
+          "jenny",
+          "aria",
+          "ana",
+          "ava (premium)",
+          "ava (enhanced)",
+          "samantha (premium)",
+          "samantha (enhanced)",
+          "allison",
+          "google us english",
+          "samantha",
+          "karen",
+          "moira",
+        ];
+    var matched = cachedVoices.filter(function (v) {
+      var l = String(v.lang || "").toLowerCase();
+      return isZh ? l.indexOf("zh") === 0 : l.indexOf("en") === 0;
+    });
+    if (!matched.length) return null;
+    for (var i = 0; i < preferred.length; i++) {
+      var needle = preferred[i];
+      for (var j = 0; j < matched.length; j++) {
+        if (String(matched[j].name || "").toLowerCase().indexOf(needle) !== -1) {
+          return matched[j];
+        }
+      }
+    }
+    var exact = matched.filter(function (v) {
+      return String(v.lang || "").toLowerCase() === langPrefix.toLowerCase();
+    });
+    return exact[0] || matched[0];
+  }
+
+  var neuralPlayer = null;
+  function stopNeuralAudio() {
+    if (!neuralPlayer) return;
+    try {
+      neuralPlayer.onended = null;
+      neuralPlayer.onerror = null;
+      neuralPlayer.pause();
+      neuralPlayer.removeAttribute("src");
+      neuralPlayer.load();
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  function playNeuralAudio(url, onFallback, opts) {
+    if (!url) {
+      if (onFallback) onFallback();
+      return;
+    }
+    stopNeuralAudio();
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
+    }
+    try {
+      if (!neuralPlayer) neuralPlayer = new Audio();
+      var fellBack = false;
+      function fallbackOnce() {
+        if (fellBack) return;
+        fellBack = true;
+        if (onFallback) onFallback();
+      }
+      neuralPlayer.preload = "auto";
+      neuralPlayer.src = url;
+      neuralPlayer.playbackRate = (opts && opts.rate) ? opts.rate : 1.0;
+      neuralPlayer.onended = function () {
+        if (opts && opts.onEnd) opts.onEnd();
+      };
+      neuralPlayer.onerror = fallbackOnce;
+      var p = neuralPlayer.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(fallbackOnce);
+      }
+    } catch (_) {
+      if (onFallback) onFallback();
+    }
+  }
+
+  function speakEnglishWebSpeech(text) {
     if (!("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
       var utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
+      var voice = pickBestVoice("en-US");
+      if (voice) utter.voice = voice;
       var slow = document.getElementById("chk-slow-speech");
-      utter.rate = slow && slow.checked ? 0.78 : 0.96;
-      utter.pitch = 1.08;
+      utter.rate = slow && slow.checked ? 0.82 : 0.92;
+      utter.pitch = 1.0;
       window.speechSynthesis.speak(utter);
     } catch (_) {
       /* ignore speech error */
     }
+  }
+
+  function speakEnglish(text, audioUrl) {
+    var slow = document.getElementById("chk-slow-speech");
+    var rate = slow && slow.checked ? 0.86 : 1.0;
+    if (audioUrl) {
+      playNeuralAudio(audioUrl, function () { speakEnglishWebSpeech(text); }, { rate: rate });
+      return;
+    }
+    stopNeuralAudio();
+    speakEnglishWebSpeech(text);
   }
 
   function randInt(min, max) {
@@ -358,7 +528,7 @@
     }
   })();
 
-  function speakChinese(text, rate) {
+  function speakChineseWebSpeech(text, rate) {
     if (!("speechSynthesis" in window)) {
       showToast("当前浏览器暂不支持语音朗读");
       return;
@@ -367,12 +537,23 @@
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text || ""));
       u.lang = "zh-CN";
-      u.rate = rate || 0.86;
-      u.pitch = 1.04;
+      var voice = pickBestVoice("zh-CN");
+      if (voice) u.voice = voice;
+      u.rate = rate || 0.92;
+      u.pitch = 1.0;
       window.speechSynthesis.speak(u);
     } catch (_) {
       /* ignore */
     }
+  }
+
+  function speakChinese(text, rate, audioUrl) {
+    if (audioUrl) {
+      playNeuralAudio(audioUrl, function () { speakChineseWebSpeech(text, rate); }, { rate: 1.0 });
+      return;
+    }
+    stopNeuralAudio();
+    speakChineseWebSpeech(text, rate);
   }
 
   function resolveIllust(story, idx) {
@@ -434,6 +615,7 @@
     ttsPlaying = false;
     ttsQueue = [];
     clearTtsHighlight();
+    stopNeuralAudio();
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
     }
@@ -456,8 +638,10 @@
     try {
       var u = new SpeechSynthesisUtterance(text);
       u.lang = ttsLang;
-      u.rate = ttsLang === "en-US" ? 0.82 : 0.84;
-      u.pitch = 1.04;
+      var voice = pickBestVoice(ttsLang);
+      if (voice) u.voice = voice;
+      u.rate = ttsLang === "en-US" ? 0.90 : 0.92;
+      u.pitch = 1.0;
       u.onend = function () {
         if (ttsPlaying) speakNextStoryChunk();
       };
@@ -470,48 +654,25 @@
     }
   }
 
-  if (btnReaderTts) {
-    btnReaderTts.addEventListener("click", function () {
-      if (!activeStory) return;
-      if (!("speechSynthesis" in window)) {
-        showToast("当前浏览器暂不支持中文朗读，请妈妈亲自温柔演读哦");
-        return;
-      }
-      if (ttsPlaying && ttsLang === "zh-CN") {
-        stopStoryTts();
-        return;
-      }
+  function startWebSpeechStory(lang) {
+    if (!("speechSynthesis" in window)) {
+      showToast(lang === "zh-CN" ? "当前浏览器暂不支持中文朗读，请妈妈亲自温柔演读哦" : "当前浏览器暂不支持英文朗读");
       stopStoryTts();
-      ttsLang = "zh-CN";
-      ttsQueue = [{ text: "今晚的故事叫，" + activeStory.title + "。", el: null }];
+      return;
+    }
+    ttsLang = lang;
+    ttsQueue = [];
+    if (lang === "zh-CN") {
+      ttsQueue.push({ text: "今晚的故事叫，" + activeStory.title + "。", el: null });
       var paraNodes = readerBody ? readerBody.querySelectorAll(".reader-para-wrap, .reader-pause") : [];
       Array.prototype.forEach.call(paraNodes, function (node) {
         var zhNode = node.classList.contains("reader-pause") ? node : node.querySelector(".reader-zh");
         var clean = zhNode ? String(zhNode.textContent || "").replace(/^💬\s*/, "").trim() : "";
         if (clean) ttsQueue.push({ text: clean, el: node });
       });
-      ttsPlaying = true;
-      btnReaderTts.textContent = "⏹️ 停中文";
-      speakNextStoryChunk();
-    });
-  }
-
-  if (btnReaderEnTts) {
-    btnReaderEnTts.addEventListener("click", function () {
-      if (!activeStory) return;
-      if (!("speechSynthesis" in window)) {
-        showToast("当前浏览器暂不支持英文朗读");
-        return;
-      }
-      if (ttsPlaying && ttsLang === "en-US") {
-        stopStoryTts();
-        return;
-      }
-      stopStoryTts();
-      ttsLang = "en-US";
-      ttsQueue = [];
-      var paraNodes = readerBody ? readerBody.querySelectorAll(".reader-para-wrap") : [];
-      Array.prototype.forEach.call(paraNodes, function (node) {
+    } else {
+      var enNodes = readerBody ? readerBody.querySelectorAll(".reader-para-wrap") : [];
+      Array.prototype.forEach.call(enNodes, function (node) {
         var btn = node.querySelector(".reader-en-speak");
         var enText = btn ? String(btn.dataset.en || "").trim() : "";
         if (enText) ttsQueue.push({ text: enText, el: node });
@@ -521,11 +682,63 @@
       }
       if (!ttsQueue.length) {
         showToast("本篇暂无英文句子可朗读");
+        stopStoryTts();
         return;
       }
-      ttsPlaying = true;
-      btnReaderEnTts.textContent = "⏹️ 停英文";
-      speakNextStoryChunk();
+    }
+    ttsPlaying = true;
+    if (lang === "zh-CN" && btnReaderTts) btnReaderTts.textContent = "⏹️ 停中文";
+    if (lang === "en-US" && btnReaderEnTts) btnReaderEnTts.textContent = "⏹️ 停英文";
+    speakNextStoryChunk();
+  }
+
+  if (btnReaderTts) {
+    btnReaderTts.addEventListener("click", function () {
+      if (!activeStory) return;
+      if (ttsPlaying && ttsLang === "zh-CN") {
+        stopStoryTts();
+        return;
+      }
+      stopStoryTts();
+      var url = storyAudioUrl(activeStory, "zh");
+      if (url) {
+        ttsLang = "zh-CN";
+        ttsPlaying = true;
+        btnReaderTts.textContent = "⏹️ 停中文";
+        playNeuralAudio(url, function () {
+          if (ttsPlaying) startWebSpeechStory("zh-CN");
+        }, {
+          rate: 1.0,
+          onEnd: function () { stopStoryTts(); }
+        });
+        return;
+      }
+      startWebSpeechStory("zh-CN");
+    });
+  }
+
+  if (btnReaderEnTts) {
+    btnReaderEnTts.addEventListener("click", function () {
+      if (!activeStory) return;
+      if (ttsPlaying && ttsLang === "en-US") {
+        stopStoryTts();
+        return;
+      }
+      stopStoryTts();
+      var url = storyAudioUrl(activeStory, "en");
+      if (url) {
+        ttsLang = "en-US";
+        ttsPlaying = true;
+        btnReaderEnTts.textContent = "⏹️ 停英文";
+        playNeuralAudio(url, function () {
+          if (ttsPlaying) startWebSpeechStory("en-US");
+        }, {
+          rate: 1.0,
+          onEnd: function () { stopStoryTts(); }
+        });
+        return;
+      }
+      startWebSpeechStory("en-US");
     });
   }
 
@@ -1432,7 +1645,7 @@
       });
       optBox.appendChild(b);
     });
-    speakEnglish(quizTarget.word);
+    speakEnglish(quizTarget.word, vocabAudioUrl(quizTarget.id, true));
   }
 
   function renderWords() {
@@ -1518,7 +1731,7 @@
       function onPlay() {
         playChime(660, 0.12);
         var cleanSent = item.sentence.split("（")[0].split("(")[0];
-        speakEnglish(item.word + ". " + cleanSent);
+        speakEnglish(item.word + ". " + cleanSent, vocabAudioUrl(item.id, false));
       }
       card.addEventListener("click", onPlay);
       card.addEventListener("keydown", function (e) {
@@ -1552,7 +1765,7 @@
     });
   }
   document.getElementById("btn-wq-replay").addEventListener("click", function () {
-    if (quizTarget) speakEnglish(quizTarget.word);
+    if (quizTarget) speakEnglish(quizTarget.word, vocabAudioUrl(quizTarget.id, true));
   });
   document.getElementById("btn-wq-next").addEventListener("click", newWordQuiz);
 
@@ -2540,21 +2753,21 @@
           breathRunning = false;
           breathBtn.disabled = false;
           playChime(880, 0.28);
-          speakChinese("太棒啦，三轮泡泡吹完啦，抱一抱！", 0.86);
+          speakChinese("太棒啦，三轮泡泡吹完啦，抱一抱！", 0.90, phraseAudioUrl("breath_done"));
           return;
         }
         breathCircle.className = "breath-circle inhale";
         breathCircle.textContent = "闻花香 (" + round + "/3)";
         breathHint.textContent = "慢慢用鼻子吸气 4 秒，闻一闻花园里的草莓香…";
         playChime(523, 0.16);
-        speakChinese("慢慢吸气，闻一闻草莓花香", 0.82);
+        speakChinese("慢慢吸气，闻一闻草莓花香", 0.88, phraseAudioUrl("breath_inhale"));
         setTimeout(function () {
           breathCircle.className = "breath-circle exhale";
           breathCircle.textContent = "吹泡泡 (" + round + "/3)";
           breathHint.textContent = "噘起小嘴巴慢慢吹气 4 秒，把不开心吹成彩色泡泡飘走…";
           playChime(392, 0.18);
           spawnSoapBubbles();
-          speakChinese("慢慢呼气，吹出彩色大泡泡", 0.82);
+          speakChinese("慢慢呼气，吹出彩色大泡泡", 0.88, phraseAudioUrl("breath_exhale"));
           setTimeout(step, 4000);
         }, 4000);
       }
@@ -3032,7 +3245,7 @@
   if (btnTraceSpeak) {
     btnTraceSpeak.addEventListener("click", function () {
       var h = allHanzi[traceIdx];
-      if (h) speakChinese(h.char + "。" + h.words.replace(/·/g, "，") + "。" + h.pictograph, 0.85);
+      if (h) speakChinese(h.char + "。" + h.words.replace(/·/g, "，") + "。" + h.pictograph, 0.90, hanziAudioUrl(h.id));
     });
   }
   if (btnTraceClear) btnTraceClear.addEventListener("click", clearTraceCanvas);
@@ -3048,7 +3261,7 @@
       renderHanzi();
       playChime(880, 0.25);
       showToast("⭐ 想想画得真可爱！「" + (h ? h.char : "") + "」已点亮并存入 1 颗阅读星星！");
-      speakChinese("哇！想想画得太棒啦！", 0.88);
+      speakChinese("哇！想想画得太棒啦！", 0.92, phraseAudioUrl("praise_trace"));
     });
   }
 
@@ -3137,7 +3350,7 @@
         if (traceBoxEl) traceBoxEl.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       card.addEventListener("click", function () {
-        speakChinese(h.char + "。" + h.words.replace(/·/g, "，") + "。" + h.pictograph, 0.85);
+        speakChinese(h.char + "。" + h.words.replace(/·/g, "，") + "。" + h.pictograph, 0.90, hanziAudioUrl(h.id));
         playChime(587, 0.12);
       });
       hanziGridEl.appendChild(card);
