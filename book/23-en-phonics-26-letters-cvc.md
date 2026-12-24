@@ -47,49 +47,51 @@
 
 每个字母小精灵都配有“字母名 vs 字母音”、妈妈一学就会的“手势口型助记”、3 个想想日常最爱的童话/生活词，以及 1 句押韵绕口小短句。带想想玩时，先一起演手势发声音，再笑着念一遍押韵短句，完全不用提笔写字。
 
-| 字母 | 字母名 vs 字母音 | 妈妈手势与口型助记 | 3 个想想最爱的代表词 | 1 句好玩押韵短句 |
-| --- | --- | --- | --- | --- |
-| A a | 名 /eɪ/ · 音 /æ/（短促“哀”） | 假装小蚂蚁爬上手臂，吓得张大嘴喊 *a-a-a*（也可演咬一口大苹果张大嘴） | apple（苹果）、ant（蚂蚁）、alligator（鳄鱼） | *An angry ant ate a big red apple.* |
-| B b | 名 /biː/ · 音 /b/（轻弹双唇） | 双手像挥棒球棒击球，发出短促清脆的 *b-b-b*，注意不拖长“波” | bear（小熊）、ball（球）、butterfly（蝴蝶） | *Big brown bear bounces a blue ball!* |
-| C c | 名 /siː/ · 音 /k/（轻清“咔”） | 双手举起像西班牙响板啪啪敲击，喉咙不震动轻发 *c-c-c* | cat（小猫）、cake（蛋糕）、castle（城堡） | *Cute cat cuts a creamy cake.* |
-| D d | 名 /diː/ · 音 /d/（舌尖轻弹） | 双手握空气鼓槌敲小鼓，跟着节奏哒哒敲出短促 *d-d-d* | duck（鸭子）、dog（小狗）、dragon（小龙） | *Dancing duck digs in the dirt!* |
-| E e | 名 /iː/ · 音 /e/（微笑微张“欸”） | 双手往碗边轻磕鸡蛋壳再掰开，裂开时顺口发一声短促 *e!* | egg（鸡蛋）、elephant（大象）、elf（小精灵） | *Eddie the elephant eats eight eggs.* |
-| F f | 名 /ef/ · 音 /f/（上齿轻咬下唇吹气） | 双手拍扁一只漏气的小充气鱼，慢慢嘶嘶放气发出 *ffffff* | frog（青蛙）、flower（花朵）、fairy（仙女） | *Five funny frogs find fresh flowers!* |
-| G g | 名 /dʒiː/ · 音 /g/（舌根轻弹） | 手指画螺旋模拟洗澡水顺着下水道咕噜噜旋下去，轻发 *g-g-g* | girl（女孩）、grape（葡萄）、gift（礼物） | *A good girl gets green grapes.* |
-| H h | 名 /eɪtʃ/ · 音 /h/（手心哈气） | 把手掌举在嘴前，像跑完步喘气一样往手心吹暖气 *h-h-h* | hat（帽子）、horse（马儿）、hug（拥抱） | *Happy hippo hugs a huge hat!* |
-| I i | 名 /aɪ/ · 音 /ɪ/（短促微收“一”） | 手指在鼻尖两侧扮小老鼠抖胡须，发出俏皮轻快的 *i-i-i* | igloo（冰屋）、insect（昆虫）、ink（墨水） | *Inky the insect lives in an igloo.* |
-| J j | 名 /dʒeɪ/ · 音 /dʒ/（轻弹“吉”） | 全身像盘子里的果冻一样 Q 弹摇晃，笑着发 *j-j-j* | jam（果酱）、jump（跳跃）、jelly（果冻） | *Jolly jelly jumps into the jar!* |
-| K k | 名 /keɪ/ · 音 /k/（和 C 同音轻“咔”） | 双手像在风中拉扯风筝线，和 C 是声音双胞胎，干脆发 *k-k-k* | kite（风筝）、king（国王）、kangaroo（袋鼠） | *Kind king kicks a colorful kite.* |
-| L l | 名 /el/ · 音 /l/（舌尖抵上齿龈） | 假装舔一根甜滋滋的大棒棒糖，舌尖顶住上牙龈发出 *llllll* | lion（狮子）、leaf（树叶）、lollipop（棒棒糖） | *Little lion licks a lemon lollipop!* |
-| M m | 名 /em/ · 音 /m/（闭唇鼻音） | 闭紧双唇，手掌顺时针揉圆鼓鼓的肚皮发出香喷喷的 *mmmmmm* | moon（月亮）、milk（牛奶）、monkey（猴子） | *Mommy monkey makes warm milk.* |
-| N n | 名 /en/ · 音 /n/（舌尖顶住微张鼻音） | 双臂平展变成小飞机掠过客厅，发出嗡嗡平飞声 *nnnnnn* | nest（鸟巢）、nose（鼻子）、night（夜晚） | *Nine nice birds nap in a nest.* |
-| O o | 名 /əʊ/ · 音 /ɒ/（嘴拢小圆“奥”） | 食指一按一松墙上的电灯开关，嘴巴张成小圆圈发短促 *o-o-o* | octopus（章鱼）、orange（橙子）、owl（猫头鹰） | *Ollie the octopus opens an orange!* |
-| P p | 名 /piː/ · 音 /p/（纯气音轻爆） | 举起一根手指当生日蜡烛，用爆破小气音噗噗吹灭 *p-p-p* | panda（熊猫）、princess（公主）、pig（小猪） | *Pink piggy paints a pretty peach!* |
-| Q q | 名 /kjuː/ · 音 /kw/（总是和 u 牵手） | 四指并拢和拇指一合演小鸭子扁嘴，嘎嘎发出 *qu-qu-qu* | queen（女王）、quilt（棉被）、quiet（安静） | *Quiet queen wraps in a cozy quilt.* |
-| R r | 名 /ɑːr/ · 音 /r/（舌尖微卷不碰上颚） | 嘴里像小狗咬住破布头左右甩头，发出低沉可爱的 *rrrrrr* | rabbit（兔子）、rainbow（彩虹）、rose（玫瑰） | *Red rabbit runs under a rainbow!* |
-| S s | 名 /es/ · 音 /s/（牙缝轻嘶） | 手臂在空中扭出 S 形弯道演小青蛇爬行，发出清脆长音 *ssssss* | star（星星）、sun（太阳）、snow（雪花） | *Seven silly snakes slide in the snow!* |
-| T t | 名 /tiː/ · 音 /t/（舌尖纯气音轻弹） | 脑袋像看网球比赛一样左转右转，嘴里跟着弹球声发 *t-t-t* | tiger（老虎）、tea（茶）、turtle（乌龟） | *Tiny turtle sips ten cups of tea.* |
-| U u | 名 /juː/ · 音 /ʌ/（短促轻叹“阿”） | 假装天空滴雨了，双手用力向上撑开雨伞大喊短促 *u-u-up!* | umbrella（雨伞）、up（向上）、under（在下面） | *Uncle duck jumps up with an umbrella!* |
-| V v | 名 /viː/ · 音 /v/（上齿咬下唇震动） | 双手握住小面包车方向盘左右打转，下唇震动发出 *vvvvvv* | van（面包车）、violin（小提琴）、vest（背心） | *Vicky drives a violet van very fast!* |
-| W w | 名 /ˈdʌbəljuː/ · 音 /w/（嘴唇嘟成小圆吹风） | 把手心放嘴前，嘟起小嘴吹出凉爽的北风 *wh-wh-wh*（轻短 /w/） | whale（鲸鱼）、water（水）、wolf（小狼） | *Warm wind waves over the white whale.* |
-| X x | 名 /eks/ · 音 /ks/（像“克斯”合体） | 假装举着小相机给小熊拍 X 光片，咔嚓按下快门发 *ks-ks!* | fox（狐狸）、box（盒子）、six（六） | *Six clever foxes fix a wooden box!* |
-| Y y | 名 /waɪ/ · 音 /j/（轻快“耶”） | 拿小勺子大口挖酸奶送进嘴里，开心地发出短促 *y-y-y* | yak（牦牛）、yellow（黄色）、yummy（美味） | *Yellow yak eats yummy yogurt!* |
-| Z z | 名 /ziː/ · 音 /z/（牙缝震动嗡嗡） | 双手夹在腰侧当小蜜蜂翅膀快速扇动，发出震动长音 *zzzzzz* | zebra（斑马）、zoo（动物园）、zip（拉链） | *Zany zebra zips through the zoo!* |
+??? note "🔤 点此展开完整拼读对照表（约 4,000 字）"
 
-> 妈妈小贴士：注意 `X` 的字母音 /ks/ 几乎都藏在单词尾巴里（比如 `box, fox, six`），所以代表词特意挑了这些真实好拼的尾音词，避免用 `xylophone`（发 /z/ 音）把刚入门的想想绕晕！
+    | 字母 | 字母名 vs 字母音 | 妈妈手势与口型助记 | 3 个想想最爱的代表词 | 1 句好玩押韵短句 |
+    | --- | --- | --- | --- | --- |
+    | A a | 名 /eɪ/ · 音 /æ/（短促“哀”） | 假装小蚂蚁爬上手臂，吓得张大嘴喊 *a-a-a*（也可演咬一口大苹果张大嘴） | apple（苹果）、ant（蚂蚁）、alligator（鳄鱼） | *An angry ant ate a big red apple.* |
+    | B b | 名 /biː/ · 音 /b/（轻弹双唇） | 双手像挥棒球棒击球，发出短促清脆的 *b-b-b*，注意不拖长“波” | bear（小熊）、ball（球）、butterfly（蝴蝶） | *Big brown bear bounces a blue ball!* |
+    | C c | 名 /siː/ · 音 /k/（轻清“咔”） | 双手举起像西班牙响板啪啪敲击，喉咙不震动轻发 *c-c-c* | cat（小猫）、cake（蛋糕）、castle（城堡） | *Cute cat cuts a creamy cake.* |
+    | D d | 名 /diː/ · 音 /d/（舌尖轻弹） | 双手握空气鼓槌敲小鼓，跟着节奏哒哒敲出短促 *d-d-d* | duck（鸭子）、dog（小狗）、dragon（小龙） | *Dancing duck digs in the dirt!* |
+    | E e | 名 /iː/ · 音 /e/（微笑微张“欸”） | 双手往碗边轻磕鸡蛋壳再掰开，裂开时顺口发一声短促 *e!* | egg（鸡蛋）、elephant（大象）、elf（小精灵） | *Eddie the elephant eats eight eggs.* |
+    | F f | 名 /ef/ · 音 /f/（上齿轻咬下唇吹气） | 双手拍扁一只漏气的小充气鱼，慢慢嘶嘶放气发出 *ffffff* | frog（青蛙）、flower（花朵）、fairy（仙女） | *Five funny frogs find fresh flowers!* |
+    | G g | 名 /dʒiː/ · 音 /g/（舌根轻弹） | 手指画螺旋模拟洗澡水顺着下水道咕噜噜旋下去，轻发 *g-g-g* | girl（女孩）、grape（葡萄）、gift（礼物） | *A good girl gets green grapes.* |
+    | H h | 名 /eɪtʃ/ · 音 /h/（手心哈气） | 把手掌举在嘴前，像跑完步喘气一样往手心吹暖气 *h-h-h* | hat（帽子）、horse（马儿）、hug（拥抱） | *Happy hippo hugs a huge hat!* |
+    | I i | 名 /aɪ/ · 音 /ɪ/（短促微收“一”） | 手指在鼻尖两侧扮小老鼠抖胡须，发出俏皮轻快的 *i-i-i* | igloo（冰屋）、insect（昆虫）、ink（墨水） | *Inky the insect lives in an igloo.* |
+    | J j | 名 /dʒeɪ/ · 音 /dʒ/（轻弹“吉”） | 全身像盘子里的果冻一样 Q 弹摇晃，笑着发 *j-j-j* | jam（果酱）、jump（跳跃）、jelly（果冻） | *Jolly jelly jumps into the jar!* |
+    | K k | 名 /keɪ/ · 音 /k/（和 C 同音轻“咔”） | 双手像在风中拉扯风筝线，和 C 是声音双胞胎，干脆发 *k-k-k* | kite（风筝）、king（国王）、kangaroo（袋鼠） | *Kind king kicks a colorful kite.* |
+    | L l | 名 /el/ · 音 /l/（舌尖抵上齿龈） | 假装舔一根甜滋滋的大棒棒糖，舌尖顶住上牙龈发出 *llllll* | lion（狮子）、leaf（树叶）、lollipop（棒棒糖） | *Little lion licks a lemon lollipop!* |
+    | M m | 名 /em/ · 音 /m/（闭唇鼻音） | 闭紧双唇，手掌顺时针揉圆鼓鼓的肚皮发出香喷喷的 *mmmmmm* | moon（月亮）、milk（牛奶）、monkey（猴子） | *Mommy monkey makes warm milk.* |
+    | N n | 名 /en/ · 音 /n/（舌尖顶住微张鼻音） | 双臂平展变成小飞机掠过客厅，发出嗡嗡平飞声 *nnnnnn* | nest（鸟巢）、nose（鼻子）、night（夜晚） | *Nine nice birds nap in a nest.* |
+    | O o | 名 /əʊ/ · 音 /ɒ/（嘴拢小圆“奥”） | 食指一按一松墙上的电灯开关，嘴巴张成小圆圈发短促 *o-o-o* | octopus（章鱼）、orange（橙子）、owl（猫头鹰） | *Ollie the octopus opens an orange!* |
+    | P p | 名 /piː/ · 音 /p/（纯气音轻爆） | 举起一根手指当生日蜡烛，用爆破小气音噗噗吹灭 *p-p-p* | panda（熊猫）、princess（公主）、pig（小猪） | *Pink piggy paints a pretty peach!* |
+    | Q q | 名 /kjuː/ · 音 /kw/（总是和 u 牵手） | 四指并拢和拇指一合演小鸭子扁嘴，嘎嘎发出 *qu-qu-qu* | queen（女王）、quilt（棉被）、quiet（安静） | *Quiet queen wraps in a cozy quilt.* |
+    | R r | 名 /ɑːr/ · 音 /r/（舌尖微卷不碰上颚） | 嘴里像小狗咬住破布头左右甩头，发出低沉可爱的 *rrrrrr* | rabbit（兔子）、rainbow（彩虹）、rose（玫瑰） | *Red rabbit runs under a rainbow!* |
+    | S s | 名 /es/ · 音 /s/（牙缝轻嘶） | 手臂在空中扭出 S 形弯道演小青蛇爬行，发出清脆长音 *ssssss* | star（星星）、sun（太阳）、snow（雪花） | *Seven silly snakes slide in the snow!* |
+    | T t | 名 /tiː/ · 音 /t/（舌尖纯气音轻弹） | 脑袋像看网球比赛一样左转右转，嘴里跟着弹球声发 *t-t-t* | tiger（老虎）、tea（茶）、turtle（乌龟） | *Tiny turtle sips ten cups of tea.* |
+    | U u | 名 /juː/ · 音 /ʌ/（短促轻叹“阿”） | 假装天空滴雨了，双手用力向上撑开雨伞大喊短促 *u-u-up!* | umbrella（雨伞）、up（向上）、under（在下面） | *Uncle duck jumps up with an umbrella!* |
+    | V v | 名 /viː/ · 音 /v/（上齿咬下唇震动） | 双手握住小面包车方向盘左右打转，下唇震动发出 *vvvvvv* | van（面包车）、violin（小提琴）、vest（背心） | *Vicky drives a violet van very fast!* |
+    | W w | 名 /ˈdʌbəljuː/ · 音 /w/（嘴唇嘟成小圆吹风） | 把手心放嘴前，嘟起小嘴吹出凉爽的北风 *wh-wh-wh*（轻短 /w/） | whale（鲸鱼）、water（水）、wolf（小狼） | *Warm wind waves over the white whale.* |
+    | X x | 名 /eks/ · 音 /ks/（像“克斯”合体） | 假装举着小相机给小熊拍 X 光片，咔嚓按下快门发 *ks-ks!* | fox（狐狸）、box（盒子）、six（六） | *Six clever foxes fix a wooden box!* |
+    | Y y | 名 /waɪ/ · 音 /j/（轻快“耶”） | 拿小勺子大口挖酸奶送进嘴里，开心地发出短促 *y-y-y* | yak（牦牛）、yellow（黄色）、yummy（美味） | *Yellow yak eats yummy yogurt!* |
+    | Z z | 名 /ziː/ · 音 /z/（牙缝震动嗡嗡） | 双手夹在腰侧当小蜜蜂翅膀快速扇动，发出震动长音 *zzzzzz* | zebra（斑马）、zoo（动物园）、zip（拉链） | *Zany zebra zips through the zoo!* |
 
-### 容易认混的 6 对“双胞胎字母”：妈妈一秒化解口诀表
+    > 妈妈小贴士：注意 `X` 的字母音 /ks/ 几乎都藏在单词尾巴里（比如 `box, fox, six`），所以代表词特意挑了这些真实好拼的尾音词，避免用 `xylophone`（发 /z/ 音）把刚入门的想想绕晕！
 
-4–6 岁的孩子认小写字母时，几乎百分之百会把 `b` 和 `d` 搞反、把 `a` 和 `e` 的短元音听串。这完全不是粗心，而是幼儿大脑的“镜像泛化”本能（在自然界里，一只茶杯无论朝左朝右都是同一只茶杯，大脑需要一点时间才明白文字转个方向就换了名字）。遇到下面这 6 对双胞胎，千万别催别叹气，直接掏出妈妈专属的画面口诀：
+    **📌 容易认混的 6 对“双胞胎字母”：妈妈一秒化解口诀表**
 
-| 容易搞混的双胞胎 | 为什么容易混 | 妈妈一秒化解的画面与身体口诀 |
-| --- | --- | --- |
-| `b` vs `d` | 镜面对称，圆肚子朝向相反 | 竖起两只手的大拇指、四指握拳相对拼成一张“小床”：`b`（左手）是床头，`d`（右手）是床尾，中间放个 `e` 就是一张软软的 `bed`！想想每次拿不准，举起两只小拳头一看就对 |
-| `p` vs `q` | 同样是镜面对称，尾巴朝下 | 告诉她小猪 `p`（pig）挺着圆肚子往前跑，女王 `q`（queen）拖着华丽小辫子往后甩，而且 `q` 身边十有八九跟着好朋友 `u` |
-| `m` vs `n` | 拱门数量差一个 | `m` 有两座小山峰（像妈妈张开两条胳膊抱抱），`n` 只有一座小拱门（像小鸟钻进一个温暖鸟巢 `nest`） |
-| `c` vs `k` | 长相不同却发一模一样的 /k/ 音 | 叫它们“声音双胞胎”：`c` 弯弯的像张开嘴吃蛋糕 `cake`，`k` 尖尖的像飞在天上的风筝 `kite`，在词尾经常手拉手一起站岗（如 `duck`） |
-| 短 `a` (/æ/) vs 短 `e` (/e/) | 嘴唇开合度接近，耳朵初听易串 | 拿一面小镜子一起照：发 `a`（apple）时嘴巴张得像能塞进两根手指的大洞；发 `e`（egg）时嘴角轻轻往两边拉开像拍照微笑 |
-| 短 `i` (/ɪ/) vs 短 `e` (/e/) | 都是短促轻音，快速拼读易混 | `i` 像小老鼠抖胡须一样短促上扬（`pig, sit`），`e` 声音更平稳舒展（`peg, set`），可以编对比小游戏让想想当裁判听妈妈故意读错 |
+    4–6 岁的孩子认小写字母时，几乎百分之百会把 `b` 和 `d` 搞反、把 `a` 和 `e` 的短元音听串。这完全不是粗心，而是幼儿大脑的“镜像泛化”本能（在自然界里，一只茶杯无论朝左朝右都是同一只茶杯，大脑需要一点时间才明白文字转个方向就换了名字）。遇到下面这 6 对双胞胎，千万别催别叹气，直接掏出妈妈专属的画面口诀：
+
+    | 容易搞混的双胞胎 | 为什么容易混 | 妈妈一秒化解的画面与身体口诀 |
+    | --- | --- | --- |
+    | `b` vs `d` | 镜面对称，圆肚子朝向相反 | 竖起两只手的大拇指、四指握拳相对拼成一张“小床”：`b`（左手）是床头，`d`（右手）是床尾，中间放个 `e` 就是一张软软的 `bed`！想想每次拿不准，举起两只小拳头一看就对 |
+    | `p` vs `q` | 同样是镜面对称，尾巴朝下 | 告诉她小猪 `p`（pig）挺着圆肚子往前跑，女王 `q`（queen）拖着华丽小辫子往后甩，而且 `q` 身边十有八九跟着好朋友 `u` |
+    | `m` vs `n` | 拱门数量差一个 | `m` 有两座小山峰（像妈妈张开两条胳膊抱抱），`n` 只有一座小拱门（像小鸟钻进一个温暖鸟巢 `nest`） |
+    | `c` vs `k` | 长相不同却发一模一样的 /k/ 音 | 叫它们“声音双胞胎”：`c` 弯弯的像张开嘴吃蛋糕 `cake`，`k` 尖尖的像飞在天上的风筝 `kite`，在词尾经常手拉手一起站岗（如 `duck`） |
+    | 短 `a` (/æ/) vs 短 `e` (/e/) | 嘴唇开合度接近，耳朵初听易串 | 拿一面小镜子一起照：发 `a`（apple）时嘴巴张得像能塞进两根手指的大洞；发 `e`（egg）时嘴角轻轻往两边拉开像拍照微笑 |
+    | 短 `i` (/ɪ/) vs 短 `e` (/e/) | 都是短促轻音，快速拼读易混 | `i` 像小老鼠抖胡须一样短促上扬（`pig, sit`），`e` 声音更平稳舒展（`peg, set`），可以编对比小游戏让想想当裁判听妈妈故意读错 |
 
 ---
 
@@ -97,101 +99,103 @@
 
 什么叫 **CVC**？就是“辅音 + 短元音 + 辅音”（Consonant-Vowel-Consonant）的三字母基础小词，比如 `c-a-t`、`b-e-d`、`p-i-g`、`d-o-g`、`s-u-n`。它们发音百分之百规矩，只要学会同一组尾巴（比如 `-at`），前面换上 6 个不同的头字母，想想一分钟就能连读 6 个词！
 
-### 妈妈拼读“声音滑梯”三步法
+??? note "🔤 点此展开完整拼读对照表（约 5,100 字）"
 
-1. 先把后两个音黏成一个小滑板：妈妈指着 `-at` 带着滑读 *a—t -> at*，熟了以后 `-at` 就是一个整体朋友。
-2. 加上车头慢动作滑下来：左边放上 `c`，先拉长衔接 *c — at*，再越滑越快变成 *c-at -> cat!*。
-3. 马上读完本组那句可爱小故事句，用夸张表演演出来——孩子一听懂自己在读一整个搞笑小故事，成就感立刻爆棚！
+    **📌 妈妈拼读“声音滑梯”三步法**
 
-### 短元音 A 家族（6 组：`-at, -an, -ap, -am, -ag, -ad`）
+    1. 先把后两个音黏成一个小滑板：妈妈指着 `-at` 带着滑读 *a—t -> at*，熟了以后 `-at` 就是一个整体朋友。
+    2. 加上车头慢动作滑下来：左边放上 `c`，先拉长衔接 *c — at*，再越滑越快变成 *c-at -> cat!*。
+    3. 马上读完本组那句可爱小故事句，用夸张表演演出来——孩子一听懂自己在读一整个搞笑小故事，成就感立刻爆棚！
 
-| 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
-| --- | --- | --- | --- | --- |
-| 01 | `-at` | `cat`（猫）、`hat`（帽）、`mat`（垫）、`bat`（蝙蝠/球棒）、`rat`（鼠）、`sat`（坐） | *A fat cat sat on a red mat with a hat.* | 在客厅铺一块小垫子，让小猫玩偶戴着纸帽坐上去演出来 |
-| 02 | `-an` | `can`（罐/能）、`fan`（风扇）、`man`（男人）、`pan`（平底锅）、`ran`（跑）、`van`（小货车） | *Dan ran to the blue van with a fan and a pan.* | 拿一把小纸扇边扇风边滑读，风越大声音越响 |
-| 03 | `-ap` | `cap`（鸭舌帽）、`map`（地图）、`nap`（小睡）、`tap`（轻敲/水龙头）、`lap`（膝上）、`clap`（拍手） | *Cap on my lap, I tap the map and take a nap.* | 读到 `nap` 时倒在妈妈膝盖上假装呼噜睡两秒 |
-| 04 | `-am` | `jam`（果酱）、`ham`（火腿）、`ram`（公羊）、`yam`（山药/红薯）、`dam`（水坝）、`Sam`（山姆） | *Sam ate sweet jam and warm yam on a big log.* | 假装给吐司涂果酱，每涂一刀滑读一个 `-am` 词 |
-| 05 | `-ag` | `bag`（包）、`tag`（标签）、`rag`（抹布）、`wag`（摇尾巴）、`nag`（念叨）、`flag`（小旗） | *My pup can wag his tail and grab the red bag!* | 读 `wag` 时一起扭扭小屁股当摇尾巴的小狗 |
-| 06 | `-ad` | `dad`（爸爸）、`bad`（坏/调皮）、`mad`（生气）、`sad`（难过）、`pad`（本子/垫）、`glad`（开心） | *Dad is glad when the sad pup gets a soft pad.* | 用表情演出 `sad -> mad -> glad` 三连变脸秀 |
+    **📌 短元音 A 家族（6 组：`-at, -an, -ap, -am, -ag, -ad`）**
 
-### 短元音 E 家族（4 组：`-ed, -en, -et, -eg`）
+    | 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
+    | --- | --- | --- | --- | --- |
+    | 01 | `-at` | `cat`（猫）、`hat`（帽）、`mat`（垫）、`bat`（蝙蝠/球棒）、`rat`（鼠）、`sat`（坐） | *A fat cat sat on a red mat with a hat.* | 在客厅铺一块小垫子，让小猫玩偶戴着纸帽坐上去演出来 |
+    | 02 | `-an` | `can`（罐/能）、`fan`（风扇）、`man`（男人）、`pan`（平底锅）、`ran`（跑）、`van`（小货车） | *Dan ran to the blue van with a fan and a pan.* | 拿一把小纸扇边扇风边滑读，风越大声音越响 |
+    | 03 | `-ap` | `cap`（鸭舌帽）、`map`（地图）、`nap`（小睡）、`tap`（轻敲/水龙头）、`lap`（膝上）、`clap`（拍手） | *Cap on my lap, I tap the map and take a nap.* | 读到 `nap` 时倒在妈妈膝盖上假装呼噜睡两秒 |
+    | 04 | `-am` | `jam`（果酱）、`ham`（火腿）、`ram`（公羊）、`yam`（山药/红薯）、`dam`（水坝）、`Sam`（山姆） | *Sam ate sweet jam and warm yam on a big log.* | 假装给吐司涂果酱，每涂一刀滑读一个 `-am` 词 |
+    | 05 | `-ag` | `bag`（包）、`tag`（标签）、`rag`（抹布）、`wag`（摇尾巴）、`nag`（念叨）、`flag`（小旗） | *My pup can wag his tail and grab the red bag!* | 读 `wag` 时一起扭扭小屁股当摇尾巴的小狗 |
+    | 06 | `-ad` | `dad`（爸爸）、`bad`（坏/调皮）、`mad`（生气）、`sad`（难过）、`pad`（本子/垫）、`glad`（开心） | *Dad is glad when the sad pup gets a soft pad.* | 用表情演出 `sad -> mad -> glad` 三连变脸秀 |
 
-短元音 `e` (/e/) 容易和 `a` (/æ/) 混淆：教 `a` 时嘴巴张大像咬苹果，教 `e` 时嘴角微微向两边裂开像轻轻微笑，对着镜子一对比，想想一秒分清！
+    **📌 短元音 E 家族（4 组：`-ed, -en, -et, -eg`）**
 
-| 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
-| --- | --- | --- | --- | --- |
-| 07 | `-ed` | `bed`（床）、`red`（红）、`fed`（喂）、`led`（带领）、`wed`（结婚）、`Ted`（泰德熊） | *Ted fed a red hen right next to his cozy bed.* | 把小熊放进红色毛巾小床里，边喂空气玉米边拼读 |
-| 08 | `-en` | `hen`（母鸡）、`pen`（钢笔）、`ten`（十）、`men`（男人们）、`den`（兽窝）、`Ben`（本） | *Ben counted ten little hens hiding in a warm den!* | 伸出十根手指一起数小母鸡，数完钻进沙发小窝 |
-| 09 | `-et` | `pet`（宠物）、`wet`（湿）、`net`（网）、`jet`（喷气机）、`vet`（兽医）、`get`（拿/得到） | *My wet pet met a kind vet after chasing a net.* | 给毛绒小狗披条干毛巾，演一场兽医诊所小剧场 |
-| 10 | `-eg` | `leg`（腿）、`beg`（请求）、`peg`（衣夹/木钉）、`keg`（小木桶）、`Meg`（梅格） | *Meg put a tiny peg on a puppet leg and laughed!* | 拿几个晾衣夹夹在纸盒边，每夹一个读一个 `-eg` 词 |
+    短元音 `e` (/e/) 容易和 `a` (/æ/) 混淆：教 `a` 时嘴巴张大像咬苹果，教 `e` 时嘴角微微向两边裂开像轻轻微笑，对着镜子一对比，想想一秒分清！
 
-### 短元音 I 家族（5 组：`-ig, -in, -ip, -it, -id`）
+    | 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
+    | --- | --- | --- | --- | --- |
+    | 07 | `-ed` | `bed`（床）、`red`（红）、`fed`（喂）、`led`（带领）、`wed`（结婚）、`Ted`（泰德熊） | *Ted fed a red hen right next to his cozy bed.* | 把小熊放进红色毛巾小床里，边喂空气玉米边拼读 |
+    | 08 | `-en` | `hen`（母鸡）、`pen`（钢笔）、`ten`（十）、`men`（男人们）、`den`（兽窝）、`Ben`（本） | *Ben counted ten little hens hiding in a warm den!* | 伸出十根手指一起数小母鸡，数完钻进沙发小窝 |
+    | 09 | `-et` | `pet`（宠物）、`wet`（湿）、`net`（网）、`jet`（喷气机）、`vet`（兽医）、`get`（拿/得到） | *My wet pet met a kind vet after chasing a net.* | 给毛绒小狗披条干毛巾，演一场兽医诊所小剧场 |
+    | 10 | `-eg` | `leg`（腿）、`beg`（请求）、`peg`（衣夹/木钉）、`keg`（小木桶）、`Meg`（梅格） | *Meg put a tiny peg on a puppet leg and laughed!* | 拿几个晾衣夹夹在纸盒边，每夹一个读一个 `-eg` 词 |
 
-| 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
-| --- | --- | --- | --- | --- |
-| 11 | `-ig` | `pig`（猪）、`big`（大）、`dig`（挖）、`wig`（假发）、`fig`（无花果）、`jig`（欢快小舞） | *A big pink pig in a silly wig did a happy jig!* | 把毛巾顶头上当假发，学小猪跳两步摇摆舞 |
-| 12 | `-in` | `pin`（别针）、`bin`（垃圾桶/箱）、`fin`（鱼鳍）、`tin`（铁罐）、`win`（赢）、`grin`（咧嘴笑） | *The little fish with a bright fin can win and grin!* | 双手合十顶在头顶当鲨鱼鳍，边游边拼读 |
-| 13 | `-ip` | `lip`（嘴唇）、`zip`（拉链）、`dip`（蘸）、`sip`（小口抿）、`tip`（尖端）、`rip`（撕） | *Zip your coat, dip the chip, and take a tiny sip!* | 真的端一杯温牛奶，每读对一词就 *sip* 抿一小口 |
-| 14 | `-it` | `sit`（坐）、`hit`（敲打）、`bit`（一点/咬）、`fit`（合身）、`kit`（工具包）、`pit`（果核/坑） | *Sit down! This tiny hat can fit my bunny kit!* | 把不同大小的帽子扣到玩偶头上测试哪顶 *fit* |
-| 15 | `-id` | `kid`（小孩）、`lid`（盖子）、`hid`（躲藏）、`did`（做了）、`rid`（清除）、`Sid`（希德） | *A cheeky kid hid a shiny button under the pot lid!* | 拿一只塑料盒盖，妈妈悄悄把贴纸藏下面让想想找 |
+    **📌 短元音 I 家族（5 组：`-ig, -in, -ip, -it, -id`）**
 
-### 短元音 O 家族（4 组：`-og, -op, -ot, -ox`）
+    | 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
+    | --- | --- | --- | --- | --- |
+    | 11 | `-ig` | `pig`（猪）、`big`（大）、`dig`（挖）、`wig`（假发）、`fig`（无花果）、`jig`（欢快小舞） | *A big pink pig in a silly wig did a happy jig!* | 把毛巾顶头上当假发，学小猪跳两步摇摆舞 |
+    | 12 | `-in` | `pin`（别针）、`bin`（垃圾桶/箱）、`fin`（鱼鳍）、`tin`（铁罐）、`win`（赢）、`grin`（咧嘴笑） | *The little fish with a bright fin can win and grin!* | 双手合十顶在头顶当鲨鱼鳍，边游边拼读 |
+    | 13 | `-ip` | `lip`（嘴唇）、`zip`（拉链）、`dip`（蘸）、`sip`（小口抿）、`tip`（尖端）、`rip`（撕） | *Zip your coat, dip the chip, and take a tiny sip!* | 真的端一杯温牛奶，每读对一词就 *sip* 抿一小口 |
+    | 14 | `-it` | `sit`（坐）、`hit`（敲打）、`bit`（一点/咬）、`fit`（合身）、`kit`（工具包）、`pit`（果核/坑） | *Sit down! This tiny hat can fit my bunny kit!* | 把不同大小的帽子扣到玩偶头上测试哪顶 *fit* |
+    | 15 | `-id` | `kid`（小孩）、`lid`（盖子）、`hid`（躲藏）、`did`（做了）、`rid`（清除）、`Sid`（希德） | *A cheeky kid hid a shiny button under the pot lid!* | 拿一只塑料盒盖，妈妈悄悄把贴纸藏下面让想想找 |
 
-| 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
-| --- | --- | --- | --- | --- |
-| 16 | `-og` | `dog`（狗）、`log`（圆木）、`fog`（雾）、`jog`（慢跑）、`hog`（小猪）、`frog`（青蛙） | *A little dog and a green frog jog on a mossy log!* | 在客厅铺一条卷起的毛毯当圆木，一起慢跑跳过它 |
-| 17 | `-op` | `hop`（单脚跳）、`mop`（拖把）、`top`（顶部）、`pop`（啪地爆开）、`cop`（警察）、`stop`（停） | *Rabbit cop can hop to the top—pop, pop, stop!* | 兔警官跳跳客串出场！读到 `hop` 就跳，读到 `stop` 立刻定住 |
-| 18 | `-ot` | `hot`（热）、`pot`（锅）、`dot`（圆点）、`cot`（小床）、`lot`（许多）、`not`（不） | *Careful, the soup pot is hot—do not touch that dot!* | 在纸上画彩色圆点贴在纸杯上当“烫手小锅” |
-| 19 | `-ox` | `box`（盒子）、`fox`（狐狸）、`ox`（公牛）、`pox`（小豆点）、`lox`（熏三文鱼；核心先熟前 3 词） | *A red fox and a strong ox sat on a giant wooden box!* | 找一只干净纸箱，把玩偶轮流放进去演“盒子大派对” |
+    **📌 短元音 O 家族（4 组：`-og, -op, -ot, -ox`）**
 
-### 短元音 U 家族（5 组：`-ug, -un, -ut, -ub, -up`）
+    | 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
+    | --- | --- | --- | --- | --- |
+    | 16 | `-og` | `dog`（狗）、`log`（圆木）、`fog`（雾）、`jog`（慢跑）、`hog`（小猪）、`frog`（青蛙） | *A little dog and a green frog jog on a mossy log!* | 在客厅铺一条卷起的毛毯当圆木，一起慢跑跳过它 |
+    | 17 | `-op` | `hop`（单脚跳）、`mop`（拖把）、`top`（顶部）、`pop`（啪地爆开）、`cop`（警察）、`stop`（停） | *Rabbit cop can hop to the top—pop, pop, stop!* | 兔警官跳跳客串出场！读到 `hop` 就跳，读到 `stop` 立刻定住 |
+    | 18 | `-ot` | `hot`（热）、`pot`（锅）、`dot`（圆点）、`cot`（小床）、`lot`（许多）、`not`（不） | *Careful, the soup pot is hot—do not touch that dot!* | 在纸上画彩色圆点贴在纸杯上当“烫手小锅” |
+    | 19 | `-ox` | `box`（盒子）、`fox`（狐狸）、`ox`（公牛）、`pox`（小豆点）、`lox`（熏三文鱼；核心先熟前 3 词） | *A red fox and a strong ox sat on a giant wooden box!* | 找一只干净纸箱，把玩偶轮流放进去演“盒子大派对” |
 
-| 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
-| --- | --- | --- | --- | --- |
-| 20 | `-ug` | `bug`（小虫）、`hug`（拥抱）、`mug`（马克杯）、`rug`（地毯）、`tug`（拉扯）、`jug`（水壶） | *A snug little bug gave me a big hug on the rug!* | 每次拼出 `hug`，妈妈立刻送上一个三秒钟大熊抱 |
-| 21 | `-un` | `sun`（太阳）、`run`（跑）、`fun`（好玩）、`bun`（小面包）、`nun`（修女）、`spun`（旋转） | *We run in the warm sun and eat a sweet bun for fun!* | 读到 `run` 原地快跑五步，读到 `sun` 举手画大太阳 |
-| 22 | `-ut` | `cut`（剪/切）、`hut`（小屋）、`nut`（坚果）、`but`（但是）、`rut`（车辙）、`shut`（关上） | *Shut the door of the cozy hut and crack a crunchy nut!* | 用玩具塑料刀切切水果泥，每切一刀滑读一个词 |
-| 23 | `-ub` | `tub`（浴盆）、`cub`（幼兽）、`rub`（揉搓）、`sub`（潜水艇）、`hub`（中心）、`club`（俱乐部） | *A tiny bear cub had fun in the tub—rub-a-dub-dub!* | 洗澡前念一遍这句小韵文，进浴盆立刻变小熊幼崽 |
-| 24 | `-up` | `cup`（杯子）、`pup`（小狗）、`up`（向上）、`sup`（吃晚饭/小口喝）、`yup`（对呀） | *Jump up, little pup! Drink warm milk from your cup!* | 拿一只塑料小水杯当魔术道具，倒扣藏字母卡片 |
+    **📌 短元音 U 家族（5 组：`-ug, -un, -ut, -ub, -up`）**
 
-### 现成可打印：5 篇“短元音迷你自主阅读小书”（每篇 4–5 句）
+    | 序号 | 魔法词族 | 5–6 个拼读词（附中文） | 超可爱韵律小故事句 | 妈妈滑梯小玩法 |
+    | --- | --- | --- | --- | --- |
+    | 20 | `-ug` | `bug`（小虫）、`hug`（拥抱）、`mug`（马克杯）、`rug`（地毯）、`tug`（拉扯）、`jug`（水壶） | *A snug little bug gave me a big hug on the rug!* | 每次拼出 `hug`，妈妈立刻送上一个三秒钟大熊抱 |
+    | 21 | `-un` | `sun`（太阳）、`run`（跑）、`fun`（好玩）、`bun`（小面包）、`nun`（修女）、`spun`（旋转） | *We run in the warm sun and eat a sweet bun for fun!* | 读到 `run` 原地快跑五步，读到 `sun` 举手画大太阳 |
+    | 22 | `-ut` | `cut`（剪/切）、`hut`（小屋）、`nut`（坚果）、`but`（但是）、`rut`（车辙）、`shut`（关上） | *Shut the door of the cozy hut and crack a crunchy nut!* | 用玩具塑料刀切切水果泥，每切一刀滑读一个词 |
+    | 23 | `-ub` | `tub`（浴盆）、`cub`（幼兽）、`rub`（揉搓）、`sub`（潜水艇）、`hub`（中心）、`club`（俱乐部） | *A tiny bear cub had fun in the tub—rub-a-dub-dub!* | 洗澡前念一遍这句小韵文，进浴盆立刻变小熊幼崽 |
+    | 24 | `-up` | `cup`（杯子）、`pup`（小狗）、`up`（向上）、`sup`（吃晚饭/小口喝）、`yup`（对呀） | *Jump up, little pup! Drink warm milk from your cup!* | 拿一只塑料小水杯当魔术道具，倒扣藏字母卡片 |
 
-学完一个短元音家族，不用到处找昂贵的分级解码小书！妈妈把下面这 5 篇超萌小故事抄在折叠好的 A4 纸上，旁边留出空白让想想亲手画插画，就是她人生第一套亲手制作、能从头读到尾的英文小书（全文几乎全部由本手册的 CVC 词 + 40 个高频视觉词组成）：
+    **📌 现成可打印：5 篇“短元音迷你自主阅读小书”（每篇 4–5 句）**
 
-1. 短元音 A 迷你书《Sam's Red Hat》（山姆的红帽子）
-   - *Sam has a big red hat.*
-   - *A fat cat sat on the hat!*
-   - *“No, cat! That is my hat!” said Sam.*
-   - *The cat ran to a soft mat and took a nap.*
-   - 妈妈互动彩蛋：读完让想想在纸上画一只压扁红帽子的胖花猫！
+    学完一个短元音家族，不用到处找昂贵的分级解码小书！妈妈把下面这 5 篇超萌小故事抄在折叠好的 A4 纸上，旁边留出空白让想想亲手画插画，就是她人生第一套亲手制作、能从头读到尾的英文小书（全文几乎全部由本手册的 CVC 词 + 40 个高频视觉词组成）：
 
-2. 短元音 E 迷你书《Ted and the Wet Pet》（泰德和湿漉漉的小宠物）
-   - *Ted has a little red hen.*
-   - *The hen fell in a puddle and got wet!*
-   - *Ted led the wet hen to his cozy bed.*
-   - *“Let me get a warm towel for my pet,” said Ted.*
-   - 妈妈互动彩蛋：拿块干手帕把纸上画的小母鸡轻轻“擦干”。
+    1. 短元音 A 迷你书《Sam's Red Hat》（山姆的红帽子）
+       - *Sam has a big red hat.*
+       - *A fat cat sat on the hat!*
+       - *“No, cat! That is my hat!” said Sam.*
+       - *The cat ran to a soft mat and took a nap.*
+       - 妈妈互动彩蛋：读完让想想在纸上画一只压扁红帽子的胖花猫！
 
-3. 短元音 I 迷你书《The Big Pink Pig》（粉红大猪的假发派对）
-   - *Look! A big pink pig has a funny wig.*
-   - *The pig can sit on a tin bin and grin.*
-   - *He did a happy jig, zip, zip, zip!*
-   - *“You win, little pig!” said the happy kid.*
-   - 妈妈互动彩蛋：读到 `wig` 时把小围巾顶在头上一起摇摆。
+    2. 短元音 E 迷你书《Ted and the Wet Pet》（泰德和湿漉漉的小宠物）
+       - *Ted has a little red hen.*
+       - *The hen fell in a puddle and got wet!*
+       - *Ted led the wet hen to his cozy bed.*
+       - *“Let me get a warm towel for my pet,” said Ted.*
+       - 妈妈互动彩蛋：拿块干手帕把纸上画的小母鸡轻轻“擦干”。
 
-4. 短元音 O 迷你书《Fox on the Box》（盒子上的小红狐）
-   - *A red fox saw a big wooden box.*
-   - *“Hop on top!” said a green frog on a log.*
-   - *The fox can hop, hop, hop—and stop!*
-   - *Look in the box! It is a hot pot of sweet corn!*
-   - 妈妈互动彩蛋：翻开纸折的小翻页盒子，露出想想自己画的美味点心。
+    3. 短元音 I 迷你书《The Big Pink Pig》（粉红大猪的假发派对）
+       - *Look! A big pink pig has a funny wig.*
+       - *The pig can sit on a tin bin and grin.*
+       - *He did a happy jig, zip, zip, zip!*
+       - *“You win, little pig!” said the happy kid.*
+       - 妈妈互动彩蛋：读到 `wig` 时把小围巾顶在头上一起摇摆。
 
-5. 短元音 U 迷你书《Sun Fun for Pup》（小狗的阳光快乐日）
-   - *A little pup can run in the warm sun.*
-   - *He saw a tiny red bug on a cozy rug.*
-   - *“Come play with me! It is so much fun!”*
-   - *The pup had warm milk in his cup and gave Mommy a big hug!*
-   - 妈妈互动彩蛋：读到最后一句 `big hug`，全家立刻抱成一团庆祝读完五本小书！
+    4. 短元音 O 迷你书《Fox on the Box》（盒子上的小红狐）
+       - *A red fox saw a big wooden box.*
+       - *“Hop on top!” said a green frog on a log.*
+       - *The fox can hop, hop, hop—and stop!*
+       - *Look in the box! It is a hot pot of sweet corn!*
+       - 妈妈互动彩蛋：翻开纸折的小翻页盒子，露出想想自己画的美味点心。
+
+    5. 短元音 U 迷你书《Sun Fun for Pup》（小狗的阳光快乐日）
+       - *A little pup can run in the warm sun.*
+       - *He saw a tiny red bug on a cozy rug.*
+       - *“Come play with me! It is so much fun!”*
+       - *The pup had warm milk in his cup and gave Mommy a big hug!*
+       - 妈妈互动彩蛋：读到最后一句 `big hug`，全家立刻抱成一团庆祝读完五本小书！
 
 ---
 
@@ -199,65 +203,67 @@
 
 为什么除了自然拼读，还要认识视觉词？因为在低幼英文绘本里，大约有一半的词是像 `the, said, was, come, you` 这样**超级常出现、但又不完全按常规拼读规则发音**的“调皮小精灵”！把它们印成 40 张手写小便签（每次只放 3–5 张在桌上），像认好朋友的脸一样一眼拍照记住，想想读绘本就会瞬间丝滑起来。
 
-### 第 1 组：起步 10 张魔法卡（01–10 · 4.5 岁优先玩）
+??? note "🔤 点此展开完整拼读对照表（约 2,700 字）"
 
-| 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
-| --- | --- | --- | --- | --- |
-| 01 | `the` | 这 / 那 | *The cat sat on the mat.* | 绘本头号大明星，每页都躲在名词前面当小帽子 |
-| 02 | `a` | 一个 | *I see a big red bug.* | 孤零零站在前面时轻读 /ə/，像小小叹气声 |
-| 03 | `I` | 我 | *I can jump up high!* | 永远昂首挺胸站得笔直的大写小人，代表“我自己” |
-| 04 | `is` | 是 | *The sun is warm today.* | 像把两个词粘起来的神奇胶水，读作短促 /ɪz/ |
-| 05 | `it` | 它 | *It is a cute pink pig!* | 守规矩的好宝宝，既能拼出来也能一眼认 |
-| 06 | `in` | 在……里面 | *The fox is in the box.* | 指一指盒子里面，和 `on` 成对贴卡片最容易记 |
-| 07 | `on` | 在……上面 | *The hat is on the bed.* | 把小熊放在书本上面，边摆边读 |
-| 08 | `and` | 和 | *Mommy and Xiangxiang!* | 像两只拉在一起的小手，把两个好朋友牵起来 |
-| 09 | `to` | 去 / 到 | *Let's go to the park!* | 指着大门往前走一步，记住它读 /tuː/ 而不是 /tɒ/ |
-| 10 | `you` | 你 | *I love you so much!* | 读起来就跟字母 U 的大名一模一样，超好记 |
+    **📌 第 1 组：起步 10 张魔法卡（01–10 · 4.5 岁优先玩）**
 
-### 第 2 组：动作与指认 10 张魔法卡（11–20 · 4.5–5 岁）
+    | 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
+    | --- | --- | --- | --- | --- |
+    | 01 | `the` | 这 / 那 | *The cat sat on the mat.* | 绘本头号大明星，每页都躲在名词前面当小帽子 |
+    | 02 | `a` | 一个 | *I see a big red bug.* | 孤零零站在前面时轻读 /ə/，像小小叹气声 |
+    | 03 | `I` | 我 | *I can jump up high!* | 永远昂首挺胸站得笔直的大写小人，代表“我自己” |
+    | 04 | `is` | 是 | *The sun is warm today.* | 像把两个词粘起来的神奇胶水，读作短促 /ɪz/ |
+    | 05 | `it` | 它 | *It is a cute pink pig!* | 守规矩的好宝宝，既能拼出来也能一眼认 |
+    | 06 | `in` | 在……里面 | *The fox is in the box.* | 指一指盒子里面，和 `on` 成对贴卡片最容易记 |
+    | 07 | `on` | 在……上面 | *The hat is on the bed.* | 把小熊放在书本上面，边摆边读 |
+    | 08 | `and` | 和 | *Mommy and Xiangxiang!* | 像两只拉在一起的小手，把两个好朋友牵起来 |
+    | 09 | `to` | 去 / 到 | *Let's go to the park!* | 指着大门往前走一步，记住它读 /tuː/ 而不是 /tɒ/ |
+    | 10 | `you` | 你 | *I love you so much!* | 读起来就跟字母 U 的大名一模一样，超好记 |
 
-| 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
-| --- | --- | --- | --- | --- |
-| 11 | `see` | 看见 | *I see a yellow star!* | 里面的两个 `ee` 就像一对圆溜溜的大眼睛在看东西 |
-| 12 | `can` | 会 / 能 | *A frog can hop and swim!* | 也是 `-an` 词族成员，想想最爱用它夸自己会做什么 |
-| 13 | `we` | 我们 | *We are best friends!* | 张开双臂把全家揽在一起，和 `me` 成对押韵 |
-| 14 | `me` | 我（宾格） | *Give me a big hug!* | 拍拍自己胸口，和 `we / he / she` 是一套四胞胎 |
-| 15 | `my` | 我的 | *This is my cozy tent.* | 抱紧最爱的玩偶喊一声 *My bear!*，末尾 `y` 喊大名 /aɪ/ |
-| 16 | `go` | 去 / 走 | *Ready, set, go!* | 贴在绿灯图片上，一举起卡片全家往前迈步 |
-| 17 | `no` | 不 / 没有 | *No more jumping on the bed!* | 贴在红叉叉上，和 `go / so` 押韵三兄弟 |
-| 18 | `up` | 向上 | *Look up at the moon!* | 卡片竖着往天花板高举，动作一秒锁死字义 |
-| 19 | `he` | 他 | *He is a brave boy.* | 给小哪吒或小悟空贴上 `he` 的名牌 |
-| 20 | `she` | 她 | *She is a kind princess.* | 给冰雪小公主和想想贴上 `she` 的名牌 |
+    **📌 第 2 组：动作与指认 10 张魔法卡（11–20 · 4.5–5 岁）**
 
-### 第 3 组：故事串联 10 张魔法卡（21–30 · 5–5.5 岁）
+    | 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
+    | --- | --- | --- | --- | --- |
+    | 11 | `see` | 看见 | *I see a yellow star!* | 里面的两个 `ee` 就像一对圆溜溜的大眼睛在看东西 |
+    | 12 | `can` | 会 / 能 | *A frog can hop and swim!* | 也是 `-an` 词族成员，想想最爱用它夸自己会做什么 |
+    | 13 | `we` | 我们 | *We are best friends!* | 张开双臂把全家揽在一起，和 `me` 成对押韵 |
+    | 14 | `me` | 我（宾格） | *Give me a big hug!* | 拍拍自己胸口，和 `we / he / she` 是一套四胞胎 |
+    | 15 | `my` | 我的 | *This is my cozy tent.* | 抱紧最爱的玩偶喊一声 *My bear!*，末尾 `y` 喊大名 /aɪ/ |
+    | 16 | `go` | 去 / 走 | *Ready, set, go!* | 贴在绿灯图片上，一举起卡片全家往前迈步 |
+    | 17 | `no` | 不 / 没有 | *No more jumping on the bed!* | 贴在红叉叉上，和 `go / so` 押韵三兄弟 |
+    | 18 | `up` | 向上 | *Look up at the moon!* | 卡片竖着往天花板高举，动作一秒锁死字义 |
+    | 19 | `he` | 他 | *He is a brave boy.* | 给小哪吒或小悟空贴上 `he` 的名牌 |
+    | 20 | `she` | 她 | *She is a kind princess.* | 给冰雪小公主和想想贴上 `she` 的名牌 |
 
-| 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
-| --- | --- | --- | --- | --- |
-| 21 | `for` | 给 / 为了 | *One apple for you!* | 递礼物时把 `for` 卡片压在水果上，和数字 four 同音 |
-| 22 | `are` | 是（复数/你） | *You are my sunshine!* | 假装小海盗歪嘴喊一声 *Arrr!*，秒记读音 |
-| 23 | `was` | 曾经是 | *It was a sunny day.* | 讲过去的故事必出场，提醒它是爱伪装的调皮词 |
-| 24 | `said` | 说道 | *“Meow,” said the little cat.* | 绘本对话王牌词！记住中间 `ai` 悄悄变短念 /e/ |
-| 25 | `have` | 有 | *I have ten red blocks.* | 尾巴的 `e` 像害羞的小尾巴不发声，前面发短 /æ/ |
-| 26 | `they` | 他们 | *They run and play together.* | 指着一群毛绒玩偶，告诉她 `ey` 在这里念 /eɪ/ |
-| 27 | `this` | 这个 | *This cup is warm.* | 摸一摸手边最近的物品，和 `that`（指远处）对照玩 |
-| 28 | `that` | 那个 | *Look at that tall tree!* | 手指窗外远远的东西，一近一远对比超直观 |
-| 29 | `with` | 和……一起 | *Come play with me!* | 两只玩偶肩并肩坐好，中间夹一张 `with` 卡片 |
-| 30 | `look` | 看 | *Look at the big rainbow!* | 中间的两个 `oo` 画上两颗黑眼珠，变成一副小眼镜 |
+    **📌 第 3 组：故事串联 10 张魔法卡（21–30 · 5–5.5 岁）**
 
-### 第 4 组：绘本起飞 10 张魔法卡（31–40 · 5.5–6 岁）
+    | 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
+    | --- | --- | --- | --- | --- |
+    | 21 | `for` | 给 / 为了 | *One apple for you!* | 递礼物时把 `for` 卡片压在水果上，和数字 four 同音 |
+    | 22 | `are` | 是（复数/你） | *You are my sunshine!* | 假装小海盗歪嘴喊一声 *Arrr!*，秒记读音 |
+    | 23 | `was` | 曾经是 | *It was a sunny day.* | 讲过去的故事必出场，提醒它是爱伪装的调皮词 |
+    | 24 | `said` | 说道 | *“Meow,” said the little cat.* | 绘本对话王牌词！记住中间 `ai` 悄悄变短念 /e/ |
+    | 25 | `have` | 有 | *I have ten red blocks.* | 尾巴的 `e` 像害羞的小尾巴不发声，前面发短 /æ/ |
+    | 26 | `they` | 他们 | *They run and play together.* | 指着一群毛绒玩偶，告诉她 `ey` 在这里念 /eɪ/ |
+    | 27 | `this` | 这个 | *This cup is warm.* | 摸一摸手边最近的物品，和 `that`（指远处）对照玩 |
+    | 28 | `that` | 那个 | *Look at that tall tree!* | 手指窗外远远的东西，一近一远对比超直观 |
+    | 29 | `with` | 和……一起 | *Come play with me!* | 两只玩偶肩并肩坐好，中间夹一张 `with` 卡片 |
+    | 30 | `look` | 看 | *Look at the big rainbow!* | 中间的两个 `oo` 画上两颗黑眼珠，变成一副小眼镜 |
 
-| 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
-| --- | --- | --- | --- | --- |
-| 31 | `like` | 喜欢 | *I like sweet strawberries!* | 画一颗爱心贴在卡片旁，每天饭桌聊喜欢的食物 |
-| 32 | `play` | 玩耍 | *Can we play a game?* | 尾巴 `ay` 像欢呼一样发 /eɪ/，和 `day / say` 同家族 |
-| 33 | `come` | 过来 | *Come sit next to Mommy!* | 招招小手，记住它和 `some` 是一对长相相似的好姐妹 |
-| 34 | `here` | 这里 | *Here is your water cup!* | 拍拍身边的坐垫，顺手衔接童谣 *Here I am!* |
-| 35 | `where` | 哪里 | *Where is Pudding Bear?* | 就是 `here` 前面多戴了一顶 `w` 问号帽，躲猫猫专用 |
-| 36 | `what` | 什么 | *What is in the mystery bag?* | 拿个不透明布袋装小物，每摸之前齐声念 *What?* |
-| 37 | `all` | 全部 | *All the ducks came back!* | 张开双臂把所有积木圈进怀里，记住它发 /ɔːl/ |
-| 38 | `one` | 一 | *Give me one big kiss!* | 著名的伪装大师，长着 `o-n-e` 却读成“万”，当成暗号记 |
-| 39 | `two` | 二 | *Two little birds sit on a tree.* | 中间的 `w` 在睡懒觉不发音，读起来和 `to` 完全一样 |
-| 40 | `little` | 小小的 | *Twinkle, twinkle, little star!* | 读完三年童谣最熟的老朋友，一眼就能从书页里揪出来 |
+    **📌 第 4 组：绘本起飞 10 张魔法卡（31–40 · 5.5–6 岁）**
+
+    | 编号 | 视觉词 | 中文意思 | 绘本里的真实短句 | 妈妈一眼认记忆小窍门 |
+    | --- | --- | --- | --- | --- |
+    | 31 | `like` | 喜欢 | *I like sweet strawberries!* | 画一颗爱心贴在卡片旁，每天饭桌聊喜欢的食物 |
+    | 32 | `play` | 玩耍 | *Can we play a game?* | 尾巴 `ay` 像欢呼一样发 /eɪ/，和 `day / say` 同家族 |
+    | 33 | `come` | 过来 | *Come sit next to Mommy!* | 招招小手，记住它和 `some` 是一对长相相似的好姐妹 |
+    | 34 | `here` | 这里 | *Here is your water cup!* | 拍拍身边的坐垫，顺手衔接童谣 *Here I am!* |
+    | 35 | `where` | 哪里 | *Where is Pudding Bear?* | 就是 `here` 前面多戴了一顶 `w` 问号帽，躲猫猫专用 |
+    | 36 | `what` | 什么 | *What is in the mystery bag?* | 拿个不透明布袋装小物，每摸之前齐声念 *What?* |
+    | 37 | `all` | 全部 | *All the ducks came back!* | 张开双臂把所有积木圈进怀里，记住它发 /ɔːl/ |
+    | 38 | `one` | 一 | *Give me one big kiss!* | 著名的伪装大师，长着 `o-n-e` 却读成“万”，当成暗号记 |
+    | 39 | `two` | 二 | *Two little birds sit on a tree.* | 中间的 `w` 在睡懒觉不发音，读起来和 `to` 完全一样 |
+    | 40 | `little` | 小小的 | *Twinkle, twinkle, little star!* | 读完三年童谣最熟的老朋友，一眼就能从书页里揪出来 |
 
 ---
 
