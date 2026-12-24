@@ -2849,6 +2849,12 @@
       "<li>2. 到了「" + lastDice.place + "」门口，如果门锁住了，我们要喊什么魔法咒语才打得开？</li>" +
       "<li>3. 任务完成之后，想想和「" + lastDice.partner + "」想怎么庆祝，再一起道晚安？</li>" +
       "</ul></div>" +
+      '<div class="retell-box"><strong>🗣️ 3 步复述练表达（解决「如何练习表达」）</strong>' +
+      "<ol>" +
+      "<li><b>🌱 小班一句话接龙</b>：请想想只说一句「我和" + lastDice.partner + "去了" + lastDice.place + "」。</li>" +
+      "<li><b>🌼 中班因果复述</b>：请想想连起「带着" + lastDice.item + " → 帮大家" + lastDice.quest + "」。</li>" +
+      "<li><b>🚀 大班改编结局</b>：如果明天再来一次，想想会换掉哪一件道具，编出新结局？</li>" +
+      "</ol></div>" +
       '<p style="margin-top:0.75rem;font-size:0.86rem;color:var(--muted);">双语睡前小咒语：<strong>"One, two, three, magic star! Sweet dreams, Xiangxiang!"</strong></p>';
     playChime(698, 0.2);
   }
@@ -2899,6 +2905,13 @@
       { title: "小火龙吹羽毛深呼吸", age: "2.5–6 岁", desc: "把一张纸巾撕成小雪花或拿根轻羽毛，深吸一口气慢慢吹着让它飘过桌子不落地！", relay: "爸爸放纸雪花 · 妈妈一起比赛谁吹得最稳", safe: "既练肺活量与口腔肌肉，也是情绪安抚神技。" },
       { title: "镜子里的魔法模仿操", age: "3–6 岁", desc: "面对面当彼此的小镜子：妈妈举左手、耸耸肩、摸耳朵、弯腰摸脚尖，想想同步镜像跟着做，再互换当小老师！", relay: "想想最爱当「小教练」指挥爸爸做动作", safe: "动作舒缓柔和，适合睡前 1 小时舒展。" },
       { title: "动物瑜伽三连拍", age: "3–6 岁", desc: "小猫拱背伸懒腰 → 小蝴蝶盘腿扇扇翅膀 → 小海星躺平深呼吸数到 5，轻松放松全身。", relay: "全家一起躺在垫子上做小海星", safe: "以舒服不疼为准，不做高难度弯折动作。" }
+    ],
+    roadmap: [
+      { title: "🏊 游泳每周 2 次 · 陆上水感热身", age: "小班–大班（全年坚持）", desc: "趴在地垫上模拟自由泳直腿小幅度打水 15 秒 + 吹泡泡吐气「呼——」5 秒，提前唤醒水感与肺活量。", relay: "爸爸一起趴地垫比谁打水节奏最稳 · 妈妈喊「吸气—吐泡泡」", safe: "游泳馆务必全程由专业教练或家长一对一视线看护，绝不独自玩水。" },
+      { title: "🪢 跳绳预备（中班下学期起 · 甩-跨-跳）", age: "中班下–大班（上小学前练熟）", desc: "先不拿绳，原地双脚并拢轻跳 10 下配合「哒-哒-哒」拍手；再用跳绳放地上左右跳，最后过渡到甩绳跳过。", relay: "妈妈打拍子念节奏 · 爸爸示范手腕小圈摇绳、落地屈膝缓冲", safe: "穿缓震运动鞋，避开硬瓷砖，每次练 5 分钟即可防伤膝盖。" },
+      { title: "🛼 轮滑平衡起步（中班下学期起）", age: "中班下–大班", desc: "穿好护具在草坪或防滑垫上摆出「小企鹅 V 字脚」原地踏步 10 步，并练习双手抱膝向前轻扑的安全跌倒姿势。", relay: "爸爸扶腰后侧保护不抓手腕 · 妈妈在前方 3 米处张开双臂当终点", safe: "头盔、护膝、护肘、护腕四件套必须穿齐，远离斜坡与车行道。" },
+      { title: "🎵 音乐律动打拍子（中班起）", age: "中班–大班", desc: "放一段三拍子或四拍子古典乐/儿歌，用「拍腿-拍手-拍肩」感受强弱拍，培养节奏感与乐感。", relay: "妈妈放音乐带强拍 · 想想当小指挥家决定快慢", safe: "音量保持温和舒适，保护幼儿听觉敏感期。" },
+      { title: "🩰 创意小舞蹈自由表达（中班起）", age: "中班–大班", desc: "拿两条丝巾化身「飘落的雪花」或「游动的小金鱼」，跟着音乐舒展手臂与旋转，享受肢体表达快乐。", relay: "爸爸妈妈轮流当观众鼓掌，或一起加入伴舞", safe: "幼儿园阶段以律动和自然伸展为主，绝不强行下腰或过度压腿。" }
     ]
   };
 
@@ -3398,6 +3411,186 @@
   }
   var btnRadNext = document.getElementById("btn-rad-next");
   if (btnRadNext) btnRadNext.addEventListener("click", newRadicalPuzzle);
+
+  // ---------- 2C. K3 Pinyin Blending Cards & Primary-School Required Poems ----------
+  var PINYIN_PUZZLES = [
+    { init: "b", fin: "ā", ans: "bā（八）", song: "右下半圆 b b b，张大嘴巴 ā ā ā，拼成 bā，数字八！", opts: ["bā（八）", "pā（趴）", "mā（妈）", "dā（搭）"] },
+    { init: "m", fin: "ā", ans: "mā（妈）", song: "两个门洞 m m m，拼上 ā，最爱想想的妈妈！", opts: ["mā（妈）", "bā（八）", "fā（发）", "nā（拿）"] },
+    { init: "p", fin: "ō", ans: "pō（坡）", song: "右上半圆 p p p，圆圆嘴巴 ō ō ō，爬上小山坡 pō！", opts: ["pō（坡）", "bō（波）", "mō（摸）", "fō（佛）"] },
+    { init: "d", fin: "à", ans: "dà（大）", song: "左下半圆 d d d，拼上四声 à，大大大西瓜 dà！", opts: ["dà（大）", "tā（他）", "nà（那）", "lā（拉）"] },
+    { init: "t", fin: "ù", ans: "tù（兔）", song: "伞柄朝下 t t t，乌鸦小窝 ù ù ù，小白兔 tù！", opts: ["tù（兔）", "dù（肚）", "lù（路）", "nù（怒）"] },
+    { init: "l", fin: "ù", ans: "lù（鹿）", song: "一根小棍 l l l，拼上 ù，梅花小鹿 lù！", opts: ["lù（鹿）", "tù（兔）", "gù（故）", "hù（护）"] },
+    { init: "g", fin: "ē", ans: "gē（歌）", song: "9 字加弯 g g g，白鹅倒影 ē ē ē，唱首好听的歌 gē！", opts: ["gē（歌）", "kē（颗）", "hē（喝）", "lè（乐）"] },
+    { init: "h", fin: "uā", ans: "huā（花）", song: "一把椅子 h h h，三拼音节 h-u-ā，开出小红花 huā！", opts: ["huā（花）", "guā（瓜）", "kuā（夸）", "shuā（刷）"] },
+    { init: "x", fin: "ī", ans: "xī（西）", song: "一个大叉 x x x，牙齿对齐 ī ī ī，甜甜大西瓜 xī！", opts: ["xī（西）", "jī（鸡）", "qī（七）", "yī（一）"] },
+    { init: "sh", fin: "ān", ans: "shān（山）", song: "翘舌声母 sh，前鼻韵母 ān，高高的小青山 shān！", opts: ["shān（山）", "sān（三）", "chān（搀）", "rān（然）"] },
+    { init: "x", fin: "īng", ans: "xīng（星）", song: "x 碰上后鼻韵母 īng，天上一闪一闪小星星 xīng！", opts: ["xīng（星）", "qīng（青）", "jīng（京）", "tīng（听）"] },
+    { init: "y", fin: "uè", ans: "yuè（月）", song: "整体认读 yuè，小鱼 ü 见大 y 摘掉墨镜，弯弯小月亮 yuè！", opts: ["yuè（月）", "yún（云）", "yú（鱼）", "yè（叶）"] },
+  ];
+  var REQUIRED_POEMS = [
+    { title: "《咏鹅》· 骆宾王", lead: "鹅，鹅，鹅，曲项向天歌。", ask: "白毛浮绿水，", ans: "红掌拨清波。", opts: ["红掌拨清波。", "春风吹又生。", "粒粒皆辛苦。", "低头思故乡。"] },
+    { title: "《悯农》· 李绅", lead: "锄禾日当午，汗滴禾下土。", ask: "谁知盘中餐，", ans: "粒粒皆辛苦。", opts: ["粒粒皆辛苦。", "红掌拨清波。", "更上一层楼。", "早有蜻蜓立上头。"] },
+    { title: "《春晓》· 孟浩然", lead: "春眠不觉晓，处处闻啼鸟。", ask: "夜来风雨声，", ans: "花落知多少。", opts: ["花落知多少。", "霜叶红于二月花。", "一岁一枯荣。", "疑是地上霜。"] },
+    { title: "《静夜思》· 李白", lead: "床前明月光，疑是地上霜。", ask: "举头望明月，", ans: "低头思故乡。", opts: ["低头思故乡。", "花落知多少。", "忙趁东风放纸鸢。", "一行白鹭上青天。"] },
+    { title: "《画》· 王维", lead: "远看山有色，近听水无声。", ask: "春去花还在，", ans: "人来鸟不惊。", opts: ["人来鸟不惊。", "低头思故乡。", "清泉石上流。", "红掌拨清波。"] },
+    { title: "《小池》· 杨万里", lead: "泉眼无声惜细流，树阴照水爱晴柔。", ask: "小荷才露尖尖角，", ans: "早有蜻蜓立上头。", opts: ["早有蜻蜓立上头。", "忙趁东风放纸鸢。", "一行白鹭上青天。", "孤帆一片日边来。"] },
+    { title: "《村居》· 高鼎", lead: "草长莺飞二月天，拂堤杨柳醉春烟。", ask: "儿童散学归来早，", ans: "忙趁东风放纸鸢。", opts: ["忙趁东风放纸鸢。", "早有蜻蜓立上头。", "遥知不是雪。", "鱼戏莲叶间。"] },
+    { title: "《江南》· 汉乐府", lead: "江南可采莲，莲叶何田田。", ask: "鱼戏莲叶间，鱼戏莲叶东……", ans: "鱼戏莲叶北。", opts: ["鱼戏莲叶北。", "人来鸟不惊。", "红掌拨清波。", "花落知多少。"] },
+    { title: "《梅花》· 王安石", lead: "墙角数枝梅，凌寒独自开。", ask: "遥知不是雪，", ans: "为有暗香来。", opts: ["为有暗香来。", "低头思故乡。", "粒粒皆辛苦。", "春风吹又生。"] },
+    { title: "《绝句》· 杜甫", lead: "两个黄鹂鸣翠柳，一行白鹭上青天。", ask: "窗含西岭千秋雪，", ans: "门泊东吴万里船。", opts: ["门泊东吴万里船。", "为有暗香来。", "忙趁东风放纸鸢。", "早有蜻蜓立上头。"] },
+  ];
+
+  var pinyinMode = false;
+  var poemMode = false;
+  var curPyIdx = -1;
+  var curPoemIdx = -1;
+  var pySolved = false;
+  var poemSolved = false;
+  var pyBoxEl = document.getElementById("pinyin-game-box");
+  var btnPyToggle = document.getElementById("btn-pinyin-toggle");
+  var poemBoxEl = document.getElementById("poem-game-box");
+  var btnPoemToggle = document.getElementById("btn-poem-toggle");
+
+  function newPinyinPuzzle() {
+    if (!pyBoxEl) return;
+    pySolved = false;
+    curPyIdx = (curPyIdx + 1) % PINYIN_PUZZLES.length;
+    var p = PINYIN_PUZZLES[curPyIdx];
+    document.getElementById("py-prompt").textContent =
+      "大班拼音碰碰卡（第 " + (curPyIdx + 1) + "/" + PINYIN_PUZZLES.length + " 关）：把声母和韵母碰在一起，会拼出哪个音？";
+    document.getElementById("py-feedback").textContent = "";
+    document.getElementById("py-visual").innerHTML =
+      '<div class="radical-formula">' +
+      '<span class="radical-tile">' + escapeHtml(p.init) + "</span>" +
+      "<span>+</span>" +
+      '<span class="radical-tile">' + escapeHtml(p.fin) + "</span>" +
+      "<span>=</span>" +
+      '<span class="radical-tile mystery" id="py-mystery">？</span>' +
+      "</div>";
+    var optBox = document.getElementById("py-options");
+    optBox.innerHTML = "";
+    shuffle(p.opts).forEach(function (opt) {
+      var b = document.createElement("button");
+      b.className = "math-opt";
+      b.style.fontSize = "1.18rem";
+      b.textContent = opt;
+      b.addEventListener("click", function () {
+        if (pySolved) return;
+        if (opt === p.ans) {
+          pySolved = true;
+          b.classList.add("correct");
+          var m = document.getElementById("py-mystery");
+          if (m) {
+            m.textContent = p.ans.split("（")[0];
+            m.classList.remove("mystery");
+          }
+          document.getElementById("py-feedback").textContent = "🎉 拼对啦！" + p.song;
+          profile.stars.read = (profile.stars.read || 0) + 1;
+          saveProfile();
+          renderStars();
+          playChime(880, 0.24);
+          speakChinese(p.song, 0.9);
+        } else {
+          b.classList.add("wrong");
+          document.getElementById("py-feedback").textContent = "💡 先轻轻读出声母「" + p.init + "」，再滑向韵母「" + p.fin + "」试试看！";
+          playChime(330, 0.15);
+        }
+      });
+      optBox.appendChild(b);
+    });
+  }
+
+  function newPoemPuzzle() {
+    if (!poemBoxEl) return;
+    poemSolved = false;
+    curPoemIdx = (curPoemIdx + 1) % REQUIRED_POEMS.length;
+    var p = REQUIRED_POEMS[curPoemIdx];
+    document.getElementById("poem-prompt").textContent =
+      "小学一二年级必背古诗接龙（第 " + (curPoemIdx + 1) + "/" + REQUIRED_POEMS.length + " 首）：听韵律接出下一句！";
+    document.getElementById("poem-feedback").textContent = "";
+    document.getElementById("poem-visual").innerHTML =
+      '<div class="poem-lines">' +
+      '<div class="poem-title">' + escapeHtml(p.title) + "</div>" +
+      "<div>" + escapeHtml(p.lead) + "</div>" +
+      "<div>" + escapeHtml(p.ask) + '<span class="poem-blank" id="poem-blank"> ？ </span></div>' +
+      "</div>";
+    var optBox = document.getElementById("poem-options");
+    optBox.innerHTML = "";
+    shuffle(p.opts).forEach(function (opt) {
+      var b = document.createElement("button");
+      b.className = "math-opt";
+      b.style.fontSize = "1.08rem";
+      b.textContent = opt;
+      b.addEventListener("click", function () {
+        if (poemSolved) return;
+        if (opt === p.ans) {
+          poemSolved = true;
+          b.classList.add("correct");
+          var bl = document.getElementById("poem-blank");
+          if (bl) {
+            bl.textContent = p.ans;
+            bl.style.borderStyle = "solid";
+          }
+          document.getElementById("poem-feedback").textContent = "🎉 接得真顺口！奖励想想 1 颗阅读小星星！";
+          profile.stars.read = (profile.stars.read || 0) + 1;
+          saveProfile();
+          renderStars();
+          playChime(880, 0.25);
+          speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86);
+        } else {
+          b.classList.add("wrong");
+          document.getElementById("poem-feedback").textContent = "💡 读一读前一句的画面，再挑一句最押韵的！";
+          playChime(330, 0.15);
+        }
+      });
+      optBox.appendChild(b);
+    });
+  }
+
+  if (btnPyToggle) {
+    btnPyToggle.addEventListener("click", function () {
+      pinyinMode = !pinyinMode;
+      btnPyToggle.textContent = pinyinMode ? "✕ 收起拼音碰碰卡" : "🔤 大班拼音碰碰卡";
+      if (pyBoxEl) pyBoxEl.hidden = !pinyinMode;
+      if (pinyinMode) newPinyinPuzzle();
+    });
+  }
+  var btnPyNext = document.getElementById("btn-py-next");
+  if (btnPyNext) btnPyNext.addEventListener("click", newPinyinPuzzle);
+  var btnPySpeak = document.getElementById("btn-py-speak");
+  if (btnPySpeak) {
+    btnPySpeak.addEventListener("click", function () {
+      var p = PINYIN_PUZZLES[Math.max(0, curPyIdx)];
+      if (p) speakChinese(p.song, 0.9);
+    });
+  }
+
+  if (btnPoemToggle) {
+    btnPoemToggle.addEventListener("click", function () {
+      poemMode = !poemMode;
+      btnPoemToggle.textContent = poemMode ? "✕ 收起古诗接龙" : "📜 必背古诗接龙";
+      if (poemBoxEl) poemBoxEl.hidden = !poemMode;
+      if (poemMode) newPoemPuzzle();
+    });
+  }
+  var btnPoemNext = document.getElementById("btn-poem-next");
+  if (btnPoemNext) btnPoemNext.addEventListener("click", newPoemPuzzle);
+  var btnPoemSpeak = document.getElementById("btn-poem-speak");
+  if (btnPoemSpeak) {
+    btnPoemSpeak.addEventListener("click", function () {
+      var p = REQUIRED_POEMS[Math.max(0, curPoemIdx)];
+      if (p) speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86);
+    });
+  }
+
+  // Math K1/K2/K3 quick-pick bar linkage
+  document.querySelectorAll("#math-stage-picks .stage-pick").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-mode");
+      var targetChip = document.querySelector('#math-modes .chip[data-mode="' + mode + '"]');
+      if (targetChip) targetChip.click();
+    });
+  });
 
   // ---------- A4 Screen-Free Weekly Family Printable Kit ----------
   var printModal = document.getElementById("print-kit-modal");
