@@ -3414,30 +3414,30 @@
 
   // ---------- 2C. K3 Pinyin Blending Cards & Primary-School Required Poems ----------
   var PINYIN_PUZZLES = [
-    { init: "b", fin: "ā", ans: "bā（八）", song: "右下半圆 b b b，张大嘴巴 ā ā ā，拼成 bā，数字八！", opts: ["bā（八）", "pā（趴）", "mā（妈）", "dā（搭）"] },
-    { init: "m", fin: "ā", ans: "mā（妈）", song: "两个门洞 m m m，拼上 ā，最爱想想的妈妈！", opts: ["mā（妈）", "bā（八）", "fā（发）", "nā（拿）"] },
-    { init: "p", fin: "ō", ans: "pō（坡）", song: "右上半圆 p p p，圆圆嘴巴 ō ō ō，爬上小山坡 pō！", opts: ["pō（坡）", "bō（波）", "mō（摸）", "fō（佛）"] },
-    { init: "d", fin: "à", ans: "dà（大）", song: "左下半圆 d d d，拼上四声 à，大大大西瓜 dà！", opts: ["dà（大）", "tā（他）", "nà（那）", "lā（拉）"] },
-    { init: "t", fin: "ù", ans: "tù（兔）", song: "伞柄朝下 t t t，乌鸦小窝 ù ù ù，小白兔 tù！", opts: ["tù（兔）", "dù（肚）", "lù（路）", "nù（怒）"] },
-    { init: "l", fin: "ù", ans: "lù（鹿）", song: "一根小棍 l l l，拼上 ù，梅花小鹿 lù！", opts: ["lù（鹿）", "tù（兔）", "gù（故）", "hù（护）"] },
-    { init: "g", fin: "ē", ans: "gē（歌）", song: "9 字加弯 g g g，白鹅倒影 ē ē ē，唱首好听的歌 gē！", opts: ["gē（歌）", "kē（颗）", "hē（喝）", "lè（乐）"] },
-    { init: "h", fin: "uā", ans: "huā（花）", song: "一把椅子 h h h，三拼音节 h-u-ā，开出小红花 huā！", opts: ["huā（花）", "guā（瓜）", "kuā（夸）", "shuā（刷）"] },
-    { init: "x", fin: "ī", ans: "xī（西）", song: "一个大叉 x x x，牙齿对齐 ī ī ī，甜甜大西瓜 xī！", opts: ["xī（西）", "jī（鸡）", "qī（七）", "yī（一）"] },
-    { init: "sh", fin: "ān", ans: "shān（山）", song: "翘舌声母 sh，前鼻韵母 ān，高高的小青山 shān！", opts: ["shān（山）", "sān（三）", "chān（搀）", "rān（然）"] },
-    { init: "x", fin: "īng", ans: "xīng（星）", song: "x 碰上后鼻韵母 īng，天上一闪一闪小星星 xīng！", opts: ["xīng（星）", "qīng（青）", "jīng（京）", "tīng（听）"] },
-    { init: "y", fin: "uè", ans: "yuè（月）", song: "整体认读 yuè，小鱼 ü 见大 y 摘掉墨镜，弯弯小月亮 yuè！", opts: ["yuè（月）", "yún（云）", "yú（鱼）", "yè（叶）"] },
+    { key: "py_01", init: "b", fin: "ā", ans: "bā（八）", song: "右下半圆 b b b，张大嘴巴 ā ā ā，拼成 bā，数字八！", opts: ["bā（八）", "pā（趴）", "mā（妈）", "dā（搭）"] },
+    { key: "py_02", init: "m", fin: "ā", ans: "mā（妈）", song: "两个门洞 m m m，拼上 ā，最爱想想的妈妈！", opts: ["mā（妈）", "bā（八）", "fā（发）", "nā（拿）"] },
+    { key: "py_03", init: "p", fin: "ō", ans: "pō（坡）", song: "右上半圆 p p p，圆圆嘴巴 ō ō ō，爬上小山坡 pō！", opts: ["pō（坡）", "bō（波）", "mō（摸）", "fō（佛）"] },
+    { key: "py_04", init: "d", fin: "à", ans: "dà（大）", song: "左下半圆 d d d，拼上四声 à，大大大西瓜 dà！", opts: ["dà（大）", "tā（他）", "nà（那）", "lā（拉）"] },
+    { key: "py_05", init: "t", fin: "ù", ans: "tù（兔）", song: "伞柄朝下 t t t，乌鸦小窝 ù ù ù，小白兔 tù！", opts: ["tù（兔）", "dù（肚）", "lù（路）", "nù（怒）"] },
+    { key: "py_06", init: "l", fin: "ù", ans: "lù（鹿）", song: "一根小棍 l l l，拼上 ù，梅花小鹿 lù！", opts: ["lù（鹿）", "tù（兔）", "gù（故）", "hù（护）"] },
+    { key: "py_07", init: "g", fin: "ē", ans: "gē（歌）", song: "9 字加弯 g g g，白鹅倒影 ē ē ē，唱首好听的歌 gē！", opts: ["gē（歌）", "kē（颗）", "hē（喝）", "lè（乐）"] },
+    { key: "py_08", init: "h", fin: "uā", ans: "huā（花）", song: "一把椅子 h h h，三拼音节 h-u-ā，开出小红花 huā！", opts: ["huā（花）", "guā（瓜）", "kuā（夸）", "shuā（刷）"] },
+    { key: "py_09", init: "x", fin: "ī", ans: "xī（西）", song: "一个大叉 x x x，牙齿对齐 ī ī ī，甜甜大西瓜 xī！", opts: ["xī（西）", "jī（鸡）", "qī（七）", "yī（一）"] },
+    { key: "py_10", init: "sh", fin: "ān", ans: "shān（山）", song: "翘舌声母 sh，前鼻韵母 ān，高高的小青山 shān！", opts: ["shān（山）", "sān（三）", "chān（搀）", "rān（然）"] },
+    { key: "py_11", init: "x", fin: "īng", ans: "xīng（星）", song: "x 碰上后鼻韵母 īng，天上一闪一闪小星星 xīng！", opts: ["xīng（星）", "qīng（青）", "jīng（京）", "tīng（听）"] },
+    { key: "py_12", init: "y", fin: "uè", ans: "yuè（月）", song: "整体认读 yuè，小鱼 ü 见大 y 摘掉墨镜，弯弯小月亮 yuè！", opts: ["yuè（月）", "yún（云）", "yú（鱼）", "yè（叶）"] },
   ];
   var REQUIRED_POEMS = [
-    { title: "《咏鹅》· 骆宾王", lead: "鹅，鹅，鹅，曲项向天歌。", ask: "白毛浮绿水，", ans: "红掌拨清波。", opts: ["红掌拨清波。", "春风吹又生。", "粒粒皆辛苦。", "低头思故乡。"] },
-    { title: "《悯农》· 李绅", lead: "锄禾日当午，汗滴禾下土。", ask: "谁知盘中餐，", ans: "粒粒皆辛苦。", opts: ["粒粒皆辛苦。", "红掌拨清波。", "更上一层楼。", "早有蜻蜓立上头。"] },
-    { title: "《春晓》· 孟浩然", lead: "春眠不觉晓，处处闻啼鸟。", ask: "夜来风雨声，", ans: "花落知多少。", opts: ["花落知多少。", "霜叶红于二月花。", "一岁一枯荣。", "疑是地上霜。"] },
-    { title: "《静夜思》· 李白", lead: "床前明月光，疑是地上霜。", ask: "举头望明月，", ans: "低头思故乡。", opts: ["低头思故乡。", "花落知多少。", "忙趁东风放纸鸢。", "一行白鹭上青天。"] },
-    { title: "《画》· 王维", lead: "远看山有色，近听水无声。", ask: "春去花还在，", ans: "人来鸟不惊。", opts: ["人来鸟不惊。", "低头思故乡。", "清泉石上流。", "红掌拨清波。"] },
-    { title: "《小池》· 杨万里", lead: "泉眼无声惜细流，树阴照水爱晴柔。", ask: "小荷才露尖尖角，", ans: "早有蜻蜓立上头。", opts: ["早有蜻蜓立上头。", "忙趁东风放纸鸢。", "一行白鹭上青天。", "孤帆一片日边来。"] },
-    { title: "《村居》· 高鼎", lead: "草长莺飞二月天，拂堤杨柳醉春烟。", ask: "儿童散学归来早，", ans: "忙趁东风放纸鸢。", opts: ["忙趁东风放纸鸢。", "早有蜻蜓立上头。", "遥知不是雪。", "鱼戏莲叶间。"] },
-    { title: "《江南》· 汉乐府", lead: "江南可采莲，莲叶何田田。", ask: "鱼戏莲叶间，鱼戏莲叶东……", ans: "鱼戏莲叶北。", opts: ["鱼戏莲叶北。", "人来鸟不惊。", "红掌拨清波。", "花落知多少。"] },
-    { title: "《梅花》· 王安石", lead: "墙角数枝梅，凌寒独自开。", ask: "遥知不是雪，", ans: "为有暗香来。", opts: ["为有暗香来。", "低头思故乡。", "粒粒皆辛苦。", "春风吹又生。"] },
-    { title: "《绝句》· 杜甫", lead: "两个黄鹂鸣翠柳，一行白鹭上青天。", ask: "窗含西岭千秋雪，", ans: "门泊东吴万里船。", opts: ["门泊东吴万里船。", "为有暗香来。", "忙趁东风放纸鸢。", "早有蜻蜓立上头。"] },
+    { key: "poem_01", title: "《咏鹅》· 骆宾王", lead: "鹅，鹅，鹅，曲项向天歌。", ask: "白毛浮绿水，", ans: "红掌拨清波。", opts: ["红掌拨清波。", "春风吹又生。", "粒粒皆辛苦。", "低头思故乡。"] },
+    { key: "poem_02", title: "《悯农》· 李绅", lead: "锄禾日当午，汗滴禾下土。", ask: "谁知盘中餐，", ans: "粒粒皆辛苦。", opts: ["粒粒皆辛苦。", "红掌拨清波。", "更上一层楼。", "早有蜻蜓立上头。"] },
+    { key: "poem_03", title: "《春晓》· 孟浩然", lead: "春眠不觉晓，处处闻啼鸟。", ask: "夜来风雨声，", ans: "花落知多少。", opts: ["花落知多少。", "霜叶红于二月花。", "一岁一枯荣。", "疑是地上霜。"] },
+    { key: "poem_04", title: "《静夜思》· 李白", lead: "床前明月光，疑是地上霜。", ask: "举头望明月，", ans: "低头思故乡。", opts: ["低头思故乡。", "花落知多少。", "忙趁东风放纸鸢。", "一行白鹭上青天。"] },
+    { key: "poem_05", title: "《画》· 王维", lead: "远看山有色，近听水无声。", ask: "春去花还在，", ans: "人来鸟不惊。", opts: ["人来鸟不惊。", "低头思故乡。", "清泉石上流。", "红掌拨清波。"] },
+    { key: "poem_06", title: "《小池》· 杨万里", lead: "泉眼无声惜细流，树阴照水爱晴柔。", ask: "小荷才露尖尖角，", ans: "早有蜻蜓立上头。", opts: ["早有蜻蜓立上头。", "忙趁东风放纸鸢。", "一行白鹭上青天。", "孤帆一片日边来。"] },
+    { key: "poem_07", title: "《村居》· 高鼎", lead: "草长莺飞二月天，拂堤杨柳醉春烟。", ask: "儿童散学归来早，", ans: "忙趁东风放纸鸢。", opts: ["忙趁东风放纸鸢。", "早有蜻蜓立上头。", "遥知不是雪。", "鱼戏莲叶间。"] },
+    { key: "poem_08", title: "《江南》· 汉乐府", lead: "江南可采莲，莲叶何田田。", ask: "鱼戏莲叶间，鱼戏莲叶东……", ans: "鱼戏莲叶北。", opts: ["鱼戏莲叶北。", "人来鸟不惊。", "红掌拨清波。", "花落知多少。"] },
+    { key: "poem_09", title: "《梅花》· 王安石", lead: "墙角数枝梅，凌寒独自开。", ask: "遥知不是雪，", ans: "为有暗香来。", opts: ["为有暗香来。", "低头思故乡。", "粒粒皆辛苦。", "春风吹又生。"] },
+    { key: "poem_10", title: "《绝句》· 杜甫", lead: "两个黄鹂鸣翠柳，一行白鹭上青天。", ask: "窗含西岭千秋雪，", ans: "门泊东吴万里船。", opts: ["门泊东吴万里船。", "为有暗香来。", "忙趁东风放纸鸢。", "早有蜻蜓立上头。"] },
   ];
 
   var pinyinMode = false;
@@ -3489,7 +3489,7 @@
           saveProfile();
           renderStars();
           playChime(880, 0.24);
-          speakChinese(p.song, 0.9);
+          speakChinese(p.song, 0.9, phraseAudioUrl(p.key));
         } else {
           b.classList.add("wrong");
           document.getElementById("py-feedback").textContent = "💡 先轻轻读出声母「" + p.init + "」，再滑向韵母「" + p.fin + "」试试看！";
@@ -3536,7 +3536,7 @@
           saveProfile();
           renderStars();
           playChime(880, 0.25);
-          speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86);
+          speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86, phraseAudioUrl(p.key));
         } else {
           b.classList.add("wrong");
           document.getElementById("poem-feedback").textContent = "💡 读一读前一句的画面，再挑一句最押韵的！";
@@ -3561,7 +3561,7 @@
   if (btnPySpeak) {
     btnPySpeak.addEventListener("click", function () {
       var p = PINYIN_PUZZLES[Math.max(0, curPyIdx)];
-      if (p) speakChinese(p.song, 0.9);
+      if (p) speakChinese(p.song, 0.9, phraseAudioUrl(p.key));
     });
   }
 
@@ -3579,7 +3579,7 @@
   if (btnPoemSpeak) {
     btnPoemSpeak.addEventListener("click", function () {
       var p = REQUIRED_POEMS[Math.max(0, curPoemIdx)];
-      if (p) speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86);
+      if (p) speakChinese(p.title + "。" + p.lead + p.ask + p.ans, 0.86, phraseAudioUrl(p.key));
     });
   }
 
