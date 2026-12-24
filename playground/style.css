@@ -1715,6 +1715,107 @@ body.night .tab-btn.active { color: #0f172a; }
   border-color: var(--green);
 }
 
+/* K1-K3 Roadmap Upgrades: English 4-tier ladder, Math stage quick-picks, Retell scaffold, Pinyin & Poetry */
+.roadmap-fold {
+  background: var(--card);
+  border: 1.8px dashed var(--border);
+  border-radius: 16px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.roadmap-fold > summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 0.92rem;
+  list-style: none;
+}
+.roadmap-fold > summary::-webkit-details-marker { display: none; }
+.ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+}
+.ladder-step {
+  background: var(--paper, #fcfbf7);
+  border: 1.4px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+}
+.ladder-step strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.ladder-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.roadmap-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.stage-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.stage-pick {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1.6px solid var(--amber);
+  background: var(--amber-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.stage-pick:hover { transform: translateY(-1px); background: var(--accent-soft); border-color: var(--accent); }
+.retell-box {
+  margin-top: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: var(--green-soft);
+  border: 1.6px dashed var(--green);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.retell-box strong { color: var(--green); display: block; margin-bottom: 0.25rem; }
+.retell-box ol { margin: 0.25rem 0 0 1.15rem; padding: 0; }
+.poem-lines {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.85;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  border: 1.8px dashed var(--amber);
+  color: var(--ink);
+}
+.poem-title {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.poem-blank {
+  display: inline-block;
+  padding: 0.05rem 0.65rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1.8px dashed var(--accent);
+  color: var(--accent);
+}
 
 
 @media print {

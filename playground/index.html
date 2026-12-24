@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=final1" />
+  <link rel="stylesheet" href="style.css?v=k1k3" />
 </head>
 <body>
   <div class="paper-shell">
@@ -113,6 +113,28 @@
           </div>
         </div>
         <div id="word-progress-bar" class="mastery-bar"></div>
+        <details class="roadmap-fold">
+          <summary>🎧 四阶英语磨耳朵片单 &amp; 静默期锦囊（小班 → 大班路线）</summary>
+          <div class="ladder-grid">
+            <div class="ladder-step">
+              <strong>L1 律动儿歌 · 小班</strong>
+              <p><em>Super Simple Songs</em>（边跳边唱 TPR，先爱上节奏）</p>
+            </div>
+            <div class="ladder-step">
+              <strong>L2 启蒙动画 · 小班下–中班</strong>
+              <p><em>Wow English · Didi's Day · Yakka Dee</em>（高频词重复输入）</p>
+            </div>
+            <div class="ladder-step">
+              <strong>L3 进阶动画 · 中班</strong>
+              <p><em>Big Muzzy · 动物王国大冒险 · Little Fox</em>（中班下学期可启 1v1 外教口语）</p>
+            </div>
+            <div class="ladder-step">
+              <strong>L4 流利动画 &amp; 拼读 · 大班</strong>
+              <p><em>小猪佩奇 · 小鼠波波 · 蓝色小考拉</em> + 牛津树自然拼读 / RAZ / 桥梁书</p>
+            </div>
+          </div>
+          <p class="roadmap-note">💛 <strong>家长定心丸</strong>：尊重较长的英语「静默期」，先海量听辨不催开口；26 个字母 + 日常亲子共读打底，听力词汇稳了大班再顺滑接自然拼读。</p>
+        </details>
         <div id="word-tiers" class="chip-row"></div>
         <div id="word-cats" class="chip-row"></div>
         <div id="word-quiz-box" class="sketch-card math-board" hidden>
@@ -131,21 +153,45 @@
         <div id="word-grid" class="word-grid"></div>
       </section>
 
-      <!-- 2B. 200 象形字卡、田字格手指画板 & 偏旁魔法拼字台 -->
+      <!-- 2B. 200 象形字卡、田字格手指画板、偏旁魔法 & 大班拼音/古诗 -->
       <section id="tab-hanzi" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>4.5–6 岁 200 象形图画汉字卡 &amp; 田字格描红 / 偏旁魔法台</h2>
-            <p>全部 200 个象形字（C001–C200）配齐手绘象形小图：不罚抄、不硬背，点卡片听温柔中文朗读、在田字格用手指画一画，或玩 30 关偏旁魔法拼字！</p>
+            <h2>小班–大班中文启蒙台：200 象形字 · 拼音碰碰卡 · 必背古诗</h2>
+            <p>小班起每天 3 字 / 每周 15 字轻松攒识字量（学前目标 700+）；大班自然衔接拼音拼读、一二年级必背古诗，手指力量足了再练写字！</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
             <input id="hanzi-search-input" class="word-search" type="search" placeholder="🔍 搜汉字（如 日 / 山 / 龙）" aria-label="搜索200象形汉字" />
-            <button id="btn-trace-toggle" class="primary-btn" type="button">✍️ 田字格手指画一画</button>
+            <button id="btn-trace-toggle" class="primary-btn" type="button">✍️ 田字格画一画</button>
             <button id="btn-radical-toggle" class="secondary-btn" type="button">🧩 偏旁魔法（30关）</button>
+            <button id="btn-pinyin-toggle" class="secondary-btn" type="button">🔤 大班拼音碰碰卡</button>
+            <button id="btn-poem-toggle" class="secondary-btn" type="button">📜 必背古诗接龙</button>
             <a class="ghost-btn" style="text-decoration:none;" href="../44-read-200-pictograph-characters/">📖 识字指南 →</a>
           </div>
         </div>
         <div id="hanzi-progress-bar" class="mastery-bar"></div>
+        <div id="pinyin-game-box" class="sketch-card math-board" hidden>
+          <p id="py-prompt" class="math-question"></p>
+          <div id="py-visual" class="math-visual"></div>
+          <div id="py-options" class="math-options"></div>
+          <div id="py-feedback" class="feedback-line" aria-live="polite"></div>
+          <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+            <button id="btn-py-speak" class="secondary-btn" type="button">🔊 听拼读口诀</button>
+            <button id="btn-py-next" class="primary-btn" type="button">✨ 下一组拼音</button>
+          </div>
+          <p class="roadmap-note" style="margin-top:0.6rem;">💡 建议大班 / 大班下学期再启动拼音拼读，搭配拼音儿歌高频复现防遗忘。</p>
+        </div>
+        <div id="poem-game-box" class="sketch-card math-board" hidden>
+          <p id="poem-prompt" class="math-question"></p>
+          <div id="poem-visual" class="math-visual"></div>
+          <div id="poem-options" class="math-options"></div>
+          <div id="poem-feedback" class="feedback-line" aria-live="polite"></div>
+          <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+            <button id="btn-poem-speak" class="secondary-btn" type="button">🔊 听完整朗诵</button>
+            <button id="btn-poem-next" class="primary-btn" type="button">✨ 下一首必背古诗</button>
+          </div>
+          <p class="roadmap-note" style="margin-top:0.6rem;">💡 大班起步衔接小学一二年级必背古诗：看画演一演、听韵律接下句，不死背。</p>
+        </div>
         <div id="hanzi-groups" class="chip-row"></div>
         <div id="hanzi-trace-box" class="sketch-card trace-board" hidden>
           <div class="trace-head">
@@ -227,6 +273,11 @@
               <button id="btn-sb-clock-speak" class="pill-btn" type="button" style="margin-top:0.5rem;">🔊 念出这个时间</button>
             </div>
           </div>
+        </div>
+        <div class="stage-quick-bar" id="math-stage-picks">
+          <button type="button" class="stage-pick" data-mode="subitize">🌱 小班主线：一眼识数 · 比大小 · 1–20 顺倒数</button>
+          <button type="button" class="stage-pick" data-mode="bonds">🌼 中班主线：10 以内加减 · 1–100 顺倒数</button>
+          <button type="button" class="stage-pick" data-mode="make20">🚀 大班主线：20 以内凑十 · 认钟表 · 认钱找零</button>
         </div>
         <div class="chip-row" id="math-modes">
           <button class="chip active" data-mode="count">3–4岁 · 🪷 莲花池点数</button>
@@ -313,6 +364,7 @@
           <button class="chip active" data-env="living">🏠 客厅地板版</button>
           <button class="chip" data-env="park">🌳 公园草坪版</button>
           <button class="chip" data-env="rain">🌧️ 雨天舒缓版</button>
+          <button class="chip" data-env="roadmap">🏅 3 年运动兴趣专场（游泳/跳绳/轮滑/音舞）</button>
         </div>
         <div class="pe-layout">
           <div class="sketch-card pe-card" id="pe-card"></div>
@@ -425,6 +477,6 @@
   <script src="vocab.js?v=final1"></script>
   <script src="hanzi.js?v=final1"></script>
   <script src="audio-manifest.js?v=final3"></script>
-  <script src="app.js?v=final3"></script>
+  <script src="app.js?v=k1k3"></script>
 </body>
 </html>
