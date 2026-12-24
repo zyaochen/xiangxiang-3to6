@@ -259,7 +259,7 @@ class BuildAudioTest(unittest.TestCase):
         p_jobs = build_audio.build_phrase_jobs()
         self.assertEqual(len(v_jobs), 1200)
         self.assertEqual(len(h_jobs), 200)
-        self.assertEqual(len(p_jobs), 4)
+        self.assertEqual(len(p_jobs), len(build_audio.FIXED_PHRASES))
         self.assertTrue(all(j.voice == build_audio.EN_VOICE for j in v_jobs))
         self.assertTrue(all(j.voice == build_audio.ZH_VOICE for j in h_jobs))
         self.assertTrue(all(j.voice == build_audio.ZH_VOICE for j in p_jobs))
