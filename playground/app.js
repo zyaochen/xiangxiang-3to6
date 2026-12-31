@@ -406,9 +406,10 @@
     });
   }
 
-  // ---------- 1-Click Full Book Offline Pack (Dual-Cache: Shell + Persistent Media) ----------
-  const SHELL_CACHE = "xiangxiang-3to6-shell-v18";
-  const MEDIA_CACHE = "xiangxiang-3to6-media-v1";
+  // ---------- 1-Click Full Book Offline Pack (Triple-Cache: Shell + Persistent Media + Story Audio) ----------
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v22";
+  const MEDIA_CACHE = "xiangxiang-3to6-media-v3";
+  const STORY_AUDIO_CACHE = "xiangxiang-3to6-audio-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
   var offlinePackBusy = false;
   if (btnOfflinePack) {
@@ -443,7 +444,7 @@
           button: btnOfflinePack,
           onDone: function () {
             playChime(784, 0.22);
-            showToast("全书 120 故事与 398 幅插画已离线缓存，飞机/高铁无网也能看！");
+            showToast("全书 120 故事与 480 幅水彩插画已离线缓存，飞机/高铁无网也能看！");
           }
         }).finally(function () {
           offlinePackBusy = false;
@@ -489,7 +490,7 @@
     var daySeed = Math.floor(Date.now() / 86400000);
     var pick = allStories[daySeed % allStories.length];
     box.innerHTML =
-      '<span>🌙 <strong>今晚睡前故事</strong>：《' + pick.title + "》（" + pick.series + " · 双图双语）</span>" +
+      '<span>🌙 <strong>今晚睡前故事</strong>：《' + pick.title + "》（" + pick.series + " · 4幕双语绘本）</span>" +
       '<button id="btn-tonight-story" class="primary-btn" type="button" style="padding:0.34rem 0.82rem;font-size:0.82rem;">立刻共读这一篇 →</button>';
     var btn = document.getElementById("btn-tonight-story");
     if (btn) {
@@ -619,6 +620,306 @@
     });
   });
 
+  var storyAudioState = {
+    el: null,
+    lang: "zh",
+    rate: 0.85,
+    autoFlip: true,
+    sleepMode: "off", // "off" | "track" | "10m" | "15m"
+    sleepDeadline: 0,
+    sleepTimerId: null,
+    actRatios: [0, 0.25, 0.5, 0.75],
+    currentAct: 0,
+    cachingUrl: "",
+  };
+  try {
+    var savedRate = parseFloat(localStorage.getItem("xiangxiang_audio_rate") || "");
+    if (savedRate === 0.85 || savedRate === 1.0 || savedRate === 1.15) {
+      storyAudioState.rate = savedRate;
+    } else {
+      storyAudioState.rate = 1.0;
+    }
+    var savedAutoFlip = localStorage.getItem("xiangxiang_audio_autoflip");
+    if (savedAutoFlip === "0") storyAudioState.autoFlip = false;
+  } catch (_) {
+    storyAudioState.rate = 1.0;
+  }
+
+  function formatMmSs(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    var s = Math.floor(sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function computeActBoundaryRatios(story, lang) {
+    var acts =
+      Array.isArray(story && story.acts) && story.acts.length >= 2
+        ? story.acts
+        : [(story && story.part1) || [], (story && story.part2) || []];
+    var introW = lang === "zh" ? String((story && story.title) || "").length + 10 : 0;
+    var weights = acts.map(function (blocks, idx) {
+      var w = idx === 0 ? introW : 0;
+      (blocks || []).forEach(function (b) {
+        if (!b || (b.type !== "text" && b.type !== "quote")) return;
+        if (lang === "zh") {
+          var t = String(b.text || "").replace(/\s+/g, "");
+          var pauses = (t.match(/[。！？…；]/g) || []).length * 3;
+          w += t.length + pauses + 4;
+        } else {
+          var e = String(b.en || "").trim();
+          if (e) {
+            var words = e.split(/\s+/).length;
+            var ep = (e.match(/[.!?]/g) || []).length * 2;
+            w += words + ep + 2;
+          }
+        }
+      });
+      return Math.max(w, 1);
+    });
+    if (lang === "en" && story && story.goodnight_spell) {
+      weights[weights.length - 1] += String(story.goodnight_spell).split(/\s+/).length + 2;
+    }
+    var total = weights.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var ratios = [];
+    var acc = 0;
+    for (var i = 0; i < weights.length; i++) {
+      ratios.push(acc / total);
+      acc += weights[i];
+    }
+    return ratios;
+  }
+
+  function isStoryAudioCached(url) {
+    if (!url || !("caches" in window)) return Promise.resolve(false);
+    return caches
+      .open(STORY_AUDIO_CACHE)
+      .then(function (c) { return c.match(url, { ignoreVary: true }); })
+      .then(function (hit) { return Boolean(hit); })
+      .catch(function () { return false; });
+  }
+
+  function cacheStoryAudioUrl(url, silent) {
+    if (!url || !("caches" in window)) return Promise.resolve(false);
+    if (storyAudioState.cachingUrl === url) return Promise.resolve(false);
+    return isStoryAudioCached(url).then(function (exists) {
+      if (exists) return true;
+      storyAudioState.cachingUrl = url;
+      return fetch(new Request(url, { mode: "no-cors" }))
+        .then(function (res) {
+          if (!res || (res.type !== "opaque" && !res.ok)) return false;
+          return caches.open(STORY_AUDIO_CACHE).then(function (c) {
+            return c.put(url, res).then(function () {
+              if (!silent) showToast("✅ 本篇语音已存进本机离线缓存，下次无网也能秒播！");
+              return true;
+            });
+          });
+        })
+        .catch(function () { return false; })
+        .finally(function () {
+          if (storyAudioState.cachingUrl === url) storyAudioState.cachingUrl = "";
+        });
+    });
+  }
+
+  function clearSleepTimer() {
+    if (storyAudioState.sleepTimerId) {
+      clearInterval(storyAudioState.sleepTimerId);
+      storyAudioState.sleepTimerId = null;
+    }
+    storyAudioState.sleepDeadline = 0;
+  }
+
+  function updateAudioDockUi() {
+    var dock = document.getElementById("reader-audio-dock");
+    if (!dock) return;
+    var el = storyAudioState.el;
+    var playing = Boolean(el && !el.paused && !el.ended);
+    var playBtn = dock.querySelector(".audio-play-btn");
+    if (playBtn) playBtn.textContent = playing ? "⏸ 暂停" : "▶ 播放";
+    dock.querySelectorAll(".audio-lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.audioLang === storyAudioState.lang);
+    });
+    dock.querySelectorAll(".audio-act-pill").forEach(function (b) {
+      b.classList.toggle("active", Number(b.dataset.actIdx) === storyAudioState.currentAct);
+    });
+    var flipBtn = dock.querySelector(".audio-autoflip-btn");
+    if (flipBtn) {
+      flipBtn.classList.toggle("active", storyAudioState.autoFlip);
+      flipBtn.textContent = storyAudioState.autoFlip ? "📖 随声翻页：开" : "📖 随声翻页：关";
+    }
+    var rateBtn = dock.querySelector(".audio-rate-btn");
+    if (rateBtn) {
+      var rLabel =
+        storyAudioState.rate <= 0.86
+          ? "🐢 0.85× 哄睡"
+          : storyAudioState.rate >= 1.1
+            ? "🐇 1.15× 轻快"
+            : "🚶 1.0× 标准";
+      rateBtn.textContent = rLabel;
+    }
+    var sleepBtn = dock.querySelector(".audio-sleep-btn");
+    if (sleepBtn) {
+      var sMap = {
+        off: "🌙 渐弱定时：关",
+        track: "🌙 本篇渐弱停",
+        "10m": "🌙 10分渐弱停",
+        "15m": "🌙 15分渐弱停",
+      };
+      var sTxt = sMap[storyAudioState.sleepMode] || sMap.off;
+      if (storyAudioState.sleepDeadline > Date.now() && playing) {
+        var leftSec = Math.max(0, Math.ceil((storyAudioState.sleepDeadline - Date.now()) / 1000));
+        sTxt = "🌙 剩余 " + formatMmSs(leftSec);
+      }
+      sleepBtn.textContent = sTxt;
+      sleepBtn.classList.toggle("active", storyAudioState.sleepMode !== "off");
+    }
+    if (btnReaderTts) {
+      btnReaderTts.textContent =
+        (playing && storyAudioState.lang === "zh") || (ttsPlaying && ttsLang === "zh-CN")
+          ? "⏹️ 停中文"
+          : "🔊 中文朗读";
+    }
+    if (btnReaderEnTts) {
+      btnReaderEnTts.textContent =
+        (playing && storyAudioState.lang === "en") || (ttsPlaying && ttsLang === "en-US")
+          ? "⏹️ 停英文"
+          : "🔤 英文朗读";
+    }
+  }
+
+  function refreshCacheBadge(url) {
+    var dock = document.getElementById("reader-audio-dock");
+    if (!dock) return;
+    var btn = dock.querySelector(".audio-cache-btn");
+    if (!btn) return;
+    if (!url || !("caches" in window)) {
+      btn.hidden = true;
+      return;
+    }
+    btn.hidden = false;
+    isStoryAudioCached(url).then(function (cached) {
+      btn.textContent = cached ? "✅ 已离线秒播" : "⬇️ 缓存离线听";
+      btn.classList.toggle("is-cached", cached);
+    });
+  }
+
+  function armSleepTimer() {
+    clearSleepTimer();
+    var el = storyAudioState.el;
+    if (el) el.volume = 1.0;
+    if (storyAudioState.sleepMode === "10m") {
+      storyAudioState.sleepDeadline = Date.now() + 10 * 60 * 1000;
+    } else if (storyAudioState.sleepMode === "15m") {
+      storyAudioState.sleepDeadline = Date.now() + 15 * 60 * 1000;
+    } else {
+      storyAudioState.sleepDeadline = 0;
+    }
+    if (storyAudioState.sleepDeadline > 0) {
+      storyAudioState.sleepTimerId = setInterval(function () {
+        var audioEl = storyAudioState.el;
+        if (!audioEl || audioEl.paused) {
+          updateAudioDockUi();
+          return;
+        }
+        var remMs = storyAudioState.sleepDeadline - Date.now();
+        if (remMs <= 0) {
+          audioEl.pause();
+          audioEl.volume = 1.0;
+          clearSleepTimer();
+          storyAudioState.sleepMode = "off";
+          updateAudioDockUi();
+          showToast("🌙 睡前定时已温柔渐弱暂停，晚安想想！");
+          return;
+        }
+        // Smooth 20-second lullaby fade-out before stopping
+        if (remMs < 20000) {
+          audioEl.volume = Math.max(0.03, remMs / 20000);
+        } else {
+          audioEl.volume = 1.0;
+        }
+        updateAudioDockUi();
+      }, 500);
+    }
+  }
+
+  function stopStoryDockAudio() {
+    clearSleepTimer();
+    if (storyAudioState.el) {
+      try {
+        storyAudioState.el.pause();
+        storyAudioState.el.volume = 1.0;
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    updateAudioDockUi();
+  }
+
+  function playStoryAudioAtAct(lang, actIdx) {
+    if (!activeStory) return;
+    var el = storyAudioState.el;
+    var url = storyAudioUrl(activeStory, lang);
+    if (!url || !el) {
+      stopStoryTts();
+      startWebSpeechStory(lang === "en" ? "en-US" : "zh-CN", actIdx);
+      return;
+    }
+    stopNeuralAudio();
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
+    }
+    ttsPlaying = false;
+    var switching = storyAudioState.lang !== lang || el.dataset.loadedUrl !== url;
+    storyAudioState.lang = lang;
+    storyAudioState.actRatios = computeActBoundaryRatios(activeStory, lang);
+    var targetAct = typeof actIdx === "number" ? Math.max(0, Math.min(actIdx, storyAudioState.actRatios.length - 1)) : null;
+
+    function seekAndPlay() {
+      el.playbackRate = storyAudioState.rate;
+      el.volume = 1.0;
+      if (targetAct !== null && isFinite(el.duration) && el.duration > 0) {
+        var ratio = storyAudioState.actRatios[targetAct] || 0;
+        el.currentTime = Math.min(el.duration - 0.5, el.duration * ratio);
+        storyAudioState.currentAct = targetAct;
+        if (readerFlipMode) {
+          readerActPage = targetAct;
+          applyReaderFlipMode();
+        }
+      }
+      armSleepTimer();
+      var p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          startWebSpeechStory(lang === "en" ? "en-US" : "zh-CN", targetAct || 0);
+        });
+      }
+      // Auto-cache this story MP3 in background for 0ms offline playback next time
+      cacheStoryAudioUrl(url, true).then(function (ok) {
+        if (ok) refreshCacheBadge(url);
+      });
+      updateAudioDockUi();
+    }
+
+    if (switching) {
+      el.dataset.loadedUrl = url;
+      el.src = url;
+      refreshCacheBadge(url);
+      if (targetAct !== null && targetAct > 0) {
+        el.onloadedmetadata = function () {
+          el.onloadedmetadata = null;
+          seekAndPlay();
+        };
+        el.load();
+      } else {
+        seekAndPlay();
+      }
+    } else {
+      seekAndPlay();
+    }
+  }
+
   function clearTtsHighlight() {
     if (!readerBody) return;
     readerBody.querySelectorAll(".tts-active").forEach(function (el) {
@@ -631,6 +932,7 @@
     ttsQueue = [];
     clearTtsHighlight();
     stopNeuralAudio();
+    stopStoryDockAudio();
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch (_) { /* ignore */ }
     }
@@ -647,6 +949,10 @@
     var text = typeof item === "string" ? item : item.text;
     clearTtsHighlight();
     if (item && item.el) {
+      if (typeof item.actIdx === "number" && storyAudioState.autoFlip && readerFlipMode && readerActPage !== item.actIdx) {
+        readerActPage = item.actIdx;
+        applyReaderFlipMode();
+      }
       item.el.classList.add("tts-active");
       try { item.el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) { /* ignore */ }
     }
@@ -655,7 +961,8 @@
       u.lang = ttsLang;
       var voice = pickBestVoice(ttsLang);
       if (voice) u.voice = voice;
-      u.rate = ttsLang === "en-US" ? 0.90 : 0.92;
+      var baseRate = ttsLang === "en-US" ? 0.90 : 0.92;
+      u.rate = Math.max(0.7, Math.min(1.3, baseRate * storyAudioState.rate));
       u.pitch = 1.0;
       u.onend = function () {
         if (ttsPlaying) speakNextStoryChunk();
@@ -669,7 +976,7 @@
     }
   }
 
-  function startWebSpeechStory(lang) {
+  function startWebSpeechStory(lang, startActIdx) {
     if (!("speechSynthesis" in window)) {
       showToast(lang === "zh-CN" ? "当前浏览器暂不支持中文朗读，请妈妈亲自温柔演读哦" : "当前浏览器暂不支持英文朗读");
       stopStoryTts();
@@ -677,23 +984,33 @@
     }
     ttsLang = lang;
     ttsQueue = [];
+    var fromAct = typeof startActIdx === "number" ? startActIdx : 0;
+    var actSections = readerBody ? readerBody.querySelectorAll(".reader-act") : [];
     if (lang === "zh-CN") {
-      ttsQueue.push({ text: "今晚的故事叫，" + activeStory.title + "。", el: null });
-      var paraNodes = readerBody ? readerBody.querySelectorAll(".reader-para-wrap, .reader-pause") : [];
-      Array.prototype.forEach.call(paraNodes, function (node) {
-        var zhNode = node.classList.contains("reader-pause") ? node : node.querySelector(".reader-zh");
-        var clean = zhNode ? String(zhNode.textContent || "").replace(/^💬\s*/, "").trim() : "";
-        if (clean) ttsQueue.push({ text: clean, el: node });
+      if (fromAct === 0) {
+        ttsQueue.push({ text: "今晚的故事叫，" + activeStory.title + "。", el: null, actIdx: 0 });
+      }
+      Array.prototype.forEach.call(actSections, function (sec, sIdx) {
+        if (sIdx < fromAct) return;
+        var paraNodes = sec.querySelectorAll(".reader-para-wrap, .reader-pause");
+        Array.prototype.forEach.call(paraNodes, function (node) {
+          var zhNode = node.classList.contains("reader-pause") ? node : node.querySelector(".reader-zh");
+          var clean = zhNode ? String(zhNode.textContent || "").replace(/^💬\s*/, "").trim() : "";
+          if (clean) ttsQueue.push({ text: clean, el: node, actIdx: sIdx });
+        });
       });
     } else {
-      var enNodes = readerBody ? readerBody.querySelectorAll(".reader-para-wrap") : [];
-      Array.prototype.forEach.call(enNodes, function (node) {
-        var btn = node.querySelector(".reader-en-speak");
-        var enText = btn ? String(btn.dataset.en || "").trim() : "";
-        if (enText) ttsQueue.push({ text: enText, el: node });
+      Array.prototype.forEach.call(actSections, function (sec, sIdx) {
+        if (sIdx < fromAct) return;
+        var enNodes = sec.querySelectorAll(".reader-para-wrap");
+        Array.prototype.forEach.call(enNodes, function (node) {
+          var btn = node.querySelector(".reader-en-speak");
+          var enText = btn ? String(btn.dataset.en || "").trim() : "";
+          if (enText) ttsQueue.push({ text: enText, el: node, actIdx: sIdx });
+        });
       });
       if (!ttsQueue.length && activeStory.goodnight_spell) {
-        ttsQueue.push({ text: activeStory.goodnight_spell.split("（")[0].split("(")[0].trim(), el: null });
+        ttsQueue.push({ text: activeStory.goodnight_spell.split("（")[0].split("(")[0].trim(), el: null, actIdx: actSections.length - 1 });
       }
       if (!ttsQueue.length) {
         showToast("本篇暂无英文句子可朗读");
@@ -710,50 +1027,26 @@
   if (btnReaderTts) {
     btnReaderTts.addEventListener("click", function () {
       if (!activeStory) return;
-      if (ttsPlaying && ttsLang === "zh-CN") {
+      var el = storyAudioState.el;
+      var dockPlayingZh = Boolean(el && !el.paused && !el.ended && storyAudioState.lang === "zh");
+      if (dockPlayingZh || (ttsPlaying && ttsLang === "zh-CN")) {
         stopStoryTts();
         return;
       }
-      stopStoryTts();
-      var url = storyAudioUrl(activeStory, "zh");
-      if (url) {
-        ttsLang = "zh-CN";
-        ttsPlaying = true;
-        btnReaderTts.textContent = "⏹️ 停中文";
-        playNeuralAudio(url, function () {
-          if (ttsPlaying) startWebSpeechStory("zh-CN");
-        }, {
-          rate: 1.0,
-          onEnd: function () { stopStoryTts(); }
-        });
-        return;
-      }
-      startWebSpeechStory("zh-CN");
+      playStoryAudioAtAct("zh", readerFlipMode ? readerActPage : null);
     });
   }
 
   if (btnReaderEnTts) {
     btnReaderEnTts.addEventListener("click", function () {
       if (!activeStory) return;
-      if (ttsPlaying && ttsLang === "en-US") {
+      var el = storyAudioState.el;
+      var dockPlayingEn = Boolean(el && !el.paused && !el.ended && storyAudioState.lang === "en");
+      if (dockPlayingEn || (ttsPlaying && ttsLang === "en-US")) {
         stopStoryTts();
         return;
       }
-      stopStoryTts();
-      var url = storyAudioUrl(activeStory, "en");
-      if (url) {
-        ttsLang = "en-US";
-        ttsPlaying = true;
-        btnReaderEnTts.textContent = "⏹️ 停英文";
-        playNeuralAudio(url, function () {
-          if (ttsPlaying) startWebSpeechStory("en-US");
-        }, {
-          rate: 1.0,
-          onEnd: function () { stopStoryTts(); }
-        });
-        return;
-      }
-      startWebSpeechStory("en-US");
+      playStoryAudioAtAct("en", readerFlipMode ? readerActPage : null);
     });
   }
 
@@ -881,25 +1174,51 @@
     var html = "";
     var zhAudio = storyAudioUrl(story, "zh");
     var enAudio = storyAudioUrl(story, "en");
+    var initLang = zhAudio ? "zh" : "en";
+    var initUrl = initLang === "zh" ? zhAudio : enAudio;
+    storyAudioState.lang = initLang;
+    storyAudioState.currentAct = 0;
+    storyAudioState.actRatios = computeActBoundaryRatios(story, initLang);
+
     if (zhAudio || enAudio) {
-      html += '<div class="reader-audio-box">';
-      if (zhAudio) {
-        html +=
-          '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
-          "<strong>🎙️ 温柔妈妈有声版（晓晓中文）：</strong>" +
-          '<audio controls preload="none" style="flex:1;min-width:220px;height:36px;" src="' +
-          escapeHtml(zhAudio) +
-          '"></audio></div>';
-      }
-      if (enAudio) {
-        html +=
-          '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;">' +
-          "<strong>🎧 温柔英文有声版（Jenny）：</strong>" +
-          '<audio controls preload="none" style="flex:1;min-width:220px;height:36px;" src="' +
-          escapeHtml(enAudio) +
-          '"></audio></div>';
-      }
-      html += "</div>";
+      var actShortLabels =
+        storyActs.length === 4 ? ["1 起", "2 承", "3 转", "4 合"] : ["1 开场", "2 魔法"];
+      html +=
+        '<div id="reader-audio-dock" class="reader-audio-dock">' +
+        '<audio id="reader-story-audio" preload="metadata"></audio>' +
+        '<div class="audio-dock-row">' +
+        '<button type="button" class="primary-btn audio-play-btn">▶ 播放</button>' +
+        '<div class="audio-lang-switch" role="group" aria-label="音轨切换">' +
+        (zhAudio ? '<button type="button" class="audio-lang-btn active" data-audio-lang="zh">🎙️ 中文妈妈</button>' : "") +
+        (enAudio ? '<button type="button" class="audio-lang-btn" data-audio-lang="en">🎧 英文 Jenny</button>' : "") +
+        "</div>" +
+        '<input type="range" class="audio-seek" min="0" max="1000" value="0" aria-label="播放进度" />' +
+        '<span class="audio-time">0:00 / 0:00</span>' +
+        '<button type="button" class="pill-btn audio-cache-btn" title="存入本机离线缓存，无网也能秒开">⬇️ 缓存离线听</button>' +
+        "</div>" +
+        '<div class="audio-dock-row audio-dock-sub">' +
+        '<div class="audio-act-pills" role="group" aria-label="按幕跳转">' +
+        actShortLabels
+          .map(function (lbl, i) {
+            return (
+              '<button type="button" class="audio-act-pill' +
+              (i === 0 ? " active" : "") +
+              '" data-act-idx="' +
+              i +
+              '">' +
+              lbl +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        '<div class="audio-bedtime-ctrls">' +
+        '<button type="button" class="audio-ctrl-pill audio-autoflip-btn active">📖 随声翻页：开</button>' +
+        '<button type="button" class="audio-ctrl-pill audio-rate-btn">🚶 1.0× 标准</button>' +
+        '<button type="button" class="audio-ctrl-pill audio-sleep-btn">🌙 渐弱定时：关</button>' +
+        "</div>" +
+        "</div>" +
+        "</div>";
     }
 
     storyActs.forEach(function (blocks, idx) {
@@ -910,7 +1229,10 @@
         '<section class="reader-act reader-act-' + actNo + '">' +
         '<figure class="reader-fig-wrap">' +
         '<img class="reader-fig" src="' + escapeHtml(imgUrl) + '" alt="第' + actNo + '幕手绘插画：' + escapeHtml(story.title) + '" />' +
-        '<figcaption class="reader-fig-cap">' + escapeHtml(cap) + "</figcaption>" +
+        '<figcaption class="reader-fig-cap">' +
+        "<span>" + escapeHtml(cap) + "</span>" +
+        ' <button type="button" class="act-play-here-btn" data-play-act="' + idx + '">🔊 从本幕起播</button>' +
+        "</figcaption>" +
         "</figure>" +
         (blocks || []).map(renderStoryBlock).join("");
 
@@ -973,6 +1295,161 @@
         applyReaderFlipMode();
       });
     });
+
+    readerBody.querySelectorAll(".act-play-here-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.dataset.playAct || 0);
+        playStoryAudioAtAct(storyAudioState.lang || "zh", idx);
+      });
+    });
+
+    var dock = document.getElementById("reader-audio-dock");
+    var audioEl = document.getElementById("reader-story-audio");
+    storyAudioState.el = audioEl || null;
+    if (dock && audioEl && initUrl) {
+      audioEl.dataset.loadedUrl = initUrl;
+      audioEl.src = initUrl;
+      audioEl.playbackRate = storyAudioState.rate;
+      refreshCacheBadge(initUrl);
+      updateAudioDockUi();
+
+      var seekEl = dock.querySelector(".audio-seek");
+      var timeEl = dock.querySelector(".audio-time");
+      var seeking = false;
+
+      function syncTimeUi() {
+        var cur = audioEl.currentTime || 0;
+        var dur = audioEl.duration || 0;
+        if (timeEl) timeEl.textContent = formatMmSs(cur) + " / " + formatMmSs(dur);
+        if (seekEl && !seeking && dur > 0) {
+          seekEl.value = String(Math.round((cur / dur) * 1000));
+        }
+        if (dur > 0) {
+          // Track-end gentle lullaby fade-out over the last 8 seconds when sleepMode === "track"
+          if (storyAudioState.sleepMode === "track" && !audioEl.paused) {
+            var rem = dur - cur;
+            audioEl.volume = rem < 8 ? Math.max(0.05, rem / 8) : 1.0;
+          }
+          var prog = cur / dur;
+          var ratios = storyAudioState.actRatios || [0, 0.25, 0.5, 0.75];
+          var actIdx = 0;
+          for (var k = ratios.length - 1; k >= 0; k--) {
+            if (prog >= ratios[k]) {
+              actIdx = k;
+              break;
+            }
+          }
+          if (actIdx !== storyAudioState.currentAct) {
+            storyAudioState.currentAct = actIdx;
+            if (storyAudioState.autoFlip && readerFlipMode && !audioEl.paused && readerActPage !== actIdx) {
+              readerActPage = actIdx;
+              applyReaderFlipMode();
+            }
+            updateAudioDockUi();
+          }
+        }
+      }
+
+      audioEl.addEventListener("loadedmetadata", syncTimeUi);
+      audioEl.addEventListener("timeupdate", syncTimeUi);
+      audioEl.addEventListener("play", updateAudioDockUi);
+      audioEl.addEventListener("pause", updateAudioDockUi);
+      audioEl.addEventListener("ended", function () {
+        audioEl.volume = 1.0;
+        clearSleepTimer();
+        updateAudioDockUi();
+        if (storyAudioState.sleepMode === "track") {
+          showToast("🌙 本篇已温柔渐弱播完，晚安想想！");
+        }
+      });
+
+      var playBtn = dock.querySelector(".audio-play-btn");
+      if (playBtn) {
+        playBtn.addEventListener("click", function () {
+          if (audioEl.paused || audioEl.ended) {
+            playStoryAudioAtAct(storyAudioState.lang, null);
+          } else {
+            audioEl.pause();
+            updateAudioDockUi();
+          }
+        });
+      }
+
+      dock.querySelectorAll(".audio-lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lang = btn.dataset.audioLang || "zh";
+          if (storyAudioState.lang === lang && !audioEl.paused) return;
+          playStoryAudioAtAct(lang, readerFlipMode ? readerActPage : 0);
+        });
+      });
+
+      dock.querySelectorAll(".audio-act-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = Number(btn.dataset.actIdx || 0);
+          playStoryAudioAtAct(storyAudioState.lang, idx);
+        });
+      });
+
+      if (seekEl) {
+        seekEl.addEventListener("input", function () { seeking = true; });
+        seekEl.addEventListener("change", function () {
+          seeking = false;
+          if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+            audioEl.currentTime = (Number(seekEl.value) / 1000) * audioEl.duration;
+            syncTimeUi();
+          }
+        });
+      }
+
+      var autoFlipBtn = dock.querySelector(".audio-autoflip-btn");
+      if (autoFlipBtn) {
+        autoFlipBtn.addEventListener("click", function () {
+          storyAudioState.autoFlip = !storyAudioState.autoFlip;
+          try { localStorage.setItem("xiangxiang_audio_autoflip", storyAudioState.autoFlip ? "1" : "0"); } catch (_) { /* ignore */ }
+          updateAudioDockUi();
+          if (storyAudioState.autoFlip && !readerFlipMode) {
+            readerFlipMode = true;
+            try { localStorage.setItem("xiangxiang_reader_flip", "1"); } catch (_) { /* ignore */ }
+            applyReaderFlipMode();
+          }
+        });
+      }
+
+      var rateBtn = dock.querySelector(".audio-rate-btn");
+      if (rateBtn) {
+        rateBtn.addEventListener("click", function () {
+          var seq = [1.0, 0.85, 1.15];
+          var curIdx = seq.indexOf(storyAudioState.rate);
+          storyAudioState.rate = seq[(curIdx + 1) % seq.length];
+          audioEl.playbackRate = storyAudioState.rate;
+          try { localStorage.setItem("xiangxiang_audio_rate", String(storyAudioState.rate)); } catch (_) { /* ignore */ }
+          updateAudioDockUi();
+        });
+      }
+
+      var sleepBtn = dock.querySelector(".audio-sleep-btn");
+      if (sleepBtn) {
+        sleepBtn.addEventListener("click", function () {
+          var seq = ["off", "track", "10m", "15m"];
+          var curIdx = seq.indexOf(storyAudioState.sleepMode);
+          storyAudioState.sleepMode = seq[(curIdx + 1) % seq.length];
+          armSleepTimer();
+          updateAudioDockUi();
+        });
+      }
+
+      var cacheBtn = dock.querySelector(".audio-cache-btn");
+      if (cacheBtn) {
+        cacheBtn.addEventListener("click", function () {
+          var curUrl = storyAudioUrl(story, storyAudioState.lang);
+          if (!curUrl) return;
+          cacheBtn.textContent = "⏳ 缓存中…";
+          cacheStoryAudioUrl(curUrl, false).then(function () {
+            refreshCacheBadge(curUrl);
+          });
+        });
+      }
+    }
 
     readerBody.querySelectorAll(".reader-en-speak").forEach(function (btn) {
       btn.addEventListener("click", function () {
