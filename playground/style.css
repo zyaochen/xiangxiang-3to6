@@ -668,11 +668,11 @@ body.night .tab-btn.active { color: #0f172a; }
 .story-card { cursor: pointer; text-align: left; }
 .story-thumb {
   width: 100%;
-  aspect-ratio: 1040 / 580;
-  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   border-radius: 10px;
   border: 1.5px solid var(--border);
-  background: #fcfbf7;
+  background: #ffffff;
   margin-bottom: 0.35rem;
   display: block;
 }
@@ -749,7 +749,7 @@ body.night .tab-btn.active { color: #0f172a; }
   height: auto;
   border-radius: 14px;
   border: 2px solid var(--border);
-  background: #fcfbf7;
+  background: #ffffff;
   box-shadow: 4px 5px 0 var(--shadow);
   display: block;
 }
@@ -1819,7 +1819,8 @@ body.night .tab-btn.active { color: #0f172a; }
 
 
 @media print {
-  body { background: #ffffff !important; color: #000000 !important; }
+  @page { size: A4 portrait; margin: 13mm 15mm; }
+  body { background: #ffffff !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body:not(.printing-story) .paper-shell > *:not(#print-kit-modal) { display: none !important; }
   body.printing-story .paper-shell > *:not(#story-reader-modal) { display: none !important; }
   #print-kit-modal,
@@ -1840,23 +1841,76 @@ body.night .tab-btn.active { color: #0f172a; }
   #print-kit-modal .reader-bar,
   body.printing-story #story-reader-modal .reader-bar-actions,
   body.printing-story .reader-en-speak,
-  body.printing-story .reader-audio-box { display: none !important; }
+  body.printing-story .reader-audio-box,
+  body.printing-story .reader-web-link,
+  body.printing-story #btn-speak-spell { display: none !important; }
   body.printing-story #story-reader-modal .reader-bar {
     background: #ffffff !important;
-    border-bottom: 1.5px solid #333 !important;
-    padding: 0 0 0.5rem !important;
-    margin-bottom: 0.7rem !important;
+    border-bottom: 1.2px solid #8a7e6e !important;
+    padding: 0 0 3mm !important;
+    margin-bottom: 4mm !important;
+  }
+  body.printing-story #story-reader-modal .reader-bar h2 {
+    font-size: 15pt !important;
+    color: #1f1b16 !important;
   }
   body.printing-story .reader-body {
     max-width: 100% !important;
     padding: 0 !important;
     overflow: visible !important;
-    font-size: 11pt !important;
-    line-height: 1.72 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.62 !important;
   }
-  body.printing-story .reader-fig-wrap,
+  body.printing-story .reader-act-2 {
+    break-before: page;
+    page-break-before: always;
+  }
+  body.printing-story .reader-fig-wrap {
+    margin: 0 0 4mm !important;
+    text-align: center !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body.printing-story .reader-fig {
+    max-height: 88mm !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  body.printing-story .reader-fig-cap {
+    font-size: 8.5pt !important;
+    color: #6b6358 !important;
+    margin-top: 1.5mm !important;
+  }
+  body.printing-story .reader-para-wrap {
+    margin-bottom: 2.5mm !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body.printing-story .reader-zh { margin: 0 0 1mm !important; }
+  body.printing-story .reader-en-line {
+    font-size: 8.8pt !important;
+    line-height: 1.45 !important;
+    color: #4f5563 !important;
+    padding: 1mm 2.5mm !important;
+    border-left: 2px solid #c9c0b2 !important;
+    background: transparent !important;
+  }
   body.printing-story .reader-pause,
-  body.printing-story .reader-theater-box { break-inside: avoid; page-break-inside: avoid; }
+  body.printing-story .reader-tip,
+  body.printing-story .reader-theater-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 2.5mm 3.5mm !important;
+    margin: 3mm 0 !important;
+    background: #ffffff !important;
+    border: 1px dashed #9e9384 !important;
+    font-size: 9.5pt !important;
+  }
   .print-sheet { padding: 0 !important; overflow: visible !important; }
   .print-block { break-inside: avoid; border: 1.4px solid #333 !important; }
   .print-cut-grid { grid-template-columns: repeat(3, 1fr) !important; }

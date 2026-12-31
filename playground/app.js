@@ -845,20 +845,21 @@
       html += "</div>";
     }
     html +=
+      '<section class="reader-act reader-act-1">' +
       '<figure class="reader-fig-wrap">' +
       '<img class="reader-fig" src="' + escapeHtml(img1) + '" alt="第一幕手绘插画：' + escapeHtml(story.title) + '" />' +
       '<figcaption class="reader-fig-cap">第一幕 · 故事开场插画（指着画面和想想一起认识今晚的伙伴）</figcaption>' +
-      "</figure>";
-
-    html += (story.part1 || []).map(renderStoryBlock).join("");
+      "</figure>" +
+      (story.part1 || []).map(renderStoryBlock).join("") +
+      "</section>";
 
     html +=
+      '<section class="reader-act reader-act-2">' +
       '<figure class="reader-fig-wrap">' +
       '<img class="reader-fig" src="' + escapeHtml(img2) + '" alt="第二幕魔法时刻插画：' + escapeHtml(story.title) + '" />' +
       '<figcaption class="reader-fig-cap">第二幕 · 魔法时刻与暖心晚安插画</figcaption>' +
-      "</figure>";
-
-    html += (story.part2 || []).map(renderStoryBlock).join("");
+      "</figure>" +
+      (story.part2 || []).map(renderStoryBlock).join("");
 
     if (story.bilingual_mode !== "full" && Array.isArray(story.bilingual_lines) && story.bilingual_lines.length) {
       html +=
@@ -891,9 +892,10 @@
       }
       html += "</div>";
     }
+    html += "</section>";
 
     html +=
-      '<p style="margin-top:1.1rem;text-align:center;">' +
+      '<p class="reader-web-link" style="margin-top:1.1rem;text-align:center;">' +
       '<a class="radar-link-btn" href="../' + escapeHtml(story.chapter_slug) + '/">📖 在电子书正文页面阅读本卷 →</a>' +
       "</p>";
 
@@ -1121,13 +1123,14 @@
     card.tabIndex = 0;
     var played = profile.played_story_ids.indexOf(s.id) !== -1;
     var faved = profile.favorite_story_ids.indexOf(s.id) !== -1;
-    var biBadge = " · 🌍逐段双语";
+    var isWatercolor = !!(s.illustrations && s.illustrations[0] && s.illustrations[0].indexOf(".webp") !== -1);
+    var biBadge = isWatercolor ? " · 🎨水彩绘本" : " · 🌍逐段双语";
     card.innerHTML =
       '<img class="story-thumb" loading="lazy" src="' + escapeHtml(resolveIllust(s, 0)) +
       '" alt="插画预览：' + escapeHtml(s.title) + '" />' +
       '<span class="story-tag">' + escapeHtml(s.series) + " · " + escapeHtml(s.id) + biBadge + "</span>" +
       '<div class="story-title">《' + escapeHtml(s.title) + "》</div>" +
-      '<div class="story-meta">2 幅手绘插画 · ' + escapeHtml(s.age) + " · 点开双语朗读 / 打印 A4 →</div>" +
+      '<div class="story-meta">' + (isWatercolor ? "2 幅水彩绘本插画" : "2 幅手绘插画") + " · " + escapeHtml(s.age) + " · 点开双语朗读 / 打印 A4 →</div>" +
       '<div class="story-card-flags">' +
       '<button type="button" class="flag-btn btn-flag-read' + (played ? " active-read" : "") + '">' + (played ? "✅ 已讲过" : "☐ 记已讲") + "</button>" +
       '<button type="button" class="flag-btn btn-flag-fav' + (faved ? " active-fav" : "") + '">' + (faved ? "❤️ 最爱" : "🤍 收藏") + "</button>" +
