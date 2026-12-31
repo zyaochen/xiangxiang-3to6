@@ -27,10 +27,10 @@
         <a class="back-link" href="https://zyaochen.github.io/xiangxiang-city-life/playground/">🏙️ 城市生活</a>
         <a class="back-link" href="https://zyaochen.github.io/xiangxiang-culture-time/playground/">🏮 中国文化</a>
         <h1>想想的手绘亲子游乐场</h1>
-        <p class="subtitle">可离线收藏到手机主屏幕 · 120 双图双语绘本 · 600 词 &amp; 200 象形字 · A4 无屏打印</p>
+        <p class="subtitle">可离线收藏到手机主屏幕 · 120 部 4 幕水彩双语绘本 · 600 词 &amp; 200 象形字 · A4 无屏打印</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-offline-pack" class="pill-btn" type="button">📥 离线包（398 图）</button>
+        <button id="btn-offline-pack" class="pill-btn" type="button">📥 离线包（480 图）</button>
         <button id="btn-print-kit" class="primary-btn" type="button">🖨️ A4 打印中心</button>
         <button id="btn-font-size" class="pill-btn" type="button" title="切换字号大小">A 字号</button>
         <button id="btn-theme" class="pill-btn" type="button" title="切换暖纸/暖杏护眼/柔和暗夜">📜 护眼色</button>
@@ -79,17 +79,17 @@
         <div id="radar-dashboard"></div>
       </section>
 
-      <!-- 1. 120 双图双语睡前故事馆 -->
+      <!-- 1. 120 部 4 幕水彩双语绘本馆 -->
       <section id="tab-library" class="panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>想想的 120 个双图双语睡前故事馆（共 240 幅手绘插画 · 全部逐段中英对照）</h2>
-            <p>120 篇故事全部配齐逐段中英双语对照与双幅专属插画！支持搜故事、收藏最爱、已讲打卡、逐段高亮朗读与单篇 A4 打印。</p>
+            <h2>想想的 120 部水彩双语绘本馆</h2>
+            <p>每篇 4 幕原创日法水彩插画（共 480 幅）· 逐段中英双语、4 幕随声自动翻页与 4 页 A4 小绘本打印。</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
             <input id="story-search-input" class="word-search" type="search" placeholder="🔍 搜故事（如 哪吒 / 刷牙 / 艾莎）" aria-label="搜索120篇双语故事" />
             <span id="story-progress-pill" class="progress-pill">✅ 已讲 0/120 · ❤️ 0</span>
-            <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 帮妈妈抽今晚绘本</button>
+            <button id="btn-pick-tonight" class="primary-btn" type="button">✨ 抽今晚绘本</button>
           </div>
         </div>
         <div id="story-cats" class="chip-row"></div>
@@ -420,25 +420,34 @@
     <div id="story-reader-modal" class="reader-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
       <div class="reader-sheet">
         <div class="reader-bar">
-          <div>
+          <div class="reader-bar-title">
             <span id="reader-meta" class="reader-meta"></span>
             <h2 id="reader-title"></h2>
           </div>
           <div class="reader-bar-actions">
-            <div class="bilingual-switch" role="group" aria-label="双语阅读模式切换">
-              <button type="button" class="bi-btn" data-lang="zh">📖 纯中文</button>
-              <button type="button" class="bi-btn active" data-lang="bi">🌍 中英对照</button>
-              <button type="button" class="bi-btn" data-lang="en">🔤 英语磨耳朵</button>
-            </div>
             <button id="btn-reader-flip" class="secondary-btn" type="button" title="在翻页绘本与全文卷轴模式之间切换">📖 翻页绘本</button>
-            <button id="btn-reader-tts" class="secondary-btn" type="button">🔊 中文朗读</button>
-            <button id="btn-reader-en-tts" class="secondary-btn" type="button">🔤 英文朗读</button>
-            <button id="btn-reader-print" class="primary-btn" type="button">🖨️ 打印 4 页 A4</button>
-            <button id="btn-reader-font-dec" class="pill-btn" type="button" title="缩小字号">A-</button>
-            <button id="btn-reader-font-inc" class="pill-btn" type="button" title="放大字号">A+</button>
-            <button id="btn-reader-ai" class="pill-btn" type="button">✨ AI 续写</button>
-            <button id="btn-reader-done" class="pill-btn" type="button">⭐ +1 星</button>
-            <button id="btn-reader-close" class="pill-btn" type="button" aria-label="关闭绘本阅读器">✕ 关闭</button>
+            <div class="bilingual-switch" role="group" aria-label="双语阅读模式切换">
+              <button type="button" class="bi-btn" data-lang="zh">中</button>
+              <button type="button" class="bi-btn active" data-lang="bi">中英</button>
+              <button type="button" class="bi-btn" data-lang="en">En</button>
+            </div>
+            <details class="reader-more-menu" id="reader-more-menu">
+              <summary class="pill-btn" aria-label="更多阅读工具">⋯ 更多</summary>
+              <div class="reader-more-pop">
+                <div class="reader-more-row">
+                  <button id="btn-reader-font-dec" class="pill-btn" type="button" title="缩小字号">A- 缩小</button>
+                  <button id="btn-reader-font-inc" class="pill-btn" type="button" title="放大字号">A+ 放大</button>
+                </div>
+                <button id="btn-reader-print" class="primary-btn" type="button">🖨️ 打印 4 页 A4 小绘本</button>
+                <button id="btn-reader-done" class="pill-btn" type="button">⭐ 讲完打卡 +1 星</button>
+                <button id="btn-reader-ai" class="pill-btn" type="button">✨ 复制 AI 续写提示词</button>
+                <div class="reader-more-row">
+                  <button id="btn-reader-tts" class="pill-btn" type="button">🔊 中文朗读</button>
+                  <button id="btn-reader-en-tts" class="pill-btn" type="button">🔤 英文朗读</button>
+                </div>
+              </div>
+            </details>
+            <button id="btn-reader-close" class="reader-close-btn" type="button" aria-label="关闭绘本阅读器">✕</button>
           </div>
         </div>
         <div id="reader-body" class="reader-body"></div>

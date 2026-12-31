@@ -407,7 +407,7 @@
   }
 
   // ---------- 1-Click Full Book Offline Pack (Triple-Cache: Shell + Persistent Media + Story Audio) ----------
-  const SHELL_CACHE = "xiangxiang-3to6-shell-v22";
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v23";
   const MEDIA_CACHE = "xiangxiang-3to6-media-v3";
   const STORY_AUDIO_CACHE = "xiangxiang-3to6-audio-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
@@ -1136,7 +1136,7 @@
     if (!Array.isArray(story.part1) && story.chunk) {
       readerTitle.textContent = "《" + story.title + "》";
       readerMeta.textContent = story.id + " · 正在翻开绘本…";
-      readerBody.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem 0;">📖 正在加载双图双语正文…</p>';
+      readerBody.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem 0;">📖 正在翻开 4 幕水彩双语绘本…</p>';
       readerModal.hidden = false;
       ensureStoryBody(story).then(function () {
         if (!Array.isArray(story.part1)) {
@@ -1681,16 +1681,19 @@
     var played = profile.played_story_ids.indexOf(s.id) !== -1;
     var faved = profile.favorite_story_ids.indexOf(s.id) !== -1;
     var isWatercolor = !!(s.illustrations && s.illustrations[0] && s.illustrations[0].indexOf(".webp") !== -1);
-    var biBadge = isWatercolor ? " · 🎨水彩绘本" : " · 🌍逐段双语";
+    var actCount = Array.isArray(s.illustrations) ? s.illustrations.length : 4;
     card.innerHTML =
+      '<div class="story-cover-wrap">' +
       '<img class="story-thumb" loading="lazy" src="' + escapeHtml(resolveIllust(s, 0)) +
-      '" alt="插画预览：' + escapeHtml(s.title) + '" />' +
-      '<span class="story-tag">' + escapeHtml(s.series) + " · " + escapeHtml(s.id) + biBadge + "</span>" +
-      '<div class="story-title">《' + escapeHtml(s.title) + "》</div>" +
-      '<div class="story-meta">' + (isWatercolor ? "2 幅水彩绘本插画" : "2 幅手绘插画") + " · " + escapeHtml(s.age) + " · 点开双语朗读 / 打印 A4 →</div>" +
-      '<div class="story-card-flags">' +
-      '<button type="button" class="flag-btn btn-flag-read' + (played ? " active-read" : "") + '">' + (played ? "✅ 已讲过" : "☐ 记已讲") + "</button>" +
-      '<button type="button" class="flag-btn btn-flag-fav' + (faved ? " active-fav" : "") + '">' + (faved ? "❤️ 最爱" : "🤍 收藏") + "</button>" +
+      '" alt="绘本封面：' + escapeHtml(s.title) + '" />' +
+      '<div class="story-cover-badges">' +
+      '<button type="button" class="cover-badge btn-flag-read' + (played ? " active-read" : "") + '" title="' + (played ? "已讲过" : "标记已讲") + '" aria-label="标记已讲">' + (played ? "✓" : "○") + "</button>" +
+      '<button type="button" class="cover-badge btn-flag-fav' + (faved ? " active-fav" : "") + '" title="' + (faved ? "已收藏最爱" : "收藏最爱") + '" aria-label="收藏最爱">' + (faved ? "♥" : "♡") + "</button>" +
+      "</div>" +
+      "</div>" +
+      '<div class="story-card-info">' +
+      '<div class="story-title">' + escapeHtml(s.title) + "</div>" +
+      '<div class="story-meta">' + escapeHtml(s.series) + " · " + (isWatercolor ? actCount + " 幕水彩双语" : "手绘双语") + "</div>" +
       "</div>";
     card.querySelector(".btn-flag-read").addEventListener("click", function (ev) {
       ev.stopPropagation();
