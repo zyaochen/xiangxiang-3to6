@@ -407,7 +407,7 @@
   }
 
   // ---------- 1-Click Full Book Offline Pack (Dual-Cache: Shell + Persistent Media) ----------
-  const SHELL_CACHE = "xiangxiang-3to6-shell-v17";
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v18";
   const MEDIA_CACHE = "xiangxiang-3to6-media-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
   var offlinePackBusy = false;
@@ -533,7 +533,7 @@
       return story.assets.ai_illust_urls[idx];
     }
     var rel = story.illustrations && story.illustrations[idx];
-    return rel ? "../" + rel : "../assets/00-overview-02.svg";
+    var base = window.XX_ASSET_BASE || "../"; return rel ? base + rel : base + "assets/00-overview-02.svg";
   }
 
   // ---------- Dual-Illustrated Bedtime Picture-Book Reader Modal ----------
@@ -3728,6 +3728,7 @@
         }
       },
     });
+    window.XXCore.initMinimalChrome({ slug: "3to6", primaryTabs: ["library", "words", "hanzi", "math"], defaultTab: "library" });
     var dl = window.XXCore.parseDeepLink();
     if (dl.print) {
       openPrintKit();
