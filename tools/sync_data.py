@@ -1142,7 +1142,9 @@ def extract_stories() -> list[dict]:
             sid += 1
             m_t = re.search(r"## 故事[一二三四五六]：《([^》]+)》", st)
             title = m_t.group(1) if m_t else f"故事{sid}"
-            imgs = re.findall(r"!\[[^\]]*\]\((assets/[^)]+\.svg)\)", st)
+            imgs = re.findall(
+                r"!\[[^\]]*\]\((assets/[^)]+\.(?:svg|webp|png|jpg))\)", st
+            )
 
             age_m = re.search(r"适龄[：:]\s*([^｜|\n]+)", st)
             age = age_m.group(1).strip() if age_m else "3–6 岁"
@@ -1327,6 +1329,9 @@ def render_outputs() -> dict[Path, str]:
 
     svg_assets = [
         f"../assets/{p.name}" for p in sorted((BOOK_DIR / "assets").glob("*.svg"))
+    ] + [
+        f"../assets/stories/{p.name}"
+        for p in sorted((BOOK_DIR / "assets" / "stories").glob("*.webp"))
     ]
     assert len(svg_assets) >= 390, f"Expected >=390 SVG assets, got {len(svg_assets)}"
 

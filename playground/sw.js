@@ -1,6 +1,6 @@
 // Dual-cache Service Worker for 想想的 3–6 岁成长手账游乐场
 // SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists 398 SVG illustrations, neural audio & story chunks.
-const SHELL_CACHE = "xiangxiang-3to6-shell-v18";
+const SHELL_CACHE = "xiangxiang-3to6-shell-v19";
 const MEDIA_CACHE = "xiangxiang-3to6-media-v1";
 
 const SHELL_URLS = [
