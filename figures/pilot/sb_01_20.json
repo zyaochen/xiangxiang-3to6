@@ -1,0 +1,322 @@
+[
+  {
+    "id": "S001-1",
+    "story_id": "S001",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "小企鹅，咱们慢慢拼",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. At penguin eye level, three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream star cotton pajamas, squats in pearly snow. She offers a sparkling blue ice puzzle piece to a tearful fluffy penguin. Its flippers uncurl above an unfinished snowflake. Behind them, Snow Princess, the taller silver-braided girl in an airy pale ice-blue cape, watches with a knowing smile. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S001-2",
+    "story_id": "S001",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "鼻尖前飞出一把金钥匙",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Extreme profile close-up of three-year-old Xiangxiang with short fluffy dark hair, tiny pale-pink bow on a small top tuft and cream star cotton pajamas. A tiny firefly hovers just beyond her nose after circling her head. As one eyelid flutters open, its curling trail of gold dust gathers into a plump golden key reflected in her eye. Dewy garden grasses dissolve into mint and moonlit lilac. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S002-1",
+    "story_id": "S002",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "妈妈递来一盏暖黄小灯",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. From deep inside a blanket tent, peek over Pudding, a honey-brown teddy in a knitted blue scarf. Mom, soft bun, thin gold glasses, oatmeal cardigan, reaches through the triangular opening and switches on a butter-yellow nightlight. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, leans forward on her knees as amber light climbs the folded cloth ceiling. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S002-2",
+    "story_id": "S002",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "红积木坐上纸箱小火车",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Bird’s-eye view of a living room railway adventure around a peaked blanket tent. Three-year-old Xiangxiang with short fluffy dark hair, tiny pale-pink bow on a small top tuft and cream-and-pink strawberry sweatshirt crouches beside the sofa, gently lowering a red block into her plain cardboard carriage. Its silk scarf towrope pools around her slippers. Under the coffee table a little green toy train lies tipped sideways. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S003-1",
+    "story_id": "S003",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "爸爸的手指毛毛虫来啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Low pillow-level view under a billowing white quilt glowing with Sunday sunshine. Dad, short dark hair, thin silver glasses, sage-gray sweater, walks two fingertips like caterpillars up a pajama-covered tummy. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream star cotton pajamas, curls sideways like a laughing shrimp, knees tucked high. Dad’s bent knees make distant rolling hills beneath the duvet. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S003-2",
+    "story_id": "S003",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "被窝里藏着周末的小秘密",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Intimate overhead triangle on rumpled pillows. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream star cotton pajamas, cups her giggling mouth to share a secret. Mom, soft bun, thin gold glasses, oatmeal cardigan, and Dad, short dark hair, thin silver glasses, sage-gray sweater, lean their ears toward her from opposite sides. Honey sunlight pools between their touching shoulders. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S004-1",
+    "story_id": "S004",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "拍拍小手，桥板亮起来",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Look diagonally upstream from a raindrop-covered pebble. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, claps above her head beside rabbit officer Tiaotiao. Red and orange bridge planks glow into place over rushing water. Pudding, honey-brown teddy in a knitted blue scarf, peeks around her yellow rain boots and stamps his paws in the mud. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S004-2",
+    "story_id": "S004",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "轻轻一跳，彩虹桥通啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Wide soaring rear view along a rainbow bridge curving toward a meadow. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, yellow boots, leaps in a handholding circle with long-eared rabbit officer Tiaotiao and Pudding, honey-brown teddy in a knitted blue scarf. Beneath airborne paws the final blue, indigo and violet boards light together, scattering musical notes across the river. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S005-1",
+    "story_id": "S005",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "蓝泡泡在指尖跳起舞",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Close over Mom’s shoulder, her soft bun, thin gold glasses and oatmeal cardigan catching warm lantern light. At a miniature waterfall basin inside the ice palace, she squeezes snowflake soap into the palms of three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt. Pale blue bubbles dance like butterflies between spread fingers; her delighted eyes follow one escaping bubble. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S005-2",
+    "story_id": "S005",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "小知更鸟跳起雪地踢踏舞",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Sill-level view from snowy palace grounds. A robin with white crumbs on its beak tap-dances beside a saucer of frosted pastry, one foot flicking powder into sunlight. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, bends close, head tilted like the bird. Behind her Mom, soft bun, thin gold glasses, oatmeal cardigan, draws back a tiny spoon. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S006-1",
+    "story_id": "S006",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "小黄鸭，我来帮你呀",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Tight side view beside the town fountain. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, crouches to pat a lost yellow duckling’s downy back. One last tear trembles as its bill opens into a relieved smile. Rabbit officer Tiaotiao bends near with a handkerchief, long ears curving protectively above them. Fountain droplets sparkle against softly blurred rooftops. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S006-2",
+    "story_id": "S006",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "荷花亭里抱到妈妈啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Peek past Little Wukong, friendly golden-brown monkey kid in a yellow vest holding a golden staff, into a riverside lotus pavilion. A fluffy yellow duckling nuzzles its white mother’s neck as she folds both wings around it. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, kneels nearby, clasping her hands with relief. Pink petals drift across sunlit reflections. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S007-1",
+    "story_id": "S007",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "星光里钻出一只小橘猫",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Mushroom-level upward view: a round orange kitten with a white bib tumbles from golden brush dust and rubs against three-year-old Xiangxiang’s shin. She bends delightedly, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt. Snow Princess, taller silver-braided girl in an airy pale ice-blue cape, holds her hand. Three glowing unmarked wooden star charms float under the magic tree. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S007-2",
+    "story_id": "S007",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "一笔彩虹唤醒小太阳",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Wide rear three-quarter view across a waking forest. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, finishes a sweeping rainbow arc with Ma Liang’s magic brush. A smiling buttery sun peeks over the treetop. Blank colorful wooden leaf charms float among returning fireflies. A wave of opening flowers follows the honey light toward her lifted heels. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S008-1",
+    "story_id": "S008",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "风火轮害羞地吐出小爱心",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Low oblique view across crystal steps. Little Nezha, boyish five-year-old with compact boyish knots, coral vest and red silk ribbon, glances shyly down as his fire wheels puff two white smoke hearts. Tiny snowmen double over giggling. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, pats her star badge reassuringly, leaning toward him through the curling wisps. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S008-2",
+    "story_id": "S008",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "红绸轻轻托住小企鹅",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Sweeping diagonal aerial view of an icy bridge outside the crystal hall. Little Nezha, boyish five-year-old in a coral vest with compact boyish hair knots, flings his red silk ribbon forward. It unfurls into a soft cradle beneath a slipping penguin. His glowing fire wheels trace a tight curve, turning slippery blue ice into a warm dry path. The penguin’s startled flippers relax against the silk. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S009-1",
+    "story_id": "S009",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "想想陪盘古把天空举高",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Worm’s-eye view inside an enormous pearly egg, a fine golden crack overhead. Gentle giant Pangu with a curly beard slowly straightens, broad palms lifting wisps of cloud while his feet press into fresh earth. In the near foreground three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream star cotton pajamas, stretches both hands skyward to copy him, fingers catching drifting mist. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S009-2",
+    "story_id": "S009",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "天上的小白兔在打滚",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Over the shoulder of Mom, soft bun, thin gold glasses, oatmeal cardigan, crouched in a rainbow valley. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream star cotton pajamas, tilts her head and points delightedly across the newly colored sky. Follow her fingertip to a white cloud shaped like a bunny rolling onto its back beside a flatter golden pancake cloud. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S010-1",
+    "story_id": "S010",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "大荷叶上谁和谁是一家",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Peer from pond level across one crowded lotus leaf. A golden hoop, red silk ribbon and paired fire wheels mingle with smooth pebbles, pink petals and green seedpods. Little Nezha, boyish five-year-old with compact boyish knots and coral vest, points in confusion. Three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, bends over the wooden bridge edge, clapping in discovery. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S010-2",
+    "story_id": "S010",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "小手画个圈，三件都在",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the exact stylized reference sheet. Directly overhead, three-year-old Xiangxiang, short fluffy dark hair, tiny pale-pink bow on a small top tuft, cream-and-pink strawberry sweatshirt, guides Little Nezha’s hand in a broad circle above three adjacent lotus leaves. The boyish five-year-old with compact boyish knots and coral vest follows their fingertips. Separate leaves hold one golden hoop, his coiled red silk ribbon, and a pair of glowing fire wheels together. Sunset ripples surround them. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S011-1",
+    "story_id": "S011",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "小云格还等着谁呀",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream-and-pink strawberry sweatshirt; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Bird’s-eye close-up between their curious tilted heads. Nüwa’s jade tray has two rows of five cloud hollows. Glowing pastel red agates fill the top row and two leftmost lower hollows. Xiangxiang points to three empty places. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S011-2",
+    "story_id": "S011",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "小灰云笑着让开啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream-and-pink strawberry sweatshirt; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Over Xiangxiang’s shoulder, Nezha withdraws his hands as a giggling gray cloud lifts off the jade tray. Glowing pastel stones nest in neat rows: five emeralds above, three emeralds then two violet crystals below. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S012-1",
+    "story_id": "S012",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "转个身就贴上鱼背啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas beneath a pink starry cloak; Snow Princess, taller silver-braided girl in airy pale ice-blue cape. Oblique close-up along a luminous ice wall. Xiangxiang’s mittens finish rotating a large blue crystal triangle until its sloping edge fits the snowfish’s back. The princess leans closer, mouth rounding with delight. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S012-2",
+    "story_id": "S012",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "踮起脚点亮水晶花",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas under a pink starry cloak; Snow Princess, taller silver-braided girl in airy pale ice-blue cape. Low upward view from the mirror lake. On tiptoe Xiangxiang presses a golden hexagonal heart into the crystal flower. Six petals blaze open above the princess’s delighted profile, reflected whole beneath them. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S013-1",
+    "story_id": "S013",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "布丁按下蓝蓝的仙莓",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas; Pudding, honey-brown teddy in knitted blue scarf. Peek sideways along the cloud kitchen door past alternating red peaches and blue berries. Pudding presses the final blue berry with one plump paw. A brass lock springs open just above his nose while Xiangxiang claps behind him in tangerine twilight. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S013-2",
+    "story_id": "S013",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "小金勺来量一量甜蜜",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas; Little Wukong, friendly golden-brown monkey kid in yellow vest with golden staff. Countertop view through a tall slender honey flute and a squat round glass. Between them Wukong leans forward, passing Xiangxiang a single golden measuring spoon. Empty red and blue bowls catch amber reflections below their hands. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S014-1",
+    "story_id": "S014",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "想想拨醒生肖大转盘",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, red coat over cream-and-pink strawberry sweatshirt; Dad, short dark hair, thin silver glasses, sage-gray sweater. Tilt upward past Dad lifting Xiangxiang toward a festival clock ringed solely with twelve cute illustrated zodiac animal medallions. She nudges the short brass hand nearly horizontal left, slightly downward; the long hand points straight down. Lanterns kindle. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S014-2",
+    "story_id": "S014",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "小鸭翅膀下的暖金铃",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, red coat over cream-and-pink strawberry sweatshirt; Mom, soft bun, thin gold glasses, oatmeal cardigan. Duck-height close-up beneath red lanterns. A bashful green-scarfed duckling lifts one wing to reveal a warm golden bell. Xiangxiang crouches, smiling into its eyes. Mom bends behind her, the clock’s cute illustrated zodiac animal medallions glowing overhead. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S015-1",
+    "story_id": "S015",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "蹲下来听小火龙说",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Snow Princess, taller silver-braided girl in airy pale ice-blue cape. Intimate side view at dragon eye level, looking between fallen crystal building blocks. The princess crouches until her eyes meet those of a round scarlet dragon with butter-yellow spines. His clenched paws soften a little as he nods, tearful cheeks still puffed. Two dwindling wisps of steam curl from his nostrils toward her kind smile. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S015-2",
+    "story_id": "S015",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "火星吹成五颗彩虹泡泡",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream-and-pink strawberry sweatshirt; Snow Princess, taller silver-braided girl in airy pale ice-blue cape. Sweeping upward view from the snow. A round scarlet dragon with butter-yellow spines exhales through a crystal wand, tiny sparks becoming five rainbow bubbles. Xiangxiang and the princess blow gently behind him. Two snow rabbits peek around a tree. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S016-1",
+    "story_id": "S016",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "秘密地图少了一个角",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream-and-pink strawberry sweatshirt and little red silk cape. Look over her shoulder as high-ponytailed Mulan unfolds yellowed parchment and points to its ragged missing lower right corner. Only pictorial icons mark the trail: a sleepy blue mushroom, rainbow tree and bellflower. A bespectacled rabbit in a blue vest tilts one ear inquisitively. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S016-2",
+    "story_id": "S016",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "拼上小角灯塔亮起来",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream-and-pink strawberry sweatshirt and little red silk cape. Nest-level view past three sleeping magpie chicks. Below the glowing oak fruit, red-cloaked Mulan fits the torn corner onto the parchment in Xiangxiang’s hands. A honey-yellow lighthouse glows beside painted mushroom, tree and bellflower icons. Their magpie mother circles down wearing a tiny flower crown. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S017-1",
+    "story_id": "S017",
+    "act": 1,
+    "use_friends_ref": false,
+    "title_zh": "桂花月亮船向北划",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas and canvas satchel. Wide magical vista across a river of silver stars. A crescent wooden boat cuts diagonally through lavender clouds, two orange lanterns swinging from its prow. Jade Rabbit dips a tiny osmanthus paddle. White-robed Chang’e holds Xiangxiang’s hand as the child leans against the rail singing northward. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S017-2",
+    "story_id": "S017",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "雪花灯抱住桂花灯",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas; Snow Princess, taller silver-braided girl in airy pale ice-blue cape. Tight three-quarter view across the moonboat deck. Together they lower a transparent hexagonal snowflake shade over an orange osmanthus lantern. Gold and blue rays scatter across their astonished cheeks, casting dancing blossom and snowflake silhouettes onto drifting clouds. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S018-1",
+    "story_id": "S018",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "珍珠风铃叫醒了大门",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas, clear bubble helmet; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Underwater upward view through pink coral. Xiangxiang catches Nezha’s streaming ribbon and points at swaying pearl chimes. Wave-carved library doors awaken, revealing glowing picture scrolls beyond a warm jellyfish lantern. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S018-2",
+    "story_id": "S018",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "书里的小鱼提着灯",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas, clear bubble helmet; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Over Nezha’s shoulder, a teal-tailed mermaid points into an open shell book at a painted fish dangling a luminous lure. Xiangxiang follows with her fingertip. Glowing picture scrolls nest among coral branches. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S019-1",
+    "story_id": "S019",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "小帐篷来了风火轮",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas; Pudding, honey-brown teddy in knitted blue scarf; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Peek from inside a yellow tent. Midway through tucking Pudding in, Xiangxiang turns toward Nezha hovering cross-legged beneath the lifting flap, two tiny golden wheels spinning beside his feet. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S019-2",
+    "story_id": "S019",
+    "act": 2,
+    "use_friends_ref": true,
+    "title_zh": "小火烈鸟单脚站稳啦",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft, cream star cotton pajamas; Little Nezha, boyish five-year-old, compact boyish knots, coral vest and red silk ribbon. Floor-level perspective following curved rainbow tape toward Xiangxiang’s glowing wheel socks. She lifts one foot like a flamingo, keeping a tangerine steady in a little bowl. Beside the tent Nezha taps his golden hoop. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S020-1",
+    "story_id": "S020",
+    "act": 1,
+    "use_friends_ref": true,
+    "title_zh": "小悟空翻进软草堆",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft beneath yellow helmet, cream-and-pink strawberry sweatshirt; Little Wukong, friendly golden-brown monkey kid in yellow vest with miniature golden staff behind ear. Grass-level action shot past five white cloud discs. Missing the rabbit officer’s red ribbon signal, Wukong somersaults into a soft grass mound, heels overhead. Xiangxiang doubles over laughing amid floating dandelion seeds. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  },
+  {
+    "id": "S020-2",
+    "story_id": "S020",
+    "act": 2,
+    "use_friends_ref": false,
+    "title_zh": "滑过三朵软软的小蘑菇",
+    "prompt": "Dreamy 4:3 Japanese-French watercolor picture-book illustration. Match the stylized reference sheet exactly: Xiangxiang, three-year-old girl, short fluffy dark hair, tiny pale-pink bow on small top tuft beneath a securely buckled yellow helmet, cream-and-pink strawberry sweatshirt, elbow and knee pads. High diagonal tracking view over a winding rubber park path. Both hands steady on the handlebars, she briefly lifts both feet and glides on her pedal-free balance bike between three soft mushroom cones. A sky-blue cloud ribbon flutters ahead. Fine warm-brown colored-pencil and ink outlines, light translucent watercolor washes, soft organic watercolor vignette fading cleanly into pure white #FFFFFF margins on all four sides. Strictly non-photorealistic, no dark heavy background, no text, no letters, no numbers, no speech bubbles, no frames, no watermark."
+  }
+]
