@@ -20,6 +20,8 @@
 
 > 🔤 *One sister could grow bright flowers, and another could lift giant rocks. Only Mira, in her green round glasses, had no glowing magic door.*
 
+![第二幕：《会眨眼睛的彩绘魔法奇屋》· 墙角挤满了着急的小花](assets/stories/S086-1b.webp)
+
 这天，奇屋突然打了个响亮的喷嚏，墙角冒出一道细细的小裂纹！大家急得团团转：鲜花姐姐拼命变花想挡住裂缝，力气姐姐扛来大木头想顶住墙，可奇屋反而抖得更厉害了。
 
 > 🔤 *One morning, the house gave a loud wobble and a tiny crack appeared on the wall! Everyone rushed around trying harder and harder, yet the house only shook more.*
@@ -40,6 +42,8 @@
 
 > 🔤 *That night, everyone hung a painted heart on Mira's door. "A kind and listening heart is the greatest magic of all!" smiled Xiangxiang.*
 
+![第四幕：《会眨眼睛的彩绘魔法奇屋》· 一颗木头爱心挂上门](assets/stories/S086-2b.webp)
+
 > **妈妈演读小贴士**：这一篇特别适合在孩子对比别人、觉得「我不如某某厉害」时读，帮她稳住内在自我价值感。双语晚安咒语：*You are the magic, just as you are!*（你本来就是魔法，做你自己就闪闪发光！）
 
 ---
@@ -57,6 +61,8 @@
 下午，力气姐姐一口气抱起五块大石头往坡上走，脚步越来越慢，额头滴下豆大的汗珠。想想看见她的眼眶有点红，赶紧跑过去拉住她的衣角说：「姐姐，这么重的东西，能不能分我一小块呀？」
 
 > 🔤 *One afternoon, she carried five heavy rocks up the hill, her steps slowing down. Xiangxiang ran over and tugged her sleeve: "May I carry one little piece for you?"*
+
+![第二幕：《力气姐姐偷偷卸下的大石头》· 小手拉住姐姐的衣角](assets/stories/S087-1b.webp)
 
 力气姐姐一开始连连摆手：「不行不行，我是力气最大的姐姐，如果我放下石头，大家会不会觉得我没用啦？」想想认真地摇摇头，把小熊布丁塞进她怀里。
 
@@ -78,6 +84,8 @@
 
 > 🔤 *From that day on, whenever she felt tired, she proudly used Xiangxiang's new magic words: "I need a little help today!"*
 
+![第四幕：《力气姐姐偷偷卸下的大石头》· 姐姐一开口小手都来啦](assets/stories/S087-2b.webp)
+
 > **妈妈演读小贴士**：这一篇其实也是写给总想扛起全世界的「想想妈妈」的——当妈妈在孩子面前大方说「今天妈妈有点累，需要想想帮我递一下拖鞋」，孩子反而会学会爱与分担！双语晚安咒语：*Even heroes rest! It is okay to ask for help.*（小英雄也要休息，开口求助真勇敢。）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *While painting with Xiangxiang, a splash of green paint dropped right in the middle! "Look!" cried Xiangxiang happily. "It looks like a funny little cactus wearing a red hat!"*
 
+![第二幕：《花朵姐姐的歪脖子小仙人掌》· 牵牛花也来凑热闹](assets/stories/S088-1b.webp)
+
 鲜花姐姐愣了一下，试着不再只变规规矩矩的粉玫瑰，而是轻轻一甩手——「砰！」一棵歪着脑袋、开着亮黄色野花的胖仙人掌蹦了出来，旁边还跟着几朵蓝紫色的喇叭花！
 
 > 🔤 *The sister gasped and waved her hand freely—POP! Out sprang a chubby, crooked cactus blooming with bright yellow wildflowers!*
@@ -107,6 +117,8 @@
 花房瞬间变成了一座充满笑声的五彩游乐场！鲜花姐姐脱掉拘束的小皮鞋，和想想光着脚踩在彩色的花瓣地毯上，脸上还不小心蹭了一道黄色花粉，可她笑得比哪一天都灿烂。
 
 > 🔤 *The room turned into a joyful rainbow playground! With a smudge of yellow pollen on her cheek, the flower sister laughed louder than ever before.*
+
+![第四幕：《花朵姐姐的歪脖子小仙人掌》· 小黄花眨眨眼说晚安](assets/stories/S088-2b.webp)
 
 「原来不用每朵花都完美无缺，歪一点、怪一点、不一样一点，反而超级有趣！」鲜花姐姐把那幅带绿墨点的画贴在床头最显眼的地方。
 

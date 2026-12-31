@@ -20,6 +20,8 @@
 
 > 🔤 *A few silly monkeys giggled at his big ears. Feeling shy, Duoduo folded both giant ears right over his round little face.*
 
+![第二幕：《踩到自己大耳朵的小象朵朵》· 圆脸蛋躲进耳朵里啦](assets/stories/S110-1b.webp)
+
 想想赶紧跑过去，蹲下来轻轻敲了敲他软绵绵的大耳朵说：「朵朵，别藏起来呀！你的耳朵软乎乎、像两朵云朵大披风，既能替好朋友遮太阳，下雨还能当雨伞呢，才不是缺点！」
 
 > 🔤 *Xiangxiang ran over and gently tapped his soft ear: "Don't hide, Duoduo! Your ears look like two cozy cloud capes—they are wonderfully special!"*
@@ -40,6 +42,8 @@
 
 > 🔤 *Duoduo sprayed a sparkling fountain from his trunk. Every special difference holds a wonderful gift!*
 
+![第四幕：《踩到自己大耳朵的小象朵朵》· 长鼻子喷出亮晶晶的笑](assets/stories/S110-2b.webp)
+
 > **妈妈演读小贴士**：帮 3–6 岁孩子建立温和的「尊重差异观」，绝不嘲笑他人外貌，也不因自己的小胎记/小个子/小雀斑而羞怯。双语晚安咒语：*Different is special, special is bright, shine just as you are tonight!*（不一样就是特别，特别就会发光！）
 
 ---
@@ -57,6 +61,8 @@
 小老鼠朋友和想想眨眨眼，从草地上捡起一根沾着露珠、亮晶晶的「彩虹小羽毛」，轻轻塞进朵朵的象鼻尖里：「看！这是『星星勇气羽毛』，只要卷着它，用力扇动你的大耳朵，你一定能飞起来！」
 
 > 🔤 *Little Mouse and Xiangxiang tucked a shiny feather into Duoduo's trunk: "Hold this Magic Courage Feather, flap your big ears, and believe!"*
+
+![第二幕：《藏在魔法羽毛里的真勇气》· 露珠羽毛卷进小鼻尖](assets/stories/S111-1b.webp)
 
 朵朵深吸一口气，卷紧小羽毛，呼啦——呼啦——大力扇起宽宽的耳朵！一阵清凉的风托起他圆滚滚的小肚子，哇！小脚丫真的离开草地，稳稳飘在半空中啦！
 
@@ -78,6 +84,8 @@
 
 > 🔤 *True courage never lives in a lucky charm—it shines right inside your own brave heart!*
 
+![第四幕：《藏在魔法羽毛里的真勇气》· 稳稳落在想想面前啦](assets/stories/S111-2b.webp)
+
 > **妈妈演读小贴士**：这一篇特别适合陪学骑车、学游泳或刚戒安抚物的小朋友读，让孩子明白「你靠自己就做得到！」双语晚安咒语：*You had the magic all along—flap your wings and soar so strong!*（魔法一直在你心里，展开翅膀稳稳飞！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Mama Elephant curved her warm, gentle trunk like the safest cradle swing in the world and rocked little Duoduo softly back and forth.*
 
+![第二幕：《象妈妈长鼻子的摇篮秋千》· 钻进妈妈暖暖的臂弯](assets/stories/S112-1b.webp)
+
 想想也钻进自己妈妈暖呼呼的臂弯里，看着象妈妈一边摇秋千，一边低声哼起一首古老的《宝贝别哭摇篮曲》。月光像银色的羽绒被，轻轻盖在两对依偎在一起的母女和母子身上。
 
 > 🔤 *Xiangxiang snuggled right into her own mom's cozy arms as Mama Elephant hummed a tender lullaby beneath the silver moon.*
@@ -107,6 +117,8 @@
 「宝贝呀，飞得再高再远，累了随时飞回妈妈的长鼻子秋千边！」象妈妈用长鼻子轻轻亲了一下朵朵的圆额头。
 
 > 🔤 *"No matter how high you fly, my sweet baby, Mama's cozy cradle is always right here for you!" whispered Mama Elephant with a gentle kiss.*
+
+![第四幕：《象妈妈长鼻子的摇篮秋千》· 嘴角睡出一弯小月亮](assets/stories/S112-2b.webp)
 
 朵朵的大耳朵像两块绒布小被子盖住身子，发出香甜均匀的呼噜声。想想也在妈妈的轻拍下，眼皮沉沉合上，嘴角弯成一轮小小的新月。
 

@@ -20,6 +20,8 @@
 
 > 🔤 *"Good morning, Cotton!" said Xiangxiang with a sun hat. The Snow Princess floated a tiny cool snow cloud right over his head!*
 
+![第二幕：《小雪人棉花的夏令营草帽》· 小雪云陪棉花去过夏天](assets/stories/S083-1b.webp)
+
 推开城堡大门，温暖的阳光像金色的蜂蜜洒在草地上！棉花好奇地闻了闻粉红色的小雏菊，打了一个清脆的小喷嚏——「阿嚏！」一朵小雪花从它头顶飘下来，正好落在小蜜蜂的翅膀上。
 
 > 🔤 *Warm golden sunshine poured over the green meadow. Cotton sniffed a pink daisy and gave a tiny snowy sneeze: "Achoo!"*
@@ -40,6 +42,8 @@
 
 > 🔤 *Under the soft nightlight, Cotton tucked a little daisy into his book and drifted into sweet dreams. Good night, little snowman!*
 
+![第四幕：《小雪人棉花的夏令营草帽》· 夹一朵小雏菊睡个好觉](assets/stories/S083-2b.webp)
+
 > **妈妈演读小贴士**：读到「阿嚏！」和转圈时，妈妈可以轻轻挠一下想想的小下巴，再一起戴着隐形草帽说英文！双语晚安咒语：*Warm hugs and sweet dreams, my little snowflake!*（暖暖拥抱，甜甜好梦，我的小雪花！）
 
 ---
@@ -57,6 +61,8 @@
 冰雪小公主深吸一口气，举起星星魔杖想要立刻修好冰桥。可是她越着急、心里越怕修不好，指尖变出来的冰花反而歪歪扭扭的。小公主垂下肩膀，小声说：「万一我又弄砸了怎么办？」
 
 > 🔤 *The Snow Princess waved her wand fast, trying to fix the bridge. The more she worried, the wobblier the ice grew. "What if I mess up again?" she whispered.*
+
+![第二幕：《姐妹俩的极光冰桥》· 歪歪的冰花也有人陪](assets/stories/S084-1b.webp)
 
 想想走过去，把暖呼呼的小手轻轻贴在小公主冰凉的掌心上；暖心妹妹也挽起姐姐的胳膊说：「姐姐，你不用一个人变出整座大桥！我们三个手拉手，你修左边，我们放星光小石子！」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *The three friends shared a cozy hug by the glowing bridge. True magic is never being perfect—it is holding hands and trying again!*
 
+![第四幕：《姐妹俩的极光冰桥》· 小松鼠一家踏着彩虹过河](assets/stories/S084-2b.webp)
+
 > **妈妈演读小贴士**：这一篇非常契合 `STAR-08` 抗挫力引导，读到小公主深呼吸时，带着想想一起做一次「吸气闻雪花、呼气吹冰桥」。双语晚安咒语：*Hold my hand, step by step, we can do it!*（拉着我的手，一步一步来，我们能做到！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *"Let's tuck our busy wiggles into the pillow," smiled the Snow Princess. She waved a silver ribbon to say good night to every tiny part of us!*
 
+![第二幕：《不会融化的冬日睡前摇篮曲》· 棉花打了个圆圆的哈欠](assets/stories/S085-1b.webp)
+
 「晚安，跑了一整天的小脚丫，现在可以软软地躺平啦！」想想立刻把脚丫藏进被窝。小雪人棉花也学着把两根小树枝手臂轻轻放平，打了一个圆圆的小哈欠。
 
 > 🔤 *"Good night, busy little toes!" Xiangxiang tucked her feet deep inside the blanket. Cotton folded his twig arms and gave a big, round yawn.*
@@ -107,6 +117,8 @@
 接着，暖心妹妹轻声哼起一首缓慢的雪花摇篮曲。雪花在窗玻璃外慢慢地、轻轻地飘下来，每一片雪花都像一个温柔的晚安吻，落在城堡的屋顶上。
 
 > 🔤 *The younger sister hummed a slow, gentle snow lullaby. Outside the window, soft snowflakes floated down like quiet goodnight kisses.*
+
+![第四幕：《不会融化的冬日睡前摇篮曲》· 被角轻轻盖住了好梦](assets/stories/S085-2b.webp)
 
 「晚安，爱讲故事的小嘴巴；晚安，看了一整天画册的小眼睛。」想想的眼皮像盖上两片软绵绵的云朵，呼吸变得又深又慢，嘴角还挂着一个甜甜的小酒窝。
 

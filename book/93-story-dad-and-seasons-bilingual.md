@@ -20,6 +20,8 @@
 
 > 🔤 *Up, up, UP onto Dad's broad shoulders! Suddenly the whole world looked brand-new—green leaves waved hello, and the lake sparkled like blue glass!*
 
+![第二幕：《爸爸肩膀上的长颈鹿观景台》· 长颈鹿爸爸快低低头](assets/stories/S117-1b.webp)
+
 「爸爸长颈鹿，向左转弯！小心矮树枝——低头！」想想当起小小船长，一边咯咯大笑一边帮爸爸指挥方向，爸爸也配合地「哒哒哒」迈起滑稽的大步伐！
 
 > 🔤 *"Captain Xiangxiang here—turn left! Duck under the branch!" she giggled, while Dad marched along with silly giant footsteps.*
@@ -40,6 +42,8 @@
 
 > 🔤 *The best view in the whole wide world is right on Dad's shoulders, wrapped in family laughter!*
 
+![第四幕：《爸爸肩膀上的长颈鹿观景台》· 夕阳把一家人拉得好长](assets/stories/S117-2b.webp)
+
 > **妈妈演读小贴士**：这一篇交给爸爸来大声演读最棒，读完可以顺势在卧室床上玩 2 分钟「稳稳托举小飞机」（护好安全垫哦）！双语晚安咒语：*Up so high, safe and strong, Dad's big shoulders all day long!*（高高托起，稳稳当当，爸爸的肩膀最有力量！）
 
 ---
@@ -57,6 +61,8 @@
 「我们需要两颗圆圆的鸡蛋、一杯白白的牛奶、三勺甜甜的面粉！」想想负责大声数数、拿着小木勺使劲搅拌。呼啦一搅，一团调皮的白面粉「噗」地飞出来，正好落在爸爸的眼镜片和想想的小鼻尖上！
 
 > 🔤 *"Two round eggs, one cup of milk, three spoons of flour!" counted Xiangxiang. POOF—a playful puff of white flour landed right on Dad's glasses and her tiny nose!*
+
+![第二幕：《周末厨房的会飞星星松饼》· 第一张松饼怎么歪歪的](assets/stories/S118-1b.webp)
 
 两个人一照镜子，活像两只刚从面粉袋里钻出来的白胡子小老头，憋着笑差点把锅铲笑掉！第一块松饼摊进平底锅时，形状有点歪歪扭扭，爸爸挠挠头说：「哎呀，它怎么不像圆形呀？」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *The yummiest breakfast in the world is mixed with giggles, patience, and lots of love!*
 
+![第四幕：《周末厨房的会飞星星松饼》· 早餐小厨师的亲亲奖章](assets/stories/S118-2b.webp)
+
 > **妈妈演读小贴士**：周末让爸爸带想想真做一次「水果笑脸松饼」，一口气练完英语食物词 + 厨房数感量杯 + 精细动作！双语晚安咒语：*Mix and stir, flip it high, yummy pancakes touch the sky!*（搅一搅，翻一翻，香喷喷松饼甜进心里！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Three snowy white geese sang to the sky as their bright red feet paddled green ripples. Xiangxiang clapped and cheered: "White feathers float on green water, red feet paddle clear waves!"*
 
+![第二幕：《春风纸鸢与池塘白鹅的古诗野餐》· 白鹅红脚掌拨开春水](assets/stories/S119-1b.webp)
+
 紧接着，东风轻轻吹来！爸爸帮忙高高托起蝴蝶纸鸢，想想迎着春风拉着线轴稳稳往前跑——呼啦！蝴蝶风筝乘着东风越飞越高，和两只剪刀尾巴的小燕子在蓝天里跳起了圆舞曲！
 
 > 🔤 *A gentle breeze lifted the butterfly kite high into the sky, dancing right alongside two swift spring swallows!*
@@ -111,6 +121,8 @@
 咬一口脆脆的春卷，再回头看看高飞的纸鸢和戏水的白鹅，古诗不再是课本上遥远的文字，而是风吹在脸上的香甜、脚踩在青草上的欢喜。
 
 > 🔤 *Crunching on crisp spring rolls beneath flying kites, ancient poetry came alive right in the spring breeze!*
+
+![第四幕：《春风纸鸢与池塘白鹅的古诗野餐》· 一口春卷一口春风](assets/stories/S119-2b.webp)
 
 > **妈妈演读小贴士**：读完顺手翻看 [`STAR-47`](47-read-36-poems-and-24-solar-terms.md) 的春之卷与春分仪式，带着想想真去草坪上立一次鸡蛋、放一次纸鸢！双语晚安咒语：*Spring breeze blows, kites soar high, little poems dance across the sky!*（春风吹，风筝高，小诗在蓝天跳起舞！）
 
@@ -130,6 +142,8 @@
 
 > 🔤 *Together they rolled colorful sweet rice balls—sunny pumpkin yellow, purple yam, and snowy white—counting them as they bobbed happily in the pot!*
 
+![第二幕：《冬至九九红梅花与暖暖汤圆夜》· 冰箱上开出九朵白梅](assets/stories/S120-1b.webp)
+
 吃完暖呼呼的甜汤圆，妈妈拿出一张画着 **九朵空白白梅花** 的手绘海报贴在冰箱上，神秘地笑着说：「这是古人传下来的『九九消寒图』！每过九天，想想就给一朵梅花涂上红颜色，等九朵红梅花全部涂满，春天的小燕子就飞回来啦！」
 
 > 🔤 *After yummy rice balls, Mom hung a poster with nine blank plum blossoms on the fridge: "Color one flower red every nine days—when all nine bloom red, spring arrives!"*
@@ -141,6 +155,8 @@
 想想拿起小红蜡笔，认认真真把第一朵梅花涂得红彤彤、亮晶晶！窗外墙角那株真的小红梅，仿佛也在白雪里轻轻摇了摇花枝，送来一阵淡淡的清香。
 
 > 🔤 *Xiangxiang carefully colored the very first plum blossom bright crimson red! Outside in the snow, real plum buds seemed to wave hello.*
+
+![第四幕：《冬至九九红梅花与暖暖汤圆夜》· 一被窝的星星说晚安](assets/stories/S120-2b.webp)
 
 盖好软绵绵的被子，一百二十个温暖的故事就像一百二十颗亮晶晶的小星星，一颗一颗排满从三岁到六岁的银河。无论春夏秋冬，只要翻开手账，爸爸妈妈的故事、笑声和拥抱，永远都在想想身边！
 

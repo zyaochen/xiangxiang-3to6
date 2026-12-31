@@ -20,6 +20,8 @@
 
 > 🔤 *Xiangxiang put on a little apron and picked up a big brush dipped in sunny yellow paint. "Since it's raining outside, let's paint our own sunny playground inside!" smiled Peipei.*
 
+![第二幕：《把高塔画成彩虹森林的小画师》· 豆豆穿上彩色条纹衫](assets/stories/S092-1b.webp)
+
 哗啦一笔，灰石墙长出了绿油油的大树；刷啦一笔，天花板飘起了软绵绵的棉花糖云朵！小变色龙豆豆好奇地爬过红颜料和蓝颜料，瞬间把自己变成了一只滑稽的条纹小彩龙！
 
 > 🔤 *Swish went green trees up the wall! Swoosh went cotton-candy clouds across the ceiling! Little Doudou crawled through the paint and turned into a funny striped rainbow lizard!*
@@ -40,6 +42,8 @@
 
 > 🔤 *"A paintbrush is real magic!" cheered Peipei. "Even on rainy days, we can paint sunshine with our own hands!"*
 
+![第四幕：《把高塔画成彩虹森林的小画师》· 最后一颗金星旁的拥抱](assets/stories/S092-2b.webp)
+
 > **妈妈演读小贴士**：雨天在家困不住孩子？在墙上贴一大张牛皮纸，和想想玩 15 分钟「高塔小画师」自由涂鸦吧！双语晚安咒语：*Red, yellow, blue and bright, paint your dreams into the night!*（红黄蓝，亮晶晶，把好梦画进夜空里！）
 
 ---
@@ -57,6 +61,8 @@
 小变色龙豆豆立刻变成温暖的淡蓝色，轻轻拍拍她的耳朵。想想也牵起佩佩的手，笑着说：「又开心、又有点怕怕，这是『探险小蝴蝶』在肚子里飞呢！我们先只伸出一只脚丫试一试，好不好？」
 
 > 🔤 *Little Doudou turned a soothing sky blue and patted her ear. "It's okay to feel excited and a tiny bit shy!" said Xiangxiang. "Let's test it with just one toe first!"*
+
+![第二幕：《脚丫第一次踩到软绵绵的青草》· 小蓝豆豆拍拍她的耳朵](assets/stories/S093-1b.webp)
 
 佩佩深吸一口气，轻轻把右脚尖探出去，点了一下露珠晶莹的青草。「哇——！」她惊喜地睁大眼睛，「青草一点也不扎人，像小猫咪的肚皮一样软绵绵、凉丝丝的！」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *Back in her cozy bed, Peipei smiled at Xiangxiang. "Thank you for holding my hand on my first step. Tomorrow holds even more wonders!"*
 
+![第四幕：《脚丫第一次踩到软绵绵的青草》· 被窝里还藏着青草香](assets/stories/S093-2b.webp)
+
 > **妈妈演读小贴士**：这一篇特别适合在想想面临新环境（新兴趣班、新游乐场、第一次登台）前夜读，帮她把“紧张”翻译成“肚子里的小蝴蝶”！双语晚安咒语：*One tiny step, brave and new, a whole wide world is waiting for you!*（小小一步真勇敢，宽广世界在等你！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *One warm golden lantern rose from the castle, then ten, then a thousand! Floating gently into the twilight sky, their reflection turned the lake into a glowing river of stars.*
 
+![第二幕：《漂浮在湖面上的千盏星星天灯》· 小木船漂在星光中间](assets/stories/S094-1b.webp)
+
 佩佩递给想想一盏画着金色小太阳的纸灯笼，轻声问：「今晚你最想往天灯里装进哪一个甜甜的小心愿呀？」
 
 > 🔤 *Peipei handed Xiangxiang a paper lantern painted with a golden sun. "What sweet wish would you like to tuck inside your lantern tonight?" she whispered.*
@@ -107,6 +117,8 @@
 想想闭上眼睛认真想了一秒，笑着说：「我许愿爸爸妈妈永远开开心心，我每天都有好听的睡前故事，所有小朋友都不怕黑！」大家一起数着英文：「One, two, three—fly!」
 
 > 🔤 *Xiangxiang closed her eyes and wished: "I wish for happy Mom and Dad, sweet bedtime stories, and bright courage for every child!" Together they counted: "One, two, three—fly!"*
+
+![第四幕：《漂浮在湖面上的千盏星星天灯》· 小船摇呀摇到家了](assets/stories/S094-2b.webp)
 
 温暖的天灯带着大家的心愿，稳稳地飞向星河深处，像一颗会微笑的小星星。佩佩抬头看着满天温柔的光，眼角闪着开心的光：「原来真正照亮黑夜的，不只是天灯，还有坐在同一条小船里的家人们！」
 

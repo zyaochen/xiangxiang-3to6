@@ -20,6 +20,8 @@
 
 > 🔤 *The tall wooden doors opened wide—WHOA! Golden shelves reached all the way to the starry ceiling, filled with ten thousand picture books and a rolling ladder!*
 
+![第二幕：《通往天花板的黄金绘本图书馆》· 一排飘雪一排冒泡泡](assets/stories/S098-1b.webp)
+
 小茶杯叮叮骄傲地转了个圈：「这一排是会下雪的童话书，那一排是会喷泡泡的海底书，最暖和的窗台垫子专门留给爱听故事的想想！」
 
 > 🔤 *Ding-Ding twirled proudly: "Here are snowy fairytales, there are bubbling ocean stories, and the sunniest window cushion is saved just for you!"*
@@ -40,6 +42,8 @@
 
 > 🔤 *Sunlight streamed through the stained-glass window as they read together in silly voices. The golden library echoed with warm giggles all afternoon!*
 
+![第四幕：《通往天花板的黄金绘本图书馆》· 大熊一开口鲸鱼就游来](assets/stories/S098-2b.webp)
+
 > **妈妈演读小贴士**：读完可以顺势指指家里的小绘本角（`STAR-02`），告诉想想：「咱们客厅的书架就是迷你玫瑰图书馆！」双语晚安咒语：*Open a book, open a door, a thousand sweet adventures to explore!*（翻开一本书，推开一扇门，一千场甜梦在等你！）
 
 ---
@@ -57,6 +61,8 @@
 大熊伯爵垂下大耳朵，叹了口气。可躲在亭子里的想想和小茶杯叮叮却看清了刚才那一幕：大熊伯爵蹲在泥巴边，笨手笨脚地拿两片大荷叶搭成一座小帐篷，专门挡住雨水，不让一只刚睡着的小刺猬淋湿！
 
 > 🔤 *Yet Xiangxiang and Ding-Ding saw what really happened: the Bear Lord gently built a little leaf tent over a sleeping baby hedgehog so it wouldn't get wet!*
+
+![第二幕：《不要只看毛茸茸的皱眉头》· 牵着大熊向小鸟招手](assets/stories/S099-1b.webp)
 
 想想笑着跑进花园，拉起大熊伯爵毛茸茸的大手，又对着灌木丛里的小鸟们挥挥手说：「大家别害怕，大熊伯爵的声音虽然像大鼓，可他的心像棉花糖一样软呢！」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *True beauty never lives on the outside—it shines through every kind and gentle thing we do!*
 
+![第四幕：《不要只看毛茸茸的皱眉头》· 玫瑰架下的洋甘菊茶](assets/stories/S099-2b.webp)
+
 > **妈妈演读小贴士**：这一篇特别适合陪 4–6 岁爱在意“漂不漂亮、好不好看”的小女孩聊内在美与同理心。双语晚安咒语：*Look with your heart, kind and true, beauty shines from inside you!*（用心去看，善良又真诚，最美的光来自心底！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Clink, clank, twirl! Little spoons danced into the drawer, picture books marched onto the shelf, and Xiangxiang waltzed every block back into its basket!*
 
+![第二幕：《叮叮当当的睡前茶杯圆舞曲》· 小汤匙牵着小叉子跳舞](assets/stories/S100-1b.webp)
+
 「哇，连一首歌都还没唱完，整个客厅就已经亮闪闪啦！」想想拉着小茶杯转了一个轻盈的圈，一点儿也没觉得累。
 
 > 🔤 *"Whoa! Before the song even ended, the whole room is sparkling clean!" cheered Xiangxiang with a happy spin.*
@@ -107,6 +117,8 @@
 圆舞曲慢慢放轻了节奏。小茶杯叮叮跳回软绵绵的绒布茶托里，轻轻吹出一口甜甜的奶香泡泡，打了个小小的哈欠。
 
 > 🔤 *The waltz grew softer and slower. Ding-Ding hopped onto his velvet saucer, blew one sweet milk bubble, and let out a tiny yawn.*
+
+![第四幕：《叮叮当当的睡前茶杯圆舞曲》· 整座玫瑰城堡睡着了](assets/stories/S100-2b.webp)
 
 水晶玻璃罩里的那朵魔法红玫瑰，在月光下安心地微微合拢花瓣，像盖上了一条丝绒小被子。整座玫瑰城堡伴随着温柔的嘀嗒钟声，稳稳进入甜蜜的梦乡。
 

@@ -20,6 +20,8 @@
 
 > 🔤 *Their tall rainbow block tower came tumbling down—CRASH! Meimei's heart raced fast, and POOF! A huge fluffy red panda with a striped tail sat right on the rug!*
 
+![第二幕：《「砰！」变身毛茸茸大红熊猫啦》· 大耳朵后面吹出小云朵](assets/stories/S107-1b.webp)
+
 红熊猫美美急得捂住大耳朵：「完啦完啦，我又变身大怪兽了，妈妈肯定要生气啦！」想想却笑着走过去，揉了揉她软绵绵的大肚皮说：「哇，你好暖和呀！别着急，我们先一起吹三朵冷静小云朵吧！」
 
 > 🔤 *"Oh no, I'm a big furry mess!" worried Panda Meimei. Xiangxiang hugged her fluffy belly gently: "You're so warm and soft! Let's blow three calm clouds together first!"*
@@ -35,6 +37,8 @@
 两个人相视大笑，一起捡起彩虹积木，这次先把底座摆得宽宽稳稳的。原来变身大红熊猫一点也不丢人，只要记得吹风车深呼吸，自己就能当魔法的小主人！
 
 > 🔤 *Both girls giggled and rebuilt the tower with a wide, steady base. With three calm breaths, you are always the captain of your own magic!*
+
+![第四幕：《「砰！」变身毛茸茸大红熊猫啦》· 彩虹积木稳稳盖新家](assets/stories/S107-2b.webp)
 
 > **妈妈演读小贴士**：下次想想急得快炸毛时，妈妈笑着说「哎呀！毛茸茸红熊猫要出来打招呼啦，快拿隐形风车吹三下！」幽默感比讲十句道理管用一百倍！双语晚安咒语：*Breathe in slow, let the rush go, soft and calm from head to toe!*（慢慢吸气，赶走着急，从头到脚软乎乎！）
 
@@ -53,6 +57,8 @@
 大家急得伸长胳膊也够不着。美美看着高高的树枝，小声问想想：「如果我现在故意变身成红熊猫，跳上去轻轻抱住小猫，会不会太调皮、太不像乖乖女呀？」
 
 > 🔤 *"If I turn into my big red panda to help, will people think I'm too wild?" asked Meimei shyly.*
+
+![第二幕：《毛茸茸的尾巴也能帮大忙》· 树枝上的小猫在等谁](assets/stories/S108-1b.webp)
 
 想想用力摇摇头，拉起美美的手大声说：「才不是呢！你又活泼、又热心、毛茸茸的尾巴还软得像大棉花垫子，现在正需要超级红熊猫出马呀！」
 
@@ -74,6 +80,8 @@
 
 > 🔤 *Quiet and gentle, or bold and bright—every single part of you is wonderfully right!*
 
+![第四幕：《毛茸茸的尾巴也能帮大忙》· 晚风陪着小伙伴跳回家](assets/stories/S108-2b.webp)
+
 > **妈妈演读小贴士**：帮小女孩打破「女孩只能文静乖巧」的刻板印象，接纳她既能安静共读、又能活力奔跑的双面美好！双语晚安咒语：*Gentle and bold, warm and bright, every side of you shines with light!*（温柔又勇敢，每一面的你都闪闪发光！）
 
 ---
@@ -92,6 +100,8 @@
 
 > 🔤 *That night under the warm lamp, Mom shared a grown-up secret: "I have a little red panda inside my heart too! This morning I felt rushed, and my panda shouted loudly."*
 
+![第二幕：《妈妈也曾藏着一只小红熊猫》· 妈妈心里也有小熊猫](assets/stories/S109-1b.webp)
+
 妈妈认真地看着美美的眼睛说：「对不起，早上妈妈声音太大吓到你啦！就算妈妈心里着急，也不该冲你吼。明天我们提前五分钟出门，妈妈先帮你深呼吸，好不好？」
 
 > 🔤 *Mom looked warmly into her eyes: "I'm sorry I yelled and scared you. Even when grown-ups feel hurried, we should speak gently. Let's leave five minutes earlier tomorrow!"*
@@ -103,6 +113,8 @@
 美美一下子扑进妈妈怀里，咯咯笑着说：「哈哈，原来妈妈也有红熊猫呀！那以后妈妈快要变身时，我也举起彩色小风车帮妈妈吹一吹！」
 
 > 🔤 *Meimei jumped into Mom's arms with a big giggle: "Mom has a red panda too! Next time your panda pops out, I'll hold up my pinwheel to help you cool down!"*
+
+![第四幕：《妈妈也曾藏着一只小红熊猫》· 一个拥抱把心抱暖了](assets/stories/S109-2b.webp)
 
 想想也赶紧伸出小手指，三个人一起拉钩盖章！母女之间从来不需要「永远不犯错的完美妈妈」，每一次坦诚的道歉和暖暖的修复拥抱，都会让爱变得更结实！
 

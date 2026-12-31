@@ -20,6 +20,8 @@
 
 > 🔤 *He took a deep breath and opened wide—"Meee-ow!" Out came a tiny squeak like a baby kitten! Even two little grasshoppers hopped right onto his nose.*
 
+![第二幕：《奶声奶气的第一声小狮吼》· 小鬃毛也会慢慢长大](assets/stories/S104-1b.webp)
+
 辛巴宝羞得把头埋进两只胖爪子里：「哎呀，我什么时候才能像爸爸一样，吼出响当当的声音呀？」想想走过来，轻轻摸摸他毛茸茸的小鬃毛说：「别急呀，大树以前也是小小一颗嫩芽呢！」
 
 > 🔤 *Simbao hid his face in his paws. "Will I ever roar big like Dad?" Xiangxiang patted his fluffy mane gently: "Don't worry—even tall trees start as tiny sprouts!"*
@@ -40,6 +42,8 @@
 
 > 🔤 *Snuggled beside Papa Lion at sunset, Simbao smiled. Growing up takes sweet time—one little try each day!*
 
+![第四幕：《奶声奶气的第一声小狮吼》· 夕阳靠在爸爸腿边睡](assets/stories/S104-2b.webp)
+
 > **妈妈演读小贴士**：这一篇由爸爸来配大嗓门狮子爸爸、想想配奶声奶气的小狮吼，全家能笑到打滚！双语晚安咒语：*Little by little, day by day, brave little cub will find his way!*（一点一点，一天一天，勇敢小狮慢慢长！）
 
 ---
@@ -57,6 +61,8 @@
 辛巴宝扁扁嘴，眼看就要哭鼻子。这时，树干后面跳出来两位超级爱笑的好朋友——瘦高的小狐獴「丁丁」和圆滚滚的小野猪「胖胖」！他们敲着椰子壳唱起一首神奇的草原快乐歌：
 
 > 🔤 *Simbao's lip wobbled—until two cheerful friends hopped out from behind a log: tall meerkat Ding and round warthog Pang, drumming on coconut shells!*
+
+![第二幕：《没关系歌：跌倒拍拍灰继续跑》· 椰壳一响小野猪打个滚](assets/stories/S105-1b.webp)
 
 「哈库那·没关系！跌倒拍拍小灰尘，抬头还有蓝蓝天！哈库那·没关系，只要没有摔破皮，笑着爬起真神气！」一边唱，胖胖还故意笨拙地翻了个圆滚滚的大跟头！
 
@@ -78,6 +84,8 @@
 
 > 🔤 *With a cheerful "No worries!" song in your pocket, tiny tumbles turn right into fun adventures!*
 
+![第四幕：《没关系歌：跌倒拍拍灰继续跑》· 摇摇摆摆走过小花桥](assets/stories/S105-2b.webp)
+
 > **妈妈演读小贴士**：这一篇超适合平时怕摔怕脏、一蹭点灰就大哭的小朋友，把「拍拍灰 + 检查安全 + 唱没关系歌」练成条件反射！双语晚安咒语：*Brush off the dust, smile at the sky, no worries tonight!*（拍拍小灰尘，笑看星空，今晚没烦恼！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Xiangxiang spread a soft blanket so they could lie side by side and gaze up at the velvet sky. "Remember the starry secret Dad told you before he left?" she asked gently.*
 
+![第二幕：《仰望星空时，爸爸就在心里发光》· 格子毯上想起星星的秘密](assets/stories/S106-1b.webp)
+
 辛巴宝眼睛一亮，想起了爸爸临走前蹲下来对他说的话：「无论爸爸走到多远的山谷，我们头顶看的都是同一片星星！只要你抬头眨眨眼，爸爸也正在星星底下想着你、爱着你！」
 
 > 🔤 *Simbao's eyes sparkled as he remembered Papa's words: "No matter how far I go, we share the exact same sky! Whenever you wink at a star, I am winking right back with love!"*
@@ -107,6 +117,8 @@
 微风轻轻吹过草原，满天繁星像撒了一把亮晶晶的碎钻石。辛巴宝和想想一起对着最亮的那颗大星星眨了三下眼睛，又送出一个响亮的飞吻：「啵！晚安，爸爸！」
 
 > 🔤 *A warm breeze swept over the grass as stars sparkled like diamonds. Simbao and Xiangxiang winked three times at the brightest star and blew a big kiss: "Good night, Dad!"*
+
+![第四幕：《仰望星空时，爸爸就在心里发光》· 妈妈怀里亮着小暖灯](assets/stories/S106-2b.webp)
 
 那一刻，风里仿佛真的飘来了爸爸暖暖的笑声和掌心的温度。辛巴宝不再孤单了，心里像点亮了一盏永不熄灭的小暖灯，安心地蜷在妈妈怀里睡着了。
 

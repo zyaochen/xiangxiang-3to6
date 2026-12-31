@@ -20,6 +20,8 @@
 
 > 🔤 *It was a baby sea turtle trying to reach the water! Mona and Xiangxiang held up a big green leaf like a little umbrella to keep the tiny turtle cool in the shade.*
 
+![第二幕：《大海轻轻送来一颗绿宝石》· 小浪花托起了小海龟](assets/stories/S089-1b.webp)
+
 「一步、两步，加油呀小海龟！」想想轻声给它鼓掌。终于，一朵白花花的温柔小浪花卷上沙滩，把小海龟稳稳托进碧蓝的大海里！
 
 > 🔤 *"One step, two steps, you can do it!" cheered Xiangxiang softly. Soon a gentle white wave scooped the baby turtle safely into the blue sea!*
@@ -40,6 +42,8 @@
 
 > 🔤 *The sunset painted the sea bright tangerine orange. Hand in hand, they walked home along the soft sand while the waves sang a gentle lullaby.*
 
+![第四幕：《大海轻轻送来一颗绿宝石》· 踩着橘子色的海浪回家](assets/stories/S089-2b.webp)
+
 > **妈妈演读小贴士**：洗澡玩水时，妈妈可以顺手重演这一段，问想想「Ocean, wave, splash!」让海洋英文词直接绑定触觉记忆。双语晚安咒语：*Kind hands, brave heart, the ocean smiles with you!*（温柔的手，勇敢的心，大海陪你笑盈盈！）
 
 ---
@@ -57,6 +61,8 @@
 可刚开到海湾中间，一团调皮的白雾悄悄飘了过来，四周白茫茫的，看不清小岛在哪里啦！小彩鸡吓得「咯咯咯」拍起翅膀，想想也有点紧张地抓住船舷。
 
 > 🔤 *Halfway across the bay, a playful white mist floated in and hid the island! The little rooster clucked nervously, and Xiangxiang held tight to the wooden rail.*
+
+![第二幕：《举起小手量星星的方向魔法》· 左脸颊听见了海风](assets/stories/S090-1b.webp)
 
 莫娜没有慌张，反而笑着拉起想想的小手：「别急，大海上有最棒的指路老师！快看，风是从左边脸颊吹过来的，抬头看天上——那颗最亮的北极星正对着我们眨眼睛呢！」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *Sipping sweet coconut juice under the starry sky, Xiangxiang learned a secret: when the way looks foggy, pause, breathe, and look for the guiding stars!*
 
+![第四幕：《举起小手量星星的方向魔法》· 小彩鸡也来喝椰子汁](assets/stories/S090-2b.webp)
+
 > **妈妈演读小贴士**：这一篇把「风向、左右、地标观察」融进童话，带想想去公园或商场时也能玩「小小领航员指路」游戏！双语晚安咒语：*Follow the stars, steady and bright, you always find your way!*（跟着星星稳稳走，你总能找到方向！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Sailing closer, Mona and Xiangxiang spotted a secret: after every loud puff, the volcano let out a sad, lonely sigh. "Maybe she lost something precious," whispered Xiangxiang.*
 
+![第二幕：《火山妈妈脱下红披风》· 举起绿宝石轻轻唱歌](assets/stories/S091-1b.webp)
+
 莫娜点点头，把手里发光的「海洋之心」轻轻举高。她们没有大声吼着让火山安静，而是像妈妈安抚生气的小想想一样，轻轻唱起一首温柔的歌，一步一步稳稳走过去。
 
 > 🔤 *Mona nodded and lifted the glowing green Heart of the Ocean. Instead of shouting back, they sang a soft, gentle song and walked slowly forward.*
@@ -107,6 +117,8 @@
 红披风火山停住了轰隆隆的声音，慢慢低下头。想想和莫娜把圆润的绿色宝石轻轻贴在火山心口——唰啦！滚烫的红披风瞬间化作一条铺满嫩绿青草和粉红小花的柔软披肩！
 
 > 🔤 *The roaring stopped! Gently, they placed the green stone back over her heart. WHOOSH—the fiery red cape melted into a soft green blanket covered in blooming flowers!*
+
+![第四幕：《火山妈妈脱下红披风》· 芒果甜甜花瓣轻轻落](assets/stories/S091-2b.webp)
 
 原来凶巴巴的火山怪兽，一直都是最温柔的花岛妈妈！她用开满茉莉花的大手轻轻抱住莫娜和想想，把最甜的芒果和满天花瓣雨送给了两位勇敢的小女孩。
 

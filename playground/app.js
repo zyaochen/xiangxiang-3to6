@@ -547,17 +547,60 @@
   var btnReaderTts = document.getElementById("btn-reader-tts");
   var btnReaderEnTts = document.getElementById("btn-reader-en-tts");
   var btnReaderPrint = document.getElementById("btn-reader-print");
+  var btnReaderFlip = document.getElementById("btn-reader-flip");
   var btnFontDec = document.getElementById("btn-reader-font-dec");
   var btnFontInc = document.getElementById("btn-reader-font-inc");
   var ttsPlaying = false;
   var ttsLang = "zh-CN";
   var ttsQueue = [];
   var readerLangMode = "bi";
+  var readerFlipMode = false;
+  var readerActPage = 0;
+  var readerActTotal = 4;
   try {
     var savedLang = localStorage.getItem("xiangxiang_reader_lang");
     if (savedLang === "zh" || savedLang === "bi" || savedLang === "en") readerLangMode = savedLang;
+    if (localStorage.getItem("xiangxiang_reader_flip") === "1") readerFlipMode = true;
   } catch (_) {
     /* ignore */
+  }
+
+  function applyReaderFlipMode() {
+    if (!readerBody) return;
+    readerBody.classList.toggle("flip-mode", readerFlipMode);
+    if (btnReaderFlip) {
+      btnReaderFlip.textContent = readerFlipMode ? "📜 全文卷轴" : "📖 翻页绘本";
+      btnReaderFlip.classList.toggle("is-active", readerFlipMode);
+    }
+    var sections = readerBody.querySelectorAll(".reader-act");
+    readerActTotal = sections.length || 1;
+    if (readerActPage < 0) readerActPage = 0;
+    if (readerActPage >= readerActTotal) readerActPage = readerActTotal - 1;
+    sections.forEach(function (sec, idx) {
+      sec.classList.toggle("is-current-page", !readerFlipMode || idx === readerActPage);
+    });
+    var pager = readerBody.querySelector(".reader-pager");
+    if (pager) {
+      pager.hidden = !readerFlipMode || readerActTotal <= 1;
+      var ind = pager.querySelector(".reader-pager-ind");
+      var prevBtn = pager.querySelector("[data-page-dir='-1']");
+      var nextBtn = pager.querySelector("[data-page-dir='1']");
+      var labels = ["起 · 故事开场", "承 · 探索互动", "转 · 魔法时刻", "合 · 暖心晚安"];
+      if (ind) {
+        ind.textContent = "第 " + (readerActPage + 1) + " / " + readerActTotal + " 页 · " + (labels[readerActPage] || "");
+      }
+      if (prevBtn) prevBtn.disabled = readerActPage <= 0;
+      if (nextBtn) nextBtn.disabled = readerActPage >= readerActTotal - 1;
+    }
+    readerBody.scrollTop = 0;
+  }
+
+  if (btnReaderFlip) {
+    btnReaderFlip.addEventListener("click", function () {
+      readerFlipMode = !readerFlipMode;
+      try { localStorage.setItem("xiangxiang_reader_flip", readerFlipMode ? "1" : "0"); } catch (_) { /* ignore */ }
+      applyReaderFlipMode();
+    });
   }
 
   function applyReaderLangMode() {
@@ -818,8 +861,22 @@
       story.id + " · " + story.series + "（" + story.chapter_code + "）· 适龄 " + story.age + " · " + biLabel;
     readerTitle.textContent = "《" + story.title + "》";
 
-    var img1 = resolveIllust(story, 0);
-    var img2 = resolveIllust(story, 1);
+    var storyActs =
+      Array.isArray(story.acts) && story.acts.length >= 2
+        ? story.acts
+        : [story.part1 || [], story.part2 || []];
+    var actCaptions =
+      storyActs.length === 4
+        ? [
+            "第一幕 · 故事开场（指着画面和想想一起认识今晚的伙伴）",
+            "第二幕 · 探索与互动（跟着画面轻轻停下来聊一聊）",
+            "第三幕 · 魔法时刻（故事最亮眼的转折瞬间）",
+            "第四幕 · 暖心晚安（轻轻收尾，抱抱准备睡觉）",
+          ]
+        : [
+            "第一幕 · 故事开场插画（指着画面和想想一起认识今晚的伙伴）",
+            "第二幕 · 魔法时刻与暖心晚安插画",
+          ];
 
     var html = "";
     var zhAudio = storyAudioUrl(story, "zh");
@@ -844,55 +901,60 @@
       }
       html += "</div>";
     }
-    html +=
-      '<section class="reader-act reader-act-1">' +
-      '<figure class="reader-fig-wrap">' +
-      '<img class="reader-fig" src="' + escapeHtml(img1) + '" alt="第一幕手绘插画：' + escapeHtml(story.title) + '" />' +
-      '<figcaption class="reader-fig-cap">第一幕 · 故事开场插画（指着画面和想想一起认识今晚的伙伴）</figcaption>' +
-      "</figure>" +
-      (story.part1 || []).map(renderStoryBlock).join("") +
-      "</section>";
 
-    html +=
-      '<section class="reader-act reader-act-2">' +
-      '<figure class="reader-fig-wrap">' +
-      '<img class="reader-fig" src="' + escapeHtml(img2) + '" alt="第二幕魔法时刻插画：' + escapeHtml(story.title) + '" />' +
-      '<figcaption class="reader-fig-cap">第二幕 · 魔法时刻与暖心晚安插画</figcaption>' +
-      "</figure>" +
-      (story.part2 || []).map(renderStoryBlock).join("");
-
-    if (story.bilingual_mode !== "full" && Array.isArray(story.bilingual_lines) && story.bilingual_lines.length) {
+    storyActs.forEach(function (blocks, idx) {
+      var actNo = idx + 1;
+      var imgUrl = resolveIllust(story, idx);
+      var cap = actCaptions[idx] || ("第 " + actNo + " 幕手绘插画");
       html +=
-        '<div class="reader-theater-box">' +
-        "<h3>🎭 本篇双语亲子小剧场（点 🔊 听慢速地道英文）</h3>" +
-        story.bilingual_lines
-          .map(function (ln) {
-            return (
-              '<div class="theater-item">' +
-              '<div><div class="theater-en">' + escapeHtml(ln.en) + '</div><div class="theater-zh">' + escapeHtml(ln.zh) + "</div></div>" +
-              '<button type="button" class="reader-en-speak" data-en="' + escapeHtml(ln.en) + '">🔊 听英文</button>' +
-              "</div>"
-            );
-          })
-          .join("") +
-        "</div>";
-    }
+        '<section class="reader-act reader-act-' + actNo + '">' +
+        '<figure class="reader-fig-wrap">' +
+        '<img class="reader-fig" src="' + escapeHtml(imgUrl) + '" alt="第' + actNo + '幕手绘插画：' + escapeHtml(story.title) + '" />' +
+        '<figcaption class="reader-fig-cap">' + escapeHtml(cap) + "</figcaption>" +
+        "</figure>" +
+        (blocks || []).map(renderStoryBlock).join("");
 
-    if (story.mom_tip || story.goodnight_spell) {
-      html += '<div class="reader-tip">';
-      if (story.mom_tip) {
-        html += "<p style='margin:0 0 0.5rem;'>" + escapeHtml(story.mom_tip).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") + "</p>";
+      if (idx === storyActs.length - 1) {
+        if (story.bilingual_mode !== "full" && Array.isArray(story.bilingual_lines) && story.bilingual_lines.length) {
+          html +=
+            '<div class="reader-theater-box">' +
+            "<h3>🎭 本篇双语亲子小剧场（点 🔊 听慢速地道英文）</h3>" +
+            story.bilingual_lines
+              .map(function (ln) {
+                return (
+                  '<div class="theater-item">' +
+                  '<div><div class="theater-en">' + escapeHtml(ln.en) + '</div><div class="theater-zh">' + escapeHtml(ln.zh) + "</div></div>" +
+                  '<button type="button" class="reader-en-speak" data-en="' + escapeHtml(ln.en) + '">🔊 听英文</button>' +
+                  "</div>"
+                );
+              })
+              .join("") +
+            "</div>";
+        }
+        if (story.mom_tip || story.goodnight_spell) {
+          html += '<div class="reader-tip">';
+          if (story.mom_tip) {
+            html += "<p style='margin:0 0 0.5rem;'>" + escapeHtml(story.mom_tip).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") + "</p>";
+          }
+          if (story.goodnight_spell) {
+            html +=
+              '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">' +
+              "<span>✨ 晚安双语咒语：<strong>" + escapeHtml(story.goodnight_spell) + "</strong></span>" +
+              '<button id="btn-speak-spell" class="radar-link-btn" type="button">🔊 慢速朗读咒语</button>' +
+              "</div>";
+          }
+          html += "</div>";
+        }
       }
-      if (story.goodnight_spell) {
-        html +=
-          '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">' +
-          "<span>✨ 晚安双语咒语：<strong>" + escapeHtml(story.goodnight_spell) + "</strong></span>" +
-          '<button id="btn-speak-spell" class="radar-link-btn" type="button">🔊 慢速朗读咒语</button>' +
-          "</div>";
-      }
-      html += "</div>";
-    }
-    html += "</section>";
+      html += "</section>";
+    });
+
+    html +=
+      '<nav class="reader-pager" aria-label="绘本翻页导航" hidden>' +
+      '<button type="button" class="secondary-btn" data-page-dir="-1">⬅ 上一页</button>' +
+      '<span class="reader-pager-ind"></span>' +
+      '<button type="button" class="primary-btn" data-page-dir="1">下一页 ➡</button>' +
+      "</nav>";
 
     html +=
       '<p class="reader-web-link" style="margin-top:1.1rem;text-align:center;">' +
@@ -900,8 +962,17 @@
       "</p>";
 
     readerBody.innerHTML = html;
+    readerActPage = 0;
     applyReaderLangMode();
+    applyReaderFlipMode();
     readerBody.scrollTop = 0;
+
+    readerBody.querySelectorAll(".reader-pager button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        readerActPage += Number(btn.dataset.pageDir || 0);
+        applyReaderFlipMode();
+      });
+    });
 
     readerBody.querySelectorAll(".reader-en-speak").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -936,7 +1007,16 @@
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && readerModal && !readerModal.hidden) closeStoryReader();
+    if (!readerModal || readerModal.hidden) return;
+    if (e.key === "Escape") {
+      closeStoryReader();
+    } else if (readerFlipMode && e.key === "ArrowLeft") {
+      readerActPage -= 1;
+      applyReaderFlipMode();
+    } else if (readerFlipMode && e.key === "ArrowRight") {
+      readerActPage += 1;
+      applyReaderFlipMode();
+    }
   });
 
   if (btnReaderDone) {
