@@ -407,7 +407,7 @@
   }
 
   // ---------- 1-Click Full Book Offline Pack (Triple-Cache: Shell + Persistent Media + Story Audio) ----------
-  const SHELL_CACHE = "xiangxiang-3to6-shell-v25";
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v26";
   const MEDIA_CACHE = "xiangxiang-3to6-media-v3";
   const STORY_AUDIO_CACHE = "xiangxiang-3to6-audio-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
