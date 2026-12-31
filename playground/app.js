@@ -407,7 +407,7 @@
   }
 
   // ---------- 1-Click Full Book Offline Pack (Triple-Cache: Shell + Persistent Media + Story Audio) ----------
-  const SHELL_CACHE = "xiangxiang-3to6-shell-v23";
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v24";
   const MEDIA_CACHE = "xiangxiang-3to6-media-v3";
   const STORY_AUDIO_CACHE = "xiangxiang-3to6-audio-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
@@ -1482,6 +1482,27 @@
     readerModal.addEventListener("click", function (e) {
       if (e.target === readerModal) closeStoryReader();
     });
+  }
+  // Native mobile touch-swipe page flipping in Picture-Book Flip Mode
+  if (readerBody) {
+    var swipeStartX = null;
+    var swipeStartY = 0;
+    readerBody.addEventListener("touchstart", function (e) {
+      if (!readerFlipMode || !e.touches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest("input, button, audio")) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+    readerBody.addEventListener("touchend", function (e) {
+      if (swipeStartX === null || !readerFlipMode || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - swipeStartX;
+      var dy = e.changedTouches[0].clientY - swipeStartY;
+      swipeStartX = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        readerActPage += dx < 0 ? 1 : -1;
+        applyReaderFlipMode();
+      }
+    }, { passive: true });
   }
   document.addEventListener("keydown", function (e) {
     if (!readerModal || readerModal.hidden) return;
