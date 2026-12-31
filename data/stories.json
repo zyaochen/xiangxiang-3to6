@@ -3737,8 +3737,8 @@
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/61-story-pe-champions-02.svg",
-        "assets/61-story-pe-champions-02b.svg"
+        "assets/stories/S021-1.webp",
+        "assets/stories/S021-2.webp"
       ],
       "part1": [
         {
@@ -3899,8 +3899,8 @@
       "age": "3–6 岁",
       "seed": "成长主线经典",
       "illustrations": [
-        "assets/61-story-pe-champions-03.svg",
-        "assets/61-story-pe-champions-03b.svg"
+        "assets/stories/S022-1.webp",
+        "assets/stories/S022-2.webp"
       ],
       "part1": [
         {
@@ -4046,8 +4046,8 @@
       "age": "3–5 岁",
       "seed": "情绪表达、轻声细语与英语词 Whisper",
       "illustrations": [
-        "assets/62-story-snow-castle-1-01.svg",
-        "assets/62-story-snow-castle-1-01b.svg"
+        "assets/stories/S023-1.webp",
+        "assets/stories/S023-2.webp"
       ],
       "part1": [
         {
@@ -4234,8 +4234,8 @@
       "age": "3–6 岁",
       "seed": "克服怕黑、认识影子与英语词 Safe",
       "illustrations": [
-        "assets/62-story-snow-castle-1-02.svg",
-        "assets/62-story-snow-castle-1-02b.svg"
+        "assets/stories/S024-1.webp",
+        "assets/stories/S024-2.webp"
       ],
       "part1": [
         {
@@ -4402,8 +4402,8 @@
       "age": "3–5 岁",
       "seed": "家庭陪伴、礼貌感谢与英语词 Thank you / Please",
       "illustrations": [
-        "assets/62-story-snow-castle-1-03.svg",
-        "assets/62-story-snow-castle-1-03b.svg"
+        "assets/stories/S025-1.webp",
+        "assets/stories/S025-2.webp"
       ],
       "part1": [
         {
@@ -4565,13 +4565,14 @@
       "moods": [
         "🌍 逐段双语绘本",
         "🌙 睡前安抚",
+        "💛 情绪与勇气",
         "🌈 英语与童话"
       ],
       "age": "3–5 岁",
       "seed": "专注倾听、耐心观察与英语词 Listen",
       "illustrations": [
-        "assets/63-story-snow-castle-2-01.svg",
-        "assets/63-story-snow-castle-2-01b.svg"
+        "assets/stories/S026-1.webp",
+        "assets/stories/S026-2.webp"
       ],
       "part1": [
         {
@@ -4750,8 +4751,8 @@
       "age": "3–5 岁",
       "seed": "化解社恐慢热、友善破冰与英语词 Hello",
       "illustrations": [
-        "assets/63-story-snow-castle-2-02.svg",
-        "assets/63-story-snow-castle-2-02b.svg"
+        "assets/stories/S027-1.webp",
+        "assets/stories/S027-2.webp"
       ],
       "part1": [
         {
@@ -4919,8 +4920,8 @@
       "age": "4–6 岁",
       "seed": "克服怯场、清晰表达与英语词 Brave",
       "illustrations": [
-        "assets/63-story-snow-castle-2-03.svg",
-        "assets/63-story-snow-castle-2-03b.svg"
+        "assets/stories/S028-1.webp",
+        "assets/stories/S028-2.webp"
       ],
       "part1": [
         {
@@ -5092,8 +5093,8 @@
       "age": "3–5 岁",
       "seed": "分类思维、观察线索与英语词 Sort",
       "illustrations": [
-        "assets/64-story-animal-town-1-01.svg",
-        "assets/64-story-animal-town-1-01b.svg"
+        "assets/stories/S029-1.webp",
+        "assets/stories/S029-2.webp"
       ],
       "part1": [
         {
@@ -5256,8 +5257,8 @@
       "age": "3–5 岁",
       "seed": "乐于分享、等分数学启蒙与英语词 Share",
       "illustrations": [
-        "assets/64-story-animal-town-1-02.svg",
-        "assets/64-story-animal-town-1-02b.svg"
+        "assets/stories/S030-1.webp",
+        "assets/stories/S030-2.webp"
       ],
       "part1": [
         {
@@ -5425,8 +5426,8 @@
       "age": "4–6 岁",
       "seed": "凑十数感、规划预算与英语词 Ten",
       "illustrations": [
-        "assets/64-story-animal-town-1-03.svg",
-        "assets/64-story-animal-town-1-03b.svg"
+        "assets/stories/S031-1.webp",
+        "assets/stories/S031-2.webp"
       ],
       "part1": [
         {
@@ -5590,8 +5591,8 @@
       "age": "3–5 岁",
       "seed": "安抚想念与分离、倾听联结与英语词 Miss you",
       "illustrations": [
-        "assets/65-story-ocean-mermaid-1-01.svg",
-        "assets/65-story-ocean-mermaid-1-01b.svg"
+        "assets/stories/S032-1.webp",
+        "assets/stories/S032-2.webp"
       ],
       "part1": [
         {
@@ -5743,8 +5744,8 @@
       "age": "3–6 岁",
       "seed": "允许犯错、成长心态与英语词 Try again",
       "illustrations": [
-        "assets/65-story-ocean-mermaid-1-02.svg",
-        "assets/65-story-ocean-mermaid-1-02b.svg"
+        "assets/stories/S033-1.webp",
+        "assets/stories/S033-2.webp"
       ],
       "part1": [
         {
@@ -5897,8 +5898,8 @@
       "age": "4–6 岁",
       "seed": "镜面对称启蒙、团队协作与英语词 Left / Right",
       "illustrations": [
-        "assets/65-story-ocean-mermaid-1-03.svg",
-        "assets/65-story-ocean-mermaid-1-03b.svg"
+        "assets/stories/S034-1.webp",
+        "assets/stories/S034-2.webp"
       ],
       "part1": [
         {
@@ -6080,8 +6081,8 @@
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/66-story-magic-forest-1-01.svg",
-        "assets/66-story-magic-forest-1-01b.svg"
+        "assets/stories/S035-1.webp",
+        "assets/stories/S035-2.webp"
       ],
       "part1": [
         {
@@ -6279,8 +6280,8 @@
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/66-story-magic-forest-1-02.svg",
-        "assets/66-story-magic-forest-1-02b.svg"
+        "assets/stories/S036-1.webp",
+        "assets/stories/S036-2.webp"
       ],
       "part1": [
         {
@@ -6528,8 +6529,8 @@
       "age": "3–6 岁",
       "seed": "星光森林",
       "illustrations": [
-        "assets/66-story-magic-forest-1-03.svg",
-        "assets/66-story-magic-forest-1-03b.svg"
+        "assets/stories/S037-1.webp",
+        "assets/stories/S037-2.webp"
       ],
       "part1": [
         {
@@ -6736,8 +6737,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-1-01.svg",
-        "assets/67-story-nezha-1-01b.svg"
+        "assets/stories/S038-1.webp",
+        "assets/stories/S038-2.webp"
       ],
       "part1": [
         {
@@ -6926,8 +6927,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-1-02.svg",
-        "assets/67-story-nezha-1-02b.svg"
+        "assets/stories/S039-1.webp",
+        "assets/stories/S039-2.webp"
       ],
       "part1": [
         {
@@ -7130,8 +7131,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/67-story-nezha-1-03.svg",
-        "assets/67-story-nezha-1-03b.svg"
+        "assets/stories/S040-1.webp",
+        "assets/stories/S040-2.webp"
       ],
       "part1": [
         {
@@ -7342,8 +7343,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-2-01.svg",
-        "assets/68-story-nezha-2-01b.svg"
+        "assets/stories/S041-1.webp",
+        "assets/stories/S041-2.webp"
       ],
       "part1": [
         {
@@ -7542,8 +7543,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-2-02.svg",
-        "assets/68-story-nezha-2-02b.svg"
+        "assets/stories/S042-1.webp",
+        "assets/stories/S042-2.webp"
       ],
       "part1": [
         {
@@ -7721,8 +7722,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/68-story-nezha-2-03.svg",
-        "assets/68-story-nezha-2-03b.svg"
+        "assets/stories/S043-1.webp",
+        "assets/stories/S043-2.webp"
       ],
       "part1": [
         {
@@ -7914,8 +7915,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-3-01.svg",
-        "assets/69-story-nezha-3-01b.svg"
+        "assets/stories/S044-1.webp",
+        "assets/stories/S044-2.webp"
       ],
       "part1": [
         {
@@ -8089,8 +8090,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-3-02.svg",
-        "assets/69-story-nezha-3-02b.svg"
+        "assets/stories/S045-1.webp",
+        "assets/stories/S045-2.webp"
       ],
       "part1": [
         {
@@ -8272,8 +8273,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/69-story-nezha-3-03.svg",
-        "assets/69-story-nezha-3-03b.svg"
+        "assets/stories/S046-1.webp",
+        "assets/stories/S046-2.webp"
       ],
       "part1": [
         {
@@ -8441,8 +8442,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/70-story-nezha-4-01.svg",
-        "assets/70-story-nezha-4-01b.svg"
+        "assets/stories/S047-1.webp",
+        "assets/stories/S047-2.webp"
       ],
       "part1": [
         {
@@ -8639,8 +8640,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/70-story-nezha-4-02.svg",
-        "assets/70-story-nezha-4-02b.svg"
+        "assets/stories/S048-1.webp",
+        "assets/stories/S048-2.webp"
       ],
       "part1": [
         {
@@ -8857,8 +8858,8 @@
       "age": "3–6 岁",
       "seed": "小哪吒东海",
       "illustrations": [
-        "assets/70-story-nezha-4-03.svg",
-        "assets/70-story-nezha-4-03b.svg"
+        "assets/stories/S049-1.webp",
+        "assets/stories/S049-2.webp"
       ],
       "part1": [
         {
@@ -9050,8 +9051,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-1-01.svg",
-        "assets/71-story-wukong-1-01b.svg"
+        "assets/stories/S050-1.webp",
+        "assets/stories/S050-2.webp"
       ],
       "part1": [
         {
@@ -9269,8 +9270,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-1-02.svg",
-        "assets/71-story-wukong-1-02b.svg"
+        "assets/stories/S051-1.webp",
+        "assets/stories/S051-2.webp"
       ],
       "part1": [
         {
@@ -9513,8 +9514,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/71-story-wukong-1-03.svg",
-        "assets/71-story-wukong-1-03b.svg"
+        "assets/stories/S052-1.webp",
+        "assets/stories/S052-2.webp"
       ],
       "part1": [
         {
@@ -9756,8 +9757,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-2-01.svg",
-        "assets/72-story-wukong-2-01b.svg"
+        "assets/stories/S053-1.webp",
+        "assets/stories/S053-2.webp"
       ],
       "part1": [
         {
@@ -9970,8 +9971,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-2-02.svg",
-        "assets/72-story-wukong-2-02b.svg"
+        "assets/stories/S054-1.webp",
+        "assets/stories/S054-2.webp"
       ],
       "part1": [
         {
@@ -10194,8 +10195,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/72-story-wukong-2-03.svg",
-        "assets/72-story-wukong-2-03b.svg"
+        "assets/stories/S055-1.webp",
+        "assets/stories/S055-2.webp"
       ],
       "part1": [
         {
@@ -10384,8 +10385,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-3-01.svg",
-        "assets/73-story-wukong-3-01b.svg"
+        "assets/stories/S056-1.webp",
+        "assets/stories/S056-2.webp"
       ],
       "part1": [
         {
@@ -10572,13 +10573,14 @@
       "moods": [
         "🌍 逐段双语绘本",
         "🌙 睡前安抚",
+        "💛 情绪与勇气",
         "🏮 中国神话"
       ],
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-3-02.svg",
-        "assets/73-story-wukong-3-02b.svg"
+        "assets/stories/S057-1.webp",
+        "assets/stories/S057-2.webp"
       ],
       "part1": [
         {
@@ -10766,8 +10768,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/73-story-wukong-3-03.svg",
-        "assets/73-story-wukong-3-03b.svg"
+        "assets/stories/S058-1.webp",
+        "assets/stories/S058-2.webp"
       ],
       "part1": [
         {
@@ -10965,8 +10967,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/74-story-wukong-4-01.svg",
-        "assets/74-story-wukong-4-01b.svg"
+        "assets/stories/S059-1.webp",
+        "assets/stories/S059-2.webp"
       ],
       "part1": [
         {
@@ -11145,8 +11147,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/74-story-wukong-4-02.svg",
-        "assets/74-story-wukong-4-02b.svg"
+        "assets/stories/S060-1.webp",
+        "assets/stories/S060-2.webp"
       ],
       "part1": [
         {
@@ -11359,8 +11361,8 @@
       "age": "3–6 岁",
       "seed": "花果山小悟空",
       "illustrations": [
-        "assets/74-story-wukong-4-03.svg",
-        "assets/74-story-wukong-4-03b.svg"
+        "assets/stories/S061-1.webp",
+        "assets/stories/S061-2.webp"
       ],
       "part1": [
         {
@@ -11552,8 +11554,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-1-01.svg",
-        "assets/75-story-ancient-myth-1-01b.svg"
+        "assets/stories/S062-1.webp",
+        "assets/stories/S062-2.webp"
       ],
       "part1": [
         {
@@ -11734,8 +11736,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-1-02.svg",
-        "assets/75-story-ancient-myth-1-02b.svg"
+        "assets/stories/S063-1.webp",
+        "assets/stories/S063-2.webp"
       ],
       "part1": [
         {
@@ -11918,8 +11920,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/75-story-ancient-myth-1-03.svg",
-        "assets/75-story-ancient-myth-1-03b.svg"
+        "assets/stories/S064-1.webp",
+        "assets/stories/S064-2.webp"
       ],
       "part1": [
         {
@@ -12128,8 +12130,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-2-01.svg",
-        "assets/76-story-ancient-myth-2-01b.svg"
+        "assets/stories/S065-1.webp",
+        "assets/stories/S065-2.webp"
       ],
       "part1": [
         {
@@ -12301,8 +12303,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-2-02.svg",
-        "assets/76-story-ancient-myth-2-02b.svg"
+        "assets/stories/S066-1.webp",
+        "assets/stories/S066-2.webp"
       ],
       "part1": [
         {
@@ -12476,8 +12478,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/76-story-ancient-myth-2-03.svg",
-        "assets/76-story-ancient-myth-2-03b.svg"
+        "assets/stories/S067-1.webp",
+        "assets/stories/S067-2.webp"
       ],
       "part1": [
         {
@@ -12685,8 +12687,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-3-01.svg",
-        "assets/77-story-ancient-myth-3-01b.svg"
+        "assets/stories/S068-1.webp",
+        "assets/stories/S068-2.webp"
       ],
       "part1": [
         {
@@ -12847,8 +12849,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-3-02.svg",
-        "assets/77-story-ancient-myth-3-02b.svg"
+        "assets/stories/S069-1.webp",
+        "assets/stories/S069-2.webp"
       ],
       "part1": [
         {
@@ -13021,8 +13023,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/77-story-ancient-myth-3-03.svg",
-        "assets/77-story-ancient-myth-3-03b.svg"
+        "assets/stories/S070-1.webp",
+        "assets/stories/S070-2.webp"
       ],
       "part1": [
         {
@@ -13220,8 +13222,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/78-story-ancient-myth-4-01.svg",
-        "assets/78-story-ancient-myth-4-01b.svg"
+        "assets/stories/S071-1.webp",
+        "assets/stories/S071-2.webp"
       ],
       "part1": [
         {
@@ -13414,8 +13416,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/78-story-ancient-myth-4-02.svg",
-        "assets/78-story-ancient-myth-4-02b.svg"
+        "assets/stories/S072-1.webp",
+        "assets/stories/S072-2.webp"
       ],
       "part1": [
         {
@@ -13609,8 +13611,8 @@
       "age": "3–6 岁",
       "seed": "中国上古神话",
       "illustrations": [
-        "assets/78-story-ancient-myth-4-03.svg",
-        "assets/78-story-ancient-myth-4-03b.svg"
+        "assets/stories/S073-1.webp",
+        "assets/stories/S073-2.webp"
       ],
       "part1": [
         {
@@ -13812,8 +13814,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-1-01.svg",
-        "assets/79-story-festivals-1-01b.svg"
+        "assets/stories/S074-1.webp",
+        "assets/stories/S074-2.webp"
       ],
       "part1": [
         {
@@ -13995,8 +13997,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-1-02.svg",
-        "assets/79-story-festivals-1-02b.svg"
+        "assets/stories/S075-1.webp",
+        "assets/stories/S075-2.webp"
       ],
       "part1": [
         {
@@ -14193,8 +14195,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/79-story-festivals-1-03.svg",
-        "assets/79-story-festivals-1-03b.svg"
+        "assets/stories/S076-1.webp",
+        "assets/stories/S076-2.webp"
       ],
       "part1": [
         {
@@ -14390,8 +14392,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-festivals-2-01.svg",
-        "assets/80-story-festivals-2-01b.svg"
+        "assets/stories/S077-1.webp",
+        "assets/stories/S077-2.webp"
       ],
       "part1": [
         {
@@ -14590,8 +14592,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-festivals-2-02.svg",
-        "assets/80-story-festivals-2-02b.svg"
+        "assets/stories/S078-1.webp",
+        "assets/stories/S078-2.webp"
       ],
       "part1": [
         {
@@ -14778,8 +14780,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/80-story-festivals-2-03.svg",
-        "assets/80-story-festivals-2-03b.svg"
+        "assets/stories/S079-1.webp",
+        "assets/stories/S079-2.webp"
       ],
       "part1": [
         {
@@ -14980,8 +14982,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/81-story-zodiac-1-01.svg",
-        "assets/81-story-zodiac-1-01b.svg"
+        "assets/stories/S080-1.webp",
+        "assets/stories/S080-2.webp"
       ],
       "part1": [
         {
@@ -15159,8 +15161,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/81-story-zodiac-1-02.svg",
-        "assets/81-story-zodiac-1-02b.svg"
+        "assets/stories/S081-1.webp",
+        "assets/stories/S081-2.webp"
       ],
       "part1": [
         {
@@ -15327,8 +15329,8 @@
       "age": "3–6 岁",
       "seed": "中国节日与生肖",
       "illustrations": [
-        "assets/81-story-zodiac-1-03.svg",
-        "assets/81-story-zodiac-1-03b.svg"
+        "assets/stories/S082-1.webp",
+        "assets/stories/S082-2.webp"
       ],
       "part1": [
         {
@@ -15509,8 +15511,8 @@
       "age": "3–5 岁",
       "seed": "好奇心、友谊与“有备无患”的巧思",
       "illustrations": [
-        "assets/82-story-disney-frozen-sisters-01.svg",
-        "assets/82-story-disney-frozen-sisters-01b.svg"
+        "assets/stories/S083-1.webp",
+        "assets/stories/S083-2.webp"
       ],
       "part1": [
         {
@@ -15574,8 +15576,8 @@
       "age": "3.5–5.5 岁",
       "seed": "害怕犯错时的温柔接纳与姐妹/同伴守望",
       "illustrations": [
-        "assets/82-story-disney-frozen-sisters-02.svg",
-        "assets/82-story-disney-frozen-sisters-02b.svg"
+        "assets/stories/S084-1.webp",
+        "assets/stories/S084-2.webp"
       ],
       "part1": [
         {
@@ -15638,8 +15640,8 @@
       "age": "3–5 岁",
       "seed": "睡前慢下来、倾听身体的困意信号",
       "illustrations": [
-        "assets/82-story-disney-frozen-sisters-03.svg",
-        "assets/82-story-disney-frozen-sisters-03b.svg"
+        "assets/stories/S085-1.webp",
+        "assets/stories/S085-2.webp"
       ],
       "part1": [
         {
@@ -15701,8 +15703,8 @@
       "age": "3–5 岁",
       "seed": "每个人的独特价值、接纳自己的普通与闪光",
       "illustrations": [
-        "assets/83-story-disney-magic-house-01.svg",
-        "assets/83-story-disney-magic-house-01b.svg"
+        "assets/stories/S086-1.webp",
+        "assets/stories/S086-2.webp"
       ],
       "part1": [
         {
@@ -15765,8 +15767,8 @@
       "age": "3.5–6 岁",
       "seed": "允许求助、不硬撑的勇敢",
       "illustrations": [
-        "assets/83-story-disney-magic-house-02.svg",
-        "assets/83-story-disney-magic-house-02b.svg"
+        "assets/stories/S087-1.webp",
+        "assets/stories/S087-2.webp"
       ],
       "part1": [
         {
@@ -15829,8 +15831,8 @@
       "age": "3–5.5 岁",
       "seed": "告别完美主义，欣赏“不完美”的鲜活之美",
       "illustrations": [
-        "assets/83-story-disney-magic-house-03.svg",
-        "assets/83-story-disney-magic-house-03b.svg"
+        "assets/stories/S088-1.webp",
+        "assets/stories/S088-2.webp"
       ],
       "part1": [
         {
@@ -15892,8 +15894,8 @@
       "age": "3–5 岁",
       "seed": "善良同理心与亲近大自然的好奇心",
       "illustrations": [
-        "assets/84-story-disney-ocean-voyager-01.svg",
-        "assets/84-story-disney-ocean-voyager-01b.svg"
+        "assets/stories/S089-1.webp",
+        "assets/stories/S089-2.webp"
       ],
       "part1": [
         {
@@ -15955,8 +15957,8 @@
       "age": "4–6 岁",
       "seed": "空间方向感、沉着观察与独立思考",
       "illustrations": [
-        "assets/84-story-disney-ocean-voyager-02.svg",
-        "assets/84-story-disney-ocean-voyager-02b.svg"
+        "assets/stories/S090-1.webp",
+        "assets/stories/S090-2.webp"
       ],
       "part1": [
         {
@@ -16019,8 +16021,8 @@
       "age": "3.5–6 岁",
       "seed": "看见愤怒背后的委屈、用温柔化解发火怪兽",
       "illustrations": [
-        "assets/84-story-disney-ocean-voyager-03.svg",
-        "assets/84-story-disney-ocean-voyager-03b.svg"
+        "assets/stories/S091-1.webp",
+        "assets/stories/S091-2.webp"
       ],
       "part1": [
         {
@@ -16083,8 +16085,8 @@
       "age": "3–5 岁",
       "seed": "创造力、用画画表达心情与自由涂鸦",
       "illustrations": [
-        "assets/85-story-disney-lantern-tower-01.svg",
-        "assets/85-story-disney-lantern-tower-01b.svg"
+        "assets/stories/S092-1.webp",
+        "assets/stories/S092-2.webp"
       ],
       "part1": [
         {
@@ -16147,8 +16149,8 @@
       "age": "3–5.5 岁",
       "seed": "迈出陌生第一步、接纳「又兴奋又有点紧张」的混合心情",
       "illustrations": [
-        "assets/85-story-disney-lantern-tower-02.svg",
-        "assets/85-story-disney-lantern-tower-02b.svg"
+        "assets/stories/S093-1.webp",
+        "assets/stories/S093-2.webp"
       ],
       "part1": [
         {
@@ -16211,8 +16213,8 @@
       "age": "3.5–6 岁",
       "seed": "许下心愿、感受家人的爱与星光下的宁静",
       "illustrations": [
-        "assets/85-story-disney-lantern-tower-03.svg",
-        "assets/85-story-disney-lantern-tower-03b.svg"
+        "assets/stories/S094-1.webp",
+        "assets/stories/S094-2.webp"
       ],
       "part1": [
         {
@@ -16275,8 +16277,8 @@
       "age": "3.5–6 岁",
       "seed": "接纳悲伤、明白哭出来能召唤温柔安慰",
       "illustrations": [
-        "assets/86-story-disney-emotion-hq-01.svg",
-        "assets/86-story-disney-emotion-hq-01b.svg"
+        "assets/stories/S095-1.webp",
+        "assets/stories/S095-2.webp"
       ],
       "part1": [
         {
@@ -16339,8 +16341,8 @@
       "age": "3–5.5 岁",
       "seed": "读懂生气背后的边界信号、学会安全表达愤怒",
       "illustrations": [
-        "assets/86-story-disney-emotion-hq-02.svg",
-        "assets/86-story-disney-emotion-hq-02b.svg"
+        "assets/stories/S096-1.webp",
+        "assets/stories/S096-2.webp"
       ],
       "part1": [
         {
@@ -16404,8 +16406,8 @@
       "age": "3–5.5 岁",
       "seed": "理解“害怕”其实是身体的安全雷达，带着一点点害怕照样往前走",
       "illustrations": [
-        "assets/86-story-disney-emotion-hq-03.svg",
-        "assets/86-story-disney-emotion-hq-03b.svg"
+        "assets/stories/S097-1.webp",
+        "assets/stories/S097-2.webp"
       ],
       "part1": [
         {
@@ -16468,8 +16470,8 @@
       "age": "3–5.5 岁",
       "seed": "对书籍的热爱、探索与安静阅读的快乐",
       "illustrations": [
-        "assets/87-story-disney-rose-library-01.svg",
-        "assets/87-story-disney-rose-library-01b.svg"
+        "assets/stories/S098-1.webp",
+        "assets/stories/S098-2.webp"
       ],
       "part1": [
         {
@@ -16532,8 +16534,8 @@
       "age": "3.5–6 岁",
       "seed": "不以貌取人、看见外表下的善良与善意",
       "illustrations": [
-        "assets/87-story-disney-rose-library-02.svg",
-        "assets/87-story-disney-rose-library-02b.svg"
+        "assets/stories/S099-1.webp",
+        "assets/stories/S099-2.webp"
       ],
       "part1": [
         {
@@ -16598,8 +16600,8 @@
       "age": "3–5 岁",
       "seed": "睡前收拾玩具仪式感与规律节奏",
       "illustrations": [
-        "assets/87-story-disney-rose-library-03.svg",
-        "assets/87-story-disney-rose-library-03b.svg"
+        "assets/stories/S100-1.webp",
+        "assets/stories/S100-2.webp"
       ],
       "part1": [
         {
@@ -16657,8 +16659,8 @@
       "age": "3–5 岁",
       "seed": "团队合作、观察推理与爱惜物品",
       "illustrations": [
-        "assets/88-story-disney-toy-club-01.svg",
-        "assets/88-story-disney-toy-club-01b.svg"
+        "assets/stories/S101-1.webp",
+        "assets/stories/S101-2.webp"
       ],
       "part1": [
         {
@@ -16722,8 +16724,8 @@
       "age": "3.5–5.5 岁",
       "seed": "接纳新朋友、分享爱不减少（缓解嫉妒与迎新焦虑）",
       "illustrations": [
-        "assets/88-story-disney-toy-club-02.svg",
-        "assets/88-story-disney-toy-club-02b.svg"
+        "assets/stories/S102-1.webp",
+        "assets/stories/S102-2.webp"
       ],
       "part1": [
         {
@@ -16786,8 +16788,8 @@
       "age": "3–5 岁",
       "seed": "不怕黑、把关灯后的卧室变成安心守卫营",
       "illustrations": [
-        "assets/88-story-disney-toy-club-03.svg",
-        "assets/88-story-disney-toy-club-03b.svg"
+        "assets/stories/S103-1.webp",
+        "assets/stories/S103-2.webp"
       ],
       "part1": [
         {
@@ -16844,8 +16846,8 @@
       "age": "3–5 岁",
       "seed": "不怕自己现在还小、相信“慢慢练就会变强”",
       "illustrations": [
-        "assets/89-story-disney-savanna-cub-01.svg",
-        "assets/89-story-disney-savanna-cub-01b.svg"
+        "assets/stories/S104-1.webp",
+        "assets/stories/S104-2.webp"
       ],
       "part1": [
         {
@@ -16909,8 +16911,8 @@
       "age": "3–5.5 岁",
       "seed": "乐观豁达、跌倒后的轻快自我安抚",
       "illustrations": [
-        "assets/89-story-disney-savanna-cub-02.svg",
-        "assets/89-story-disney-savanna-cub-02b.svg"
+        "assets/stories/S105-1.webp",
+        "assets/stories/S105-2.webp"
       ],
       "part1": [
         {
@@ -16972,8 +16974,8 @@
       "age": "3.5–6 岁",
       "seed": "爸爸出差/晚归时的心里联结与安全感内化",
       "illustrations": [
-        "assets/89-story-disney-savanna-cub-03.svg",
-        "assets/89-story-disney-savanna-cub-03b.svg"
+        "assets/stories/S106-1.webp",
+        "assets/stories/S106-2.webp"
       ],
       "part1": [
         {
@@ -17036,8 +17038,8 @@
       "age": "3–5.5 岁",
       "seed": "觉察身体“情绪爆发信号”、用 4 秒深呼吸降温",
       "illustrations": [
-        "assets/90-story-disney-red-panda-01.svg",
-        "assets/90-story-disney-red-panda-01b.svg"
+        "assets/stories/S107-1.webp",
+        "assets/stories/S107-2.webp"
       ],
       "part1": [
         {
@@ -17095,8 +17097,8 @@
       "age": "3.5–5.5 岁",
       "seed": "接纳自己活泼奔放的一面，看见“高能量”的正向价值",
       "illustrations": [
-        "assets/90-story-disney-red-panda-02.svg",
-        "assets/90-story-disney-red-panda-02b.svg"
+        "assets/stories/S108-1.webp",
+        "assets/stories/S108-2.webp"
       ],
       "part1": [
         {
@@ -17160,8 +17162,8 @@
       "age": "3.5–6 岁",
       "seed": "母女互相体谅、吼完修复与双向道歉的温暖示范",
       "illustrations": [
-        "assets/90-story-disney-red-panda-03.svg",
-        "assets/90-story-disney-red-panda-03b.svg"
+        "assets/stories/S109-1.webp",
+        "assets/stories/S109-2.webp"
       ],
       "part1": [
         {
@@ -17219,8 +17221,8 @@
       "age": "3–5 岁",
       "seed": "接纳身体差异、不嘲笑别人的特别之处",
       "illustrations": [
-        "assets/91-story-disney-flying-elephant-01.svg",
-        "assets/91-story-disney-flying-elephant-01b.svg"
+        "assets/stories/S110-1.webp",
+        "assets/stories/S110-2.webp"
       ],
       "part1": [
         {
@@ -17284,8 +17286,8 @@
       "age": "3.5–6 岁",
       "seed": "从外在安抚物过渡到内在真正的自信心",
       "illustrations": [
-        "assets/91-story-disney-flying-elephant-02.svg",
-        "assets/91-story-disney-flying-elephant-02b.svg"
+        "assets/stories/S111-1.webp",
+        "assets/stories/S111-2.webp"
       ],
       "part1": [
         {
@@ -17349,8 +17351,8 @@
       "age": "3–5 岁",
       "seed": "母爱深厚的安全港湾与睡前深度安抚",
       "illustrations": [
-        "assets/91-story-disney-flying-elephant-03.svg",
-        "assets/91-story-disney-flying-elephant-03b.svg"
+        "assets/stories/S112-1.webp",
+        "assets/stories/S112-2.webp"
       ],
       "part1": [
         {
@@ -17415,8 +17417,8 @@
       "age": "3–4.5 岁",
       "seed": "入园分离焦虑安抚、信任妈妈准时来接",
       "illustrations": [
-        "assets/92-story-life-heroes-bilingual-01.svg",
-        "assets/92-story-life-heroes-bilingual-01b.svg"
+        "assets/stories/S113-1.webp",
+        "assets/stories/S113-2.webp"
       ],
       "part1": [
         {
@@ -17481,8 +17483,8 @@
       "age": "3–5.5 岁",
       "seed": "看病打针不害怕、诚实预告与勇敢吹风车呼吸",
       "illustrations": [
-        "assets/92-story-life-heroes-bilingual-02.svg",
-        "assets/92-story-life-heroes-bilingual-02b.svg"
+        "assets/stories/S114-1.webp",
+        "assets/stories/S114-2.webp"
       ],
       "part1": [
         {
@@ -17546,8 +17548,8 @@
       "age": "3–5.5 岁",
       "seed": "克服看牙与张嘴检查恐惧、爱上早晚认真刷牙",
       "illustrations": [
-        "assets/92-story-life-heroes-bilingual-03.svg",
-        "assets/92-story-life-heroes-bilingual-03b.svg"
+        "assets/stories/S115-1.webp",
+        "assets/stories/S115-2.webp"
       ],
       "part1": [
         {
@@ -17605,8 +17607,8 @@
       "age": "3–6 岁",
       "seed": "无屏旅途专注力、享受窗外风景与全家互动乐趣",
       "illustrations": [
-        "assets/92-story-life-heroes-bilingual-04.svg",
-        "assets/92-story-life-heroes-bilingual-04b.svg"
+        "assets/stories/S116-1.webp",
+        "assets/stories/S116-2.webp"
       ],
       "part1": [
         {
@@ -17664,8 +17666,8 @@
       "age": "3–5.5 岁",
       "seed": "爸爸专属的体能游戏、力量感与家庭幽默",
       "illustrations": [
-        "assets/93-story-dad-and-seasons-bilingual-01.svg",
-        "assets/93-story-dad-and-seasons-bilingual-01b.svg"
+        "assets/stories/S117-1.webp",
+        "assets/stories/S117-2.webp"
       ],
       "part1": [
         {
@@ -17731,8 +17733,8 @@
       "age": "3–6 岁",
       "seed": "生活动手能力、厨房数感测量与包容小失误",
       "illustrations": [
-        "assets/93-story-dad-and-seasons-bilingual-02.svg",
-        "assets/93-story-dad-and-seasons-bilingual-02b.svg"
+        "assets/stories/S118-1.webp",
+        "assets/stories/S118-2.webp"
       ],
       "part1": [
         {
@@ -17795,8 +17797,8 @@
       "age": "3–5.5 岁",
       "seed": "春分节气、经典古诗《咏鹅》《村居》的鲜活意象",
       "illustrations": [
-        "assets/93-story-dad-and-seasons-bilingual-03.svg",
-        "assets/93-story-dad-and-seasons-bilingual-03b.svg"
+        "assets/stories/S119-1.webp",
+        "assets/stories/S119-2.webp"
       ],
       "part1": [
         {
@@ -17855,8 +17857,8 @@
       "age": "3.5–6 岁",
       "seed": "冬至节气、耐心等待春天的时间感与团圆暖意",
       "illustrations": [
-        "assets/93-story-dad-and-seasons-bilingual-04.svg",
-        "assets/93-story-dad-and-seasons-bilingual-04b.svg"
+        "assets/stories/S120-1.webp",
+        "assets/stories/S120-2.webp"
       ],
       "part1": [
         {
