@@ -20,6 +20,8 @@
 
 > 🔤 *Cowboy Block swung his yarn lasso, and little Space Buddy switched on his glow-bug helmet light: "To the rescue—we'll find it before sunrise!"*
 
+![第二幕：《失踪的左脚小草莓袜子大营救》· 沙发峡谷里闪着小弹珠](assets/stories/S101-1b.webp)
+
 他们先踮起脚尖查了查拖鞋船——没有！又顺着毛线绳滑进沙发缝大峡谷，只找到一颗亮晶晶的小弹珠和一片干树叶。小太空人灵机一动：「快看，洗衣篮旁边露出一小截红红的边儿！」
 
 > 🔤 *They checked the slipper boat—nope! They slid down the sofa canyon—only a shiny marble! Suddenly Space Buddy spotted a tiny red stripe peeking behind the laundry basket!*
@@ -40,6 +42,8 @@
 
 > 🔤 *The next morning, Xiangxiang gasped: "Look, Mom! Both strawberry socks are holding hands!" And Pudding Bear seemed to give a tiny secret wink.*
 
+![第四幕：《失踪的左脚小草莓袜子大营救》· 谁在枕边偷偷眨眼睛](assets/stories/S101-2b.webp)
+
 > **妈妈演读小贴士**：读完这个故事，晚上让想想自己把明天要穿的袜子「摆好让玩具小队巡逻」，早上穿衣拖拉能少一半！双语晚安咒语：*Teamwork makes the dream work, toys keep watch all night!*（齐心协力真厉害，玩具整晚守护你！）
 
 ---
@@ -57,6 +61,8 @@
 坐在枕头边的小熊布丁心里却酸溜溜的，像含了一颗小青梅。它悄悄缩到角落里想：「新来的恐龙又会发光又崭新，想想是不是以后只爱它，不再需要旧旧的我啦？」
 
 > 🔤 *Sitting by the pillow, Pudding Bear felt a tiny pinch of worry. "Gulu is shiny and brand-new," he sighed. "Will Xiangxiang forget about old furry me?"*
+
+![第二幕：《新来的发光小恐龙别紧张》· 布丁悄悄缩进枕头角](assets/stories/S102-1b.webp)
 
 没想到，新来的小恐龙咕噜其实也紧张得尾巴直抖！它小声爬过来问小熊布丁：「你好……这是我第一次住进新家，你最了解想想啦，能不能教我怎么哄她开心呀？」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *Pudding Bear and Gulu smiled together. Love never shrinks when shared—it only grows twice as bright!*
 
+![第四幕：《新来的发光小恐龙别紧张》· 两颗小星星相视一笑](assets/stories/S102-2b.webp)
+
 > **妈妈演读小贴士**：这一篇既适合处理「孩子喜新厌旧/交新朋友醋意」，也特别适合作为二胎家庭或班里迎新同学时的温柔桥梁。双语晚安咒语：*Old friend, new friend, love grows bright and wide!*（老朋友，新朋友，爱越分享越宽广！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Mom clicked on the warm lamp and walked over with Xiangxiang. HAHA! The "monster" was just Dad's cozy jacket and Xiangxiang's sun hat looking like a silly giraffe!*
 
+![第二幕：《把玩具送回星星小床的晚安巡逻》· 小夜灯一亮巡逻出发啦](assets/stories/S103-1b.webp)
+
 想想忍不住笑出声，对着衣架挥挥手说：「晚安啦，长颈鹿外套！刚才吓我一跳呢！」小太空人也在心里画了一个大大的安全对勾。
 
 > 🔤 *Xiangxiang giggled and waved: "Good night, Giraffe Jacket! You tricked me!" Space Buddy drew a big shiny checkmark for safety.*
@@ -107,6 +117,8 @@
 回到香喷喷的被窝里，想想把小熊布丁放在枕边，把积木牛仔靠在书架上，向整间屋子发出晚安口令：「晚安，小窗帘！晚安，玩具小分队！明天太阳出来我们继续玩！」
 
 > 🔤 *Back under the cozy quilt, Xiangxiang whispered her bedtime call: "Good night, curtains! Good night, Toy Team! See you when the sun wakes up!"*
+
+![第四幕：《把玩具送回星星小床的晚安巡逻》· 爸爸妈妈守着甜甜的梦](assets/stories/S103-2b.webp)
 
 窗外月光像银色的牛奶轻轻流进来，整间卧室安安静静、暖暖和和。黑夜里没有怪兽，只有爱你的爸爸妈妈，和整晚微笑守候的玩具好朋友。
 

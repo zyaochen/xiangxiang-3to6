@@ -1818,6 +1818,22 @@ body.night .tab-btn.active { color: #0f172a; }
 }
 
 
+.reader-body.flip-mode .reader-act { display: none; }
+.reader-body.flip-mode .reader-act.is-current-page { display: block; }
+.reader-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.2rem auto 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  background: #faf6ee;
+  border: 1px solid #e6dcc8;
+}
+.reader-pager[hidden] { display: none; }
+.reader-pager-ind { font-size: 0.92rem; font-weight: 600; color: #5b4d3e; text-align: center; }
+
 @media print {
   @page { size: A4 portrait; margin: 13mm 15mm; }
   body { background: #ffffff !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1842,8 +1858,10 @@ body.night .tab-btn.active { color: #0f172a; }
   body.printing-story #story-reader-modal .reader-bar-actions,
   body.printing-story .reader-en-speak,
   body.printing-story .reader-audio-box,
+  body.printing-story .reader-pager,
   body.printing-story .reader-web-link,
   body.printing-story #btn-speak-spell { display: none !important; }
+  body.printing-story .reader-body.flip-mode .reader-act { display: block !important; }
   body.printing-story #story-reader-modal .reader-bar {
     background: #ffffff !important;
     border-bottom: 1.2px solid #8a7e6e !important;
@@ -1861,7 +1879,9 @@ body.night .tab-btn.active { color: #0f172a; }
     font-size: 10.5pt !important;
     line-height: 1.62 !important;
   }
-  body.printing-story .reader-act-2 {
+  body.printing-story .reader-act-2,
+  body.printing-story .reader-act-3,
+  body.printing-story .reader-act-4 {
     break-before: page;
     page-break-before: always;
   }
@@ -1872,7 +1892,7 @@ body.night .tab-btn.active { color: #0f172a; }
     page-break-inside: avoid;
   }
   body.printing-story .reader-fig {
-    max-height: 88mm !important;
+    max-height: 95mm !important;
     width: auto !important;
     max-width: 100% !important;
     margin: 0 auto !important;

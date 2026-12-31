@@ -1151,26 +1151,24 @@ def extract_stories() -> list[dict]:
             seed_m = re.search(r"藏在故事里的小种子[：:]\s*([^｜|\n]+)", st)
             seed = seed_m.group(1).strip() if seed_m else series
 
-            # Split story paragraphs around the second illustration for dual-act picturebook reading
+            # Split story paragraphs around every illustration for multi-act picturebook reading
             raw_paras = [
                 p.strip()
                 for p in st.split("\n\n")[1:]
                 if p.strip() and p.strip() != "---"
             ]
-            part1: list[dict] = []
-            part2: list[dict] = []
+            acts: list[list[dict]] = [[] for _ in range(max(len(imgs), 2))]
             mom_tip = ""
             goodnight_spell = ""
-            seen_img2 = False
-            img2 = imgs[1] if len(imgs) >= 2 else None
+            act_idx = -1
             paired_en_count = 0
 
             for para in raw_paras:
                 if para.startswith(("适龄：", "配套成长主线：")):
                     continue
                 if para.startswith("!["):
-                    if img2 and img2 in para:
-                        seen_img2 = True
+                    if act_idx + 1 < len(acts):
+                        act_idx += 1
                     continue
                 if "妈妈演读小贴士" in para or "爸妈演读小提示" in para:
                     mom_tip = re.sub(r"^>\s*", "", para, flags=re.MULTILINE).strip()
@@ -1178,28 +1176,30 @@ def extract_stories() -> list[dict]:
                     if sp_m:
                         goodnight_spell = (sp_m.group(1) + sp_m.group(2)).strip()
                     continue
+                cur_bucket = acts[max(act_idx, 0)]
                 # Paired English line attached to previous prose paragraph (> 🔤 *...*)
                 m_en = re.match(r"^>\s*🔤\s*\*([^*]+)\*\s*$", para)
                 if m_en:
-                    target_list = part2 if seen_img2 else part1
-                    if target_list and target_list[-1].get("type") == "text":
-                        target_list[-1]["en"] = m_en.group(1).strip()
+                    if cur_bucket and cur_bucket[-1].get("type") == "text":
+                        cur_bucket[-1]["en"] = m_en.group(1).strip()
                         paired_en_count += 1
                     continue
 
                 cleaned = re.sub(r"^>\s*", "", para, flags=re.MULTILINE).strip()
                 is_pause = "停下来问想想" in cleaned
                 entry = {"type": "pause" if is_pause else "text", "text": cleaned}
-                if seen_img2:
-                    part2.append(entry)
-                else:
-                    part1.append(entry)
+                cur_bucket.append(entry)
+
+            mid_act = len(acts) // 2
+            part1: list[dict] = [e for bucket in acts[:mid_act] for e in bucket]
+            part2: list[dict] = [e for bucket in acts[mid_act:] for e in bucket]
 
             # Fallback split if somehow part2 empty
             if not part2 and len(part1) >= 4:
                 mid = len(part1) // 2
                 part2 = part1[mid:]
                 part1 = part1[:mid]
+                acts = [part1, part2]
 
             story_id = f"S{sid:03d}"
             # Merge paragraph-by-paragraph English translations from data/bilingual_en/<stem>.json
@@ -1238,6 +1238,7 @@ def extract_stories() -> list[dict]:
                     "age": age,
                     "seed": seed,
                     "illustrations": imgs,
+                    "acts": acts,
                     "part1": part1,
                     "part2": part2,
                     "mom_tip": mom_tip,
@@ -1345,6 +1346,7 @@ def render_outputs() -> dict[Path, str]:
         f"window.VOCAB_600 = {json.dumps(vocab, ensure_ascii=False)};\n"
     )
     story_body_keys = {
+        "acts",
         "part1",
         "part2",
         "bilingual_lines",

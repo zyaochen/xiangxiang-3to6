@@ -18,7 +18,7 @@
   "min_chars": 3800,
   "max_chars": 55000,
   "min_figs": 2,
-  "min_story_figs": 2,
+  "min_story_figs": 4,
   "story_stage": "想想的故事馆",
   "max_inline_bold": 30
 }

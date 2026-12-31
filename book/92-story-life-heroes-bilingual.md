@@ -20,6 +20,8 @@
 
 > 🔤 *Mom knelt right down to eye level for a warm hug and winked gently: "Today I'm giving you a secret Kissing Hand magic!"*
 
+![第二幕：《小熊布丁左手心的亲亲魔法》· 妈妈蹲下来抱一会儿](assets/stories/S113-1b.webp)
+
 妈妈轻轻拉起想想的小左手，在掌心正中央响亮地亲了一口——「啵！」然后帮她把五根小指头轻轻合拢成一朵暖烘烘的小花苞：「只要在幼儿园想妈妈了，就把左手贴在脸颊上，妈妈的亲亲一直热乎乎的，陪着你呢！」
 
 > 🔤 *Mom pressed a warm kiss right in the center of Xiangxiang's left palm—"Mwah!" "Whenever you miss me, press your hand to your cheek—my love stays warm all day!"*
@@ -40,6 +42,8 @@
 
 > 🔤 *When the blue gate opened, there was Mom with wide-open arms! "Mom, the Kissing Hand magic worked!" cheered Xiangxiang.*
 
+![第四幕：《小熊布丁左手心的亲亲魔法》· 蓝门一开妈妈来啦](assets/stories/S113-2b.webp)
+
 > **妈妈演读小贴士**：入园前两周每晚睡前读这一篇，真到开学那天亲一下她的左手心，分离眼泪会少一半以上！双语晚安咒语：*A kiss in your hand, warm and true, Mommy always comes back for you!*（手心里的亲亲暖洋洋，妈妈永远准时回来接你！）
 
 ---
@@ -57,6 +61,8 @@
 妈妈诚实地握住她的小手说：「妈妈绝不骗你『一点都不疼』——它会像一只小蚊子轻轻叮你一下，有一点点酸酸胀胀，我们慢慢数『One, two, three』，小蚊子就飞走，把超级健康盾牌留在身体里啦！」
 
 > 🔤 *Mom answered honestly: "I won't trick you—it feels like a tiny mosquito pinch for just three seconds: One, two, three, and a super health shield stays inside to protect you!"*
+
+![第二幕：《打疫苗的小蚊子骑士勋章》· 明天想吹哪朵小风车](assets/stories/S114-1b.webp)
 
 接着，她们拿来塑料小听诊器给小熊布丁做预演：「咚咚咚，布丁熊心跳真有力！明天想想可以自己挑选：先伸左手臂，还是右手臂？打的时候你想吹纸风车，还是看着妈妈唱歌？」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *Walking home, Xiangxiang smiled at her starry badge—her tiny body knights had brand-new shiny shields!*
 
+![第四幕：《打疫苗的小蚊子骑士勋章》· 回家路上小骑士穿新甲](assets/stories/S114-2b.webp)
+
 > **妈妈演读小贴士**：绝不骗孩子「不疼」，而是提前预演 + 给选择权 + 允许哭出声 + 吹风车松弛肌肉！双语晚安咒语：*One, two, three, blow the breeze, brave little knight with a shiny shield!*（一二三，吹微风，勇敢小骑士穿上新盾牌！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *The kind dentist puffed gentle air onto Xiangxiang's hand—tickle, tickle! "Let's make a magic pause signal: raise your left hand anytime, and I stop right away!"*
 
+![第二幕：《亮晶晶小珍珠的牙医探险》· 小手一举就能歇一歇](assets/stories/S115-1b.webp)
+
 有了随时可以喊停的控制权，想想心里一下子踏实啦！她学着小河马张大嘴巴发出响亮的「啊——！」，牙医阿姨惊喜地数起来：「一颗、两颗……哇！这里藏着二十颗雪白亮晶晶的小珍珠！」
 
 > 🔤 *Feeling safely in charge, Xiangxiang opened wide like a happy hippo—"AHHH!" "Twenty sparkling white pearls!" cheered the dentist.*
@@ -111,6 +121,8 @@
 检查结束，想想对着小星星镜子露出大大咧咧的灿烂笑容，领到一枚「亮晶晶珍珠小卫士」贴纸！原来牙医叔叔阿姨不是可怕的大人，而是帮小珍珠打败蛀牙虫的超级盟友！
 
 > 🔤 *Xiangxiang beamed into the star mirror with her Pearl Hero sticker. Dentists aren't scary at all—they are our teeth's best teammates!*
+
+![第四幕：《亮晶晶小珍珠的牙医探险》· 小珍珠卫士领到贴纸啦](assets/stories/S115-2b.webp)
 
 > **妈妈演读小贴士**：看牙前先在家里躺在沙发上玩「张嘴数小珍珠 + 举手暂停」游戏，正式进诊室配合度会暴涨！双语晚安咒语：*Open wide, sparkle bright, twenty shiny pearls say good night!*（张大嘴，亮晶晶，二十颗小珍珠说晚安！）
 
@@ -130,6 +142,8 @@
 
 > 🔤 *Instead of handing over a phone, Mom pulled out a tiny Magic Pouch: "Welcome to the Train Table Playground—time for three screen-free missions!"*
 
+![第二幕：《高铁小桌板上的奇迹小布袋》· 爸爸手心藏了几颗纽扣](assets/stories/S116-1b.webp)
+
 第一个任务是「便利贴搞笑变脸」！妈妈在五张彩色便利贴上画出圆眼睛、卷胡子、大笑嘴和兔耳朵，想想咯咯笑着把它们贴成一只「戴蝴蝶结的彩虹怪兽」。第二个任务是「纽扣凑 5 藏猫猫」，爸爸捂住两颗小纽扣，想想一秒猜出藏了几颗！
 
 > 🔤 *Mission One: funny sticky-note monster faces! Mission Two: hide-and-seek button math with Dad—Xiangxiang guessed how many buttons were hiding in one second!*
@@ -141,6 +155,8 @@
 第三个任务最好玩——「窗外风景寻宝九宫格」！纸上画着大桥、山洞、白房子、大风车、云朵、小河、绿树林、红卡车和金色太阳。想想趴在亮堂堂的车窗边眼睛闪闪发光：「妈妈快看！大风车！我又画亮一颗小星星啦！」
 
 > 🔤 *Mission Three was Window Bingo! Pressing near the window, Xiangxiang cheered: "Look, Mom—a giant windmill! Another star checked off!"*
+
+![第四幕：《高铁小桌板上的奇迹小布袋》· 三颗星星陪我们到站啦](assets/stories/S116-2b.webp)
 
 一路上笑声不断、一口也没要看手机，等想想刚好连成一条三颗星的「寻宝大满贯」，广播里响起温柔的播报：「前方到站啦！」原来没有屏幕的旅途，眼睛能装下整片流动的风景和全家人的大笑！
 

@@ -20,6 +20,8 @@
 
 > 🔤 *One afternoon, a playful puppy stepped right on Xiangxiang's mud flower cake! Yellow Joy rushed to the buttons: "Don't cry—let's smile fast and pretend it's fine!"*
 
+![第二幕：《蓝色雨滴精灵「忧忧」的神奇魔力》· 小狗踩扁了花花泥蛋糕](assets/stories/S095-1b.webp)
+
 可越是硬憋着不哭，想想的小胸口就越觉得闷闷的、酸酸的，像塞了一团湿漉漉的小乌云。这时，蓝色精灵忧忧轻轻走了过来，对乐乐小声说：「让我按一下蓝色的小按钮，好不好？」
 
 > 🔤 *Yet holding back tears only made her chest feel heavy like a raincloud. Gently, blue Sadness stepped up and asked, "May I press the blue button for a little while?"*
@@ -40,6 +42,8 @@
 
 > 🔤 *Joy hugged Sadness tightly. "Blue tears aren't bad at all—they let the hurt out and call in warm hugs!"*
 
+![第四幕：《蓝色雨滴精灵「忧忧」的神奇魔力》· 蓝色和金色抱在一起](assets/stories/S095-2b.webp)
+
 > **妈妈演读小贴士**：这一篇是 `STAR-07`「情绪接纳」最形象的睡前绘本版！以后孩子伤心哭泣时，可以轻声说「今天是蓝色小忧忧来值班啦，妈妈陪你坐一会儿」。双语晚安咒语：*Tears wash clouds away, warm hugs help us heal.*（眼泪洗走小乌云，拥抱让心暖起来。）
 
 ---
@@ -57,6 +61,8 @@
 「噗嗤！」脑海控制台里，红色精灵「怒怒」的头顶立刻冒出两朵呼呼燃烧的小火苗，跺着小脚大喊：「这不公平！我想推他一下，我还想大吼一声！」
 
 > 🔤 *POOF! Inside the Control Room, red Anger's head sparked with tiny flames. "That's not fair! I want to push and shout!" he stomped.*
+
+![第二幕：《小红精灵「怒怒」的降温冰激凌》· 先闻一闻想象的冰激凌](assets/stories/S096-1b.webp)
 
 乐乐和怕怕吓得往后躲，可想想想起了妈妈教的「安全岛密码」——她没有动手推人，而是先对怒怒点点头说：「怒怒，谢谢你大声提醒我『别人插队不公平』！不过我们不用拳头，先吃一口降温冰激凌呼吸吧！」
 
@@ -78,6 +84,8 @@
 
 > 🔤 *Anger gave a proud thumbs-up! When we keep our hands safe, anger turns into brave words that protect our boundaries!*
 
+![第四幕：《小红精灵「怒怒」的降温冰激凌》· 这一次勇敢说轮到我啦](assets/stories/S096-2b.webp)
+
 > **妈妈演读小贴士**：帮孩子区分「情绪（生气完全可以）vs 行为（不能打人推人）」，并用 `STAR-10` 社交说不金句一起演练。双语晚安咒语：*Cool breath, strong voice, kind hands every day!*（清凉呼吸，响亮声音，温柔小手每一天！）
 
 ---
@@ -96,6 +104,8 @@
 
 > 🔤 *Xiangxiang's knees wiggled a little. Then she smiled at purple Fear: "Thank you for keeping me safe! Will you be my safety inspector while I check the bridge?"*
 
+![第二幕：《举着小盾牌的紫色卫士「怕怕」》· 爸爸的大手就在旁边](assets/stories/S097-1b.webp)
+
 紫色怕怕一听有重要任务，立刻戴上安全帽，认真帮想想检查：「嗯！木头干干的不滑，下面铺着软绵绵的草地，而且爸爸的大手就在旁边护着呢！」
 
 > 🔤 *Fear put on his tiny helmet and checked carefully: "The wood is dry, the grass below is soft, and Dad's hand is right beside us!"*
@@ -107,6 +117,8 @@
 检查完毕！想想张开双臂像一架小飞机，先牵着爸爸一根手指走了一步，再稳稳走第二步、第三步……最后两步，她竟然自己放开手，稳稳当当跳上了终点软垫！
 
 > 🔤 *Spreading her arms like a little airplane, Xiangxiang took one careful step, then two, then jumped onto the soft mat all by herself!*
+
+![第四幕：《举着小盾牌的紫色卫士「怕怕」》· 四个小精灵盖好星星被](assets/stories/S097-2b.webp)
 
 控制台里，黄色乐乐、蓝色忧忧、红色怒怒和紫色怕怕四个小精灵抱成一团大声欢呼！想想笑着说：「谢谢你呀，怕怕！有你先帮我检查安全，我走得又稳又勇敢！」
 
