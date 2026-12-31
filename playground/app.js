@@ -348,8 +348,16 @@
     var savedUi = JSON.parse(localStorage.getItem(UI_PREF_KEY) || "null");
     if (savedUi && typeof savedUi === "object") uiPref = Object.assign(uiPref, savedUi);
   } catch (_) { /* ignore */ }
+  if (window.XXCore) {
+    var sh0 = window.XXCore.getShared();
+    uiPref.theme = sh0.theme;
+    uiPref.font = sh0.font;
+  }
   function saveUiPref() {
     try { localStorage.setItem(UI_PREF_KEY, JSON.stringify(uiPref)); } catch (_) { /* ignore */ }
+    if (window.XXCore) {
+      window.XXCore.setShared({ theme: uiPref.theme, font: uiPref.font });
+    }
   }
 
   var THEMES = ["day", "sepia", "night"];
@@ -390,95 +398,59 @@
   }
   applyFontSize();
 
-  // Gentle 15-min 20-20-20 eye-rest reminder
-  (function scheduleEyeRest() {
-    window.setTimeout(function showRest() {
-      if (document.querySelector(".xx-eye-banner")) return;
-      var el = document.createElement("div");
-      el.className = "xx-eye-banner";
-      el.innerHTML =
-        '<span>🌿 <strong>护眼小提醒</strong>：已经一起玩 15 分钟啦！抱想想看看窗外远处 20 秒，或用「🖨️ A4 打印中心」打出来离屏玩吧。</span>' +
-        '<button type="button" class="pill-btn">休息好了，继续</button>';
-      el.querySelector("button").addEventListener("click", function () {
-        el.remove();
-        scheduleEyeRest();
-      });
-      document.body.appendChild(el);
-    }, 15 * 60 * 1000);
-  })();
+  // Cross-museum cumulative 15-min eye-rest reminder
+  if (window.XXCore) {
+    window.XXCore.startEyeTimer({
+      pillContainer: document.querySelector(".topbar-actions"),
+      tip: "抱想想看看窗外远处 20 秒，或用「🖨️ A4 打印中心」打出来离屏玩吧。",
+    });
+  }
 
-  // ---------- 1-Click Full Book Offline Pack (398 SVG Illustrations + Shell) ----------
-  var OFFLINE_CACHE_NAME = "xiangxiang-pg-v12";
+  // ---------- 1-Click Full Book Offline Pack (Dual-Cache: Shell + Persistent Media) ----------
+  const SHELL_CACHE = "xiangxiang-3to6-shell-v17";
+  const MEDIA_CACHE = "xiangxiang-3to6-media-v1";
   var btnOfflinePack = document.getElementById("btn-offline-pack");
   var offlinePackBusy = false;
   if (btnOfflinePack) {
     btnOfflinePack.addEventListener("click", function () {
       if (offlinePackBusy) return;
-      if (!("caches" in window)) {
-        btnOfflinePack.textContent = "⚠️ 当前环境不支持离线缓存";
-        return;
-      }
       offlinePackBusy = true;
       var svgList = Array.isArray(window.BOOK_SVG_ASSETS) ? window.BOOK_SVG_ASSETS : [];
-      var rawUrls = [
+      var chunkList = Array.isArray(window.STORY_CHUNK_FILES) ? window.STORY_CHUNK_FILES : [];
+      var shellUrls = [
         "./",
         "./index.html",
         "./style.css",
+        "./xx_core.css",
+        "./xx_core.js",
         "./curriculum.js",
-        "./stories.js",
+        "./stories-index.js",
         "./vocab.js",
         "./hanzi.js",
+        "./audio-manifest.js",
         "./app.js",
         "./manifest.json",
         "./icons/icon-192.png",
         "./icons/apple-touch-icon.png"
-      ].concat(svgList);
-      var seen = Object.create(null);
-      var unique = [];
-      for (var uIdx = 0; uIdx < rawUrls.length; uIdx++) {
-        var u = rawUrls[uIdx];
-        if (!seen[u]) {
-          seen[u] = true;
-          unique.push(u);
-        }
-      }
-      var done = 0;
-      var batchSize = 10;
-      btnOfflinePack.textContent = "📥 准备缓存 0/" + unique.length;
-
-      caches.open(OFFLINE_CACHE_NAME).then(function (cache) {
-        function nextBatch(start) {
-          if (start >= unique.length) {
+      ];
+      var mediaUrls = chunkList.concat(svgList);
+      if (window.XXCore) {
+        window.XXCore.downloadOfflinePack({
+          shellCacheName: SHELL_CACHE,
+          mediaCacheName: MEDIA_CACHE,
+          shellUrls: shellUrls,
+          mediaUrls: mediaUrls,
+          button: btnOfflinePack,
+          onDone: function () {
             playChime(784, 0.22);
-            btnOfflinePack.textContent = "✓ 全书离线就绪（" + unique.length + " 项）";
             showToast("全书 120 故事与 398 幅插画已离线缓存，飞机/高铁无网也能看！");
-            offlinePackBusy = false;
-            return;
           }
-          var slice = unique.slice(start, start + batchSize);
-          Promise.all(
-            slice.map(function (url) {
-              return cache.match(url).then(function (hit) {
-                if (hit) return;
-                return fetch(url).then(function (res) {
-                  if (res && res.ok) return cache.put(url, res);
-                });
-              }).catch(function () {
-                /* skip transient single-file error */
-              }).then(function () {
-                done += 1;
-              });
-            })
-          ).then(function () {
-            btnOfflinePack.textContent = "📥 缓存中 " + done + "/" + unique.length;
-            nextBatch(start + batchSize);
-          });
-        }
-        nextBatch(0);
-      }).catch(function () {
-        btnOfflinePack.textContent = "📥 重试下载离线包";
+        }).finally(function () {
+          offlinePackBusy = false;
+        });
+      } else {
         offlinePackBusy = false;
-      });
+      }
     });
   }
 
@@ -799,8 +771,46 @@
     return '<div class="reader-para-wrap">' + zhHtml + "</div>";
   }
 
+  var loadedStoryChunks = Object.create(null);
+  function ensureStoryBody(story) {
+    if (!story || Array.isArray(story.part1) || !story.chunk) {
+      return Promise.resolve(story);
+    }
+    var fname = story.chunk;
+    if (loadedStoryChunks[fname]) {
+      return loadedStoryChunks[fname].then(function () { return story; });
+    }
+    loadedStoryChunks[fname] = fetch("./chunks/" + fname)
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .then(function (map) {
+        allStories.forEach(function (st) {
+          if (map && map[st.id]) Object.assign(st, map[st.id]);
+        });
+        return story;
+      })
+      .catch(function () {
+        delete loadedStoryChunks[fname];
+        return story;
+      });
+    return loadedStoryChunks[fname];
+  }
+
   function openStoryReader(story) {
     if (!story || !readerModal) return;
+    if (!Array.isArray(story.part1) && story.chunk) {
+      readerTitle.textContent = "《" + story.title + "》";
+      readerMeta.textContent = story.id + " · 正在翻开绘本…";
+      readerBody.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem 0;">📖 正在加载双图双语正文…</p>';
+      readerModal.hidden = false;
+      ensureStoryBody(story).then(function () {
+        if (!Array.isArray(story.part1)) {
+          readerBody.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem 0;">⚠️ 离线状态下请先在联网时点击顶部「📥 离线包」缓存全书正文。</p>';
+          return;
+        }
+        openStoryReader(story);
+      });
+      return;
+    }
     stopStoryTts();
     activeStory = story;
     var biLabel = story.bilingual_mode === "full" ? "🌍 逐段中英双语" : "🎭 双语亲子小剧场";
@@ -3707,11 +3717,51 @@
   renderPeCard();
   renderStars();
 
-  // Support direct hash links from book chapters (e.g., playground/#words, playground/#hanzi, playground/#print)
-  var initialHash = (window.location.hash || "").replace(/^#/, "");
-  if (initialHash === "print") {
-    openPrintKit();
-  } else if (initialHash && document.getElementById("tab-" + initialHash)) {
-    switchTab(initialHash);
+  // Unified Deep Link & Kid Focus Mode
+  if (window.XXCore) {
+    window.XXCore.initKidMode({
+      container: document.querySelector(".topbar-actions"),
+      onEnter: function () {
+        var curRadar = document.getElementById("tab-radar");
+        if (curRadar && curRadar.classList.contains("active")) {
+          switchTab("library");
+        }
+      },
+    });
+    var dl = window.XXCore.parseDeepLink();
+    if (dl.print) {
+      openPrintKit();
+    } else if (dl.tab && document.getElementById("tab-" + dl.tab)) {
+      switchTab(dl.tab);
+    }
+    if (dl.q) {
+      if (dl.tab === "words" && wordSearchEl) {
+        wordSearchEl.value = dl.q;
+        wordSearchQuery = dl.q;
+        renderWords();
+      } else if (dl.tab === "hanzi" && hanziSearchEl) {
+        hanziSearchEl.value = dl.q;
+        hanziSearchQuery = dl.q;
+        renderHanzi();
+      } else if (dl.tab === "library" && storySearchEl) {
+        storySearchEl.value = dl.q;
+        storySearchQuery = dl.q;
+        renderStoryLibrary();
+      }
+    }
+    if (dl.id) {
+      var foundStory = allStories.find(function (st) { return st.id === dl.id; });
+      if (foundStory) {
+        switchTab("library");
+        openStoryReader(foundStory);
+      }
+    }
+  } else {
+    var initialHash = (window.location.hash || "").replace(/^#/, "");
+    if (initialHash === "print") {
+      openPrintKit();
+    } else if (initialHash && document.getElementById("tab-" + initialHash)) {
+      switchTab(initialHash);
+    }
   }
 })();

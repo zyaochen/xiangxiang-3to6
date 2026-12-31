@@ -1339,10 +1339,41 @@ def render_outputs() -> dict[Path, str]:
         "// Auto-generated from data/vocab_600.json via tools/sync_data.py — do not hand-edit.\n"
         f"window.VOCAB_600 = {json.dumps(vocab, ensure_ascii=False)};\n"
     )
+    story_body_keys = {
+        "part1",
+        "part2",
+        "bilingual_lines",
+        "mom_tip",
+        "goodnight_spell",
+    }
+    chunk_size = 20
+    stories_index = []
+    chunk_outputs: dict[Path, str] = {}
+    chunk_files: list[str] = []
+    for idx in range(0, len(stories), chunk_size):
+        chunk_no = idx // chunk_size + 1
+        fname = f"stories-{chunk_no:02d}.json"
+        chunk_files.append(f"./chunks/{fname}")
+        chunk_map: dict[str, dict] = {}
+        for st in stories[idx : idx + chunk_size]:
+            meta_row = {k: v for k, v in st.items() if k not in story_body_keys}
+            meta_row["chunk"] = fname
+            stories_index.append(meta_row)
+            chunk_map[st["id"]] = {k: v for k, v in st.items() if k in story_body_keys}
+        chunk_outputs[PG_DIR / "chunks" / fname] = (
+            json.dumps(chunk_map, ensure_ascii=False, separators=(",", ":")) + "\n"
+        )
+
     sto_js = (
         "// Auto-generated from data/stories.json via tools/sync_data.py — do not hand-edit.\n"
         f"window.STORIES_120 = {json.dumps(stories, ensure_ascii=False)};\n"
         "window.STORIES_82 = window.STORIES_120;\n"
+    )
+    sto_index_js = (
+        "// Auto-generated lightweight story index via tools/sync_data.py — do not hand-edit.\n"
+        f"window.STORIES_120 = {json.dumps(stories_index, ensure_ascii=False, separators=(',', ':'))};\n"
+        "window.STORIES_82 = window.STORIES_120;\n"
+        f"window.STORY_CHUNK_FILES = {json.dumps(chunk_files, ensure_ascii=False)};\n"
     )
     han_js = (
         "// Auto-generated from data/hanzi_200.json via tools/sync_data.py — do not hand-edit.\n"
@@ -1358,7 +1389,9 @@ def render_outputs() -> dict[Path, str]:
         PG_DIR / "curriculum.js": cur_js,
         PG_DIR / "vocab.js": voc_js,
         PG_DIR / "stories.js": sto_js,
+        PG_DIR / "stories-index.js": sto_index_js,
         PG_DIR / "hanzi.js": han_js,
+        **chunk_outputs,
     }
 
 
