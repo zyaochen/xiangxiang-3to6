@@ -747,7 +747,7 @@ body.night .tab-btn.active { color: #0f172a; }
 .reader-modal {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 9955;
   background: rgba(24, 20, 16, 0.64);
   backdrop-filter: blur(3px);
   display: flex;
@@ -2046,6 +2046,65 @@ body.night .reader-en-line {
 }
 .reader-pager[hidden] { display: none; }
 .reader-pager-ind { font-size: 0.92rem; font-weight: 600; color: #5b4d3e; text-align: center; }
+
+@media (max-width: 720px) {
+  .reader-modal {
+    padding: 0 !important;
+    align-items: stretch;
+  }
+  .reader-sheet {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .reader-bar {
+    flex-wrap: wrap;
+    padding: calc(0.65rem + env(safe-area-inset-top)) 0.85rem 0.65rem;
+    gap: 0.5rem;
+    position: relative;
+  }
+  .reader-bar-title {
+    flex: 1 1 calc(100% - 46px);
+    max-width: calc(100% - 46px);
+  }
+  .reader-bar h2 {
+    font-size: 1.05rem;
+  }
+  .reader-bar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .reader-close-btn {
+    position: absolute;
+    top: calc(0.62rem + env(safe-area-inset-top));
+    right: 0.75rem;
+  }
+  .reader-body {
+    padding: 0.85rem 0.95rem calc(1.6rem + env(safe-area-inset-bottom));
+    max-width: 100%;
+  }
+  .reader-audio-dock {
+    padding: 0.6rem 0.65rem;
+  }
+  .audio-seek {
+    min-width: 0;
+    flex: 1 1 100%;
+    order: 5;
+  }
+  .audio-dock-sub {
+    gap: 0.45rem;
+  }
+  .reader-more-pop {
+    right: 0;
+    left: auto;
+    width: min(230px, 86vw);
+  }
+}
 
 @media print {
   @page { size: A4 portrait; margin: 13mm 15mm; }
