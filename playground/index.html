@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css?v=k1k3" />
+  <link rel="stylesheet" href="xx_core.css" />
 </head>
 <body>
   <div class="paper-shell">
@@ -38,7 +39,7 @@
     </header>
 
     <nav class="tab-bar" role="tablist" aria-label="九大亲子互动玩法">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月雷达</button>
+      <button class="tab-btn active xx-parent-only" role="tab" aria-selected="true" data-tab="radar">🗓️ 本月雷达</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="library">📚 120 故事馆</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="words">🪄 600 英语词</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanzi">🀄 200 象形字</button>
@@ -461,7 +462,7 @@
       </div>
     </div>
 
-    <footer class="foot">
+    <footer class="foot xx-parent-only">
       <span>献给想想、妈妈和爸爸 · 陪伴 3–6 岁的每一个温暖夜晚 · </span>
       <a href="../">返回电子书全集</a>
       <span> · </span>
@@ -472,8 +473,9 @@
       <a href="../98-life-scenarios-survival-kit/">入园看病旅途锦囊</a>
     </footer>
   </div>
+  <script src="xx_core.js"></script>
   <script src="curriculum.js?v=final1"></script>
-  <script src="stories.js?v=final1"></script>
+  <script src="stories-index.js?v=lazy1"></script>
   <script src="vocab.js?v=final1"></script>
   <script src="hanzi.js?v=final1"></script>
   <script src="audio-manifest.js?v=k3voice"></script>
